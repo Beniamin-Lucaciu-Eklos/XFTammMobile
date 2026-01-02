@@ -1,0 +1,96 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!-- ProjectGuid is a requirement for some tools -->
+		<ProjectGuid>{87BE9528-BDD2-4DAF-9189-55BF1E1426C5}</ProjectGuid>
+		<Authors>Terranova USI 5 - USI 6</Authors>
+		<Company>Terranova S.r.l.</Company>
+		<TargetFramework>net472</TargetFramework>
+		<GenerateProgramFile>false</GenerateProgramFile>
+		<OutputType>Exe</OutputType>
+		<ApplicationIcon>Terranova-Logo-Symbol.ico</ApplicationIcon>
+		<Configurations>Debug;Release;Debug_Test_Features</Configurations>
+		<!-- Exclude the project from analysis -->
+		<SonarQubeExclude>true</SonarQubeExclude>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug_Test_Features|AnyCPU'">
+		<DefineConstants>$(DefineConstants);DEBUG</DefineConstants>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<None Remove="appsettings.json" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Content Include="appsettings.json">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\src\Abstractions\Terranova.CrossPlatform.Core.Abstractions.csproj" />
+		<ProjectReference Include="..\..\src\Data.Oracle\Terranova.CrossPlatform.Core.Data.Oracle.csproj" />
+		<ProjectReference Include="..\..\src\Data.PostgreSQL\Terranova.CrossPlatform.Core.Data.PostgreSQL.csproj" />
+		<ProjectReference Include="..\..\src\Data.Sqlite\Terranova.CrossPlatform.Core.Data.Sqlite.csproj" />
+		<ProjectReference Include="..\..\src\Data.SqlServer\Terranova.CrossPlatform.Core.Data.SqlServer.csproj" />
+		<ProjectReference Include="..\..\src\Core\Terranova.CrossPlatform.Core.csproj" />
+		<ProjectReference Include="..\..\src\Diagnostics.NLog\Terranova.CrossPlatform.Core.Diagnostics.NLog.csproj" />
+		<ProjectReference Include="..\..\src\Diagnostics.OpenTelemetry\Terranova.CrossPlatform.Core.Diagnostics.OpenTelemetry.csproj" />
+		<ProjectReference Include="..\..\src\Diagnostics.TUFramework\Terranova.CrossPlatform.Core.Diagnostics.TUFramework.csproj" />
+		<ProjectReference Include="..\..\src\Diagnostics\Terranova.CrossPlatform.Core.Diagnostics.csproj" />
+		<ProjectReference Include="..\SampleData\Terranova.CrossPlatform.Core.Tests.SampleData.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Grpc" Version="2.46.6" />
+		<PackageReference Include="Grpc.Net.Client" Version="2.58.0" />
+		<PackageReference Include="Grpc.Tools" Version="2.59.0">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+		<PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="8.0.0" />
+		<PackageReference Include="Quartz.Extensions.DependencyInjection" Version="3.5.0" />
+		<PackageReference Include="Quartz.Extensions.Hosting" Version="3.5.0" />
+		<PackageReference Include="System.Diagnostics.DiagnosticSource" Version="8.0.0" />
+		<PackageReference Include="System.Configuration.ConfigurationManager" Version="9.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Configuration" Version="8.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="8.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="8.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Configuration.Xml" Version="8.0.0" />
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.0" />
+		<PackageReference Include="System.Net.Http.WinHttpHandler" Version="7.0.0" />
+		<PackageReference Include="System.Text.Json" Version="8.0.5" />
+		<PackageReference Include="Unity.Abstractions" Version="5.11.7" />
+		<PackageReference Include="Unity.Container" Version="5.11.11" />
+		<PackageReference Include="Microsoft.Extensions.Logging" Version="8.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.0" />
+		<PackageReference Include="Quartz" Version="3.9.0" />
+		<PackageReference Include="Moq" Version="4.20.72" />
+		<PackageReference Include="xunit" Version="2.9.2" />
+		<PackageReference Include="xunit.runner.msbuild" Version="2.9.2">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+		<PackageReference Include="xunit.runner.visualstudio" Version="2.8.2">
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+			<PrivateAssets>all</PrivateAssets>
+		</PackageReference>
+		<PackageReference Include="XunitXml.TestLogger" Version="4.1.0" />
+		<PackageReference Include="coverlet.collector" Version="6.0.2">
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+			<PrivateAssets>all</PrivateAssets>
+		</PackageReference>
+		<PackageReference Include="coverlet.msbuild" Version="6.0.2">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <None Update="App.config">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </None>
+	</ItemGroup>
+
+</Project>

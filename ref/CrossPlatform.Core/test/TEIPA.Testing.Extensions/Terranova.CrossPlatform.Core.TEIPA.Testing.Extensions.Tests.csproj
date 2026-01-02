@@ -1,0 +1,91 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!-- ProjectGuid is a requirement for some tools -->
+		<ProjectGuid>{4693ADA7-0780-4F64-986C-292B1BCDA5C9}</ProjectGuid>
+		<Authors>Terranova USI 5 - USI 6</Authors>
+		<Company>Terranova S.r.l.</Company>
+		<TargetFramework>net6.0</TargetFramework>
+		<GenerateProgramFile>false</GenerateProgramFile>
+		<OutputType>Exe</OutputType>
+		<ApplicationIcon>Terranova-Logo-Symbol.ico</ApplicationIcon>
+		<Configurations>Debug;Release;Debug_Test_Features</Configurations>
+		<!-- Exclude the project from analysis -->
+		<SonarQubeExclude>true</SonarQubeExclude>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)'=='Debug_Test_Features'">
+		<DefineConstants>$(DefineConstants);DEBUG</DefineConstants>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\src\Abstractions\Terranova.CrossPlatform.Core.Abstractions.csproj" />
+		<ProjectReference Include="..\..\src\Core\Terranova.CrossPlatform.Core.csproj" />
+		<ProjectReference Include="..\..\src\Diagnostics\Terranova.CrossPlatform.Core.Diagnostics.csproj" />
+		<ProjectReference Include="..\..\src\TEIPA.Testing.Extensions\Terranova.CrossPlatform.Core.TEIPA.Testing.Extensions.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="8.0.1" />
+		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+		<!--<PackageReference Include="Quartz.Extensions.DependencyInjection" Version="3.5.0" />
+		<PackageReference Include="Quartz.Extensions.Hosting" Version="3.5.0" />-->
+		<PackageReference Include="System.Diagnostics.DiagnosticSource" Version="8.0.0" />
+		<PackageReference Include="System.Configuration.ConfigurationManager" Version="8.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Configuration" Version="8.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="8.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="8.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Configuration.Xml" Version="8.0.0" />
+		<PackageReference Include="System.Net.Http.WinHttpHandler" Version="7.0.0" />
+		<PackageReference Include="System.Text.Json" Version="8.0.5" />
+		<PackageReference Include="Terranova.NETCore.TEIPA.Data" Version="6.3.15" />
+		<PackageReference Include="Terranova.NETCore.TEIPA.Testing" Version="6.3.15" />
+		<PackageReference Include="Unity.Abstractions" Version="5.11.7" />
+		<PackageReference Include="Unity.Container" Version="5.11.11" />
+		<PackageReference Include="Microsoft.Extensions.Logging" Version="8.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.0" />
+		<PackageReference Include="Quartz" Version="3.9.0" />
+		<PackageReference Include="Moq" Version="4.20.72" />
+		<PackageReference Include="xunit" Version="2.9.2" />
+		<PackageReference Include="xunit.runner.visualstudio" Version="3.0.0">
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+			<PrivateAssets>all</PrivateAssets>
+		</PackageReference>
+		<PackageReference Include="XunitXml.TestLogger" Version="4.1.0" />
+		<PackageReference Include="coverlet.collector" Version="6.0.2">
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+			<PrivateAssets>all</PrivateAssets>
+		</PackageReference>
+		<PackageReference Include="coverlet.msbuild" Version="6.0.2">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Compile Update="App\ApplicationParameters.Designer.cs">
+	    <DependentUpon>ApplicationParameters.resx</DependentUpon>
+	    <DesignTime>True</DesignTime>
+	    <AutoGen>True</AutoGen>
+	  </Compile>
+	  <Compile Update="App\Modules.Designer.cs">
+	    <DependentUpon>Modules.resx</DependentUpon>
+	    <DesignTime>True</DesignTime>
+	    <AutoGen>True</AutoGen>
+	  </Compile>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <EmbeddedResource Update="App\ApplicationParameters.resx">
+	    <SubType>Designer</SubType>
+	    <LastGenOutput>ApplicationParameters.Designer.cs</LastGenOutput>
+	    <Generator>PublicResXFileCodeGenerator</Generator>
+	  </EmbeddedResource>
+	  <EmbeddedResource Update="App\Modules.resx">
+	    <SubType>Designer</SubType>
+	    <LastGenOutput>Modules.Designer.cs</LastGenOutput>
+	    <Generator>PublicResXFileCodeGenerator</Generator>
+	  </EmbeddedResource>
+	</ItemGroup>
+
+</Project>

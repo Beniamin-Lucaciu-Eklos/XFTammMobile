@@ -1,0 +1,88 @@
+﻿using System;
+using System.Linq;
+using Rg.Plugins.Popup.Contracts;
+using Rg.Plugins.Popup.Pages;
+using Terranova.CrossPlatform.Mobile.MVVM.Behaviors;
+using Terranova.CrossPlatform.Mobile.MVVM.Common;
+using Terranova.CrossPlatform.Mobile.MVVM.Navigation;
+using Xamarin.Forms;
+using Terranova.CrossPlatform.Mobile.MVVM.Popups.Extensions;
+
+namespace Terranova.CrossPlatform.Mobile.MVVM.Popups
+{
+    /// <summary>
+    /// Provides a custom behavior for Popup Pages to ensure that the page is properly dismissed
+    /// </summary>
+    public sealed class BackgroundPopupDismissalBehavior : BehaviorBase<PopupPage>
+    {
+        private IPopupNavigation _popupNavigation { get; }
+        private IApplicationProvider _applicationProvider { get; }
+
+        /// <summary>
+        /// Creates a new instance of the <see cref="BackgroundPopupDismissalBehavior"/>
+        /// </summary>
+        /// <param name="popupNavigation">The <see cref="IPopupNavigation"/> instance.</param>
+        /// <param name="applicationProvider">The <see cref="IApplicationProvider"/> instance.</param>
+        public BackgroundPopupDismissalBehavior(IPopupNavigation popupNavigation, IApplicationProvider applicationProvider)
+        {
+            _popupNavigation = popupNavigation;
+            _applicationProvider = applicationProvider;
+        }
+
+        /// <inheritdoc />
+        protected override void OnAttachedTo(PopupPage bindable)
+        {
+            base.OnAttachedTo(bindable);
+            bindable.BackgroundClicked += OnBackgroundClicked;
+        }
+
+        /// <inheritdoc />
+        protected override void OnDetachingFrom(PopupPage bindable)
+        {
+            base.OnDetachingFrom(bindable);
+            bindable.BackgroundClicked -= OnBackgroundClicked;
+        }
+
+        private void OnBackgroundClicked(object sender, EventArgs e)
+        {
+            // If the Popup Page is not going to dismiss we don't need to do anything
+            if (!AssociatedObject.CloseWhenBackgroundIsClicked) return;
+
+            var parameters = PopupUtilities.CreateBackNavigationParameters();
+
+            InvokePageInterfaces(AssociatedObject, parameters, false);
+            InvokePageInterfaces(TopPage(), parameters, true);
+        }
+
+        private void InvokePageInterfaces(Page page, INavigationParameters parameters, bool navigatedTo)
+        {
+            PageUtilities.InvokeViewAndViewModelAction<INavigatedAware>(page, (view) =>
+            {
+                if (navigatedTo)
+                    view.OnNavigatedTo(parameters);
+                else
+                    view.OnNavigatedFrom(parameters);
+            });
+            PageUtilities.InvokeViewAndViewModelAction<IActiveAware>(page, (view) => view.IsActive = navigatedTo);
+
+            if (!navigatedTo)
+                PageUtilities.InvokeViewAndViewModelAction<IDestructible>(AssociatedObject, (view) => view.Destroy());
+        }
+
+        private Page TopPage()
+        {
+            Page page = null;
+            if (_popupNavigation.PopupStack.Any(p => p != AssociatedObject))
+                page = _popupNavigation.PopupStack.LastOrDefault(p => p != AssociatedObject);
+            else if (_applicationProvider.MainPage.Navigation.ModalStack.Count > 0)
+                page = _applicationProvider.MainPage.Navigation.ModalStack.LastOrDefault();
+            else
+                page = _applicationProvider.MainPage.Navigation.NavigationStack.LastOrDefault();
+
+            if (page is null)
+                page = _applicationProvider.MainPage;
+
+            return page.GetDisplayedPage();
+        }
+    }
+}

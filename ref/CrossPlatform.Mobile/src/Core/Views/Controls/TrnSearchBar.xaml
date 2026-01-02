@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<SearchBar xmlns="http://xamarin.com/schemas/2014/forms" 
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Terranova.CrossPlatform.Mobile.Core.Views.Controls.TrnSearchBar"
+             xmlns:terranova="http://terranovasoftware.eu" 
+             x:Name="_self" 
+                   TextTransform="None"
+                   TextColor="Black" SearchCommandParameter="{Binding Text, Source={x:Reference _self}}">
+    <SearchBar.Behaviors>
+        <terranova:EventToCommandBehavior EventName="TextChanged"
+                                              Command="{Binding SearchCommand,Source={x:Reference _self}}"
+                                              EventArgsParameterPath="NewTextValue"/>
+    </SearchBar.Behaviors>
+</SearchBar>

@@ -1,0 +1,54 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!-- ProjectGuid is a requirement for some tools -->
+		<ProjectGuid>{4F06A5A4-B112-4A9F-A6C9-92C85EF5D2BE}</ProjectGuid>
+		<Description>Core library for cross-platform Units Of Work, Services, Repositories and Extensions</Description>
+		<TargetFramework>net472</TargetFramework>
+		<Configurations>Debug;Release;Debug_Test_Features</Configurations>
+		<ApplicationIcon>Terranova-Logo-Symbol.ico</ApplicationIcon>
+		<PackageIcon>Terranova-Logo-Symbol.png</PackageIcon>
+		<PackageIconUrl>http://nuget.twsfi.local/images/Terranova-Logo-Symbol.png</PackageIconUrl>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net472|AnyCPU'">
+	  <NoWarn>1701;1702; NU1803</NoWarn>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|netstandard2.0|AnyCPU'">
+	  <NoWarn>1701;1702; NU1803</NoWarn>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net472|AnyCPU'">
+	  <NoWarn>1701;1702; NU1803</NoWarn>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|netstandard2.0|AnyCPU'">
+	  <NoWarn>1701;1702; NU1803</NoWarn>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug_Test_Features|net472|AnyCPU'">
+	  <NoWarn>1701;1702; NU1803</NoWarn>
+	  <DefineConstants>$(DefineConstants);DEBUG</DefineConstants>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug_Test_Features|netstandard2.0|AnyCPU'">
+	  <NoWarn>1701;1702; NU1803</NoWarn>
+	  <DefineConstants>$(DefineConstants);DEBUG</DefineConstants>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Abstractions\Terranova.CrossPlatform.Core.Abstractions.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="System.ServiceModel.Primitives" Version="4.10.0" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="..\..\images\Terranova-Logo-Symbol.png">
+			<Pack>True</Pack>
+			<PackagePath></PackagePath>
+		</None>
+	</ItemGroup>
+</Project>

@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+	  <!-- ProjectGuid is a requirement for some tools -->
+	  <ProjectGuid>{11A54DC3-C9F2-4FF5-BB4A-4C49719291D9}</ProjectGuid>
+	  <TargetFramework>netstandard2.0</TargetFramework>
+		<Configurations>Debug;Release;Debug_Test_Features</Configurations>
+		<Platforms>AnyCPU</Platforms>
+  </PropertyGroup>
+
+	<Target Name="TrnCleanBinObj" Condition="'$(TrnCleanBinObjEnabled)' == 'true' ">
+		<Message Text="Deleting obj folder from $(MSBuildProjectName)..." Importance="high" />
+		<RemoveDir Directories="$(BaseIntermediateOutputPath)" Condition="Exists('$(BaseIntermediateOutputPath)')" ContinueOnError="WarnAndContinue" />
+		<Message Text="Deleting bin folder from $(MSBuildProjectName)..." Importance="high" />
+		<RemoveDir Directories="$(BaseOutputPath)" Condition="Exists('$(BaseOutputPath)')" ContinueOnError="WarnAndContinue" />
+	</Target>
+</Project>

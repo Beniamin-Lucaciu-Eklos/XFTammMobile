@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!-- ProjectGuid is a requirement for some tools -->
+		<ProjectGuid>{50E7D50D-10C0-4E4A-9428-C10DA3B02075}</ProjectGuid>
+		<TargetFramework>netstandard2.0</TargetFramework>
+		<Configurations>Debug;Release;Debug_Test_Features</Configurations>
+		<Nullable>enable</Nullable>
+		<Platforms>AnyCPU</Platforms>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\MVVM.Abstractions\Terranova.CrossPlatform.Mobile.MVVM.Abstractions.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.0" />
+		<PackageReference Include="DryIoc.dll" Version="5.4.3" />
+	</ItemGroup>
+</Project>

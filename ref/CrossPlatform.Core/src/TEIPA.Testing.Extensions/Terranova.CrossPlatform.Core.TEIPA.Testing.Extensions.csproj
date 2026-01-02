@@ -1,0 +1,39 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!-- ProjectGuid is a requirement for some tools -->
+		<ProjectGuid>{609CBC48-36F6-4452-88F9-C0375D5E66B0}</ProjectGuid>
+		<Description>Extensions for TEIPA.Testing</Description>
+		<TargetFrameworks>net6.0</TargetFrameworks>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Configurations>Debug;Release;Debug_Test_Features</Configurations>
+		<ApplicationIcon>Terranova-Logo-Symbol.ico</ApplicationIcon>
+		<PackageIcon>Terranova-Logo-Symbol.png</PackageIcon>
+		<PackageIconUrl>http://nuget.twsfi.local/images/Terranova-Logo-Symbol.png</PackageIconUrl>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)'=='Debug_Test_Features'">
+	  <DefineConstants>$(DefineConstants);DEBUG</DefineConstants>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Abstractions\Terranova.CrossPlatform.Core.Abstractions.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="..\..\images\Terranova-Logo-Symbol.png">
+			<Pack>True</Pack>
+			<PackagePath></PackagePath>
+		</None>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <PackageReference Include="Terranova.NETCore.OpenTelemetry" Version="6.3.15" />
+	  <PackageReference Include="Terranova.NETCore.TEIPA.Data" Version="6.3.15" />
+	  <PackageReference Include="Terranova.NETCore.TEIPA.Data.Oracle" Version="6.3.15" />
+	  <PackageReference Include="Terranova.NETCore.TEIPA.Data.PostgreSQL" Version="6.3.15" />
+	  <PackageReference Include="Terranova.NETCore.TEIPA.Data.SqlServer" Version="6.3.15" />
+	  <PackageReference Include="Terranova.NETCore.TEIPA.Testing" Version="6.3.15" />
+	  <PackageReference Include="Terranova.NETCore.TOBIN.Integration" Version="6.3.15" />
+	</ItemGroup>
+</Project>

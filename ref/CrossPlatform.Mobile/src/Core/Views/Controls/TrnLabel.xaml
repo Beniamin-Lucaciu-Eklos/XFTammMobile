@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<StackLayout xmlns="http://xamarin.com/schemas/2014/forms"
+            xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+            x:Class="Terranova.CrossPlatform.Mobile.Core.Views.Controls.TrnLabel"
+            x:Name="_self">
+
+    <Label Text="{Binding Header, Source={x:Reference _self}}"
+                       Style="{DynamicResource LabelHeaderStyle}"
+                       IsVisible="{Binding IsHeaderVisible, Source={x:Reference _self}}"/>
+    
+    <Label Margin="4,2"
+               x:Name="TextField" 
+               Text="{Binding Text, Source={x:Reference _self}}"
+               FontFamily="{Binding FontFamily, Source={x:Reference _self}}"
+               FontSize="{Binding FontSize, Source={x:Reference _self}}"  
+               FontAttributes="{Binding FontAttributes, Source={x:Reference _self}}"
+               TextColor="{Binding  EntryTextColor, Source={x:Reference _self}}"/>
+</StackLayout>

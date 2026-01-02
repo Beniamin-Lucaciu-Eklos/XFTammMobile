@@ -1,0 +1,46 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!-- ProjectGuid is a requirement for some tools -->
+		<ProjectGuid>{09374DBB-053F-41FB-BA23-15AFBF4AD2C6}</ProjectGuid>
+		<Description>SQLite database support for cross-platform Units Of Work, Services, Repositories and Extensions</Description>
+		<TargetFrameworks>net472;netstandard2.0</TargetFrameworks>
+		<Configurations>Debug;Release;Debug_Test_Features</Configurations>
+		<ApplicationIcon>Terranova-Logo-Symbol.ico</ApplicationIcon>
+		<PackageIcon>Terranova-Logo-Symbol.png</PackageIcon>
+		<PackageIconUrl>http://nuget.twsfi.local/images/Terranova-Logo-Symbol.png</PackageIconUrl>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+		<NoWarn>1701;1702;NU1803</NoWarn>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+		<NoWarn>1701;1702; NU1803</NoWarn>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug_Test_Features|AnyCPU'">
+		<NoWarn>1701;1702; NU1803</NoWarn>
+		<DefineConstants>$(DefineConstants);DEBUG</DefineConstants>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Abstractions\Terranova.CrossPlatform.Core.Abstractions.csproj" />
+		<ProjectReference Include="..\Data\Terranova.CrossPlatform.Core.Data.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.1" />
+		<PackageReference Include="TUFramework.TerranovaORM" Version="1.64.8" />
+		<PackageReference Include="TUFramework.TerranovaORM.DataExtensions" Version="1.62.27" />
+		<PackageReference Include="TUFramework.TerranovaORM.RetiExtensions" Version="1.62.27" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="..\..\images\Terranova-Logo-Symbol.png">
+			<Pack>True</Pack>
+			<PackagePath></PackagePath>
+		</None>
+	</ItemGroup>
+
+</Project>

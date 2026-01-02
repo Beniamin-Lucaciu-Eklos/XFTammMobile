@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Frame xmlns="http://xamarin.com/schemas/2014/forms" 
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" 
+                    xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls"
+                  Padding="0"         
+                    x:Class="Terranova.CrossPlatform.Mobile.Core.Views.Controls.TrnMessageBoxDialog"
+                    Style="{DynamicResource DialogFrameStyle}"
+        >
+
+    <Grid RowSpacing="0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TemplatedView ControlTemplate="{StaticResource DialogTitleControlTemplate}"/>
+
+        <StackLayout Orientation="Horizontal"
+                         Margin="{DynamicResource CenterDialogContentMargin}" 
+                         Spacing="{DynamicResource DefaultLeftRightMarginSize}"
+                         Grid.Row="1">
+
+            <c:TrnImage Style="{DynamicResource DialogSignImageStyle}" 
+                       Source="{Binding ImageSource}"
+                       IsVisible="{Binding ImageSource, Converter={StaticResource StringToIsVisibleConverter}}"/>
+
+            <ScrollView Margin="0" 
+                            Padding="0"
+                            HorizontalOptions="FillAndExpand">
+                <Label Style="{DynamicResource DialogMessageLabelStyle}"
+                           Text="{Binding Message}" />
+            </ScrollView>
+        </StackLayout>
+
+        <Grid Grid.Row="2" x:Name="grdButtons" Margin="{DynamicResource EndDialogContentMargin}">
+
+            <Button IsVisible="false" x:Name="Button1" Style="{DynamicResource CommandButtonStyle}"/>
+
+            <Button IsVisible="false" x:Name="Button2"  Style="{DynamicResource CommandButtonStyle}"/>
+
+            <Button IsVisible="false" x:Name="Button3" Style="{DynamicResource CommandButtonStyle}"/>
+        </Grid>
+    </Grid>
+</Frame>

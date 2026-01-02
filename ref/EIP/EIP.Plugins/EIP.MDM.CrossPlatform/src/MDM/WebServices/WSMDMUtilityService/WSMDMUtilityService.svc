@@ -1,0 +1,1 @@
+﻿<%@ ServiceHost Language="C#" Debug="true" Service="Terranova.EIP.Plugin.MDM.WebServices.WSMDMUtilityService.WSMDMUtilityService" CodeBehind="WSMDMUtilityService.svc.cs" %>

@@ -1,0 +1,49 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!-- ProjectGuid is a requirement for some tools -->
+		<ProjectGuid>{5FA1CF90-B405-4231-B26B-63EFF1EA9475}</ProjectGuid>
+		<Description>Abstractions for cross-platform Units Of Work, Services, Repositories and Extensions</Description>
+		<TargetFrameworks>net472;netstandard2.0</TargetFrameworks>
+		<Configurations>Debug;Release;Debug_Test_Features</Configurations>
+		<ApplicationIcon>Terranova-Logo-Symbol.ico</ApplicationIcon>
+		<PackageIcon>Terranova-Logo-Symbol.png</PackageIcon>
+		<PackageIconUrl>http://nuget.twsfi.local/images/Terranova-Logo-Symbol.png</PackageIconUrl>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)'=='Debug_Test_Features'">
+		<DefineConstants>$(DefineConstants);DEBUG</DefineConstants>
+	</PropertyGroup>
+
+	<ItemGroup Condition="'$(TargetFramework)' == 'net472'">
+		<!-- jose-jwt package is not compatible with Android -->
+		<PackageReference Include="jose-jwt" Version="3.1.1" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<!-- System.Runtime.CompilerServices.Unsafe 5.0.0 is deprecated (https://www.nuget.org/packages/System.Runtime.CompilerServices.Unsafe/5.0.0) -->
+		<!--System.Net.Http 4.3.3 has vulnerabilities (https://github.com/advisories/GHSA-7jgj-8wvc-jh57)-->
+		<PackageReference Include="System.Net.Http" Version="4.3.4" />
+		<PackageReference Include="System.Collections.Immutable" Version="7.0.0" />
+		<PackageReference Include="System.Diagnostics.DiagnosticSource" Version="8.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Logging" Version="8.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.0" />
+		<PackageReference Include="Microsoft.Bcl.AsyncInterfaces" Version="8.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Configuration" Version="8.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="8.0.0" />
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.0" />
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+		<PackageReference Include="System.Text.Json" Version="8.0.5" />
+		<PackageReference Include="DBEnum" Version="1.0.0" />
+		<PackageReference Include="TimeZoneConverter" Version="7.0.0" />
+		<PackageReference Include="TUFramework.TerranovaORM" Version="1.64.8" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="..\..\images\Terranova-Logo-Symbol.png">
+			<Pack>True</Pack>
+			<PackagePath></PackagePath>
+		</None>
+	</ItemGroup>
+
+</Project>

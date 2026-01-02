@@ -1,0 +1,31 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!-- ProjectGuid is a requirement for some tools -->
+		<ProjectGuid>{3D686364-6B26-4AC1-99F3-94880E670A11}</ProjectGuid>
+		<Description>Abstractions for cross-platform Units Of Work, Services, Repositories and Extensions</Description>
+		<TargetFramework>net472</TargetFramework>
+		<Configurations>Debug;Release;Debug_Test_Features</Configurations>
+		<ApplicationIcon>Terranova-Logo-Symbol.ico</ApplicationIcon>
+		<PackageIcon>Terranova-Logo-Symbol.png</PackageIcon>
+		<PackageIconUrl>http://nuget.twsfi.local/images/Terranova-Logo-Symbol.png</PackageIconUrl>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Abstractions\Terranova.CrossPlatform.Core.Abstractions.csproj" />
+		<ProjectReference Include="..\Unity.Microsoft.DependencyInjection\Unity.Microsoft.DependencyInjection.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Unity.Abstractions" Version="5.11.7" />
+		<PackageReference Include="Unity.Container" Version="5.11.11" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="..\..\images\Terranova-Logo-Symbol.png">
+			<Pack>True</Pack>
+			<PackagePath></PackagePath>
+		</None>
+	</ItemGroup>
+
+</Project>

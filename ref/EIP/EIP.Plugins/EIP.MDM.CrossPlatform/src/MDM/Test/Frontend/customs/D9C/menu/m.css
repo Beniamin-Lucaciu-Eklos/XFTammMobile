@@ -1,0 +1,32 @@
+﻿/* md */
+.ps-nav-md ul.nav.child_menu li { padding: 0px 0px 0px 36px; }
+    .ps-nav-md ul.nav.child_menu li > a { padding: 7px 0px 0px 7px; }
+    .ps-nav-md ul.nav.child_menu li:before { background-color: #425668; bottom: auto; content: ""; height: 8px; left: 23px; margin-top: 12px; position: absolute; right: auto; width: 8px; z-index: 1; -webkit-border-radius: 50%; -moz-border-radius: 50%; border-radius: 50%; }
+    .ps-nav-md ul.nav.child_menu li:after { border-left: 1px solid #425668; bottom: 0; content: ""; left: 27px; position: absolute; top: 0; }
+.side-menu .group { border-left: 5px solid transparent; }
+    .side-menu .group:hover { border-left: 5px solid orange; }
+.ps-nav-md .side-menu .group img { width: 20px; height: 20px; margin: auto; margin-right: 8px; vertical-align: top; }
+.ps-nav-md .ps-menuBase span.ps-cut { overflow: hidden; white-space: normal; text-overflow: ellipsis; width: 122px; display: inline-block; }
+#sidebar-menu .fa { width: 26px; opacity: 0.99; display: inline-block; font-family: FontAwesome; font-style: normal; font-weight: normal; font-size: 20px; vertical-align: top; }
+.nav.side-menu > li > a { margin-bottom: 0px; }
+    .nav.side-menu > li > a span.fa { text-align: right !important; margin-right: 0px; }
+.nav.side-menu > li > .active a span.fa { text-align: right !important; margin-right: 0px; }
+
+.ps-nav-sm .ps-nav-menu .ps-nav-menu-middle { overflow-x: inherit; overflow-y: inherit; }
+.ps-nav-sm .nav.side-menu li a { text-align: center !important; font-weight: 400; font-size: 10px; padding: 10px 5px; }
+.ps-nav-sm .nav.side-menu li.active-sm { border-left: 5px solid #1ABB9C; }
+.ps-nav-sm > .nav.side-menu > li.active-sm > a { color: #1ABB9C !important; }
+.ps-nav-sm .nav.side-menu li a i.toggle-up { display: none !important; }
+.ps-nav-sm .nav.side-menu li a i { font-size: 20px !important; text-align: center; width: 100% !important; }
+.ps-nav-sm .side-menu .group img { width: 20px; height: 20px; margin-right: 0px; display: block; margin: auto; }
+
+.ps-nav-sm ul.nav.child_menu { position: fixed; top: 0px; left: 70px; background-color: #465c72; display: block; height: 100%; width: 210px; z-index: 5000; overflow-y: auto !important; }
+.ps-view { background-color: #465c72; }
+.ps-nav-sm ul.nav.child_menu li { padding: 0px 0px 10px 36px; }
+    .ps-nav-sm ul.nav.child_menu li a { text-align: left !important; padding: 7px 0px 0px 7px; }
+    .ps-nav-sm ul.nav.child_menu li:before { background-color: #9a9696; bottom: auto; content: ""; height: 8px; left: 23px; margin-top: 12px; position: absolute; right: auto; width: 8px; z-index: 1; -webkit-border-radius: 50%; -moz-border-radius: 50%; border-radius: 50%; }
+    .ps-nav-sm ul.nav.child_menu li:after { border-left: 1px solid #9a9696; bottom: 0; content: ""; left: 27px; position: absolute; top: 0; }
+.ps-nav-sm .nav.side-menu li a span.fa, .ps-nav-sm .nav.side-menu li a span.ps-lbl { display: none !important; }
+
+.nav.side-menu > li.current-page, .nav.side-menu > li.active { border-left: 5px solid #1ABB9C; border-right: none; }
+.nav.side-menu > li > a > i {  margin-right: 3px;  }

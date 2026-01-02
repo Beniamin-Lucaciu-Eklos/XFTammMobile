@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<StackLayout xmlns="http://xamarin.com/schemas/2014/forms"
+            xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+            x:Class="Terranova.CrossPlatform.Mobile.Core.Views.Controls.TrnEntry"
+            xmlns:trnControls="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls"
+            x:Name="_self">
+    
+    <StackLayout.Triggers>
+        <DataTrigger TargetType="trnControls:TrnEntry"      
+                     Binding="{Binding IsReadOnly, Source={x:Reference _self}}"
+                     Value="True">
+            <Setter Property="EntryBackgroundColor" Value="{DynamicResource ReadOnlyColor}"/>
+        </DataTrigger>
+    </StackLayout.Triggers>
+    <Label Text="{Binding Header, Source={x:Reference _self}}"
+                       Style="{DynamicResource FormLabelStyle}"
+                       IsVisible="{Binding IsHeaderVisible, Source={x:Reference _self}}"/>
+    <Frame Padding="4,6" CornerRadius="4" BorderColor="{DynamicResource BorderColor}" HasShadow="False" Grid.Row="1"  x:Name="EntryBorder"
+           BackgroundColor="{Binding EntryBackgroundColor, Source={x:Reference _self}}">
+        
+        <Entry Margin="4,2"
+               x:Name="EntryField" 
+               Text="{Binding Text, Source={x:Reference _self}}"
+               IsReadOnly="{Binding IsReadOnly, Source={x:Reference _self}}"  
+               FontFamily="{Binding FontFamily, Source={x:Reference _self}}"
+               FontSize="{Binding FontSize, Source={x:Reference _self}}"  
+               FontAttributes="{Binding FontAttributes, Source={x:Reference _self}}"
+               TextColor="{Binding  EntryTextColor, Source={x:Reference _self}}"
+               Focused="Entry_Focused" Unfocused="Entry_Unfocused"/>
+    </Frame>
+</StackLayout>

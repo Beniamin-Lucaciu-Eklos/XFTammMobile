@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Frame 
+                 xmlns="http://xamarin.com/schemas/2014/forms"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                 xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+                  xmlns:ResClient="clr-namespace:Terranova.CrossPlatform.Mobile.Template.Resx"
+                 xmlns:prism="http://prismlibrary.com"
+                 prism:DialogLayout.CloseOnBackgroundTapped="true"
+                 x:Class="Terranova.CrossPlatform.Mobile.Template.Views.AppVersionPage"
+                 x:Name="_page"
+                Style="{DynamicResource DialogFrameStyle}">
+
+
+    <Grid RowSpacing="0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Frame Style="{DynamicResource DialogTitleFrameStyle}">
+            <Label Style="{DynamicResource DialogTitleLabelStyle}"
+                       Text="{Binding Title}"/>
+        </Frame>
+
+        <StackLayout Margin="{DynamicResource CenterDialogContentMargin}" 
+                         Spacing="{DynamicResource DefaultLeftRightMarginSize}"
+                         Grid.Row="1">
+            <!--<c:TrnImage Style="{DynamicResource DialogSignImageStyle}" 
+                            Source="TAMMLogo"/>-->
+
+            <ScrollView Margin="0" Padding="0"
+                            HorizontalOptions="FillAndExpand">
+                <StackLayout>
+                    <Label Style="{DynamicResource DialogMessageLabelStyle}"
+                           Text="{Binding Message}" />
+                    <Label Style="{DynamicResource DialogMessageLabelStyle}"
+                           Text="{Binding Copyright}" />
+                </StackLayout>
+            </ScrollView>
+
+        </StackLayout>
+
+        <StackLayout Grid.Row="2"
+                         IsVisible="{Binding IsDebugPageVisible}"
+                         Style="{StaticResource CommandButtonsContainerStackLayoutStyle}">
+
+            <Button Command="{Binding DebugPageCommand}" 
+                        Text="{x:Static ResClient:AppResources.General_Debug}"
+                        Style="{DynamicResource CommandButtonStyle}"/>
+        </StackLayout>
+
+
+        <Button  Grid.Row="3" Command="{Binding CloseCommand}" Margin="{DynamicResource EndDialogContentMargin}" 
+                        Text="{StaticResource General_OK}"
+                        Style="{DynamicResource CommandButtonStyle}"/>
+    </Grid>
+</Frame>

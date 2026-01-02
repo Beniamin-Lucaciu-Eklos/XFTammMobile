@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<c:TrnValidationView xmlns="http://xamarin.com/schemas/2014/forms"
+                     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                     xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls"
+                     x:Class="Terranova.CrossPlatform.Mobile.Core.Views.Controls.TrnValidatedEntry"
+                     xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+                     x:Name="_self"  RowDefinitions="15,Auto" ColumnDefinitions="*,0"
+                     IsFocused="{Binding IsFocused, Source={x:Reference inputEntry}}"
+                     >
+    <Label Text="{Binding Header, Source={x:Reference _self}}"
+           Style="{DynamicResource FormLabelStyle}" Grid.ColumnSpan="2" LineBreakMode="NoWrap"/>
+    <Frame Padding="4,6" CornerRadius="4" BorderColor="{DynamicResource BorderColor}" HasShadow="False" Grid.Row="1"  x:Name="EntryBorder">
+        <Frame.Triggers>
+            <DataTrigger TargetType="Frame"      
+                             Binding="{Binding IsEditable, Source={x:Reference _self}}"
+                             Value="False">
+                <Setter Property="BackgroundColor" Value="{DynamicResource ReadOnlyColor}"/>
+            </DataTrigger>
+        </Frame.Triggers>
+        <Entry Margin="4,2" Text="{Binding Text, Source={x:Reference _self}}"
+               IsReadOnly="{Binding IsEditable, Source={x:Reference _self}, Converter={StaticResource InverseBoolConverter}}"
+               Keyboard="{Binding Keyboard, Source={x:Reference _self}}"
+               IsPassword="{Binding IsPassword, Source={x:Reference _self}}"
+               MaxLength="{Binding MaxLength, Source={x:Reference _self}}"
+               FontFamily="{Binding FontFamily, Source={x:Reference _self}}"
+               FontSize="{Binding FontSize, Source={x:Reference _self}}"  
+               FontAttributes="{Binding FontAttributes, Source={x:Reference _self}}" 
+               Placeholder="{Binding Placeholder, Source={x:Reference _self}}"
+               TextColor="{Binding TextColor, Source={x:Reference _self}}"
+               PlaceholderColor="{Binding PlaceholderColor, Source={x:Reference _self}}"
+               HorizontalTextAlignment="{Binding HorizontalTextAlignment, Source={x:Reference _self}}"
+               ReturnType="{Binding ReturnType, Source={x:Reference _self}}"
+               BackgroundColor="{Binding BackgroundColor, Source={x:Reference EntryBorder}}"
+               x:Name="inputEntry"  Focused="Entry_Focused" Unfocused="Entry_Unfocused"/>
+    </Frame>
+    
+    <c:TrnValidationControl VerticalOptions="Center" PropertyChanged="TrnValidationControl_PropertyChanged" Property="{Binding ValidationPath, Source={x:Reference _self}}" Grid.Row="1" Grid.Column="1">
+
+    </c:TrnValidationControl>
+</c:TrnValidationView>

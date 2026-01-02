@@ -1,0 +1,11 @@
+<Project>
+
+  <PropertyGroup>
+    <Version>5.11.6</Version>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <UnityContainerVersion>5.11.8</UnityContainerVersion>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<c:TrnValidationView xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls"
+                     xmlns="http://xamarin.com/schemas/2014/forms"
+                     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                     x:Class="Terranova.CrossPlatform.Mobile.Core.Views.Controls.TrnValidatedInlineDateTimePicker"
+                     xmlns:android="clr-namespace:Xamarin.Forms.PlatformConfiguration.AndroidSpecific;assembly=Xamarin.Forms.Core"
+                     x:Name="_self" RowDefinitions="Auto,Auto" ColumnDefinitions="*,0">
+
+    <Label Text="{Binding Header, Source={x:Reference _self}}"
+           Style="{DynamicResource FormLabelStyle}"
+           Grid.ColumnSpan="2"
+           LineBreakMode="NoWrap"/>
+    
+    <Grid HorizontalOptions="{Binding HorizontalOptions}"
+          Grid.Row="1"
+          ColumnSpacing="0"
+          Margin="0"
+          Padding="0"
+          ColumnDefinitions="*,*"
+          RowDefinitions="Auto">
+        <c:TrnValidatedEntryDate IsHeaderVisible="False"       
+                                 DisplayAsDatePicker="True"
+                                 Date="{Binding SelectedDateTime, Mode=TwoWay, Source={x:Reference _self}}"
+                                 Format="{Binding Format, Mode=TwoWay, Source={x:Reference _self}}"
+                                 TextColor="{Binding TextColor, Source={x:Reference _self}}"
+                                 IsEditable="{Binding IsEditable, Source={x:Reference _self}}"
+                                 ShowMonthYearOnlyPicker="{Binding ShowMonthYearOnlyPicker, Source={x:Reference _self}}"/>
+
+        <Frame Padding="4,6"
+               Margin="0,5,0,0"
+               CornerRadius="4"
+               BorderColor="#8d8d8d"
+               HasShadow="False" 
+               x:Name="TimeBorder"
+               Grid.Column="1">
+            <Frame.Triggers>
+                <DataTrigger TargetType="Frame"    
+                      Binding="{Binding IsEditable, Source={x:Reference _self}}"
+                      Value="False">
+                    <Setter Property="BackgroundColor"
+                            Value="{DynamicResource ReadOnlyColor}"/>
+                </DataTrigger>
+
+                <MultiTrigger TargetType="Frame">
+                    <MultiTrigger.Conditions>
+                        <BindingCondition Binding="{Binding IsEditable,Source={x:Reference _self}}"
+                                              Value="True"/>
+                        <PropertyCondition Property="IsFocused" Value="True"/>
+                    </MultiTrigger.Conditions>
+                    <Setter Property="BorderColor"
+                            Value="{DynamicResource AccentColor}"/>
+                </MultiTrigger>
+            </Frame.Triggers>
+            <!--SelectedTime="{Binding Time,Mode=TwoWay,Source={x:Reference _self}}"-->
+            <c:TrnTimePicker IsEnabled="{Binding IsEditable,Source={x:Reference _self}}"
+                             TextColor="{Binding TextColor, Source={x:Reference _self}}"
+                             Format="{Binding TimeFormat, Mode=TwoWay,Source={x:Reference _self}}"
+                             PropertyChanged="trnTimePicker_PropertyChanged"
+                             x:Name="trnTimePicker"/>
+        </Frame>
+    </Grid>
+
+    <c:TrnValidationControl PropertyChanged="TrnValidationControl_PropertyChanged"
+                            Grid.Row="1" Grid.Column="1"
+                            Margin="0,5,0,0"
+                            Property="{Binding ValidationPath, Source={x:Reference _self}}"/>
+
+</c:TrnValidationView>

@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<c:TrnValidationView xmlns="http://xamarin.com/schemas/2014/forms"
+                     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                     xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls"
+                     xmlns:d="http://xamarin.com/schemas/2014/forms/design"
+                     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                     mc:Ignorable="d"
+                     x:Class="Terranova.CrossPlatform.Mobile.Core.Views.Controls.TrnValidatedNullableTimePicker"
+                     x:Name="_self"
+                     RowDefinitions="Auto,Auto"
+                     MinimumWidthRequest="62">
+    <Label Text="{Binding Header,Source={x:Reference _self}}" LineBreakMode="NoWrap"
+           Grid.ColumnSpan="2"
+           Style="{DynamicResource FormLabelStyle}"
+           IsVisible="{Binding IsHeaderVisible,Source={x:Reference _self}}"/>
+
+    <Grid ColumnSpacing="10"
+          ColumnDefinitions="Auto, 36, *"
+          Grid.Row="1" >
+        <Frame Padding="8"
+               CornerRadius="4"
+               BorderColor="#8d8d8d"
+               HasShadow="False" 
+               HorizontalOptions="Start"
+               WidthRequest="60"
+               x:Name="EntryBorder">
+            <Frame.Triggers>
+                <DataTrigger TargetType="Frame"    
+                         Binding="{Binding IsEditable, Source={x:Reference _self}}"
+                         Value="False">
+                    <Setter Property="BackgroundColor" Value="{DynamicResource ReadOnlyColor}"/>
+                </DataTrigger>
+            </Frame.Triggers>
+            <c:TrnTimePicker SelectedTime="{Binding Time,Mode=TwoWay,Source={x:Reference _self}}"
+                             TextColor="{Binding TextColor,Source={x:Reference _self}}"
+                             IsEnabled="{Binding IsEditable,Source={x:Reference _self}}"
+                             Format="{Binding TimeFormat, Mode=TwoWay,Source={x:Reference _self}}"/>
+        </Frame>
+
+        <c:TrnValidationControl Property="{Binding ValidationPath,Source={x:Reference _self}}"
+                                Grid.Column="1"
+                                VerticalOptions="Center"/>
+    </Grid>
+</c:TrnValidationView>

@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<c:TrnValidationView xmlns="http://xamarin.com/schemas/2014/forms"
+                     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                     xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls"
+                     x:Class="Terranova.CrossPlatform.Mobile.Core.Views.Controls.TrnValidatedSwitch"
+                     ColumnDefinitions="*,Auto,0"
+                     x:Name="_self">
+    
+    <Label Text="{Binding Header, Source={x:Reference _self}}"
+           Style="{DynamicResource FormLabelStyle}" 
+           VerticalOptions="Center"
+           />
+    <Switch Grid.Column="1" IsToggled="{Binding IsToggled, Source={x:Reference _self}}"
+                HorizontalOptions="End"/>
+    <c:TrnValidationControl Grid.Column="2" Property="{Binding ValidationPath, Source={x:Reference _self}}" PropertyChanged="TrnValidationControl_PropertyChanged" />
+
+</c:TrnValidationView>

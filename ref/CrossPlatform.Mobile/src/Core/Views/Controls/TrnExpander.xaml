@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<views:TrnContentView xmlns="http://xamarin.com/schemas/2014/forms"
+                xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                x:Class="Terranova.CrossPlatform.Mobile.Core.Views.Controls.TrnExpander"
+                xmlns:views="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views;assembly=Terranova.CrossPlatform.Mobile.Core"
+             xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+                x:Name="_expander">
+
+    <views:TrnContentView.ControlTemplate>
+        <ControlTemplate>
+            <Grid RowSpacing="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition />
+                </Grid.RowDefinitions>
+                <StackLayout Orientation="Horizontal">
+                    <ContentView Content="{TemplateBinding Header}"
+                                 ControlTemplate="{TemplateBinding HeaderTemplate}"
+                                 BindingContext="{TemplateBinding BindingContext}"
+                                 HorizontalOptions="FillAndExpand" />
+                    <Label Text="{x:Static r:TrnIconFont.KeyboardArrowDown}"  
+                           Style="{DynamicResource LabelIconStyle}"
+                           TextColor="Black"
+                           HorizontalOptions="End"
+                           VerticalOptions="Center">
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label"
+                                         Binding="{Binding IsExpanded, Source={x:Reference _expander}}"
+                                         Value="True">
+                                <Setter Property="Text"
+                                        Value="{x:Static r:TrnIconFont.KeyboardArrowUp}"/>
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
+                </StackLayout>
+                <BoxView HeightRequest="1"
+                         BackgroundColor="{DynamicResource ToolbarPanelBackgroundColor}"
+                         Margin="{DynamicResource HeaderContentSeparatorMargin}"
+                         Grid.Row="1"
+                         IsVisible="{TemplateBinding IsExpanded}" />
+                <ContentPresenter Grid.Row="2"
+                                  IsVisible="{TemplateBinding IsExpanded}" />
+            </Grid>
+        </ControlTemplate>
+    </views:TrnContentView.ControlTemplate>
+</views:TrnContentView>

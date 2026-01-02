@@ -1,0 +1,37 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!-- ProjectGuid is a requirement for some tools -->
+		<ProjectGuid>{094B7BDF-28E3-4D3C-850F-5AE4E06575AB}</ProjectGuid>
+		<Description>Oracle database support for cross-platform Units Of Work, Services, Repositories and Extensions</Description>
+		<TargetFrameworks>net472;netstandard2.0</TargetFrameworks>
+		<Configurations>Debug;Release;Debug_Test_Features</Configurations>
+		<ApplicationIcon>Terranova-Logo-Symbol.ico</ApplicationIcon>
+		<PackageIcon>Terranova-Logo-Symbol.png</PackageIcon>
+		<PackageIconUrl>http://nuget.twsfi.local/images/Terranova-Logo-Symbol.png</PackageIconUrl>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)'=='Debug_Test_Features'">
+		<DefineConstants>$(DefineConstants);DEBUG</DefineConstants>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Abstractions\Terranova.CrossPlatform.Core.Abstractions.csproj" />
+		<ProjectReference Include="..\Data\Terranova.CrossPlatform.Core.Data.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="..\..\images\Terranova-Logo-Symbol.png">
+			<Pack>True</Pack>
+			<PackagePath></PackagePath>
+		</None>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <PackageReference Include="TUFramework.TerranovaORM" Version="1.64.8" />
+	  <PackageReference Include="TUFramework.TerranovaORM.DataExtensions" Version="1.62.27" />
+	  <PackageReference Include="TUFramework.TerranovaORM.DataExtensions.Oracle" Version="1.62.27" />
+	  <PackageReference Include="TUFramework.TerranovaORM.RetiExtensions" Version="1.62.27" />
+	</ItemGroup>
+
+</Project>

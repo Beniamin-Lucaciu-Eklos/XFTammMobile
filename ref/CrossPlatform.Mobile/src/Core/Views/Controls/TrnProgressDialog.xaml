@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Frame xmlns="http://xamarin.com/schemas/2014/forms" 
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" 
+                    x:Class="Terranova.CrossPlatform.Mobile.Core.Views.Controls.TrnProgressDialog" 
+                     Style="{DynamicResource DialogFrameStyle}"
+                    Padding="24" >
+    <Frame.Resources>
+
+        <Style x:Key="DialogFrameStyle" TargetType="Frame">
+            <Setter Property="Margin" Value="40" />
+            <Setter Property="BackgroundColor" Value="White" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="HasShadow" Value="True" />
+            <Setter Property="HorizontalOptions" Value="Center" />
+            <Setter Property="VerticalOptions" Value="Center" />
+            <Setter Property="IsClippedToBounds" Value="True" />
+            <Setter Property="OutlineColor" Value="Black" />
+            <Setter Property="WidthRequest" Value="{DynamicResource DialogWidth}" />
+        </Style>
+    </Frame.Resources>
+
+    <StackLayout Spacing="24">
+        <Label Margin="4,2" FontSize="24" FontAttributes="Bold" TextColor="Black" VerticalTextAlignment="Center" HeightRequest="34" Text="{Binding Title}" />
+        <StackLayout Orientation="Horizontal" HorizontalOptions="FillAndExpand"
+                     VerticalOptions="FillAndExpand">
+            <ActivityIndicator IsVisible="{Binding IsIndeterminate}" IsRunning="{Binding IsIndeterminate}"
+                               HeightRequest="60" WidthRequest="60" Color="{DynamicResource AccentColor}"
+                               VerticalOptions="CenterAndExpand"/>
+            <StackLayout VerticalOptions="CenterAndExpand" Spacing="0" Padding="0" HorizontalOptions="FillAndExpand">
+                <Label FontSize="18" TextColor="DarkGray" Text="{Binding Description}" 
+                       VerticalOptions="StartAndExpand"/>
+                <ProgressBar IsVisible="{Binding IsIndeterminate, Converter={StaticResource InverseBoolConverter}}" 
+                             Progress="{Binding Progress}"
+                             ProgressColor="{DynamicResource AccentColor}"/>
+            </StackLayout>
+        </StackLayout>
+
+        <Button 
+                Style="{DynamicResource CommandPrimaryButtonStyle}"
+                IsVisible="{Binding CanCancel}"
+                Command="{Binding CancelCommand}" 
+                Text="{StaticResource CancelString}"></Button>
+
+    </StackLayout>
+</Frame>

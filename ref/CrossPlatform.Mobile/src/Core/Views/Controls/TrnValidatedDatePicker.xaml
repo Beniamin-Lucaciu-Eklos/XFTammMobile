@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<c:TrnValidationView xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls"
+                     xmlns="http://xamarin.com/schemas/2014/forms"
+                     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                     x:Class="Terranova.CrossPlatform.Mobile.Core.Views.Controls.TrnValidatedDatePicker"
+                      xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+                     x:Name="_self" RowDefinitions="Auto,Auto" ColumnDefinitions="*,0">
+    <Label Text="{Binding Header,Source={x:Reference _self}}"
+           Style="{DynamicResource FormLabelStyle}"
+           Grid.ColumnSpan="2" LineBreakMode="NoWrap"/>
+
+
+    <Frame  CornerRadius="4" BorderColor="{DynamicResource BorderColor}" HasShadow="False" Grid.Row="1" x:Name="EntryBorder">
+        <Frame.Triggers>
+            <DataTrigger TargetType="Frame"      
+                             Binding="{Binding IsEditable, Source={x:Reference _self}}"
+                             Value="False">
+                <Setter Property="BackgroundColor" Value="{DynamicResource ReadOnlyColor}"/>
+            </DataTrigger>
+        </Frame.Triggers>
+    </Frame>
+
+    <c:TrnDatePicker TextColor="{Binding TextColor, Source={x:Reference _self}}"
+                     Margin="4,6" Grid.Row="1" HorizontalOptions="{Binding HorizontalOptions,Source={x:Reference _self}}"
+                     SelectedDate="{Binding Date,Mode=TwoWay,Source={x:Reference _self}}"
+                     IsEnabled="{Binding IsEditable,Source={x:Reference _self}}" x:Name="_picker"/>
+    
+    <Label  Grid.Row="1" 
+            InputTransparent="True" 
+            TextColor="{Binding TextColor,Source={x:Reference _picker}}"
+            IsVisible="{Binding IsEnabled,Source={x:Reference _picker}}"
+            FontAttributes="Bold" 
+            Text="{x:Static r:TrnIconFont.KeyboardArrowDown}" 
+            FontFamily="MaterialIcons" 
+            FontSize="Large" 
+            HorizontalOptions="End" 
+            VerticalOptions="Center" 
+            Margin="0,6,4,6"/>
+    
+    <c:TrnValidationControl PropertyChanged="TrnValidationControl_PropertyChanged"  Grid.Row="1" Grid.Column="1" Property="{Binding ValidationPath,Source={x:Reference _self}}"/>
+</c:TrnValidationView>

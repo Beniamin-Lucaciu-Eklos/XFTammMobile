@@ -1,0 +1,579 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TBSENDER1" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Invio richieste (OBSOLETO, da utilizzare con scheduler invio comandi)</value>
+  </data>
+  <data name="TBDEFREC1" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Ricezione risposte (RECEIVER) Server 1</value>
+  </data>
+  <data name="TBDEFREC2" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Ricezione risposte (RECEIVER) Server 2</value>
+  </data>
+  <data name="TBRROS1C1" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - RRO Server 1 Consumer 1</value>
+  </data>
+  <data name="TBRROS1C2" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - RRO Server 1 Consumer 2</value>
+  </data>
+  <data name="TBRROS1C3" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - RRO Server 1 Consumer 3</value>
+  </data>
+  <data name="TBRROS1C4" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - RRO Server 1 Consumer 4</value>
+  </data>
+  <data name="TBRROS1C5" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - RRO Server 1 Consumer 5</value>
+  </data>
+  <data name="TBRROS1C6" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - RRO Server 1 Consumer 6</value>
+  </data>
+  <data name="TBRROS1C7" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - RRO Server 1 Consumer 7</value>
+  </data>
+  <data name="TBRROS1C8" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - RRO Server 1 Consumer 8</value>
+  </data>
+  <data name="TBRROS1C9" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - RRO Server 1 Consumer 9</value>
+  </data>
+  <data name="TBRROS1C10" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - RRO Server 1 Consumer 10</value>
+  </data>
+  <data name="TBRROS2C1" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - RRO Server 2 Consumer 1</value>
+  </data>
+  <data name="TBRROS2C2" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - RRO Server 2 Consumer 2</value>
+  </data>
+  <data name="TBRROS2C3" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - RRO Server 2 Consumer 3</value>
+  </data>
+  <data name="TBRROS2C4" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - RRO Server 2 Consumer 4</value>
+  </data>
+  <data name="TBRROS2C5" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - RRO Server 2 Consumer 5</value>
+  </data>
+  <data name="TBRROS2C6" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - RRO Server 2 Consumer 6</value>
+  </data>
+  <data name="TBRROS2C7" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - RRO Server 2 Consumer 7</value>
+  </data>
+  <data name="TBRROS2C8" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - RRO Server 2 Consumer 8</value>
+  </data>
+  <data name="TBRROS2C9" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - RRO Server 2 Consumer 9</value>
+  </data>
+  <data name="TBRROS2C10" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - RRO Server 2 Consumer 10</value>
+  </data>
+  <data name="TBLPS1C1" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Load Profiles (LP) Server 1 Consumer 1</value>
+  </data>
+  <data name="TBLPS1C2" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Load Profiles (LP) Server 1 Consumer 2</value>
+  </data>
+  <data name="TBLPS1C3" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Load Profiles (LP) Server 1 Consumer 3</value>
+  </data>
+  <data name="TBLPS1C4" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Load Profiles (LP) Server 1 Consumer 4</value>
+  </data>
+  <data name="TBLPS1C5" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Load Profiles (LP) Server 1 Consumer 5</value>
+  </data>
+  <data name="TBLPS1C6" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Load Profiles (LP) Server 1 Consumer 6</value>
+  </data>
+  <data name="TBLPS1C7" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Load Profiles (LP) Server 1 Consumer 7</value>
+  </data>
+  <data name="TBLPS1C8" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Load Profiles (LP) Server 1 Consumer 8</value>
+  </data>
+  <data name="TBLPS1C9" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Load Profiles (LP) Server 1 Consumer 9</value>
+  </data>
+  <data name="TBLPS1C10" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Load Profiles (LP) Server 1 Consumer 10</value>
+  </data>
+  <data name="TBLPS2C1" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Load Profiles (LP) Server 2 Consumer 1</value>
+  </data>
+  <data name="TBLPS2C2" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Load Profiles (LP) Server 2 Consumer 2</value>
+  </data>
+  <data name="TBLPS2C3" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Load Profiles (LP) Server 2 Consumer 3</value>
+  </data>
+  <data name="TBLPS2C4" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Load Profiles (LP) Server 2 Consumer 4</value>
+  </data>
+  <data name="TBLPS2C5" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Load Profiles (LP) Server 2 Consumer 5</value>
+  </data>
+  <data name="TBLPS2C6" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Load Profiles (LP) Server 2 Consumer 6</value>
+  </data>
+  <data name="TBLPS2C7" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Load Profiles (LP) Server 2 Consumer 7</value>
+  </data>
+  <data name="TBLPS2C8" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Load Profiles (LP) Server 2 Consumer 8</value>
+  </data>
+  <data name="TBLPS2C9" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Load Profiles (LP) Server 2 Consumer 9</value>
+  </data>
+  <data name="TBLPS2C10" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Load Profiles (LP) Server 2 Consumer 10</value>
+  </data>
+  <data name="TBCOM1" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Acquire Commissioning Server 1</value>
+  </data>
+  <data name="TBCOM2" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Acquire Commissioning Server 2</value>
+  </data>
+  <data name="TBDCS1C1" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Daily Closures (DC) Server 1 Consumer 1</value>
+  </data>
+  <data name="TBDCS1C2" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Daily Closures (DC) Server 1 Consumer 2</value>
+  </data>
+  <data name="TBDCS1C3" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Daily Closures (DC) Server 1 Consumer 3</value>
+  </data>
+  <data name="TBDCS1C4" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Daily Closures (DC) Server 1 Consumer 4</value>
+  </data>
+  <data name="TBDCS1C5" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Daily Closures (DC) Server 1 Consumer 5</value>
+  </data>
+  <data name="TBDCS1C6" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Daily Closures (DC) Server 1 Consumer 6</value>
+  </data>
+  <data name="TBDCS1C7" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Daily Closures (DC) Server 1 Consumer 7</value>
+  </data>
+  <data name="TBDCS1C8" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Daily Closures (DC) Server 1 Consumer 8</value>
+  </data>
+  <data name="TBDCS1C9" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Daily Closures (DC) Server 1 Consumer 9</value>
+  </data>
+  <data name="TBDCS1C10" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Daily Closures (DC) Server 1 Consumer 10</value>
+  </data>
+  <data name="TBDCS2C1" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Daily Closures (DC) Server 2 Consumer 1</value>
+  </data>
+  <data name="TBDCS2C2" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Daily Closures (DC) Server 2 Consumer 2</value>
+  </data>
+  <data name="TBDCS2C3" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Daily Closures (DC) Server 2 Consumer 3</value>
+  </data>
+  <data name="TBDCS2C4" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Daily Closures (DC) Server 2 Consumer 4</value>
+  </data>
+  <data name="TBDCS2C5" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Daily Closures (DC) Server 2 Consumer 5</value>
+  </data>
+  <data name="TBDCS2C6" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Daily Closures (DC) Server 2 Consumer 6</value>
+  </data>
+  <data name="TBDCS2C7" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Daily Closures (DC) Server 2 Consumer 7</value>
+  </data>
+  <data name="TBDCS2C8" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Daily Closures (DC) Server 2 Consumer 8</value>
+  </data>
+  <data name="TBDCS2C9" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Daily Closures (DC) Server 2 Consumer 9</value>
+  </data>
+  <data name="TBDCS2C10" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Daily Closures (DC) Server 2 Consumer 10</value>
+  </data>
+  <data name="MASOPEVS" xml:space="preserve">
+    <value>MDM – Portale Web - Operazioni massive</value>
+  </data>
+  <data name="MCDOPEVS" xml:space="preserve">
+    <value>MDM – Connettore MCDM</value>
+  </data>
+  <data name="DIAGOPVS" xml:space="preserve">
+    <value>MDM - Diagnostica dispositivi</value>
+  </data>
+  <data name="HESMGTVS" xml:space="preserve">
+    <value>MDM – Connettore SAC Terranova</value>
+  </data>
+  <data name="MSFMGTVS" xml:space="preserve">
+    <value>MDM - Anagrafiche</value>
+  </data>
+  <data name="COREVS" xml:space="preserve">
+    <value>MDM – Core</value>
+  </data>
+  <data name="MEASVS" xml:space="preserve">
+    <value>MDM - Misure</value>
+  </data>
+  <data name="TMOBVS" xml:space="preserve">
+    <value>MDM - Tamm Mobile</value>
+  </data>
+  <data name="RETIEVS" xml:space="preserve">
+    <value>MDM - Connettore Reti Energia</value>
+  </data>
+  <data name="HEALTHVS" xml:space="preserve">
+    <value>MDM - Health</value>
+  </data>
+  <data name="TLMNGVS" xml:space="preserve">
+    <value>MDM - Telegestione</value>
+  </data>
+  <data name="TBSENDVS" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Invio richieste JMS (SENDER)</value>
+  </data>
+  <data name="TBWSSENDVS" xml:space="preserve">
+    <value>MDM - Connettore Enel TB - Invio richieste WS (SENDER)</value>
+  </data>
+  <data name="ATDC1" xml:space="preserve">
+    <value>MDM - Connettore Atlantica - Letture spontanee (DC) Server 1 Consumer 1</value>
+  </data>
+  <data name="ATDC2" xml:space="preserve">
+    <value>MDM - Connettore Atlantica - Letture spontanee (DC) Server 1 Consumer 2</value>
+  </data>
+  <data name="ATDC3" xml:space="preserve">
+    <value>MDM - Connettore Atlantica - Letture spontanee (DC) Server 1 Consumer 3</value>
+  </data>
+  <data name="ATDC4" xml:space="preserve">
+    <value>MDM - Connettore Atlantica - Letture spontanee (DC) Server 2 Consumer 1</value>
+  </data>
+  <data name="ATDC5" xml:space="preserve">
+    <value>MDM - Connettore Atlantica - Letture spontanee (DC) Server 2 Consumer 2</value>
+  </data>
+  <data name="ATDC6" xml:space="preserve">
+    <value>MDM - Connettore Atlantica - Letture spontanee (DC) Server 2 Consumer 3</value>
+  </data>
+  <data name="ATLPR1" xml:space="preserve">
+    <value>MDM - Connettore Atlantica - Load Profiles (LP) Server 1 Consumer 1</value>
+  </data>
+  <data name="ATLPR2" xml:space="preserve">
+    <value>MDM - Connettore Atlantica - Load Profiles (LP) Server 1 Consumer 2</value>
+  </data>
+  <data name="ATLPR3" xml:space="preserve">
+    <value>MDM - Connettore Atlantica - Load Profiles (LP) Server 1 Consumer 3</value>
+  </data>
+  <data name="ATLPR4" xml:space="preserve">
+    <value>MDM - Connettore Atlantica - Load Profiles (LP) Server 2 Consumer 1</value>
+  </data>
+  <data name="ATLPR5" xml:space="preserve">
+    <value>MDM - Connettore Atlantica - Load Profiles (LP) Server 2 Consumer 2</value>
+  </data>
+  <data name="ATLPR6" xml:space="preserve">
+    <value>MDM - Connettore Atlantica - Load Profiles (LP) Server 2 Consumer 3</value>
+  </data>
+  <data name="ATRRO1" xml:space="preserve">
+    <value>MDM - Connettore Atlantica - Reading Orders (RRO) Server 1 Consumer 1</value>
+  </data>
+  <data name="ATRRO2" xml:space="preserve">
+    <value>MDM - Connettore Atlantica - Reading Orders (RRO) Server 1 Consumer 2</value>
+  </data>
+  <data name="ATRRO3" xml:space="preserve">
+    <value>MDM - Connettore Atlantica - Reading Orders (RRO) Server 1 Consumer 3</value>
+  </data>
+  <data name="ATRRO4" xml:space="preserve">
+    <value>MDM - Connettore Atlantica - Reading Orders (RRO) Server 2 Consumer 1</value>
+  </data>
+  <data name="ATRRO5" xml:space="preserve">
+    <value>MDM - Connettore Atlantica - Reading Orders (RRO) Server 2 Consumer 2</value>
+  </data>
+  <data name="ATRRO6" xml:space="preserve">
+    <value>MDM - Connettore Atlantica - Reading Orders (RRO) Server 2 Consumer 3</value>
+  </data>
+  <data name="ATCOM1" xml:space="preserve">
+    <value>MDM - Connettore Atlantica - Acquire Commissioning Server 1</value>
+  </data>
+  <data name="ATCOM2" xml:space="preserve">
+    <value>MDM - Connettore Atlantica - Acquire Commissioning Server 2</value>
+  </data>
+  <data name="ATDEFREC1" xml:space="preserve">
+    <value>MDM - Connettore Atlantica - Ricezione risposte (RECEIVER) Server 1</value>
+  </data>
+  <data name="ATDEFREC2" xml:space="preserve">
+    <value>MDM - Connettore Atlantica - Ricezione risposte (RECEIVER) Server 2</value>
+  </data>
+  <data name="ATSENDVS" xml:space="preserve">
+    <value>MDM - Connettore Atlantica - Invio richieste (SENDER)</value>
+  </data>
+  <data name="ATLMFCVS" xml:space="preserve">
+    <value>MDM - Connettore Atlantica - Anagrafiche</value>
+  </data>
+  <data name="ZECMFCVS" xml:space="preserve">
+    <value>MDM - Connettore Zecca - Anagrafiche</value>
+  </data>
+  <data name="ALARMSVS" xml:space="preserve">
+    <value>MDM - Allarmi</value>
+  </data>
+  <data name="QUEUEVS" xml:space="preserve">
+    <value>MDM - Code</value>
+  </data>
+  <data name="QUEZECDCS1C1" xml:space="preserve">
+    <value>MDM - Connettore Zecca - Letture spontanee (DC) Server 1 Consumer 1</value>
+  </data>
+  <data name="QUEZECDCS1C2" xml:space="preserve">
+    <value>MDM - Connettore Zecca - Letture spontanee (DC) Server 1 Consumer 2</value>
+  </data>
+  <data name="QUEZECDCS1C3" xml:space="preserve">
+    <value>MDM - Connettore Zecca - Letture spontanee (DC) Server 1 Consumer 3</value>
+  </data>
+  <data name="QUEZECDCS2C1" xml:space="preserve">
+    <value>MDM - Connettore Zecca - Letture spontanee (DC) Server 2 Consumer 1</value>
+  </data>
+  <data name="QUEZECDCS2C2" xml:space="preserve">
+    <value>MDM - Connettore Zecca - Letture spontanee (DC) Server 2 Consumer 2</value>
+  </data>
+  <data name="QUEZECDCS2C3" xml:space="preserve">
+    <value>MDM - Connettore Zecca - Letture spontanee (DC) Server 2 Consumer 3</value>
+  </data>
+  <data name="QUEZECLPRS1C1" xml:space="preserve">
+    <value>MDM - Connettore Zecca - Load Profiles (LP) Server 1 Consumer 1</value>
+  </data>
+  <data name="QUEZECLPRS1C2" xml:space="preserve">
+    <value>MDM - Connettore Zecca - Load Profiles (LP) Server 1 Consumer 2</value>
+  </data>
+  <data name="QUEZECLPRS1C3" xml:space="preserve">
+    <value>MDM - Connettore Zecca - Load Profiles (LP) Server 1 Consumer 3</value>
+  </data>
+  <data name="QUEZECLPRS2C1" xml:space="preserve">
+    <value>MDM - Connettore Zecca - Load Profiles (LP) Server 2 Consumer 1</value>
+  </data>
+  <data name="QUEZECLPRS2C2" xml:space="preserve">
+    <value>MDM - Connettore Zecca - Load Profiles (LP) Server 2 Consumer 2</value>
+  </data>
+  <data name="QUEZECLPRS2C3" xml:space="preserve">
+    <value>MDM - Connettore Zecca - Load Profiles (LP) Server 2 Consumer 3</value>
+  </data>
+  <data name="QUEZECRROS1C1" xml:space="preserve">
+    <value>MDM - Connettore Zecca - Reading Orders (RRO) Server 1 Consumer 1</value>
+  </data>
+  <data name="QUEZECRROS1C2" xml:space="preserve">
+    <value>MDM - Connettore Zecca - Reading Orders (RRO) Server 1 Consumer 2</value>
+  </data>
+  <data name="QUEZECRROS1C3" xml:space="preserve">
+    <value>MDM - Connettore Zecca - Reading Orders (RRO) Server 1 Consumer 3</value>
+  </data>
+  <data name="QUEZECRROS2C1" xml:space="preserve">
+    <value>MDM - Connettore Zecca - Reading Orders (RRO) Server 2 Consumer 1</value>
+  </data>
+  <data name="QUEZECRROS2C2" xml:space="preserve">
+    <value>MDM - Connettore Zecca - Reading Orders (RRO) Server 2 Consumer 2</value>
+  </data>
+  <data name="QUEZECRROS2C3" xml:space="preserve">
+    <value>MDM - Connettore Zecca - Reading Orders (RRO) Server 2 Consumer 3</value>
+  </data>
+  <data name="QUEZECCOMS1C1" xml:space="preserve">
+    <value>MDM - Connettore Zecca - Acquire Commissioning Server 1</value>
+  </data>
+  <data name="QUEZECCOMS2C1" xml:space="preserve">
+    <value>MDM - Connettore Zecca - Acquire Commissioning Server 2</value>
+  </data>
+  <data name="QUEZECDEFRECS1C1" xml:space="preserve">
+    <value>MDM - Connettore Zecca - Ricezione risposte (RECEIVER) Server 1</value>
+  </data>
+  <data name="QUEZECDEFRECS2C1" xml:space="preserve">
+    <value>MDM - Connettore Zecca - Ricezione risposte (RECEIVER) Server 2</value>
+  </data>
+  <data name="QUEZECSEND1" xml:space="preserve">
+    <value>MDM - Connettore Zecca - Invio richieste (SENDER)</value>
+  </data>
+  <data name="RETIAMVS" xml:space="preserve">
+    <value>MDM – Connettore RETIAMM</value>
+  </data>
+  <data name="IBMMFCVS" xml:space="preserve">
+    <value>MDM - Connettore IBM - Anagrafiche</value>
+  </data>
+  <data name="QUEIBMDCS1C1" xml:space="preserve">
+    <value>MDM - Connettore IBM - Letture spontanee (DC) Server 1 Consumer 1</value>
+  </data>
+  <data name="QUEIBMDCS1C2" xml:space="preserve">
+    <value>MDM - Connettore IBM - Letture spontanee (DC) Server 1 Consumer 2</value>
+  </data>
+  <data name="QUEIBMDCS1C3" xml:space="preserve">
+    <value>MDM - Connettore IBM - Letture spontanee (DC) Server 1 Consumer 3</value>
+  </data>
+  <data name="QUEIBMDCS2C1" xml:space="preserve">
+    <value>MDM - Connettore IBM - Letture spontanee (DC) Server 2 Consumer 1</value>
+  </data>
+  <data name="QUEIBMDCS2C2" xml:space="preserve">
+    <value>MDM - Connettore IBM - Letture spontanee (DC) Server 2 Consumer 2</value>
+  </data>
+  <data name="QUEIBMDCS2C3" xml:space="preserve">
+    <value>MDM - Connettore IBM - Letture spontanee (DC) Server 2 Consumer 3</value>
+  </data>
+  <data name="QUEIBMLPRS1C1" xml:space="preserve">
+    <value>MDM - Connettore IBM - Load Profiles (LP) Server 1 Consumer 1</value>
+  </data>
+  <data name="QUEIBMLPRS1C2" xml:space="preserve">
+    <value>MDM - Connettore IBM - Load Profiles (LP) Server 1 Consumer 2</value>
+  </data>
+  <data name="QUEIBMLPRS1C3" xml:space="preserve">
+    <value>MDM - Connettore IBM - Load Profiles (LP) Server 1 Consumer 3</value>
+  </data>
+  <data name="QUEIBMLPRS2C1" xml:space="preserve">
+    <value>MDM - Connettore IBM - Load Profiles (LP) Server 2 Consumer 1</value>
+  </data>
+  <data name="QUEIBMLPRS2C2" xml:space="preserve">
+    <value>MDM - Connettore IBM - Load Profiles (LP) Server 2 Consumer 2</value>
+  </data>
+  <data name="QUEIBMLPRS2C3" xml:space="preserve">
+    <value>MDM - Connettore IBM - Load Profiles (LP) Server 2 Consumer 3</value>
+  </data>
+  <data name="QUEIBMRROS1C1" xml:space="preserve">
+    <value>MDM - Connettore IBM - Reading Orders (RRO) Server 1 Consumer 1</value>
+  </data>
+  <data name="QUEIBMRROS1C2" xml:space="preserve">
+    <value>MDM - Connettore IBM - Reading Orders (RRO) Server 1 Consumer 2</value>
+  </data>
+  <data name="QUEIBMRROS1C3" xml:space="preserve">
+    <value>MDM - Connettore IBM - Reading Orders (RRO) Server 1 Consumer 3</value>
+  </data>
+  <data name="QUEIBMRROS2C1" xml:space="preserve">
+    <value>MDM - Connettore IBM - Reading Orders (RRO) Server 2 Consumer 1</value>
+  </data>
+  <data name="QUEIBMRROS2C2" xml:space="preserve">
+    <value>MDM - Connettore IBM - Reading Orders (RRO) Server 2 Consumer 2</value>
+  </data>
+  <data name="QUEIBMRROS2C3" xml:space="preserve">
+    <value>MDM - Connettore IBM - Reading Orders (RRO) Server 2 Consumer 3</value>
+  </data>
+  <data name="QUEIBMCOMS1C1" xml:space="preserve">
+    <value>MDM - Connettore IBM - Acquire Commissioning Server 1</value>
+  </data>
+  <data name="QUEIBMCOMS2C1" xml:space="preserve">
+    <value>MDM - Connettore IBM - Acquire Commissioning Server 2</value>
+  </data>
+  <data name="QUEIBMDEFRECS1C1" xml:space="preserve">
+    <value>MDM - Connettore IBM - Ricezione risposte (RECEIVER) Server 1</value>
+  </data>
+  <data name="QUEIBMDEFRECS2C1" xml:space="preserve">
+    <value>MDM - Connettore IBM - Ricezione risposte (RECEIVER) Server 2</value>
+  </data>
+  <data name="QUEIBMSEND1" xml:space="preserve">
+    <value>MDM - Connettore IBM - Invio richieste (SENDER)</value>
+  </data>
+</root>

@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ResourceDictionary xmlns="http://xamarin.com/schemas/2014/forms" 
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Terranova.CrossPlatform.Mobile.Core.ResourceDictionaries.Margins">
+
+    <OnIdiom x:Key="DialogWidth" x:TypeArguments="x:Double" Tablet="560" Desktop="560" Phone="280"/>
+    <x:Double x:Key="CommandButtonFontSize">14</x:Double>
+    <x:Double x:Key="CommandButtonsContainerHeight">25</x:Double>
+    <x:Double x:Key="CommandButtonHeight">50</x:Double>
+    <x:Double x:Key="DefaultLeftRightMarginSize">15</x:Double>
+    
+    <x:Double x:Key="DefaultMarginSize">10</x:Double>
+    <x:Double x:Key="DefaultItemSpacing">15</x:Double>
+
+    <Thickness x:Key="OnlyTopMargin" Left="0" Top="{StaticResource DefaultMarginSize}" Right="0" Bottom="0" />
+    <Thickness x:Key="OnlyBottomMargin" Left="0" Top="0" Right="0" Bottom="{StaticResource DefaultMarginSize}" />
+    <Thickness x:Key="OnlyLeftMargin" Left="{StaticResource DefaultMarginSize}" Top="0" Right="0" Bottom="0" />
+    <Thickness x:Key="OnlyRightMargin" Left="0" Top="0" Right="{StaticResource DefaultMarginSize}" Bottom="0" />
+    <Thickness x:Key="OnlyVerticalMargin" Left="0" Top="{StaticResource DefaultMarginSize}" Right="0" Bottom="{StaticResource DefaultMarginSize}" />
+    <Thickness x:Key="OnlyHorizontalMargin" Left="{StaticResource DefaultMarginSize}" Top="0" Right="{StaticResource DefaultMarginSize}" Bottom="0" />
+
+    <OnIdiom x:Key="CommandButtonPadding" x:TypeArguments="Thickness" Tablet="30,2" Desktop="30,2" Phone="10,2"/>
+
+    <Thickness x:Key="DialogTitlePadding" Left="{StaticResource DefaultLeftRightMarginSize}" Top="5"  Right="{StaticResource DefaultLeftRightMarginSize}"  Bottom="5" />
+    <Thickness x:Key="CenterDialogContentMargin" Left="{StaticResource DefaultLeftRightMarginSize}" Top="8"  Right="{StaticResource DefaultLeftRightMarginSize}" Bottom="12" />
+    <Thickness x:Key="EndDialogContentMargin" Left="{StaticResource DefaultLeftRightMarginSize}" Top="8"  Right="{StaticResource DefaultLeftRightMarginSize}" Bottom="20" />
+
+    <Thickness x:Key="HeaderContentSeparatorMargin" Left="0" Top ="7" Right="0" Bottom="12"/>
+
+</ResourceDictionary>

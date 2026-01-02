@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Terranova.CrossPlatform.Mobile.Template.Views.TestPage"
+             xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+             xmlns:ResClient="clr-namespace:Terranova.CrossPlatform.Mobile.Template.Resx"
+             x:Name="_page"
+              xmlns:ios="clr-namespace:Xamarin.Forms.PlatformConfiguration.iOSSpecific;assembly=Xamarin.Forms.Core"
+              xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+            xmlns:helpers="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Helpers;assembly=Terranova.CrossPlatform.Mobile.Core"
+             ios:Page.UseSafeArea="true">
+
+    <c:TrnTab  Margin="0, 15, 0, 0">
+        <c:TrnTabItem Header="TAB 1"  Padding="8,12,8,12">
+            <c:TrnCard HeaderCaption="{x:Static ResClient:AppResources.General_DeviceSettings}"
+                   HeaderSymbol="{x:Static r:TrnIconFont.Settings}" >
+
+
+                <c:TrnExpander>
+                    <c:TrnExpander.Header >
+                        <StackLayout Orientation="Horizontal">
+                            <Button BackgroundColor="{DynamicResource SecondaryColor}"
+                                        FontFamily="MaterialIcons"
+                                        Text="{x:Static r:TrnIconFont.Settings}"
+                                        TextColor="White"
+                                        WidthRequest="32"
+                                        HeightRequest="32"
+                                        CornerRadius="16"
+                                        Padding="0"
+                                        FontSize="{x:Static helpers:FontHelper.DefaultIconButtonFontSize}"
+                                        InputTransparent="True" />
+                            <Label Text="User"
+                                       VerticalOptions="Center"
+                                       FontAttributes="Bold"
+                                       FontSize="Medium"
+                                       TextColor="{DynamicResource SecondaryColor}" />
+                        </StackLayout>
+                    </c:TrnExpander.Header>
+                    <StackLayout Spacing="{DynamicResource DefaultItemSpacing}"
+                                    Padding="{DynamicResource DefaultMarginSize}"
+                                     BindingContext="{Binding BindingContext, Source={x:Reference _page}}">
+                        <c:TrnValidatedEntry Header="{x:Static ResClient:AppResources.General_UserName}"
+                                                   Text="{Binding UserName}"
+                                                   ValidationPath="UserName" />
+
+                        <c:TrnValidatedEntry Header="{x:Static ResClient:AppResources.General_Password}"
+                                                   Text="{Binding Password}"
+                                                   ValidationPath="Password" 
+                                                   IsPassword="true"/>
+
+                        <c:TrnValidatedPicker Header="PickerTest" ItemsSource="{Binding ModelDataSource}"
+                                      SelectedItem="{Binding SelectedModel}"                                      
+                                      ValidationPath="SelectedModel"/>
+
+                    </StackLayout>
+                </c:TrnExpander>
+
+
+              
+            </c:TrnCard>
+        </c:TrnTabItem>
+        <c:TrnTabItem Header="TAB 2" Padding="8,12,8,12" >
+            <c:TrnCard HeaderCaption="{x:Static ResClient:AppResources.General_DeviceSettings}"
+                   HeaderSymbol="{x:Static r:TrnIconFont.Settings}" >
+                <StackLayout>
+
+
+                </StackLayout>
+            </c:TrnCard>
+        </c:TrnTabItem>
+    </c:TrnTab>
+</ContentPage>

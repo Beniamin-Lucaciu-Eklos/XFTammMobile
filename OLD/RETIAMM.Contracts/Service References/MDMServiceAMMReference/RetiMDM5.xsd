@@ -1,0 +1,432 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/RetiMDM.Common" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/RetiMDM.Common" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:simpleType name="CommandSource">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="WebPortal" />
+      <xs:enumeration value="External" />
+      <xs:enumeration value="Internal" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="CommandSource" nillable="true" type="tns:CommandSource" />
+  <xs:simpleType name="BookMarks">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Identification" />
+      <xs:enumeration value="Login" />
+      <xs:enumeration value="Clock" />
+      <xs:enumeration value="Configuration" />
+      <xs:enumeration value="Periodics" />
+      <xs:enumeration value="Readings" />
+      <xs:enumeration value="Traces" />
+      <xs:enumeration value="Network_Read" />
+      <xs:enumeration value="Network_Write" />
+      <xs:enumeration value="NetDevices_Read" />
+      <xs:enumeration value="NetDevices_Write" />
+      <xs:enumeration value="NetDevices_Broad" />
+      <xs:enumeration value="Events" />
+      <xs:enumeration value="Commands" />
+      <xs:enumeration value="Logout" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="BookMarks" nillable="true" type="tns:BookMarks" />
+  <xs:simpleType name="GravitaRDB">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="OK" />
+      <xs:enumeration value="HostDisconnected" />
+      <xs:enumeration value="HostNotResponding" />
+      <xs:enumeration value="InternalError" />
+      <xs:enumeration value="MalformedPacket" />
+      <xs:enumeration value="NoAnswer" />
+      <xs:enumeration value="RejectedRequest" />
+      <xs:enumeration value="SecurityError" />
+      <xs:enumeration value="SecurityMissing" />
+      <xs:enumeration value="UnknownDevice" />
+      <xs:enumeration value="WarningUserCode" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="GravitaRDB" nillable="true" type="tns:GravitaRDB" />
+  <xs:simpleType name="CommunicationMode">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Primary" />
+      <xs:enumeration value="Backup" />
+      <xs:enumeration value="DataRequest" />
+      <xs:enumeration value="Asynchronous" />
+      <xs:enumeration value="Alarm" />
+      <xs:enumeration value="NOTSET" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="CommunicationMode" nillable="true" type="tns:CommunicationMode" />
+  <xs:simpleType name="StatoRDB">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="OK" />
+      <xs:enumeration value="NOK" />
+      <xs:enumeration value="KO" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="StatoRDB" nillable="true" type="tns:StatoRDB" />
+  <xs:simpleType name="Costruttore">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="ITRON_CORUS" />
+      <xs:enumeration value="ITRON_SMARTCOMPACT" />
+      <xs:enumeration value="ITRON_ECORA" />
+      <xs:enumeration value="ITRON_GALLUS" />
+      <xs:enumeration value="ITRON_ISMP" />
+      <xs:enumeration value="CPL_ECOR" />
+      <xs:enumeration value="CPL_EG" />
+      <xs:enumeration value="TECNOSYSTEM_PITAGORA" />
+      <xs:enumeration value="ELGAS_PICOELCOR" />
+      <xs:enumeration value="ELSTER_MTU155" />
+      <xs:enumeration value="ELSTER_THEMISPLUS" />
+      <xs:enumeration value="ELSTER_EK280" />
+      <xs:enumeration value="METRIX_MX3000" />
+      <xs:enumeration value="DeD_IMPFC" />
+      <xs:enumeration value="FIMIGAS_UNIGAS300" />
+      <xs:enumeration value="FIORENTINI_EXPLORER" />
+      <xs:enumeration value="FIORENTINI_HM" />
+      <xs:enumeration value="TECNOSYSTEM_ECOCUBO" />
+      <xs:enumeration value="FIORENTINI_FIO" />
+      <xs:enumeration value="FIORENTINI_FIO2" />
+      <xs:enumeration value="FAST" />
+      <xs:enumeration value="IGS" />
+      <xs:enumeration value="AIMAG" />
+      <xs:enumeration value="METERSIT" />
+      <xs:enumeration value="METERSIT_169" />
+      <xs:enumeration value="LANDISGYR" />
+      <xs:enumeration value="SENECA" />
+      <xs:enumeration value="SACOFGAS" />
+      <xs:enumeration value="SIEMENS" />
+      <xs:enumeration value="ELCON" />
+      <xs:enumeration value="WEBDYN" />
+      <xs:enumeration value="ISKRA_IEC62056" />
+      <xs:enumeration value="ISKRA_DLMS" />
+      <xs:enumeration value="GASNATURAL" />
+      <xs:enumeration value="FLONIDAN_UNIFLO" />
+      <xs:enumeration value="SAMGAS_RSE_GSM" />
+      <xs:enumeration value="SAMGAS_RSE_169" />
+      <xs:enumeration value="PAFAL" />
+      <xs:enumeration value="METERITALIA_F4_CTR" />
+      <xs:enumeration value="FIORENTINI_DL" />
+      <xs:enumeration value="ALFACENTAURI" />
+      <xs:enumeration value="TERRANOVA_GW" />
+      <xs:enumeration value="FIORENTINI_MINIDL" />
+      <xs:enumeration value="EDMI_PP4" />
+      <xs:enumeration value="TELEREADING_GW" />
+      <xs:enumeration value="DIGICOM_GW" />
+      <xs:enumeration value="OLIVETTI_GW" />
+      <xs:enumeration value="EDMI_GW" />
+      <xs:enumeration value="URMET_GW" />
+      <xs:enumeration value="AEM_GSM" />
+      <xs:enumeration value="AEM_GSM_UNITS" />
+      <xs:enumeration value="AEM_169" />
+      <xs:enumeration value="DRESSER_GSM_CTR" />
+      <xs:enumeration value="DRESSER_GSM_UNITS" />
+      <xs:enumeration value="METERITALIA_F4_169" />
+      <xs:enumeration value="EDMI_169" />
+      <xs:enumeration value="FIORENTINI_SMARTLOGDL" />
+      <xs:enumeration value="FIORENTINI_NEXT" />
+      <xs:enumeration value="FIORENTINI_DK" />
+      <xs:enumeration value="MADDALENA_ARROW_868" />
+      <xs:enumeration value="MADDALENA_ARROW_169" />
+      <xs:enumeration value="DIEHL_CORONA" />
+      <xs:enumeration value="METERITALIA_F4_UNITS" />
+      <xs:enumeration value="DIEHL_SHARKY" />
+      <xs:enumeration value="WATERTECH_169_393" />
+      <xs:enumeration value="WATERTECH_169" />
+      <xs:enumeration value="ACTARIS" />
+      <xs:enumeration value="ELSTER_A1700" />
+      <xs:enumeration value="SENSUS" />
+      <xs:enumeration value="DIGICOM_TLOG" />
+      <xs:enumeration value="LANDISGYR_169" />
+      <xs:enumeration value="CEWE" />
+      <xs:enumeration value="TIESSE_GW" />
+      <xs:enumeration value="INFOSOLUTION_GW" />
+      <xs:enumeration value="DPEE" />
+      <xs:enumeration value="ITRON_GALLUS_169" />
+      <xs:enumeration value="ITRON_GALLUS_169_OLD" />
+      <xs:enumeration value="MENOWATT_GW" />
+      <xs:enumeration value="CHINT" />
+      <xs:enumeration value="LEVERTECH" />
+      <xs:enumeration value="WATERTECH_WTGS" />
+      <xs:enumeration value="ELSTER_THEMISUNO" />
+      <xs:enumeration value="SAMGAS_RSE_NBIOT" />
+      <xs:enumeration value="EMH" />
+      <xs:enumeration value="HPMITALIA_GSM" />
+      <xs:enumeration value="EDMI_NBIOT" />
+      <xs:enumeration value="MENOWATT_CAU_169" />
+      <xs:enumeration value="MENOWATT_IP_169" />
+      <xs:enumeration value="ENEL_LVC_GW" />
+      <xs:enumeration value="ENEL_MSC_GW" />
+      <xs:enumeration value="ENEL_1G_GISM" />
+      <xs:enumeration value="ENEL_1G_GISS" />
+      <xs:enumeration value="ENEL_1G_GIST" />
+      <xs:enumeration value="ENEL_2G_GEMIS" />
+      <xs:enumeration value="ENEL_2G_GETIS" />
+      <xs:enumeration value="JANZ_NBIOT" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="Costruttore" nillable="true" type="tns:Costruttore" />
+  <xs:complexType name="ArrayOfValiditaDato">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ValiditaDato" type="tns:ValiditaDato" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfValiditaDato" nillable="true" type="tns:ArrayOfValiditaDato" />
+  <xs:simpleType name="ValiditaDato">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Null" />
+      <xs:enumeration value="Ok" />
+      <xs:enumeration value="OutOfRange" />
+      <xs:enumeration value="Invalid" />
+      <xs:enumeration value="Maintenance" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="ValiditaDato" nillable="true" type="tns:ValiditaDato" />
+  <xs:complexType name="ArrayOfStatoOraLegale">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="StatoOraLegale" type="tns:StatoOraLegale" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfStatoOraLegale" nillable="true" type="tns:ArrayOfStatoOraLegale" />
+  <xs:simpleType name="StatoOraLegale">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="OraLegale" />
+      <xs:enumeration value="NonOraLegale" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="StatoOraLegale" nillable="true" type="tns:StatoOraLegale" />
+  <xs:simpleType name="GrandezzaTrace">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Pressione" />
+      <xs:enumeration value="Portata_Corretta" />
+      <xs:enumeration value="Temperatura" />
+      <xs:enumeration value="Portata_Misurata" />
+      <xs:enumeration value="Totalizzatore_Orario_Corretto" />
+      <xs:enumeration value="Totalizzatore_Orario_Misurato" />
+      <xs:enumeration value="Differenza_di_Potenziale" />
+      <xs:enumeration value="Corrente" />
+      <xs:enumeration value="Tensione" />
+      <xs:enumeration value="Threshold_h" />
+      <xs:enumeration value="Noise_h" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="GrandezzaTrace" nillable="true" type="tns:GrandezzaTrace" />
+  <xs:simpleType name="TipoLettura">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="ChiusuraMese" />
+      <xs:enumeration value="Iniziale" />
+      <xs:enumeration value="Finale" />
+      <xs:enumeration value="Istantanea" />
+      <xs:enumeration value="Giornaliera" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="TipoLettura" nillable="true" type="tns:TipoLettura" />
+  <xs:simpleType name="GrandezzaLettura">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Portata_Massima_Corretta" />
+      <xs:enumeration value="Portata_Minima_Corretta" />
+      <xs:enumeration value="Portata_Massima_Misurata" />
+      <xs:enumeration value="Volume_Giorno_Corretto" />
+      <xs:enumeration value="Volume_Giorno_Misurato" />
+      <xs:enumeration value="Totalizzatore_Giorno_Corretto" />
+      <xs:enumeration value="Totalizzatore_Giorno_Errore" />
+      <xs:enumeration value="Totalizzatore_Giorno_Misurato" />
+      <xs:enumeration value="Volume_Assoluto_Convertito" />
+      <xs:enumeration value="Volume_Assoluto_Misurato" />
+      <xs:enumeration value="Volume_Assoluto_Errore" />
+      <xs:enumeration value="Pressione_Istantanea" />
+      <xs:enumeration value="Temperatura_Istantanea" />
+      <xs:enumeration value="Tot_EnAttiva_Pre" />
+      <xs:enumeration value="Tot_EnAttiva_Sc" />
+      <xs:enumeration value="Tot_EReattivaInd_Pre" />
+      <xs:enumeration value="Tot_EReattivaCap_Pre" />
+      <xs:enumeration value="Tot_EReattivaInd_Sc" />
+      <xs:enumeration value="Tot_EReattivaCap_Sc" />
+      <xs:enumeration value="PiccoPotenza_Pre" />
+      <xs:enumeration value="PiccoPotenza_Scambio" />
+      <xs:enumeration value="EnAttiva_Pre" />
+      <xs:enumeration value="Energia_Prelievo" />
+      <xs:enumeration value="Canale1" />
+      <xs:enumeration value="Canale2" />
+      <xs:enumeration value="Canale3" />
+      <xs:enumeration value="Canale4" />
+      <xs:enumeration value="Canale5" />
+      <xs:enumeration value="Canale6" />
+      <xs:enumeration value="Canale7" />
+      <xs:enumeration value="Canale8" />
+      <xs:enumeration value="Canale9" />
+      <xs:enumeration value="Canale10" />
+      <xs:enumeration value="Canale11" />
+      <xs:enumeration value="Canale12" />
+      <xs:enumeration value="Tot_Threshold_g" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="GrandezzaLettura" nillable="true" type="tns:GrandezzaLettura" />
+  <xs:simpleType name="TipoDataEvento">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="FineEvento" />
+      <xs:enumeration value="InizioEvento" />
+      <xs:enumeration value="DataSecca" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="TipoDataEvento" nillable="true" type="tns:TipoDataEvento" />
+  <xs:simpleType name="GrandezzaTraceVariabile">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Pressione_Monte" />
+      <xs:enumeration value="Pressione_Valle" />
+      <xs:enumeration value="Apertura_Valvola" />
+      <xs:enumeration value="Temperatura" />
+      <xs:enumeration value="Portata_Corretta" />
+      <xs:enumeration value="Pressione_Monte_Min" />
+      <xs:enumeration value="Pressione_Monte_Medium" />
+      <xs:enumeration value="Pressione_Monte_Max" />
+      <xs:enumeration value="Pressione_Valle_Min" />
+      <xs:enumeration value="Pressione_Valle_Medium" />
+      <xs:enumeration value="Pressione_Valle_Max" />
+      <xs:enumeration value="Pressione_Monte_Sec" />
+      <xs:enumeration value="Apertura_Valvola_Sec" />
+      <xs:enumeration value="Portata_Corretta_Sec" />
+      <xs:enumeration value="Totalizzatore_Volume_Netto" />
+      <xs:enumeration value="Canale1" />
+      <xs:enumeration value="Canale2" />
+      <xs:enumeration value="Canale3" />
+      <xs:enumeration value="Canale4" />
+      <xs:enumeration value="Canale5" />
+      <xs:enumeration value="Canale6" />
+      <xs:enumeration value="Canale7" />
+      <xs:enumeration value="Canale8" />
+      <xs:enumeration value="Canale9" />
+      <xs:enumeration value="Canale10" />
+      <xs:enumeration value="Canale11" />
+      <xs:enumeration value="Canale12" />
+      <xs:enumeration value="Corrente" />
+      <xs:enumeration value="Tensione" />
+      <xs:enumeration value="PowerFactor" />
+      <xs:enumeration value="Noise_h" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="GrandezzaTraceVariabile" nillable="true" type="tns:GrandezzaTraceVariabile" />
+  <xs:simpleType name="GrandezzaTrace15min">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Pressione_Monte" />
+      <xs:enumeration value="Pressione_Valle" />
+      <xs:enumeration value="Apertura_Valvola" />
+      <xs:enumeration value="Portata_Corretta_15" />
+      <xs:enumeration value="Portata_Misurata_15" />
+      <xs:enumeration value="Vol_Corretti_15" />
+      <xs:enumeration value="Vol_Misurati_15" />
+      <xs:enumeration value="Energia_Attiva_Prelievo" />
+      <xs:enumeration value="Energia_Attiva_Scambio" />
+      <xs:enumeration value="Energia_Reattiva_Ind_Prelievo" />
+      <xs:enumeration value="Energia_Reattiva_Ind_Scambio" />
+      <xs:enumeration value="Energia_Reattiva_Cap_Prelievo" />
+      <xs:enumeration value="Energia_Reattiva_Cap_Scambio" />
+      <xs:enumeration value="Temperatura_15" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="GrandezzaTrace15min" nillable="true" type="tns:GrandezzaTrace15min" />
+  <xs:simpleType name="WOOutcome">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Ok" />
+      <xs:enumeration value="Ko" />
+      <xs:enumeration value="Canceled" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="WOOutcome" nillable="true" type="tns:WOOutcome" />
+  <xs:simpleType name="AlarmType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Battery" />
+      <xs:enumeration value="Signal" />
+      <xs:enumeration value="Event" />
+      <xs:enumeration value="CommunicationProblem" />
+      <xs:enumeration value="AbnormalConsumption" />
+      <xs:enumeration value="NeverCommunicating" />
+      <xs:enumeration value="ConsumptionDisconnectedUser" />
+      <xs:enumeration value="FlowRateProblem" />
+      <xs:enumeration value="PressureProblem" />
+      <xs:enumeration value="BasicDiagnostic" />
+      <xs:enumeration value="AdvancedDiagnostic" />
+      <xs:enumeration value="CommunicationError" />
+      <xs:enumeration value="FieldAlarm" />
+      <xs:enumeration value="UserWithoutConsumption" />
+      <xs:enumeration value="SogliaAlta" />
+      <xs:enumeration value="SogliaBassa" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="AlarmType" nillable="true" type="tns:AlarmType" />
+  <xs:simpleType name="WOActivityType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="WOReadings" />
+      <xs:enumeration value="WOBatteryReplacement" />
+      <xs:enumeration value="WOEventsReset" />
+      <xs:enumeration value="WONewInstallation" />
+      <xs:enumeration value="WOMaintenance" />
+      <xs:enumeration value="WOSIMReplacement" />
+      <xs:enumeration value="WOCommunicationTest" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="WOActivityType" nillable="true" type="tns:WOActivityType" />
+  <xs:simpleType name="WOStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="New" />
+      <xs:enumeration value="Queue" />
+      <xs:enumeration value="InProgress" />
+      <xs:enumeration value="Completed" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="WOStatus" nillable="true" type="tns:WOStatus" />
+  <xs:simpleType name="WOBasicActivity">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="A_AttivazFWUpdate" />
+      <xs:enumeration value="G_EsitoAggiornamentoFW" />
+      <xs:enumeration value="S_APN" />
+      <xs:enumeration value="G_APN" />
+      <xs:enumeration value="G_Batteria0" />
+      <xs:enumeration value="G_Batteria1" />
+      <xs:enumeration value="S_Risveglio" />
+      <xs:enumeration value="G_Risveglio" />
+      <xs:enumeration value="S_DataOra" />
+      <xs:enumeration value="G_DataOra" />
+      <xs:enumeration value="G_EsitoTestCom" />
+      <xs:enumeration value="G_Diagn" />
+      <xs:enumeration value="S_Disco" />
+      <xs:enumeration value="G_Disco" />
+      <xs:enumeration value="S_OraLegale" />
+      <xs:enumeration value="G_OraLegale" />
+      <xs:enumeration value="G_FC" />
+      <xs:enumeration value="G_FirmwareMetr" />
+      <xs:enumeration value="G_FirmwareNonMetr" />
+      <xs:enumeration value="S_OFG" />
+      <xs:enumeration value="G_OFG" />
+      <xs:enumeration value="G_GSM" />
+      <xs:enumeration value="A_InizFirmUpdatePP" />
+      <xs:enumeration value="G_LDN" />
+      <xs:enumeration value="A_FineAffiliazPM1" />
+      <xs:enumeration value="G_ParamAffiliazPM1" />
+      <xs:enumeration value="S_ParamAffiliazPM1" />
+      <xs:enumeration value="A_InizAffiliazPM1" />
+      <xs:enumeration value="A_CommutazPM1_NA_A" />
+      <xs:enumeration value="G_LogBookPM1" />
+      <xs:enumeration value="A_CommutazPM1_A_NA" />
+      <xs:enumeration value="G_StatoPM1" />
+      <xs:enumeration value="G_ModoRF" />
+      <xs:enumeration value="S_PDR" />
+      <xs:enumeration value="G_PDR" />
+      <xs:enumeration value="S_PIN" />
+      <xs:enumeration value="G_PIN" />
+      <xs:enumeration value="S_UIDAPN" />
+      <xs:enumeration value="G_UIDAPN" />
+      <xs:enumeration value="S_SAC" />
+      <xs:enumeration value="G_SAC" />
+      <xs:enumeration value="G_Stato" />
+      <xs:enumeration value="S_Stato" />
+      <xs:enumeration value="A_TestCom" />
+      <xs:enumeration value="G_TVB" />
+      <xs:enumeration value="G_TVM" />
+      <xs:enumeration value="S_TMZ" />
+      <xs:enumeration value="G_TMZ" />
+      <xs:enumeration value="G_AbilitazFirmwUpdate" />
+      <xs:enumeration value="A_AggiornFirmware" />
+      <xs:enumeration value="A_ValidazFirmware" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="WOBasicActivity" nillable="true" type="tns:WOBasicActivity" />
+</xs:schema>

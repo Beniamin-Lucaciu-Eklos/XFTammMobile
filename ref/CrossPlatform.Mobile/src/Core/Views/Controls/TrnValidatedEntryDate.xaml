@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<c:TrnValidationView xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls"
+                     xmlns="http://xamarin.com/schemas/2014/forms"
+                     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                     x:Class="Terranova.CrossPlatform.Mobile.Core.Views.Controls.TrnValidatedEntryDate"
+                     xmlns:android="clr-namespace:Xamarin.Forms.PlatformConfiguration.AndroidSpecific;assembly=Xamarin.Forms.Core"
+                     x:Name="_self"  RowDefinitions="Auto,Auto" ColumnDefinitions="*,0">
+
+    <Label Text="{Binding Header, Source={x:Reference _self}}"           
+           IsVisible="{Binding IsHeaderVisible,Source={x:Reference _self}}"
+           Style="{DynamicResource FormLabelStyle}" Grid.ColumnSpan="2" LineBreakMode="NoWrap"/>
+
+    <Frame BindingContext="{Binding Source={x:Reference _self}}" Padding="4,6" CornerRadius="4" BorderColor="#8d8d8d" HasShadow="False" Grid.Row="1">
+        <Frame.Triggers>
+            <DataTrigger TargetType="Frame"      
+                             Binding="{Binding IsEditable,Source={x:Reference _self}}"
+                             Value="False">
+                <Setter Property="BackgroundColor" Value="{DynamicResource ReadOnlyColor}"/>
+            </DataTrigger>
+        </Frame.Triggers>
+        <Grid HorizontalOptions="{Binding HorizontalOptions}">
+            <c:TrnDatePicker IsVisible="{Binding DisplayAsDatePicker}" 
+                             HorizontalOptions="{Binding HorizontalOptions}"
+                             SelectedDate="{Binding Date, Mode=TwoWay}"
+                             Format="{Binding Format, Mode=TwoWay}"
+                             TextColor="{Binding TextColor}"
+                             IsEnabled="{Binding IsEditable}"                              
+                             ShowMonthYearOnlyPicker="{Binding ShowMonthYearOnlyPicker}">
+            </c:TrnDatePicker>
+
+            <Entry HorizontalOptions="{Binding HorizontalOptions}" 
+                   Text="{Binding Text}" 
+                   TextColor="{Binding TextColor}"
+                   android:VisualElement.IsLegacyColorModeEnabled="False"
+                   IsEnabled="{Binding IsEditable}"
+                   IsVisible="{Binding DisplayAsDatePicker, Converter={StaticResource InverseBoolConverter}}"/>
+        </Grid>
+    </Frame>
+
+    <c:TrnValidationControl PropertyChanged="TrnValidationControl_PropertyChanged"  Grid.Row="1" Grid.Column="1" Property="{Binding ValidationPath, Source={x:Reference _self}}"/>
+
+</c:TrnValidationView>

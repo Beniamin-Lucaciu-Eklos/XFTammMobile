@@ -1,0 +1,502 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://server6gr.twsfi.local/TNV318709CAF10D8392/RetiMDM.DSL.MDMServiceAMM.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" />
+  <xs:import schemaLocation="http://server6gr.twsfi.local/TNV318709CAF10D8392/RetiMDM.DSL.MDMServiceAMM.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/RetiMDM.Common.ObjectModel" />
+  <xs:import schemaLocation="http://server6gr.twsfi.local/TNV318709CAF10D8392/RetiMDM.DSL.MDMServiceAMM.svc?xsd=xsd7" namespace="http://schemas.datacontract.org/2004/07/RetiMDM.Common.WebserviceObjects" />
+  <xs:import schemaLocation="http://server6gr.twsfi.local/TNV318709CAF10D8392/RetiMDM.DSL.MDMServiceAMM.svc?xsd=xsd1" namespace="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM.Pre_Protected" />
+  <xs:element name="GetAZIItems">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="apikey" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAZIItemsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="GetAZIItemsResult" type="q1:DataOutcomes" />
+        <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="aziItems" nillable="true" type="q2:ArrayOfAZI_AMM" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetOPEItems">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="apikey" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetOPEItemsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="GetOPEItemsResult" type="q3:DataOutcomes" />
+        <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="opeItems" nillable="true" type="q4:ArrayOfOPE_AMM" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCFGItems">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="apikey" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCFGItemsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="GetCFGItemsResult" type="q5:DataOutcomes" />
+        <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="cfgItems" nillable="true" type="q6:ArrayOfCFGNEG_AMM" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetFlatCFGItems">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="apikey" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetFlatCFGItemsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="GetFlatCFGItemsResult" type="q7:DataOutcomes" />
+        <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="configurationParams" nillable="true" type="q8:ArrayOfFLATCFGNEG" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SelfDiagnostic">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="apikey" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="idn" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="includeSAC" type="xs:boolean" />
+        <xs:element minOccurs="0" name="issueDetails" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SelfDiagnosticResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="SelfDiagnosticResult" type="q9:DataOutcomes" />
+        <xs:element minOccurs="0" name="issueDetails" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActivateTSMLibrary">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="apikey" nillable="true" type="xs:string" />
+        <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="mode" type="q10:LibraryMode" />
+        <xs:element minOccurs="0" name="nodeId" nillable="true" type="xs:base64Binary" />
+        <xs:element minOccurs="0" name="nodeInfo" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="descrEsito" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActivateTSMLibraryResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="ActivateTSMLibraryResult" type="q11:DataOutcomes" />
+        <xs:element minOccurs="0" name="activationKey" nillable="true" type="xs:base64Binary" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="RevokeTSMLibrary">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="apikey" nillable="true" type="xs:string" />
+        <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="mode" type="q12:LibraryMode" />
+        <xs:element minOccurs="0" name="nodeId" nillable="true" type="xs:base64Binary" />
+        <xs:element minOccurs="0" name="activationKey" nillable="true" type="xs:base64Binary" />
+        <xs:element minOccurs="0" name="descrEsito" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="RevokeTSMLibraryResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q13="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="RevokeTSMLibraryResult" type="q13:DataOutcomes" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckTSMLibrary">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="apikey" nillable="true" type="xs:string" />
+        <xs:element xmlns:q14="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="mode" type="q14:LibraryMode" />
+        <xs:element minOccurs="0" name="nodeId" nillable="true" type="xs:base64Binary" />
+        <xs:element minOccurs="0" name="activationKey" nillable="true" type="xs:base64Binary" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckTSMLibraryResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q15="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="CheckTSMLibraryResult" type="q15:DataOutcomes" />
+        <xs:element minOccurs="0" name="isActIDValid" nillable="true" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetTokenDate">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetTokenDateResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q16="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="GetTokenDateResult" type="q16:DataOutcomes" />
+        <xs:element minOccurs="0" name="tokenDate" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Login">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q17="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="loginInfo" nillable="true" type="q17:LoginInfo" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="LoginResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q18="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="LoginResult" type="q18:LoginOutcomes" />
+        <xs:element xmlns:q19="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="authResult" nillable="true" type="q19:UserAuthenticationResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Logout">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="token" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="LogoutResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetSecurityKeys">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="token" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="idn" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="pdr" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="ldn" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="protocol" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="profile" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetSecurityKeysResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q20="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="GetSecurityKeysResult" type="q20:DataOutcomes" />
+        <xs:element xmlns:q21="http://schemas.datacontract.org/2004/07/RetiMDM.Common.ObjectModel" minOccurs="0" name="securityKeys" nillable="true" type="q21:ArrayOfMDMKey" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetSecurityKeysNew">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="token" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="idn" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="idtlt" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="protocol" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="profile" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetSecurityKeysNewResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q22="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="GetSecurityKeysNewResult" type="q22:DataOutcomes" />
+        <xs:element xmlns:q23="http://schemas.datacontract.org/2004/07/RetiMDM.Common.ObjectModel" minOccurs="0" name="securityKeys" nillable="true" type="q23:ArrayOfMDMKey" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetConfiguration">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="token" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="idn" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetConfigurationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q24="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="GetConfigurationResult" type="q24:DataOutcomes" />
+        <xs:element xmlns:q25="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="configurationParams" nillable="true" type="q25:ArrayOfCFGNEG_AMM" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetElencoCollegamentiOdierni">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="token" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="idn" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="sorgente" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="idtlt" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="showLastComm" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetElencoCollegamentiOdierniResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q26="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="GetElencoCollegamentiOdierniResult" type="q26:DataOutcomes" />
+        <xs:element xmlns:q27="http://schemas.datacontract.org/2004/07/RetiMDM.Common.WebserviceObjects" minOccurs="0" name="coll" nillable="true" type="q27:ArrayOfMDMCollegamento" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetElencoCollegamenti">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="token" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="idn" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="source" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="dateTimeFrom" nillable="true" type="xs:dateTime" />
+        <xs:element minOccurs="0" name="resultLimit" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetElencoCollegamentiResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q28="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="GetElencoCollegamentiResult" type="q28:DataOutcomes" />
+        <xs:element xmlns:q29="http://schemas.datacontract.org/2004/07/RetiMDM.Common.WebserviceObjects" minOccurs="0" name="coll" nillable="true" type="q29:ArrayOfMDMCollegamento" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetATC">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="token" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetATCResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q30="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="GetATCResult" type="q30:DataOutcomes" />
+        <xs:element xmlns:q31="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="atcList" nillable="true" type="q31:ArrayOfATC_AMM" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetSHUCAR">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="token" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetSHUCARResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q32="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="GetSHUCARResult" type="q32:DataOutcomes" />
+        <xs:element xmlns:q33="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="atcList" nillable="true" type="q33:ArrayOfSHUCAR_AMM" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="UploadCTOItems">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="token" nillable="true" type="xs:string" />
+        <xs:element xmlns:q34="http://schemas.datacontract.org/2004/07/RetiMDM.Common.ObjectModel" minOccurs="0" name="ctoItems" nillable="true" type="q34:ArrayOfCurvaOraria" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="UploadCTOItemsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q35="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="UploadCTOItemsResult" type="q35:UploadOutcomes" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="UploadLETItems">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="token" nillable="true" type="xs:string" />
+        <xs:element xmlns:q36="http://schemas.datacontract.org/2004/07/RetiMDM.Common.ObjectModel" minOccurs="0" name="letItems" nillable="true" type="q36:ArrayOfLettura" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="UploadLETItemsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q37="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="UploadLETItemsResult" type="q37:UploadOutcomes" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="UploadEVEItems">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="token" nillable="true" type="xs:string" />
+        <xs:element xmlns:q38="http://schemas.datacontract.org/2004/07/RetiMDM.Common.ObjectModel" minOccurs="0" name="eveItems" nillable="true" type="q38:ArrayOfEvento" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="UploadEVEItemsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q39="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="UploadEVEItemsResult" type="q39:UploadOutcomes" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="UploadCTVItems">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="token" nillable="true" type="xs:string" />
+        <xs:element xmlns:q40="http://schemas.datacontract.org/2004/07/RetiMDM.Common.ObjectModel" minOccurs="0" name="ctvItems" nillable="true" type="q40:ArrayOfCTV" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="UploadCTVItemsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q41="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="UploadCTVItemsResult" type="q41:UploadOutcomes" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="UploadCTQItems">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="token" nillable="true" type="xs:string" />
+        <xs:element xmlns:q42="http://schemas.datacontract.org/2004/07/RetiMDM.Common.ObjectModel" minOccurs="0" name="ctqItems" nillable="true" type="q42:ArrayOfCurvaQuartoraria" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="UploadCTQItemsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q43="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="UploadCTQItemsResult" type="q43:UploadOutcomes" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="UploadIntervento">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="token" nillable="true" type="xs:string" />
+        <xs:element xmlns:q44="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="intervento" nillable="true" type="q44:WO_AMM" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="UploadInterventoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q45="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="UploadInterventoResult" type="q45:UploadOutcomes" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetOfflineManagementFrameCounter">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="token" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="idtlt" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="LastReceivedFrameCounter" type="xs:unsignedInt" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetOfflineManagementFrameCounterResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q46="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="SetOfflineManagementFrameCounterResult" type="q46:DataOutcomes" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="BuildPreProtectedManagementCommand">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="token" nillable="true" type="xs:string" />
+        <xs:element xmlns:q47="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM.Pre_Protected" minOccurs="0" name="mcr" nillable="true" type="q47:PreProtected_BaseRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="BuildPreProtectedManagementCommandResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q48="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="BuildPreProtectedManagementCommandResult" type="q48:DataOutcomes" />
+        <xs:element xmlns:q49="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM.Pre_Protected" minOccurs="0" name="ppmcf" nillable="true" type="q49:ArrayOfPreProtectedManagementCommandFrame" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCurrentAndroidPackageInfo">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="token" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCurrentAndroidPackageInfoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q50="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="GetCurrentAndroidPackageInfoResult" type="q50:DataOutcomes" />
+        <xs:element xmlns:q51="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="api" nillable="true" type="q51:AndroidPackageInfo" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCurrentAndroidPackageHeader">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="apikey" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCurrentAndroidPackageHeaderResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q52="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="GetCurrentAndroidPackageHeaderResult" type="q52:DataOutcomes" />
+        <xs:element xmlns:q53="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="api" nillable="true" type="q53:AndroidPackageInfo" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCurrentAndroidPackage">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="apikey" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCurrentAndroidPackageResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q54="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="GetCurrentAndroidPackageResult" type="q54:DataOutcomes" />
+        <xs:element xmlns:q55="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="ap" nillable="true" type="q55:AndroidPackage" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetFirmwareListAvailable">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="token" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="cost" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetFirmwareListAvailableResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q56="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="GetFirmwareListAvailableResult" type="q56:DataOutcomes" />
+        <xs:element xmlns:q57="http://schemas.datacontract.org/2004/07/RetiMDM.Common.WebserviceObjects" minOccurs="0" name="frmwList" nillable="true" type="q57:ArrayOfMDMFirmware" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetFirmware">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="token" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="fln" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetFirmwareResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q58="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" minOccurs="0" name="GetFirmwareResult" type="q58:DataOutcomes" />
+        <xs:element xmlns:q59="http://schemas.datacontract.org/2004/07/RetiMDM.Common.WebserviceObjects" minOccurs="0" name="frmw" nillable="true" type="q59:MDMFirmware" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

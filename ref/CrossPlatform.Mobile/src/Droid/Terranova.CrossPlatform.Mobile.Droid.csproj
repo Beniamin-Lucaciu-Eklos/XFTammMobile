@@ -1,0 +1,146 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{16FBF33C-CE9A-460F-A0B5-58C72C069C0E}</ProjectGuid>
+    <ProjectTypeGuids>{EFBA0AD7-5A72-4C68-AF49-83D382785DCF};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <TemplateGuid>{9ef11e43-1701-4396-8835-8392d57abb70}</TemplateGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Terranova.CrossPlatform.Mobile.Droid</RootNamespace>
+    <AssemblyName>Terranova.CrossPlatform.Mobile.Droid</AssemblyName>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>True</Deterministic>
+    <AndroidResgenFile>Resources\Resource.designer.cs</AndroidResgenFile>
+    <GenerateSerializationAssemblies>Off</GenerateSerializationAssemblies>
+    <TargetFrameworkVersion>v13.0</TargetFrameworkVersion>
+    <AndroidUseAapt2>true</AndroidUseAapt2>
+    <LangVersion>10.0</LangVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>portable</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <NoWarn>NU1803</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug_Test_Features|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>portable</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <NoWarn>NU1803</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>portable</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Mono.Android" />
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Xamarin.Forms" Version="5.0.0.2662" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App\ITrnAndroidActivity.cs" />
+    <Compile Include="App\TrnAndroidPermissionsManager.cs" />
+    <Compile Include="Dialogs\MonthYearPickerDialog.cs" />
+    <Compile Include="Renderers\CustomEditorRenderer.cs" />
+    <Compile Include="Renderers\CustomEntryRenderer.cs" />
+    <Compile Include="Renderers\CustomPickerRenderer.cs" />
+    <Compile Include="Renderers\DatePickerRenderer.cs" />
+    <Compile Include="Renderers\IntervalPickerRenderer.cs" />
+    <Compile Include="Renderers\RenderersInitializer.cs" />
+    <Compile Include="Renderers\TimePickerDialog.cs" />
+    <Compile Include="Renderers\TimePickerRenderer.cs" />
+    <Compile Include="Renderers\TrnContentPageRenderer.cs" />
+    <Compile Include="Renderers\TrnPickerViewRenderer.cs" />
+    <Compile Include="Renderers\TrnSearchBarRenderer.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Renderers\TrnNavigationPageRenderer.cs" />
+    <Compile Include="Resources\Resource.designer.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Resources\drawable\" />
+    <Folder Include="Resources\values\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\CrossPlatform.Core\src\Abstractions\Terranova.CrossPlatform.Core.Abstractions.csproj">
+      <Project>{5fa1cf90-b405-4231-b26b-63eff1ea9475}</Project>
+      <Name>Terranova.CrossPlatform.Core.Abstractions</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\CrossPlatform.Core\src\Diagnostics\Terranova.CrossPlatform.Core.Diagnostics.csproj">
+      <Project>{62d97e7c-1dba-4499-af67-25453813b3be}</Project>
+      <Name>Terranova.CrossPlatform.Core.Diagnostics</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Core\Terranova.CrossPlatform.Mobile.Core.csproj">
+      <Project>{557aafda-8af6-409b-8aa2-ae0e81de7233}</Project>
+      <Name>Terranova.CrossPlatform.Mobile.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MVVM.Abstractions\Terranova.CrossPlatform.Mobile.MVVM.Abstractions.csproj">
+      <Project>{18857b6a-bee7-46d8-bbec-90c561b98b39}</Project>
+      <Name>Terranova.CrossPlatform.Mobile.MVVM.Abstractions</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MVVM.Container.DryIoc\Terranova.CrossPlatform.Mobile.MVVM.Container.DryIoc.csproj">
+      <Project>{50e7d50d-10c0-4e4a-9428-c10da3b02075}</Project>
+      <Name>Terranova.CrossPlatform.Mobile.MVVM.Container.DryIoc</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MVVM.Core\Terranova.CrossPlatform.Mobile.MVVM.Core.csproj">
+      <Project>{999d2c11-42e2-4d9c-bfdc-7af2ee5ce44e}</Project>
+      <Name>Terranova.CrossPlatform.Mobile.MVVM.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MVVM.Events\Terranova.CrossPlatform.Mobile.MVVM.Events.csproj">
+      <Project>{9064218d-b674-47a2-b9ab-790043aa690f}</Project>
+      <Name>Terranova.CrossPlatform.Mobile.MVVM.Events</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MVVM.Forms\Terranova.CrossPlatform.Mobile.MVVM.Forms.csproj">
+      <Project>{e2f59296-9a7d-4543-b6ca-666ccfa40b63}</Project>
+      <Name>Terranova.CrossPlatform.Mobile.MVVM.Forms</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MVVM.Popups.Forms\Terranova.CrossPlatform.Mobile.MVVM.Popups.Forms.csproj">
+      <Project>{9516d167-95c0-47a4-a6e1-dcc067a629be}</Project>
+      <Name>Terranova.CrossPlatform.Mobile.MVVM.Popups.Forms</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Terranova.CrossPlatform.Mobile.MVVM.Forms\Terranova.CrossPlatform.Mobile.MVVM.Forms.csproj">
+      <Project>{E2F59296-9A7D-4543-B6CA-666CCFA40B63}</Project>
+      <Name>Terranova.CrossPlatform.Mobile.MVVM.Forms</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\layout_date_picker_dialog.xml">
+      <SubType>Designer</SubType>
+    </AndroidResource>
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\layout\layout_time_picker_dialog.xml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:UpdateGeneratedFiles</Generator>
+    </AndroidResource>
+  </ItemGroup>
+  <Import Project="$(MSBuildExtensionsPath)\Xamarin\Android\Xamarin.Android.CSharp.targets" />
+  <Target Name="TrnCleanBinObj" Condition="'$(TrnCleanBinObjEnabled)' == 'true' ">
+    <Message Text="Deleting obj folder from $(ProjectName)..." Importance="high" />
+    <RemoveDir Directories="$(BaseIntermediateOutputPath)" Condition="Exists('$(BaseIntermediateOutputPath)')" ContinueOnError="WarnAndContinue" />
+    <Message Text="Deleting bin folder from $(ProjectName)..." Importance="high" />
+    <RemoveDir Directories="$(BaseOutputPath)" Condition="Exists('$(BaseOutputPath)')" ContinueOnError="WarnAndContinue" />
+  </Target>
+</Project>

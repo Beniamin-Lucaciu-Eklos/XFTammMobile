@@ -1,0 +1,2004 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{4434CD31-46BB-4959-8342-A728CA0EF37E}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Terranova.EIP.Plugin.MDM</RootNamespace>
+    <AssemblyName>EIP.Plugin.MDM</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <Use64BitIISExpress>
+    </Use64BitIISExpress>
+    <UseGlobalApplicationHostFile />
+    <WcfConfigValidationEnabled>True</WcfConfigValidationEnabled>
+    <TargetFrameworkProfile />
+    <TypeScriptToolsVersion>2.6</TypeScriptToolsVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE;DEBUG</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <DocumentationFile>bin\EIP.Plugin.MDM.xml</DocumentationFile>
+    <NoWarn>1591</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug_Test_Features|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;DEBUG_TEST_FEATURES</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <DocumentationFile>bin\EIP.Plugin.MDM.xml</DocumentationFile>
+    <NoWarn>1591</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug_Test_VirtualServices|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;DEBUG_TEST_VIRTUALSERVICES</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <DocumentationFile>bin\EIP.Plugin.MDM.xml</DocumentationFile>
+    <NoWarn>1591</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE;RELEASE_TEST_FEATURES</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <ExcludeFoldersFromDeployment>Test</ExcludeFoldersFromDeployment>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.IdentityModel" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.ServiceModel.Web" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\..\SharedVersion.cs">
+      <Link>SharedVersion.cs</Link>
+    </Compile>
+    <Compile Include="App\MdmApplication.cs" />
+    <Compile Include="App\MdmAppRegister.cs" />
+    <Compile Include="App\MdmAppStorageInfo.cs" />
+    <Compile Include="App\MdmContextFactory.cs" />
+    <Compile Include="App\MdmDataSupportFactory.cs" />
+    <Compile Include="App\MdmDataSupportFactoryForTest.cs" />
+    <Compile Include="App\MdmEipMarkers.cs" />
+    <Compile Include="App\MdmMetaMetricsFactory.cs" />
+    <Compile Include="App\MdmMetricsFactory.cs" />
+    <Compile Include="App\MdmStartupForTest.cs" />
+    <Compile Include="App\MdmTracesFactory.cs" />
+    <Compile Include="App\MdmHealthFactory.cs" />
+    <Compile Include="Controllers\ControllerHelper.cs" />
+    <Compile Include="Controllers\MDMHealthController.cs" />
+    <Compile Include="Controllers\V1\Diagnostics\DiagnosticsMetricsV1Controller.cs" />
+    <Compile Include="Controllers\V1\Erp\AutomaticMassiveWorkOrderSettings\ErpAutomaticMassiveWorkOrderSettingsV1Controller.cs" />
+    <Compile Include="Controllers\V1\Erp\LoadProfiles\ErpLoadProfileExportV1Controller.cs" />
+    <Compile Include="Controllers\V1\Erp\StandAloneCommands\ErpStandAloneCommandV1Controller.cs" />
+    <Compile Include="Controllers\V1\Hes\DeviceCommunication\HesDeviceCommunicationSessionStatisticsV1Controller.cs" />
+    <Compile Include="Controllers\V1\Hes\LoadProfiles\HesQuarterHourLoadProfilesV1Controller.cs" />
+    <Compile Include="Controllers\V1\Hes\DeviceEvent\HesDeviceEventV1Controller.cs" />
+    <Compile Include="Controllers\V1\Hes\DeviceData\HesDeviceDataV1Controller.cs" />
+    <Compile Include="Controllers\V1\Tobin\Dictionaries\TobinAppDictionaryV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\AlarmSettings\WebAlarmSettingsV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\Alarms\WebAlarmV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\AutomaticMassiveWorkOrderSettings\WebAutomaticMassiveWorkOrderSettingsV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\AutomaticMassiveWorkOrderSettings\WebAutomaticMassiveWorkOrderV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\CompanySettings\WebCompanySettingsV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\DeviceCommunication\WebDeviceCommunicationPeriodInfoV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\DeviceCommunication\WebDeviceCommunicationSessionStatisticsRejectedV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\DeviceCommunication\WebDeviceCommunicationSessionStatisticsTestV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\DeviceCommunication\WebDeviceCommunicationSessionStatisticsV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\CurrentDeviceData\WebCurrentDeviceDataV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\DeviceData\Interruption\WebInterruptionV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\DeviceData\WebDeviceDataV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\DeviceEvents\WebDeviceEventV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\DeviceFirmware\WebDeviceFirmwareV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\Framework\SwVersion\WebFrameworkSwVersionV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\Framework\Users\AccessLogs\WebFrameworkUserAccessLogV1Controller.cs" />
+    <Compile Include="Controllers\V1\Auth\AuthV1Controller.cs" />
+    <Compile Include="Controllers\V1\Erp\WorkOrders\ErpWorkOrderV1Controller.cs" />
+    <Compile Include="Controllers\V1\Hes\Readings\HesReadingV1Controller.cs" />
+    <Compile Include="Controllers\V1\Hes\Tamm\HesTammCommandV1Controller.cs" />
+    <Compile Include="Controllers\V1\Tps\Balance\TpsPrepaidBalanceV1Controller.cs" />
+    <Compile Include="Controllers\V1\Tps\PrepaidSupplyPoints\TpsPrepaidSupplyPointV1Controller.cs" />
+    <Compile Include="Controllers\V1\Tps\PrepaymentThresholds\TpsPrepaymentThresholdV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\Framework\Users\AvailableOperators\WebFrameworkUserAvailableOperatorV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\Framework\Users\AvailableCompanies\WebFrameworkUserAvailableCompanyV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\Framework\Users\AvailableSwProfiles\WebFrameworkUserAvailableSwProfileV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\LoadProfiles\WebLoadProfileRejectedV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\LoadProfiles\WebLoadProfileV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\SecurityKeys\WebSecurityKeysV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\Tamm\CommunicationsTraceLogged\WebTammCommunicationsTraceLoggedV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\Tamm\Triggers\WebTammTriggerV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\WorkForceOperationalUnit\WebWorkForceOperationalUnitV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\WorkForceOperator\WebWorkForceOperatorV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\StandAloneCommands\WebStandAloneCommandV1Controller.cs" />
+    <Compile Include="Controllers\V1\Erp\SupplyPointTariffConfiguration\ErpSupplyPointTariffConfigurationV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\Tamm\Dashboard\WebTammDashboardDeviceCommunicationsV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\Tamm\Dashboard\WebTammDashboardAlarmsV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\Tamm\LoadProfiles\WebTammLoadProfileV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\Tamm\SecurityKeys\WebTammDevicesSecurityKeysV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\Tamm\TammMobile\WorkForceOrder\WebTammTammMobileMassiveWorkForceDataReadingOrderV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\Tamm\TammMobile\WorkForceOrder\WebTammTammMobileWorkForceOrderV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\Tamm\WorkOrders\WebTammWorkOrderV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\UserFiles\WebUserFileV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\Commands\WebCommandV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\Customers\Attachments\WebCustomerAttachmentInfoV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\Customers\WebCustomerV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\Framework\Companies\WebFrameworkCompanyV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\Framework\CompanyProfiles\WebFrameworkCompanyProfileV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\Framework\SwChangeLogs\WebFrameworkSwChangeLogV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\Framework\SwFeatures\WebFrameworkSwFeatureV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\Framework\SwModulesActivations\WebFrameworkSwModuleActivationInfoV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\Framework\SwResources\WebFrameworkSwResourcesV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\Framework\SwModules\WebFrameworkSwModuleV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\Framework\Users\SwControlSettings\WebFrameworkSwControlSettingV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\Framework\SwMassiveOperation\WebFrameworkSwMassiveOperationV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\Framework\Users\SwNotifications\WebFrameworkSwNotificationV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\Framework\Users\SwPreferences\WebFrameworkSwPreferenceV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\Framework\Operators\WebFrameworkOperatorV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\Framework\SwProfiles\WebFrameworkSwProfileV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\Framework\SwMenuItems\WebFrameworkSwMenuItemV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\Framework\Users\WebFrameworkUserV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\LoadProfiles\WebHourlyLoadProfileV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\LoadProfiles\WebDailyLoadProfileV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\LoadProfiles\WebMonthlyLoadProfileV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\LoadProfiles\WebQuarterHourLoadProfileV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\Tamm\TammMobile\Logs\WebTammTammMobileLogV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\Plants\WebPlantV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\HesPlugin\WebHesPluginV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\Readings\WebReadingV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\RegisteredConnectedEquipments\WebRegisteredConnectedEquipmentV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\RegisteredMeters\WebRegisteredMeterV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\ServedMunicipalitiesStreets\WebServedMunicipalityStreetV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\ServedMunicipalities\WebServedMunicipalityV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\SupplyPointBillingSystems\WebSupplyPointBillingSystemV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\SupplyPointConditions\WebSupplyPointConditionV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\SupplyPointConnectedEquipments\WebSupplyPointConnectedEquipmentV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\SupplyPointContracts\WebSupplyPointContractV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\SupplyPointCustomers\WebSupplyPointCustomerV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\SupplyPointMeters\WebSupplyPointMeterV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\SupplyPointPlants\WebSupplyPointPlantV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\SupplyPointStatus\WebSupplyPointStatusV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\SwCustomReports\WebSwCustomReportV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\Tamm\Companies\WebTammCompanyV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\Tamm\CompanySettings\WebTammCompanySettingsV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\Tamm\Maps\WebTammAbbyMapsV1Controller.cs" />
+    <Compile Include="Controllers\MdmAuthorizedController.cs" />
+    <Compile Include="Controllers\V1\Web\Tamm\Operators\WebTammOperatorV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\SupplyPoints\WebSupplyPointV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\Tamm\Resources\WebTammResourceV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\Tamm\TammMobile\Licenses\WebTammTammMobileLicenseV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\Tamm\TammMobile\Settings\WebTammTammMobileSettingV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\WarehouseConnectedEquipments\WebWarehouseConnectedEquipmentV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\WarehouseDevices\WebWarehouseDeviceV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\WarehouseMeters\WebWarehouseMeterV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\WorkOrders\Logs\WebWorkOrderLogV1Controller.cs" />
+    <Compile Include="Controllers\V1\Erp\WorkOrders\Massive\ErpMassiveWorkOrderV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\WorkOrders\Massive\WebMassiveWorkOrderV1Controller.cs" />
+    <Compile Include="Controllers\V1\Web\WorkOrders\WebWorkOrderV1Controller.cs" />
+    <Compile Include="Controllers\V1\Wfm\TammMobile\DeviceCommunication\WfmTammMobileDeviceCommunicationSessionStatisticsV1Controller.cs" />
+    <Compile Include="Controllers\V1\Wfm\TammMobile\DeviceEvents\WfmTammMobileDeviceEventV1Controller.cs" />
+    <Compile Include="Controllers\V1\Wfm\TammMobile\HesPlugins\WfmTammMobileHesPluginV1Controller.cs" />
+    <Compile Include="Controllers\V1\Wfm\TammMobile\LoadProfiles\WfmTammMobileHourlyLoadProfilesV1Controller.cs" />
+    <Compile Include="Controllers\V1\Wfm\TammMobile\LoadProfiles\WfmTammMobileQuarterHourLoadProfilesV1Controller.cs" />
+    <Compile Include="Controllers\V1\Wfm\TammMobile\MassiveWorkForceDataReadingOrder\WfmTammMobileMassiveWorkForceDataReadingOrderV1Controller.cs" />
+    <Compile Include="Controllers\V1\Wfm\TammMobile\Readings\WfmTammMobileReadingV1Controller.cs" />
+    <Compile Include="Controllers\V1\Wfm\TammMobile\SecurityKeys\WfmTammMobileSecurityKeysV1Controller.cs" />
+    <Compile Include="Controllers\V1\Wfm\TammMobile\Companies\WfmTammMobileCompanyV1Controller.cs" />
+    <Compile Include="Controllers\V1\Wfm\TammMobile\CompanyProfiles\WfmTammMobileCompanyProfileV1Controller.cs" />
+    <Compile Include="Controllers\V1\Wfm\TammMobile\Operators\WfmTammMobileOperatorV1Controller.cs" />
+    <Compile Include="Controllers\V1\Wfm\TammMobile\Licenses\WfmTammMobileLicenseV1Controller.cs" />
+    <Compile Include="Controllers\V1\Wfm\TammMobile\SwModulesActivations\WfmTammMobileSwModuleActivationInfoV1Controller.cs" />
+    <Compile Include="Controllers\V1\Wfm\TammMobile\SwSettings\WfmTammMobileSwSettingV1Controller.cs" />
+    <Compile Include="Controllers\V1\Wfm\TammMobile\Resources\WfmTammMobileResourceV1Controller.cs" />
+    <Compile Include="Controllers\V1\Wfm\TammMobile\WorkForceOrder\WfmTammMobileWorkForceOrderV1Controller.cs" />
+    <Compile Include="Controllers\V1\Wfm\TammMobile\SwProfiles\WfmTammMobileSwProfileV1Controller.cs" />
+    <Compile Include="Controllers\V1\Wfm\TammMobile\WfmPackages\WfmTammMobileWfmPackageInfoV1Controller.cs" />
+    <Compile Include="Controllers\MdmUnauthorizedController.cs" />
+    <Compile Include="DependencyResolverV1.cs" />
+    <Compile Include="GlobalResources\VirtualServices.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>VirtualServices.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Health\Atlantica\AtlanticaConnectorHealthCheck.cs" />
+    <Compile Include="Health\EnelTBConnector\EnelTBConnectorHealthCheck.cs" />
+    <Compile Include="Health\IBM\IBMConnectorHealthCheck.cs" />
+    <Compile Include="Health\IMDMBaseHealthCheck.cs" />
+    <Compile Include="Health\MCDMConnector\MCDMConnectorHealthCheck.cs" />
+    <Compile Include="Health\MDMBaseHealthCheck.cs" />
+    <Compile Include="Health\MDMHealthParameters.cs" />
+    <Compile Include="Health\Measurement\MeasurementHealthCheck.cs" />
+    <Compile Include="Health\RetiEnergiaConnector\RetiEnergiaConnectorHealthCheck.cs" />
+    <Compile Include="Health\Telemanagement\TelemanagementHealthCheck.cs" />
+    <Compile Include="Health\Zecca\ZeccaConnectorHealthCheck.cs" />
+    <Compile Include="Helpers\ConfigurationHelper.cs" />
+    <Compile Include="GlobalResources\MdmResourceManager.cs" />
+    <Compile Include="Modules\App_LocalResources\mConfig.ascx.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>mConfig.ascx.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\mBaseTaskVirtualServiceName.ascx.cs">
+      <DependentUpon>mBaseTaskVirtualServiceName.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Modules\mBaseTaskVirtualServiceName.ascx.designer.cs">
+      <DependentUpon>mBaseTaskVirtualServiceName.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\mBaseTaskVirtualServiceConfiguration.ascx.cs">
+      <DependentUpon>mBaseTaskVirtualServiceConfiguration.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Modules\mBaseTaskVirtualServiceConfiguration.ascx.designer.cs">
+      <DependentUpon>mBaseTaskVirtualServiceConfiguration.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\DiagnosticsTracesConfigTab.ascx.cs">
+      <DependentUpon>DiagnosticsTracesConfigTab.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Modules\DiagnosticsTracesConfigTab.ascx.designer.cs">
+      <DependentUpon>DiagnosticsTracesConfigTab.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\mConfigTab2_RETIAMVS_TerranovaTammIntegration.ascx.cs">
+      <DependentUpon>mConfigTab2_RETIAMVS_TerranovaTammIntegration.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Modules\mConfigTab2_RETIAMVS_TerranovaTammIntegration.ascx.designer.cs">
+      <DependentUpon>mConfigTab2_RETIAMVS_TerranovaTammIntegration.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\mConfigTab2_QUEUEVS_Queues.ascx.cs">
+      <DependentUpon>mConfigTab2_QUEUEVS_Queues.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Modules\mConfigTab2_QUEUEVS_Queues.ascx.designer.cs">
+      <DependentUpon>mConfigTab2_QUEUEVS_Queues.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\mConfigTab2_IBMMFCVS_MasterfilesCommands.ascx.cs">
+      <DependentUpon>mConfigTab2_IBMMFCVS_MasterfilesCommands.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Modules\mConfigTab2_IBMMFCVS_MasterfilesCommands.ascx.designer.cs">
+      <DependentUpon>mConfigTab2_IBMMFCVS_MasterfilesCommands.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\mConfigTab2_ZECMFCVS_MasterfilesCommands.ascx.cs">
+      <DependentUpon>mConfigTab2_ZECMFCVS_MasterfilesCommands.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Modules\mConfigTab2_ZECMFCVS_MasterfilesCommands.ascx.designer.cs">
+      <DependentUpon>mConfigTab2_ZECMFCVS_MasterfilesCommands.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\mConfigTab2_ATLMFCVS_MasterfilesCommands.ascx.cs">
+      <DependentUpon>mConfigTab2_ATLMFCVS_MasterfilesCommands.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Modules\mConfigTab2_ATLMFCVS_MasterfilesCommands.ascx.designer.cs">
+      <DependentUpon>mConfigTab2_ATLMFCVS_MasterfilesCommands.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\DiagnosticsMetricsConfigTab.ascx.cs">
+      <DependentUpon>DiagnosticsMetricsConfigTab.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Modules\DiagnosticsMetricsConfigTab.ascx.designer.cs">
+      <DependentUpon>DiagnosticsMetricsConfigTab.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\mConfigTab3.ascx.cs">
+      <DependentUpon>mConfigTab3.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Modules\mConfigTab3.ascx.designer.cs">
+      <DependentUpon>mConfigTab3.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\mConfigTab2_MASOPEVS_MassiveOperation.ascx.cs">
+      <DependentUpon>mConfigTab2_MASOPEVS_MassiveOperation.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Modules\mConfigTab2_MASOPEVS_MassiveOperation.ascx.designer.cs">
+      <DependentUpon>mConfigTab2_MASOPEVS_MassiveOperation.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\mConfigTab2_MEASVS_Measurement.ascx.cs">
+      <DependentUpon>mConfigTab2_MEASVS_Measurement.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Modules\mConfigTab2_MEASVS_Measurement.ascx.designer.cs">
+      <DependentUpon>mConfigTab2_MEASVS_Measurement.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\mConfigTab2.ascx.cs">
+      <DependentUpon>mConfigTab2.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Modules\mConfigTab2.ascx.designer.cs">
+      <DependentUpon>mConfigTab2.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\mConfigTab1.ascx.cs">
+      <DependentUpon>mConfigTab1.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Modules\mConfigTab1.ascx.designer.cs">
+      <DependentUpon>mConfigTab1.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\mConfigTab2_DIAGOPVS_DeviceDiagnostic.ascx.cs">
+      <DependentUpon>mConfigTab2_DIAGOPVS_DeviceDiagnostic.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Modules\mConfigTab2_DIAGOPVS_DeviceDiagnostic.ascx.designer.cs">
+      <DependentUpon>mConfigTab2_DIAGOPVS_DeviceDiagnostic.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\mConfigTab2_HESMGTVS_TerranovaHesSACIntegration.ascx.cs">
+      <DependentUpon>mConfigTab2_HESMGTVS_TerranovaHesSACIntegration.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Modules\mConfigTab2_HESMGTVS_TerranovaHesSACIntegration.ascx.designer.cs">
+      <DependentUpon>mConfigTab2_HESMGTVS_TerranovaHesSACIntegration.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\mConfigTab2_MSFMGTVS_MasterfilesManagement.ascx.cs">
+      <DependentUpon>mConfigTab2_MSFMGTVS_MasterfilesManagement.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Modules\mConfigTab2_MSFMGTVS_MasterfilesManagement.ascx.designer.cs">
+      <DependentUpon>mConfigTab2_MSFMGTVS_MasterfilesManagement.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\mConfigTab2_ALARMSVS_Alarms.ascx.cs">
+      <DependentUpon>mConfigTab2_ALARMSVS_Alarms.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Modules\mConfigTab2_ALARMSVS_Alarms.ascx.designer.cs">
+      <DependentUpon>mConfigTab2_ALARMSVS_Alarms.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\mConfigTab2_TMOBVS_TAMMMobile.ascx.cs">
+      <DependentUpon>mConfigTab2_TMOBVS_TAMMMobile.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Modules\mConfigTab2_TMOBVS_TAMMMobile.ascx.designer.cs">
+      <DependentUpon>mConfigTab2_TMOBVS_TAMMMobile.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\mConfigTab2_RETIEVS_RetiEnergia.ascx.cs">
+      <DependentUpon>mConfigTab2_RETIEVS_RetiEnergia.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Modules\mConfigTab2_RETIEVS_RetiEnergia.ascx.designer.cs">
+      <DependentUpon>mConfigTab2_RETIEVS_RetiEnergia.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\mConfigTab2_TLMNGVS_Telemanagement.ascx.cs">
+      <DependentUpon>mConfigTab2_TLMNGVS_Telemanagement.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Modules\mConfigTab2_TLMNGVS_Telemanagement.ascx.designer.cs">
+      <DependentUpon>mConfigTab2_TLMNGVS_Telemanagement.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\mConfigTab2_COREVS_TriggerManagement.ascx.cs">
+      <DependentUpon>mConfigTab2_COREVS_TriggerManagement.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Modules\mConfigTab2_COREVS_TriggerManagement.ascx.designer.cs">
+      <DependentUpon>mConfigTab2_COREVS_TriggerManagement.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\mConfigTab2_MCDOPEVS_SupplyPointDataOperation.ascx.cs">
+      <DependentUpon>mConfigTab2_MCDOPEVS_SupplyPointDataOperation.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Modules\mConfigTab2_MCDOPEVS_SupplyPointDataOperation.ascx.designer.cs">
+      <DependentUpon>mConfigTab2_MCDOPEVS_SupplyPointDataOperation.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="PluginSettings.cs" />
+    <Compile Include="Schedulers\EIPScheduler.cs" />
+    <Compile Include="Security\MdmTextEncryptor.cs" />
+    <Compile Include="EIPConfig.cs" />
+    <Compile Include="Schedulers\EIPScheduler.Old.cs" />
+    <Compile Include="GlobalResources\Role.Designer.cs">
+      <DependentUpon>Role.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="GlobalResources\Menu.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Menu.resx</DependentUpon>
+    </Compile>
+    <Compile Include="GlobalResources\Module.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Module.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\mConfig.ascx.cs">
+      <DependentUpon>mConfig.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Modules\mConfig.ascx.designer.cs">
+      <DependentUpon>mConfig.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="VirtualServices\AtlanticaMasterfilesCommandsVirtualService.cs" />
+    <Compile Include="VirtualServices\COM\IBM\IBMQueueCOMServer1Consumer1Service.cs" />
+    <Compile Include="VirtualServices\COM\IBM\IBMQueueCOMServer2Consumer1Service.cs" />
+    <Compile Include="VirtualServices\COM\IBM\IBMQueueCOMServiceBase.cs" />
+    <Compile Include="VirtualServices\COM\Zecca\ZeccaQueueCOMServer2Consumer1Service.cs" />
+    <Compile Include="VirtualServices\COM\Zecca\ZeccaQueueCOMServer1Consumer1Service.cs" />
+    <Compile Include="VirtualServices\COM\Zecca\ZeccaQueueCOMServiceBase.cs" />
+    <Compile Include="VirtualServices\DC\Atlantica\AtlanticaQueueDC2Service.cs" />
+    <Compile Include="VirtualServices\DC\Atlantica\AtlanticaQueueDC3Service.cs" />
+    <Compile Include="VirtualServices\DC\Atlantica\AtlanticaQueueDC4Service.cs" />
+    <Compile Include="VirtualServices\DC\Atlantica\AtlanticaQueueDC5Service.cs" />
+    <Compile Include="VirtualServices\DC\Atlantica\AtlanticaQueueDC6Service.cs" />
+    <Compile Include="VirtualServices\DC\Atlantica\AtlanticaQueueDC1Service.cs" />
+    <Compile Include="VirtualServices\DC\Atlantica\AtlanticaQueueDCServiceBase.cs" />
+    <Compile Include="VirtualServices\DC\EnelTwoBeat\Server1\EnelTwoBeatQueueDCServer1Consumer10Service.cs" />
+    <Compile Include="VirtualServices\DC\EnelTwoBeat\Server1\EnelTwoBeatQueueDCServer1Consumer4Service.cs" />
+    <Compile Include="VirtualServices\DC\EnelTwoBeat\Server1\EnelTwoBeatQueueDCServer1Consumer5Service.cs" />
+    <Compile Include="VirtualServices\DC\EnelTwoBeat\Server1\EnelTwoBeatQueueDCServer1Consumer6Service.cs" />
+    <Compile Include="VirtualServices\DC\EnelTwoBeat\Server1\EnelTwoBeatQueueDCServer1Consumer7Service.cs" />
+    <Compile Include="VirtualServices\DC\EnelTwoBeat\Server1\EnelTwoBeatQueueDCServer1Consumer8Service.cs" />
+    <Compile Include="VirtualServices\DC\EnelTwoBeat\Server1\EnelTwoBeatQueueDCServer1Consumer9Service.cs" />
+    <Compile Include="VirtualServices\DC\EnelTwoBeat\Server2\EnelTwoBeatQueueDCServer2Consumer10Service.cs" />
+    <Compile Include="VirtualServices\DC\EnelTwoBeat\Server2\EnelTwoBeatQueueDCServer2Consumer4Service.cs" />
+    <Compile Include="VirtualServices\DC\EnelTwoBeat\Server2\EnelTwoBeatQueueDCServer2Consumer5Service.cs" />
+    <Compile Include="VirtualServices\DC\EnelTwoBeat\Server2\EnelTwoBeatQueueDCServer2Consumer6Service.cs" />
+    <Compile Include="VirtualServices\DC\EnelTwoBeat\Server2\EnelTwoBeatQueueDCServer2Consumer7Service.cs" />
+    <Compile Include="VirtualServices\DC\EnelTwoBeat\Server2\EnelTwoBeatQueueDCServer2Consumer8Service.cs" />
+    <Compile Include="VirtualServices\DC\EnelTwoBeat\Server2\EnelTwoBeatQueueDCServer2Consumer9Service.cs" />
+    <Compile Include="VirtualServices\DC\IBM\Server1\IBMQueueDCServer1Consumer1Service.cs" />
+    <Compile Include="VirtualServices\DC\IBM\Server1\IBMQueueDCServer1Consumer2Service.cs" />
+    <Compile Include="VirtualServices\DC\IBM\Server1\IBMQueueDCServer1Consumer3Service.cs" />
+    <Compile Include="VirtualServices\DC\IBM\IBMQueueDCServiceBase.cs" />
+    <Compile Include="VirtualServices\DC\IBM\Server2\IBMQueueDCServer2Consumer1Service.cs" />
+    <Compile Include="VirtualServices\DC\IBM\Server2\IBMQueueDCServer2Consumer2Service.cs" />
+    <Compile Include="VirtualServices\DC\IBM\Server2\IBMQueueDCServer2Consumer3Service.cs" />
+    <Compile Include="VirtualServices\DC\Zecca\Server1\ZeccaQueueDCServer1Consumer2Service.cs" />
+    <Compile Include="VirtualServices\DC\Zecca\Server1\ZeccaQueueDCServer1Consumer3Service.cs" />
+    <Compile Include="VirtualServices\DC\Zecca\Server2\ZeccaQueueDCServer2Consumer3Service.cs" />
+    <Compile Include="VirtualServices\DC\Zecca\Server2\ZeccaQueueDCServer2Consumer1Service.cs" />
+    <Compile Include="VirtualServices\DC\Zecca\Server2\ZeccaQueueDCServer2Consumer2Service.cs" />
+    <Compile Include="VirtualServices\DefaultReceiver\IBM\IBMQueueDefaultReceiverServer1Consumer1Service.cs" />
+    <Compile Include="VirtualServices\DefaultReceiver\IBM\IBMQueueDefaultReceiverServer2Consumer1Service.cs" />
+    <Compile Include="VirtualServices\DefaultReceiver\IBM\IBMQueueDefaultReceiverServiceBase.cs" />
+    <Compile Include="VirtualServices\DefaultReceiver\Zecca\ZeccaQueueDefaultReceiverServer2Consumer1Service.cs" />
+    <Compile Include="VirtualServices\DefaultReceiver\Zecca\ZeccaQueueDefaultReceiverServiceBase.cs" />
+    <Compile Include="VirtualServices\DefaultReceiver\Zecca\ZeccaQueueDefaultReceiverServer1Consumer1Service.cs" />
+    <Compile Include="VirtualServices\EnelTwoBeatWSRequestSender1VirtualService.cs" />
+    <Compile Include="VirtualServices\EnelTwoBeatWSVirtualService.cs" />
+    <Compile Include="VirtualServices\LPR\Atlantica\AtlanticaQueueLPR1Service.cs" />
+    <Compile Include="VirtualServices\LPR\Atlantica\AtlanticaQueueLPR2Service.cs" />
+    <Compile Include="VirtualServices\LPR\Atlantica\AtlanticaQueueLPR3Service.cs" />
+    <Compile Include="VirtualServices\LPR\Atlantica\AtlanticaQueueLPR4Service.cs" />
+    <Compile Include="VirtualServices\LPR\Atlantica\AtlanticaQueueLPR5Service.cs" />
+    <Compile Include="VirtualServices\LPR\Atlantica\AtlanticaQueueLPR6Service.cs" />
+    <Compile Include="VirtualServices\LPR\Atlantica\AtlanticaQueueLPRServiceBase.cs" />
+    <Compile Include="VirtualServices\LPR\EnelTwoBeat\Server1\EnelTwoBeatQueueLPServer1Consumer10Service.cs" />
+    <Compile Include="VirtualServices\LPR\EnelTwoBeat\Server1\EnelTwoBeatQueueLPServer1Consumer4Service.cs" />
+    <Compile Include="VirtualServices\LPR\EnelTwoBeat\Server1\EnelTwoBeatQueueLPServer1Consumer5Service.cs" />
+    <Compile Include="VirtualServices\LPR\EnelTwoBeat\Server1\EnelTwoBeatQueueLPServer1Consumer6Service.cs" />
+    <Compile Include="VirtualServices\LPR\EnelTwoBeat\Server1\EnelTwoBeatQueueLPServer1Consumer7Service.cs" />
+    <Compile Include="VirtualServices\LPR\EnelTwoBeat\Server1\EnelTwoBeatQueueLPServer1Consumer8Service.cs" />
+    <Compile Include="VirtualServices\LPR\EnelTwoBeat\Server1\EnelTwoBeatQueueLPServer1Consumer9Service.cs" />
+    <Compile Include="VirtualServices\LPR\EnelTwoBeat\Server2\EnelTwoBeatQueueLPServer2Consumer10Service.cs" />
+    <Compile Include="VirtualServices\LPR\EnelTwoBeat\Server2\EnelTwoBeatQueueLPServer2Consumer4Service.cs" />
+    <Compile Include="VirtualServices\LPR\EnelTwoBeat\Server2\EnelTwoBeatQueueLPServer2Consumer5Service.cs" />
+    <Compile Include="VirtualServices\LPR\EnelTwoBeat\Server2\EnelTwoBeatQueueLPServer2Consumer6Service.cs" />
+    <Compile Include="VirtualServices\LPR\EnelTwoBeat\Server2\EnelTwoBeatQueueLPServer2Consumer7Service.cs" />
+    <Compile Include="VirtualServices\LPR\EnelTwoBeat\Server2\EnelTwoBeatQueueLPServer2Consumer8Service.cs" />
+    <Compile Include="VirtualServices\LPR\EnelTwoBeat\Server2\EnelTwoBeatQueueLPServer2Consumer9Service.cs" />
+    <Compile Include="VirtualServices\LPR\IBM\Server1\IBMQueueLPRServer1Consumer1Service.cs" />
+    <Compile Include="VirtualServices\LPR\IBM\Server1\IBMQueueLPRServer1Consumer2Service.cs" />
+    <Compile Include="VirtualServices\LPR\IBM\Server1\IBMQueueLPRServer1Consumer3Service.cs" />
+    <Compile Include="VirtualServices\LPR\IBM\Server2\IBMQueueLPRServer2Consumer1Service.cs" />
+    <Compile Include="VirtualServices\LPR\IBM\Server2\IBMQueueLPRServer2Consumer2Service.cs" />
+    <Compile Include="VirtualServices\LPR\IBM\Server2\IBMQueueLPRServer2Consumer3Service.cs" />
+    <Compile Include="VirtualServices\LPR\IBM\IBMQueueLPRServiceBase.cs" />
+    <Compile Include="VirtualServices\LPR\Zecca\Server1\ZeccaQueueLPRServer1Consumer3Service.cs" />
+    <Compile Include="VirtualServices\LPR\Zecca\Server1\ZeccaQueueLPRServer1Consumer2Service.cs" />
+    <Compile Include="VirtualServices\LPR\Zecca\Server1\ZeccaQueueLPRServer1Consumer1Service.cs" />
+    <Compile Include="VirtualServices\LPR\Zecca\Server2\ZeccaQueueLPRServer2Consumer3Service.cs" />
+    <Compile Include="VirtualServices\LPR\Zecca\Server2\ZeccaQueueLPRServer2Consumer2Service.cs" />
+    <Compile Include="VirtualServices\LPR\Zecca\Server2\ZeccaQueueLPRServer2Consumer1Service.cs" />
+    <Compile Include="VirtualServices\LPR\Zecca\ZeccaQueueLPRServiceBase.cs" />
+    <Compile Include="VirtualServices\RRO\IBM\Server1\IBMQueueRROServer1Consumer1Service.cs" />
+    <Compile Include="VirtualServices\RRO\IBM\Server1\IBMQueueRROServer1Consumer2Service.cs" />
+    <Compile Include="VirtualServices\RRO\IBM\Server1\IBMQueueRROServer1Consumer3Service.cs" />
+    <Compile Include="VirtualServices\RRO\IBM\Server2\IBMQueueRROServer2Consumer1Service.cs" />
+    <Compile Include="VirtualServices\RRO\IBM\Server2\IBMQueueRROServer2Consumer2Service.cs" />
+    <Compile Include="VirtualServices\RRO\IBM\Server2\IBMQueueRROServer2Consumer3Service.cs" />
+    <Compile Include="VirtualServices\RRO\IBM\IBMQueueRROServiceBase.cs" />
+    <Compile Include="VirtualServices\TerranovaRetiAMMVirtualService.cs" />
+    <Compile Include="VirtualServices\Queues\QueueVirtualService.cs" />
+    <Compile Include="VirtualServices\DC\Zecca\Server1\ZeccaQueueDCServer1Consumer1Service.cs" />
+    <Compile Include="VirtualServices\DC\Zecca\ZeccaQueueDCServiceBase.cs" />
+    <Compile Include="VirtualServices\RRO\Atlantica\AtlanticaQueueRRO1Service.cs" />
+    <Compile Include="VirtualServices\RRO\Atlantica\AtlanticaQueueRRO2Service.cs" />
+    <Compile Include="VirtualServices\RRO\Atlantica\AtlanticaQueueRRO3Service.cs" />
+    <Compile Include="VirtualServices\RRO\Atlantica\AtlanticaQueueRRO4Service.cs" />
+    <Compile Include="VirtualServices\RRO\Atlantica\AtlanticaQueueRRO5Service.cs" />
+    <Compile Include="VirtualServices\RRO\Atlantica\AtlanticaQueueRRO6Service.cs" />
+    <Compile Include="VirtualServices\RRO\Atlantica\AtlanticaQueueRROServiceBase.cs" />
+    <Compile Include="VirtualServices\COM\Atlantica\AtlanticaQueueCOM1Service.cs" />
+    <Compile Include="VirtualServices\COM\Atlantica\AtlanticaQueueCOM2Service.cs" />
+    <Compile Include="VirtualServices\DefaultReceiver\Atlantica\AtlanticaQueuesDefaultReceiver1Service.cs" />
+    <Compile Include="VirtualServices\DefaultReceiver\Atlantica\AtlanticaQueuesDefaultReceiver2Service.cs" />
+    <Compile Include="VirtualServices\AtlanticaQueueVirtualService.cs" />
+    <Compile Include="VirtualServices\AlarmsVirtualService.cs" />
+    <Compile Include="VirtualServices\EnelTwoBeatRequestSender1VirtualService.cs" />
+    <Compile Include="VirtualServices\MdmServicesHealthCollectorVirtualService.cs" />
+    <Compile Include="VirtualServices\MeasurementsVirtualService.cs" />
+    <Compile Include="VirtualServices\DeviceDiagnosticVirtualService.cs" />
+    <Compile Include="VirtualServices\DC\EnelTwoBeat\Server2\EnelTwoBeatQueueDCServer2Consumer3Service.cs" />
+    <Compile Include="VirtualServices\DC\EnelTwoBeat\Server2\EnelTwoBeatQueueDCServer2Consumer2Service.cs" />
+    <Compile Include="VirtualServices\DC\EnelTwoBeat\EnelTwoBeatQueueDCServiceBase.cs" />
+    <Compile Include="VirtualServices\DC\EnelTwoBeat\Server2\EnelTwoBeatQueueDCServer2Consumer1Service.cs" />
+    <Compile Include="VirtualServices\DC\EnelTwoBeat\Server1\EnelTwoBeatQueueDCServer1Consumer3Service.cs" />
+    <Compile Include="VirtualServices\RetiEnergiaVirtualService.cs" />
+    <Compile Include="VirtualServices\RRO\EnelTwoBeat\Server1\EnelTwoBeatQueueRROServer1Consumer10Service.cs" />
+    <Compile Include="VirtualServices\RRO\EnelTwoBeat\Server1\EnelTwoBeatQueueRROServer1Consumer4Service.cs" />
+    <Compile Include="VirtualServices\RRO\EnelTwoBeat\Server1\EnelTwoBeatQueueRROServer1Consumer5Service.cs" />
+    <Compile Include="VirtualServices\RRO\EnelTwoBeat\Server1\EnelTwoBeatQueueRROServer1Consumer6Service.cs" />
+    <Compile Include="VirtualServices\RRO\EnelTwoBeat\Server1\EnelTwoBeatQueueRROServer1Consumer7Service.cs" />
+    <Compile Include="VirtualServices\RRO\EnelTwoBeat\Server1\EnelTwoBeatQueueRROServer1Consumer8Service.cs" />
+    <Compile Include="VirtualServices\RRO\EnelTwoBeat\Server1\EnelTwoBeatQueueRROServer1Consumer9Service.cs" />
+    <Compile Include="VirtualServices\RRO\EnelTwoBeat\Server2\EnelTwoBeatQueueRROServer2Consumer10Service.cs" />
+    <Compile Include="VirtualServices\RRO\EnelTwoBeat\Server2\EnelTwoBeatQueueRROServer2Consumer4Service.cs" />
+    <Compile Include="VirtualServices\RRO\EnelTwoBeat\Server2\EnelTwoBeatQueueRROServer2Consumer5Service.cs" />
+    <Compile Include="VirtualServices\RRO\EnelTwoBeat\Server2\EnelTwoBeatQueueRROServer2Consumer6Service.cs" />
+    <Compile Include="VirtualServices\RRO\EnelTwoBeat\Server2\EnelTwoBeatQueueRROServer2Consumer7Service.cs" />
+    <Compile Include="VirtualServices\RRO\EnelTwoBeat\Server2\EnelTwoBeatQueueRROServer2Consumer8Service.cs" />
+    <Compile Include="VirtualServices\RRO\EnelTwoBeat\Server2\EnelTwoBeatQueueRROServer2Consumer9Service.cs" />
+    <Compile Include="VirtualServices\RRO\Zecca\Server1\ZeccaQueueRROServer1Consumer3Service.cs" />
+    <Compile Include="VirtualServices\RRO\Zecca\Server1\ZeccaQueueRROServer1Consumer2Service.cs" />
+    <Compile Include="VirtualServices\RRO\Zecca\Server1\ZeccaQueueRROServer1Consumer1Service.cs" />
+    <Compile Include="VirtualServices\RRO\Zecca\Server2\ZeccaQueueRROServer2Consumer3Service.cs" />
+    <Compile Include="VirtualServices\RRO\Zecca\Server2\ZeccaQueueRROServer2Consumer2Service.cs" />
+    <Compile Include="VirtualServices\RRO\Zecca\Server2\ZeccaQueueRROServer2Consumer1Service.cs" />
+    <Compile Include="VirtualServices\RRO\Zecca\ZeccaQueueRROServiceBase.cs" />
+    <Compile Include="VirtualServices\SwMassiveOperation\SwMassiveOperationVirtualService-Finalize.cs" />
+    <Compile Include="VirtualServices\SwMassiveOperation\SwMassiveOperationVirtualService-Process-Elements.cs" />
+    <Compile Include="VirtualServices\SwMassiveOperation\SwMassiveOperationVirtualService-Start.cs" />
+    <Compile Include="VirtualServices\AtlanticaRequestSender1VirtualService.cs" />
+    <Compile Include="VirtualServices\TelemanagementVirtualService.cs" />
+    <Compile Include="VirtualServices\TammMobileVirtualService.cs" />
+    <Compile Include="VirtualServices\TerranovaHesIntegrationVirtualService.cs" />
+    <Compile Include="VirtualServices\MdmCoreOperationsVirtualService.cs" />
+    <Compile Include="VirtualServices\RRO\EnelTwoBeat\Server2\EnelTwoBeatQueueRROServer2Consumer1Service.cs" />
+    <Compile Include="VirtualServices\RRO\EnelTwoBeat\Server2\EnelTwoBeatQueueRROServer2Consumer2Service.cs" />
+    <Compile Include="VirtualServices\RRO\EnelTwoBeat\Server2\EnelTwoBeatQueueRROServer2Consumer3Service.cs" />
+    <Compile Include="VirtualServices\RRO\EnelTwoBeat\Server1\EnelTwoBeatQueueRROServer1Consumer3Service.cs" />
+    <Compile Include="VirtualServices\RRO\EnelTwoBeat\EnelTwoBeatQueueRROServiceBase.cs" />
+    <Compile Include="VirtualServices\LPR\EnelTwoBeat\Server2\EnelTwoBeatQueueLPServer2Consumer3Service.cs" />
+    <Compile Include="VirtualServices\LPR\EnelTwoBeat\Server2\EnelTwoBeatQueueLPServer2Consumer2Service.cs" />
+    <Compile Include="VirtualServices\LPR\EnelTwoBeat\Server2\EnelTwoBeatQueueLPServer2Consumer1Service.cs" />
+    <Compile Include="VirtualServices\LPR\EnelTwoBeat\Server1\EnelTwoBeatQueueLPServer1Consumer3Service.cs" />
+    <Compile Include="VirtualServices\LPR\EnelTwoBeat\EnelTwoBeatQueueLPRServiceBase.cs" />
+    <Compile Include="VirtualServices\McdmIntegrationVirtualService.cs" />
+    <Compile Include="VirtualServices\MasterfilesManagementVirtualService.cs" />
+    <Compile Include="VirtualServices\SwMassiveOperation\SwMassiveOperationVirtualService.cs" />
+    <Compile Include="VirtualServices\SwMassiveOperation\SwMassiveOperationVirtualServiceUnitOfWork.cs" />
+    <Compile Include="VirtualServices\EnelTwoBeatQueueVirtualService.cs" />
+    <Compile Include="VirtualServices\COM\EnelTwoBeat\EnelTwoBeatQueueCOM2Service.cs" />
+    <Compile Include="VirtualServices\COM\EnelTwoBeat\EnelTwoBeatQueueCOM1Service.cs" />
+    <Compile Include="VirtualServices\DC\EnelTwoBeat\Server1\EnelTwoBeatQueueDCServer1Consumer1Service.cs" />
+    <Compile Include="VirtualServices\DC\EnelTwoBeat\Server1\EnelTwoBeatQueueDCServer1Consumer2Service.cs" />
+    <Compile Include="VirtualServices\LPR\EnelTwoBeat\Server1\EnelTwoBeatQueueLPServer1Consumer2Service.cs" />
+    <Compile Include="VirtualServices\RRO\EnelTwoBeat\Server1\EnelTwoBeatQueueRROServer1Consumer2Service.cs" />
+    <Compile Include="VirtualServices\DefaultReceiver\EnelTwoBeat\EnelTwoBeatQueuesDefaultReceiver2Service.cs" />
+    <Compile Include="VirtualServices\EnelTwoBeatQueuesSender1Service.cs" />
+    <Compile Include="VirtualServices\LPR\EnelTwoBeat\Server1\EnelTwoBeatQueueLPServer1Consumer1Service.cs" />
+    <Compile Include="VirtualServices\RRO\EnelTwoBeat\Server1\EnelTwoBeatQueueRROServer1Consumer1Service.cs" />
+    <Compile Include="VirtualServices\DefaultReceiver\EnelTwoBeat\EnelTwoBeatQueuesDefaultReceiver1Service.cs" />
+    <Compile Include="Test\Debug.aspx.cs">
+      <DependentUpon>Debug.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Test\Debug.aspx.designer.cs">
+      <DependentUpon>Debug.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Test\Attachment.ashx.cs">
+      <DependentUpon>Attachment.ashx</DependentUpon>
+    </Compile>
+    <Compile Include="Test\Index.aspx.cs">
+      <DependentUpon>Index.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Test\Index.aspx.designer.cs">
+      <DependentUpon>Index.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Test\mMessageBox.ascx.cs">
+      <DependentUpon>mMessageBox.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Test\mMessageBox.ascx.designer.cs">
+      <DependentUpon>mMessageBox.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="VirtualServices\IBMQueueSender1VirtualService.cs" />
+    <Compile Include="VirtualServices\IBMMasterfilesCommandsVirtualService.cs" />
+    <Compile Include="VirtualServices\ZeccaQueueSender1VirtualService.cs" />
+    <Compile Include="VirtualServices\ZeccaMasterfilesCommandsVirtualService.cs" />
+    <Compile Include="WebPages\App_LocalResources\Configs.ascx.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Configs.ascx.resx</DependentUpon>
+    </Compile>
+    <Compile Include="WebPages\Configs.ascx.cs">
+      <DependentUpon>Configs.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="WebPages\Configs.ascx.designer.cs">
+      <DependentUpon>Configs.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="WebServices\OutputSacPush.cs" />
+    <Compile Include="WebServices\WSMDMUtilityService\IWSMDMUtilityService.cs" />
+    <Compile Include="WebServices\WSMDMUtilityService\WSMDMUtilityService.svc.cs">
+      <DependentUpon>WSMDMUtilityService.svc</DependentUpon>
+    </Compile>
+    <Compile Include="RealTime\Notifications\NotificationBroadcaster.cs" />
+    <Compile Include="RealTime\SwMassiveOperations\SwMassiveOperationBroadcaster.cs" />
+    <Compile Include="RealTime\MdmBaseHub.cs" />
+    <Compile Include="RealTime\Notifications\NotificationHub.cs" />
+    <Compile Include="RealTime\SwMassiveOperations\SwMassiveOperationHub.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Properties\PublishProfiles\CI.pubxml" />
+    <None Include="Properties\PublishProfiles\compilerAMM.pubxml" />
+    <None Include="Properties\PublishProfiles\Default.pubxml" />
+    <Content Include="Mdm-logo-symbol.ico" />
+    <Content Include="Modules\App_LocalResources\mConfigTab2_MEASVS_Measurement.ascx.resx">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Modules\App_LocalResources\mConfigTab2_MASOPEVS_MassiveOperation.ascx.resx">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Modules\App_LocalResources\mConfigTab2_MCDOPEVS_SupplyPointDataOperation.ascx.resx">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Modules\App_LocalResources\mConfigTab2_DIAGOPVS_DeviceDiagnostic.ascx.resx">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Modules\App_LocalResources\mConfigTab2_COREVS_TriggerManagement.ascx.resx">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Modules\App_LocalResources\mConfigTab2_HESMGTVS_TerranovaHesSACIntegration.ascx.resx">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Modules\App_LocalResources\mConfigTab2_MSFMGTVS_MasterfilesManagement.ascx.resx">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Modules\App_LocalResources\mConfigTab2_TMOBVS_TAMMMobile.ascx.resx">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Modules\App_LocalResources\mConfigTab2_RETIEVS_RetiEnergia.ascx.resx">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Modules\App_LocalResources\mConfigTab2_TLMNGVS_Telemanagement.ascx.resx">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Modules\App_LocalResources\mConfigTab3.ascx.resx">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Modules\App_LocalResources\mConfigTab2_ATLMFCVS_MasterfilesCommands.ascx.resx">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Modules\App_LocalResources\mConfigTab2_ALARMSVS_Alarms.ascx.resx">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Modules\App_LocalResources\DiagnosticsTracesConfigTab.ascx.resx">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Modules\App_LocalResources\DiagnosticsMetricsConfigTab.ascx.resx">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Modules\App_LocalResources\mConfigTab2_QUEUEVS_Queues.ascx.resx">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Modules\App_LocalResources\mConfigTab2_ZECMFCVS_MasterfilesCommands.ascx.resx">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Modules\App_LocalResources\mConfigTab2_RETIAMVS_TerranovaTammIntegration.ascx.resx">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Modules\App_LocalResources\mConfigTab2_IBMMFCVS_MasterfilesCommands.ascx.resx">
+      <SubType>Designer</SubType>
+    </Content>
+    <EmbeddedResource Include="Templates\SecurityKeys_Guide_EN.pdf" />
+    <EmbeddedResource Include="Templates\SecurityKeys_Guide_IT.pdf" />
+    <EmbeddedResource Include="Templates\SecurityKeys_Template_Csv_EN.csv" />
+    <EmbeddedResource Include="Templates\SecurityKeys_Template_Csv_IT.csv" />
+    <EmbeddedResource Include="Templates\SecurityKeys_Template_Excel_EN.xlsx" />
+    <EmbeddedResource Include="Templates\SecurityKeys_Template_Excel_IT.xlsx" />
+    <EmbeddedResource Include="Templates\MassiveWorkForceDataReading_Template_Excel_EN.xlsx" />
+    <EmbeddedResource Include="Templates\MassiveWorkForceDataReading_Template_Excel_IT.xlsx" />
+    <EmbeddedResource Include="Templates\MassiveWorkForceOrder_Template_Excel_EN.xlsx" />
+    <EmbeddedResource Include="Templates\MassiveWorkForceOrder_Template_Excel_IT.xlsx" />
+    <None Include="Test\Debug.aspx" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\Site.css" />
+    <Content Include="fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="Images\bullet-gray.png" />
+    <Content Include="Images\bullet-green-dark.png" />
+    <Content Include="Images\bullet-green.png" />
+    <Content Include="Images\bullet-red.png" />
+    <Content Include="Images\bullet-yellow.png" />
+    <Content Include="Images\Mdm-logo-symbol.ico" />
+    <Content Include="Modules\mBaseTaskVirtualServiceName.ascx" />
+    <Content Include="Modules\mBaseTaskVirtualServiceConfiguration.ascx" />
+    <Content Include="Modules\DiagnosticsTracesConfigTab.ascx" />
+    <Content Include="Modules\mConfigTab2_RETIAMVS_TerranovaTammIntegration.ascx" />
+    <Content Include="Modules\mConfigTab2_QUEUEVS_Queues.ascx" />
+    <Content Include="Modules\mConfigTab2_IBMMFCVS_MasterfilesCommands.ascx" />
+    <Content Include="Modules\mConfigTab2_ZECMFCVS_MasterfilesCommands.ascx" />
+    <Content Include="Modules\mConfigTab2_ATLMFCVS_MasterfilesCommands.ascx" />
+    <Content Include="Modules\DiagnosticsMetricsConfigTab.ascx" />
+    <Content Include="Modules\mConfigTab3.ascx" />
+    <Content Include="Modules\mConfigTab2_MASOPEVS_MassiveOperation.ascx" />
+    <Content Include="Modules\mConfigTab2_MEASVS_Measurement.ascx" />
+    <Content Include="Modules\mConfigTab2.ascx" />
+    <Content Include="Modules\mConfigTab1.ascx" />
+    <Content Include="Modules\mConfigTab2_DIAGOPVS_DeviceDiagnostic.ascx" />
+    <Content Include="Modules\mConfigTab2_HESMGTVS_TerranovaHesSACIntegration.ascx" />
+    <Content Include="Modules\mConfigTab2_MSFMGTVS_MasterfilesManagement.ascx" />
+    <Content Include="Modules\mConfigTab2_ALARMSVS_Alarms.ascx" />
+    <Content Include="Modules\mConfigTab2_TMOBVS_TAMMMobile.ascx" />
+    <Content Include="Modules\mConfigTab2_RETIEVS_RetiEnergia.ascx" />
+    <Content Include="Modules\mConfigTab2_TLMNGVS_Telemanagement.ascx" />
+    <Content Include="Modules\mConfigTab2_COREVS_TriggerManagement.ascx" />
+    <Content Include="Modules\mConfigTab2_MCDOPEVS_SupplyPointDataOperation.ascx" />
+    <Content Include="Test\Frontend\css\animate.min.css" />
+    <Content Include="Test\Frontend\css\bootstrap.min.css" />
+    <Content Include="Test\Frontend\css\calendar\fullcalendar.css" />
+    <Content Include="Test\Frontend\css\calendar\fullcalendar.min.css" />
+    <Content Include="Test\Frontend\css\calendar\fullcalendar.print.css" />
+    <Content Include="Test\Frontend\css\colorpicker\alpha-horizontal.png" />
+    <Content Include="Test\Frontend\css\colorpicker\alpha.png" />
+    <Content Include="Test\Frontend\css\colorpicker\bootstrap-colorpicker.min.css" />
+    <Content Include="Test\Frontend\css\colorpicker\hue-horizontal.png" />
+    <Content Include="Test\Frontend\css\colorpicker\hue.png" />
+    <Content Include="Test\Frontend\css\colorpicker\saturation.png" />
+    <Content Include="Test\Frontend\css\custom.css" />
+    <Content Include="Test\Frontend\css\datatables\css\demo_page.css" />
+    <Content Include="Test\Frontend\css\datatables\css\demo_table.css" />
+    <Content Include="Test\Frontend\css\datatables\css\demo_table_jui.css" />
+    <Content Include="Test\Frontend\css\datatables\css\jquery.dataTables.css" />
+    <Content Include="Test\Frontend\css\datatables\css\jquery.dataTables_themeroller.css" />
+    <Content Include="Test\Frontend\css\datatables\images\back_disabled.png" />
+    <Content Include="Test\Frontend\css\datatables\images\back_enabled.png" />
+    <Content Include="Test\Frontend\css\datatables\images\back_enabled_hover.png" />
+    <Content Include="Test\Frontend\css\datatables\images\favicon.ico" />
+    <Content Include="Test\Frontend\css\datatables\images\forward_disabled.png" />
+    <Content Include="Test\Frontend\css\datatables\images\forward_enabled.png" />
+    <Content Include="Test\Frontend\css\datatables\images\forward_enabled_hover.png" />
+    <Content Include="Test\Frontend\css\datatables\images\sort_asc.png" />
+    <Content Include="Test\Frontend\css\datatables\images\sort_asc_disabled.png" />
+    <Content Include="Test\Frontend\css\datatables\images\sort_both.png" />
+    <Content Include="Test\Frontend\css\datatables\images\sort_desc.png" />
+    <Content Include="Test\Frontend\css\datatables\images\sort_desc_disabled.png" />
+    <Content Include="Test\Frontend\css\datatables\tools\css\dataTables.tableTools.css" />
+    <Content Include="Test\Frontend\css\editor\external\google-code-prettify\prettify.css" />
+    <Content Include="Test\Frontend\css\editor\index.css" />
+    <Content Include="Test\Frontend\css\floatexamples.css" />
+    <Content Include="Test\Frontend\css\icheck\flat\aero%402x.png" />
+    <Content Include="Test\Frontend\css\icheck\flat\aero.css" />
+    <Content Include="Test\Frontend\css\icheck\flat\aero.png" />
+    <Content Include="Test\Frontend\css\icheck\flat\blue%402x.png" />
+    <Content Include="Test\Frontend\css\icheck\flat\blue.css" />
+    <Content Include="Test\Frontend\css\icheck\flat\blue.png" />
+    <Content Include="Test\Frontend\css\icheck\flat\flat%402x.png" />
+    <Content Include="Test\Frontend\css\icheck\flat\flat.css" />
+    <Content Include="Test\Frontend\css\icheck\flat\flat.png" />
+    <Content Include="Test\Frontend\css\icheck\flat\green%402x.png" />
+    <Content Include="Test\Frontend\css\icheck\flat\green.css" />
+    <Content Include="Test\Frontend\css\icheck\flat\green.png" />
+    <Content Include="Test\Frontend\css\icheck\flat\grey%402x.png" />
+    <Content Include="Test\Frontend\css\icheck\flat\grey.css" />
+    <Content Include="Test\Frontend\css\icheck\flat\grey.png" />
+    <Content Include="Test\Frontend\css\icheck\flat\orange%402x.png" />
+    <Content Include="Test\Frontend\css\icheck\flat\orange.css" />
+    <Content Include="Test\Frontend\css\icheck\flat\orange.png" />
+    <Content Include="Test\Frontend\css\icheck\flat\pink%402x.png" />
+    <Content Include="Test\Frontend\css\icheck\flat\pink.css" />
+    <Content Include="Test\Frontend\css\icheck\flat\pink.png" />
+    <Content Include="Test\Frontend\css\icheck\flat\purple%402x.png" />
+    <Content Include="Test\Frontend\css\icheck\flat\purple.css" />
+    <Content Include="Test\Frontend\css\icheck\flat\purple.png" />
+    <Content Include="Test\Frontend\css\icheck\flat\red%402x.png" />
+    <Content Include="Test\Frontend\css\icheck\flat\red.css" />
+    <Content Include="Test\Frontend\css\icheck\flat\red.png" />
+    <Content Include="Test\Frontend\css\icheck\flat\yellow%402x.png" />
+    <Content Include="Test\Frontend\css\icheck\flat\yellow.css" />
+    <Content Include="Test\Frontend\css\icheck\flat\yellow.png" />
+    <Content Include="Test\Frontend\css\icheck\flat\_all.css" />
+    <Content Include="Test\Frontend\css\ion.rangeSlider.css" />
+    <Content Include="Test\Frontend\css\ion.rangeSlider.skinFlat.css" />
+    <Content Include="Test\Frontend\css\maps\jquery-jvectormap-2.0.1.css" />
+    <Content Include="Test\Frontend\css\normalize.css" />
+    <Content Include="Test\Frontend\css\nprogress.css" />
+    <Content Include="Test\Frontend\css\progressbar\bootstrap-progressbar-3.3.0.css" />
+    <Content Include="Test\Frontend\css\select\select2.min.css" />
+    <Content Include="Test\Frontend\css\switchery\switchery.min.css" />
+    <Content Include="Test\Frontend\customs\D11\custom.css" />
+    <Content Include="Test\Frontend\customs\D11\custom.js" />
+    <Content Include="Test\Frontend\customs\D11\green%402x.png" />
+    <Content Include="Test\Frontend\customs\D11\green.css" />
+    <Content Include="Test\Frontend\customs\D11\green.png" />
+    <Content Include="Test\Frontend\customs\D11\images\empty.png" />
+    <Content Include="Test\Frontend\customs\D11\images\emptyLogo.png" />
+    <Content Include="Test\Frontend\customs\D11\images\emptyUser.png" />
+    <Content Include="Test\Frontend\customs\D11\images\excel.png" />
+    <Content Include="Test\Frontend\customs\D11\images\favicon.png" />
+    <Content Include="Test\Frontend\customs\D11\images\icoError.png" />
+    <Content Include="Test\Frontend\customs\D11\images\logo.svg" />
+    <Content Include="Test\Frontend\customs\D11\images\LogoAzienda.png" />
+    <Content Include="Test\Frontend\customs\D11\images\logoIcon.svg" />
+    <Content Include="Test\Frontend\customs\D11\images\mboxAlert.png" />
+    <Content Include="Test\Frontend\customs\D11\images\mboxConfirm.png" />
+    <Content Include="Test\Frontend\customs\D11\images\mboxError.png" />
+    <Content Include="Test\Frontend\customs\D11\images\mboxInformation.png" />
+    <Content Include="Test\Frontend\customs\D11\images\mboxValid.png" />
+    <Content Include="Test\Frontend\customs\D11\images\progress.gif" />
+    <Content Include="Test\Frontend\customs\D11\images\register.svg" />
+    <Content Include="Test\Frontend\customs\D11\images\software.png" />
+    <Content Include="Test\Frontend\customs\D11\images\sort_asc.png" />
+    <Content Include="Test\Frontend\customs\D11\images\sort_both.png" />
+    <Content Include="Test\Frontend\customs\D11\images\sort_desc.png" />
+    <Content Include="Test\Frontend\customs\D11\images\tab.png" />
+    <Content Include="Test\Frontend\customs\D11\images\user.png" />
+    <Content Include="Test\Frontend\customs\D11\jquery.gridster.min.css" />
+    <Content Include="Test\Frontend\customs\D11\menu\m.css" />
+    <Content Include="Test\Frontend\customs\D11\menu\m.js" />
+    <Content Include="Test\Frontend\customs\D11\pagestyle.css" />
+    <Content Include="Test\Frontend\customs\D1E\custom.css" />
+    <Content Include="Test\Frontend\customs\D1E\custom.js" />
+    <Content Include="Test\Frontend\customs\D1E\green%402x.png" />
+    <Content Include="Test\Frontend\customs\D1E\green.css" />
+    <Content Include="Test\Frontend\customs\D1E\green.png" />
+    <Content Include="Test\Frontend\customs\D1E\images\empty.png" />
+    <Content Include="Test\Frontend\customs\D1E\images\emptyLogo.png" />
+    <Content Include="Test\Frontend\customs\D1E\images\emptyUser.png" />
+    <Content Include="Test\Frontend\customs\D1E\images\excel.png" />
+    <Content Include="Test\Frontend\customs\D1E\images\favicon.png" />
+    <Content Include="Test\Frontend\customs\D1E\images\icoError.png" />
+    <Content Include="Test\Frontend\customs\D1E\images\logo.svg" />
+    <Content Include="Test\Frontend\customs\D1E\images\LogoAzienda.png" />
+    <Content Include="Test\Frontend\customs\D1E\images\logoIcon.svg" />
+    <Content Include="Test\Frontend\customs\D1E\images\mboxAlert.png" />
+    <Content Include="Test\Frontend\customs\D1E\images\mboxConfirm.png" />
+    <Content Include="Test\Frontend\customs\D1E\images\mboxError.png" />
+    <Content Include="Test\Frontend\customs\D1E\images\mboxInformation.png" />
+    <Content Include="Test\Frontend\customs\D1E\images\mboxValid.png" />
+    <Content Include="Test\Frontend\customs\D1E\images\progress.gif" />
+    <Content Include="Test\Frontend\customs\D1E\images\register.svg" />
+    <Content Include="Test\Frontend\customs\D1E\images\software.png" />
+    <Content Include="Test\Frontend\customs\D1E\images\sort_asc.png" />
+    <Content Include="Test\Frontend\customs\D1E\images\sort_both.png" />
+    <Content Include="Test\Frontend\customs\D1E\images\sort_desc.png" />
+    <Content Include="Test\Frontend\customs\D1E\images\tab.png" />
+    <Content Include="Test\Frontend\customs\D1E\images\user.png" />
+    <Content Include="Test\Frontend\customs\D1E\jquery.gridster.min.css" />
+    <Content Include="Test\Frontend\customs\D1E\menu\m.css" />
+    <Content Include="Test\Frontend\customs\D1E\menu\m.js" />
+    <Content Include="Test\Frontend\customs\D1E\pagestyle.css" />
+    <Content Include="Test\Frontend\customs\D20\custom.css" />
+    <Content Include="Test\Frontend\customs\D20\custom.js" />
+    <Content Include="Test\Frontend\customs\D20\green%402x.png" />
+    <Content Include="Test\Frontend\customs\D20\green.css" />
+    <Content Include="Test\Frontend\customs\D20\green.png" />
+    <Content Include="Test\Frontend\customs\D20\images\empty.png" />
+    <Content Include="Test\Frontend\customs\D20\images\emptyLogo.png" />
+    <Content Include="Test\Frontend\customs\D20\images\emptyUser.png" />
+    <Content Include="Test\Frontend\customs\D20\images\excel.png" />
+    <Content Include="Test\Frontend\customs\D20\images\favicon.png" />
+    <Content Include="Test\Frontend\customs\D20\images\icoError.png" />
+    <Content Include="Test\Frontend\customs\D20\images\logo.svg" />
+    <Content Include="Test\Frontend\customs\D20\images\LogoAzienda.png" />
+    <Content Include="Test\Frontend\customs\D20\images\logoIcon.svg" />
+    <Content Include="Test\Frontend\customs\D20\images\mboxAlert.png" />
+    <Content Include="Test\Frontend\customs\D20\images\mboxConfirm.png" />
+    <Content Include="Test\Frontend\customs\D20\images\mboxError.png" />
+    <Content Include="Test\Frontend\customs\D20\images\mboxInformation.png" />
+    <Content Include="Test\Frontend\customs\D20\images\mboxValid.png" />
+    <Content Include="Test\Frontend\customs\D20\images\progress.gif" />
+    <Content Include="Test\Frontend\customs\D20\images\register.svg" />
+    <Content Include="Test\Frontend\customs\D20\images\software.png" />
+    <Content Include="Test\Frontend\customs\D20\images\sort_asc.png" />
+    <Content Include="Test\Frontend\customs\D20\images\sort_both.png" />
+    <Content Include="Test\Frontend\customs\D20\images\sort_desc.png" />
+    <Content Include="Test\Frontend\customs\D20\images\tab.png" />
+    <Content Include="Test\Frontend\customs\D20\images\user.png" />
+    <Content Include="Test\Frontend\customs\D20\jquery.gridster.min.css" />
+    <Content Include="Test\Frontend\customs\D20\menu\m.css" />
+    <Content Include="Test\Frontend\customs\D20\menu\m.js" />
+    <Content Include="Test\Frontend\customs\D20\pagestyle.css" />
+    <Content Include="Test\Frontend\customs\D25\custom.css" />
+    <Content Include="Test\Frontend\customs\D25\custom.js" />
+    <Content Include="Test\Frontend\customs\D25\green%402x.png" />
+    <Content Include="Test\Frontend\customs\D25\green.css" />
+    <Content Include="Test\Frontend\customs\D25\green.png" />
+    <Content Include="Test\Frontend\customs\D25\images\empty.png" />
+    <Content Include="Test\Frontend\customs\D25\images\emptyLogo.png" />
+    <Content Include="Test\Frontend\customs\D25\images\emptyUser.png" />
+    <Content Include="Test\Frontend\customs\D25\images\excel.png" />
+    <Content Include="Test\Frontend\customs\D25\images\favicon.png" />
+    <Content Include="Test\Frontend\customs\D25\images\icoError.png" />
+    <Content Include="Test\Frontend\customs\D25\images\logo.svg" />
+    <Content Include="Test\Frontend\customs\D25\images\LogoAzienda.png" />
+    <Content Include="Test\Frontend\customs\D25\images\logoIcon.svg" />
+    <Content Include="Test\Frontend\customs\D25\images\mboxAlert.png" />
+    <Content Include="Test\Frontend\customs\D25\images\mboxConfirm.png" />
+    <Content Include="Test\Frontend\customs\D25\images\mboxError.png" />
+    <Content Include="Test\Frontend\customs\D25\images\mboxInformation.png" />
+    <Content Include="Test\Frontend\customs\D25\images\mboxValid.png" />
+    <Content Include="Test\Frontend\customs\D25\images\progress.gif" />
+    <Content Include="Test\Frontend\customs\D25\images\register.svg" />
+    <Content Include="Test\Frontend\customs\D25\images\software.png" />
+    <Content Include="Test\Frontend\customs\D25\images\sort_asc.png" />
+    <Content Include="Test\Frontend\customs\D25\images\sort_both.png" />
+    <Content Include="Test\Frontend\customs\D25\images\sort_desc.png" />
+    <Content Include="Test\Frontend\customs\D25\images\tab.png" />
+    <Content Include="Test\Frontend\customs\D25\images\user.png" />
+    <Content Include="Test\Frontend\customs\D25\jquery.gridster.min.css" />
+    <Content Include="Test\Frontend\customs\D25\menu\m.css" />
+    <Content Include="Test\Frontend\customs\D25\menu\m.js" />
+    <Content Include="Test\Frontend\customs\D25\pagestyle.css" />
+    <Content Include="Test\Frontend\customs\D61\custom.css" />
+    <Content Include="Test\Frontend\customs\D61\custom.js" />
+    <Content Include="Test\Frontend\customs\D61\green%402x.png" />
+    <Content Include="Test\Frontend\customs\D61\green.css" />
+    <Content Include="Test\Frontend\customs\D61\green.png" />
+    <Content Include="Test\Frontend\customs\D61\images\empty.png" />
+    <Content Include="Test\Frontend\customs\D61\images\emptyLogo.png" />
+    <Content Include="Test\Frontend\customs\D61\images\emptyUser.png" />
+    <Content Include="Test\Frontend\customs\D61\images\excel.png" />
+    <Content Include="Test\Frontend\customs\D61\images\favicon.png" />
+    <Content Include="Test\Frontend\customs\D61\images\icoError.png" />
+    <Content Include="Test\Frontend\customs\D61\images\logo.svg" />
+    <Content Include="Test\Frontend\customs\D61\images\LogoAzienda.png" />
+    <Content Include="Test\Frontend\customs\D61\images\logoIcon.svg" />
+    <Content Include="Test\Frontend\customs\D61\images\mboxAlert.png" />
+    <Content Include="Test\Frontend\customs\D61\images\mboxConfirm.png" />
+    <Content Include="Test\Frontend\customs\D61\images\mboxError.png" />
+    <Content Include="Test\Frontend\customs\D61\images\mboxInformation.png" />
+    <Content Include="Test\Frontend\customs\D61\images\mboxValid.png" />
+    <Content Include="Test\Frontend\customs\D61\images\progress.gif" />
+    <Content Include="Test\Frontend\customs\D61\images\register.svg" />
+    <Content Include="Test\Frontend\customs\D61\images\software.png" />
+    <Content Include="Test\Frontend\customs\D61\images\sort_asc.png" />
+    <Content Include="Test\Frontend\customs\D61\images\sort_both.png" />
+    <Content Include="Test\Frontend\customs\D61\images\sort_desc.png" />
+    <Content Include="Test\Frontend\customs\D61\images\tab.png" />
+    <Content Include="Test\Frontend\customs\D61\images\user.png" />
+    <Content Include="Test\Frontend\customs\D61\jquery.gridster.min.css" />
+    <Content Include="Test\Frontend\customs\D61\menu\m.css" />
+    <Content Include="Test\Frontend\customs\D61\menu\m.js" />
+    <Content Include="Test\Frontend\customs\D61\pagestyle.css" />
+    <Content Include="Test\Frontend\customs\D9C\custom.css" />
+    <Content Include="Test\Frontend\customs\D9C\custom.js" />
+    <Content Include="Test\Frontend\customs\D9C\green%402x.png" />
+    <Content Include="Test\Frontend\customs\D9C\green.css" />
+    <Content Include="Test\Frontend\customs\D9C\green.png" />
+    <Content Include="Test\Frontend\customs\D9C\images\empty.png" />
+    <Content Include="Test\Frontend\customs\D9C\images\emptyLogo.png" />
+    <Content Include="Test\Frontend\customs\D9C\images\emptyUser.png" />
+    <Content Include="Test\Frontend\customs\D9C\images\excel.png" />
+    <Content Include="Test\Frontend\customs\D9C\images\favicon.png" />
+    <Content Include="Test\Frontend\customs\D9C\images\icoError.png" />
+    <Content Include="Test\Frontend\customs\D9C\images\logo.svg" />
+    <Content Include="Test\Frontend\customs\D9C\images\LogoAzienda.png" />
+    <Content Include="Test\Frontend\customs\D9C\images\logoIcon.svg" />
+    <Content Include="Test\Frontend\customs\D9C\images\mboxAlert.png" />
+    <Content Include="Test\Frontend\customs\D9C\images\mboxConfirm.png" />
+    <Content Include="Test\Frontend\customs\D9C\images\mboxError.png" />
+    <Content Include="Test\Frontend\customs\D9C\images\mboxInformation.png" />
+    <Content Include="Test\Frontend\customs\D9C\images\mboxValid.png" />
+    <Content Include="Test\Frontend\customs\D9C\images\progress.gif" />
+    <Content Include="Test\Frontend\customs\D9C\images\register.svg" />
+    <Content Include="Test\Frontend\customs\D9C\images\software.png" />
+    <Content Include="Test\Frontend\customs\D9C\images\sort_asc.png" />
+    <Content Include="Test\Frontend\customs\D9C\images\sort_both.png" />
+    <Content Include="Test\Frontend\customs\D9C\images\sort_desc.png" />
+    <Content Include="Test\Frontend\customs\D9C\images\tab.png" />
+    <Content Include="Test\Frontend\customs\D9C\images\user.png" />
+    <Content Include="Test\Frontend\customs\D9C\jquery.gridster.min.css" />
+    <Content Include="Test\Frontend\customs\D9C\menu\m.css" />
+    <Content Include="Test\Frontend\customs\D9C\menu\m.js" />
+    <Content Include="Test\Frontend\customs\D9C\pagestyle.css" />
+    <Content Include="Test\Frontend\customs\DAE\custom.css" />
+    <Content Include="Test\Frontend\customs\DAE\custom.js" />
+    <Content Include="Test\Frontend\customs\DAE\green%402x.png" />
+    <Content Include="Test\Frontend\customs\DAE\green.css" />
+    <Content Include="Test\Frontend\customs\DAE\green.png" />
+    <Content Include="Test\Frontend\customs\DAE\images\empty.png" />
+    <Content Include="Test\Frontend\customs\DAE\images\emptyLogo.png" />
+    <Content Include="Test\Frontend\customs\DAE\images\emptyUser.png" />
+    <Content Include="Test\Frontend\customs\DAE\images\excel.png" />
+    <Content Include="Test\Frontend\customs\DAE\images\favicon.png" />
+    <Content Include="Test\Frontend\customs\DAE\images\icoError.png" />
+    <Content Include="Test\Frontend\customs\DAE\images\logo.svg" />
+    <Content Include="Test\Frontend\customs\DAE\images\LogoAzienda.png" />
+    <Content Include="Test\Frontend\customs\DAE\images\logoIcon.svg" />
+    <Content Include="Test\Frontend\customs\DAE\images\mboxAlert.png" />
+    <Content Include="Test\Frontend\customs\DAE\images\mboxConfirm.png" />
+    <Content Include="Test\Frontend\customs\DAE\images\mboxError.png" />
+    <Content Include="Test\Frontend\customs\DAE\images\mboxInformation.png" />
+    <Content Include="Test\Frontend\customs\DAE\images\mboxValid.png" />
+    <Content Include="Test\Frontend\customs\DAE\images\progress.gif" />
+    <Content Include="Test\Frontend\customs\DAE\images\register.svg" />
+    <Content Include="Test\Frontend\customs\DAE\images\software.png" />
+    <Content Include="Test\Frontend\customs\DAE\images\sort_asc.png" />
+    <Content Include="Test\Frontend\customs\DAE\images\sort_both.png" />
+    <Content Include="Test\Frontend\customs\DAE\images\sort_desc.png" />
+    <Content Include="Test\Frontend\customs\DAE\images\tab.png" />
+    <Content Include="Test\Frontend\customs\DAE\images\user.png" />
+    <Content Include="Test\Frontend\customs\DAE\jquery.gridster.min.css" />
+    <Content Include="Test\Frontend\customs\DAE\menu\m.css" />
+    <Content Include="Test\Frontend\customs\DAE\menu\m.js" />
+    <Content Include="Test\Frontend\customs\DAE\pagestyle.css" />
+    <Content Include="Test\Frontend\customs\DD4\custom.css" />
+    <Content Include="Test\Frontend\customs\DD4\custom.js" />
+    <Content Include="Test\Frontend\customs\DD4\green%402x.png" />
+    <Content Include="Test\Frontend\customs\DD4\green.css" />
+    <Content Include="Test\Frontend\customs\DD4\green.png" />
+    <Content Include="Test\Frontend\customs\DD4\images\empty.png" />
+    <Content Include="Test\Frontend\customs\DD4\images\emptyLogo.png" />
+    <Content Include="Test\Frontend\customs\DD4\images\emptyUser.png" />
+    <Content Include="Test\Frontend\customs\DD4\images\excel.png" />
+    <Content Include="Test\Frontend\customs\DD4\images\favicon.png" />
+    <Content Include="Test\Frontend\customs\DD4\images\icoError.png" />
+    <Content Include="Test\Frontend\customs\DD4\images\logo.svg" />
+    <Content Include="Test\Frontend\customs\DD4\images\LogoAzienda.png" />
+    <Content Include="Test\Frontend\customs\DD4\images\logoIcon.svg" />
+    <Content Include="Test\Frontend\customs\DD4\images\mboxAlert.png" />
+    <Content Include="Test\Frontend\customs\DD4\images\mboxConfirm.png" />
+    <Content Include="Test\Frontend\customs\DD4\images\mboxError.png" />
+    <Content Include="Test\Frontend\customs\DD4\images\mboxInformation.png" />
+    <Content Include="Test\Frontend\customs\DD4\images\mboxValid.png" />
+    <Content Include="Test\Frontend\customs\DD4\images\progress.gif" />
+    <Content Include="Test\Frontend\customs\DD4\images\register.svg" />
+    <Content Include="Test\Frontend\customs\DD4\images\software.png" />
+    <Content Include="Test\Frontend\customs\DD4\images\sort_asc.png" />
+    <Content Include="Test\Frontend\customs\DD4\images\sort_both.png" />
+    <Content Include="Test\Frontend\customs\DD4\images\sort_desc.png" />
+    <Content Include="Test\Frontend\customs\DD4\images\tab.png" />
+    <Content Include="Test\Frontend\customs\DD4\images\user.png" />
+    <Content Include="Test\Frontend\customs\DD4\jquery.gridster.min.css" />
+    <Content Include="Test\Frontend\customs\DD4\menu\m.css" />
+    <Content Include="Test\Frontend\customs\DD4\menu\m.js" />
+    <Content Include="Test\Frontend\customs\DD4\pagestyle.css" />
+    <Content Include="Test\Frontend\customs\default\custom.css" />
+    <Content Include="Test\Frontend\customs\default\custom.js" />
+    <Content Include="Test\Frontend\customs\default\green%402x.png" />
+    <Content Include="Test\Frontend\customs\default\green.css" />
+    <Content Include="Test\Frontend\customs\default\green.png" />
+    <Content Include="Test\Frontend\customs\default\images\empty.png" />
+    <Content Include="Test\Frontend\customs\default\images\emptyLogo.png" />
+    <Content Include="Test\Frontend\customs\default\images\emptyUser.png" />
+    <Content Include="Test\Frontend\customs\default\images\favicon.png" />
+    <Content Include="Test\Frontend\customs\default\images\icoError.png" />
+    <Content Include="Test\Frontend\customs\default\images\logo.svg" />
+    <Content Include="Test\Frontend\customs\default\images\logoIcon.svg" />
+    <Content Include="Test\Frontend\customs\default\images\mboxAlert.png" />
+    <Content Include="Test\Frontend\customs\default\images\mboxConfirm.png" />
+    <Content Include="Test\Frontend\customs\default\images\mboxError.png" />
+    <Content Include="Test\Frontend\customs\default\images\mboxInformation.png" />
+    <Content Include="Test\Frontend\customs\default\images\mboxValid.png" />
+    <Content Include="Test\Frontend\customs\default\images\progress.gif" />
+    <Content Include="Test\Frontend\customs\default\images\register.svg" />
+    <Content Include="Test\Frontend\customs\default\images\sort_asc.png" />
+    <Content Include="Test\Frontend\customs\default\images\sort_both.png" />
+    <Content Include="Test\Frontend\customs\default\images\sort_desc.png" />
+    <Content Include="Test\Frontend\customs\default\images\tab.png" />
+    <Content Include="Test\Frontend\customs\default\images\user.png" />
+    <Content Include="Test\Frontend\customs\default\jquery.gridster.min.css" />
+    <Content Include="Test\Frontend\customs\default\menu\m.css" />
+    <Content Include="Test\Frontend\customs\default\menu\m.js" />
+    <Content Include="Test\Frontend\customs\default\pagestyle.css" />
+    <Content Include="Test\Frontend\customs\DG4\custom.css" />
+    <Content Include="Test\Frontend\customs\DG4\custom.js" />
+    <Content Include="Test\Frontend\customs\DG4\green%402x.png" />
+    <Content Include="Test\Frontend\customs\DG4\green.css" />
+    <Content Include="Test\Frontend\customs\DG4\green.png" />
+    <Content Include="Test\Frontend\customs\DG4\images\empty.png" />
+    <Content Include="Test\Frontend\customs\DG4\images\emptyLogo.png" />
+    <Content Include="Test\Frontend\customs\DG4\images\emptyUser.png" />
+    <Content Include="Test\Frontend\customs\DG4\images\excel.png" />
+    <Content Include="Test\Frontend\customs\DG4\images\favicon.png" />
+    <Content Include="Test\Frontend\customs\DG4\images\icoError.png" />
+    <Content Include="Test\Frontend\customs\DG4\images\logo.svg" />
+    <Content Include="Test\Frontend\customs\DG4\images\LogoAzienda.png" />
+    <Content Include="Test\Frontend\customs\DG4\images\logoIcon.svg" />
+    <Content Include="Test\Frontend\customs\DG4\images\mboxAlert.png" />
+    <Content Include="Test\Frontend\customs\DG4\images\mboxConfirm.png" />
+    <Content Include="Test\Frontend\customs\DG4\images\mboxError.png" />
+    <Content Include="Test\Frontend\customs\DG4\images\mboxInformation.png" />
+    <Content Include="Test\Frontend\customs\DG4\images\mboxValid.png" />
+    <Content Include="Test\Frontend\customs\DG4\images\progress.gif" />
+    <Content Include="Test\Frontend\customs\DG4\images\register.svg" />
+    <Content Include="Test\Frontend\customs\DG4\images\software.png" />
+    <Content Include="Test\Frontend\customs\DG4\images\sort_asc.png" />
+    <Content Include="Test\Frontend\customs\DG4\images\sort_both.png" />
+    <Content Include="Test\Frontend\customs\DG4\images\sort_desc.png" />
+    <Content Include="Test\Frontend\customs\DG4\images\tab.png" />
+    <Content Include="Test\Frontend\customs\DG4\images\user.png" />
+    <Content Include="Test\Frontend\customs\DG4\jquery.gridster.min.css" />
+    <Content Include="Test\Frontend\customs\DG4\menu\m.css" />
+    <Content Include="Test\Frontend\customs\DG4\menu\m.js" />
+    <Content Include="Test\Frontend\customs\DG4\pagestyle.css" />
+    <Content Include="Test\Frontend\customs\reti4\custom.css" />
+    <Content Include="Test\Frontend\customs\reti4\custom.js" />
+    <Content Include="Test\Frontend\customs\reti4\green%402x.png" />
+    <Content Include="Test\Frontend\customs\reti4\green.css" />
+    <Content Include="Test\Frontend\customs\reti4\green.png" />
+    <Content Include="Test\Frontend\customs\reti4\images\favicon.png" />
+    <Content Include="Test\Frontend\customs\reti4\images\icoError.png" />
+    <Content Include="Test\Frontend\customs\reti4\images\logo.svg" />
+    <Content Include="Test\Frontend\customs\reti4\images\logoIcon.svg" />
+    <Content Include="Test\Frontend\customs\reti4\images\mboxAlert.png" />
+    <Content Include="Test\Frontend\customs\reti4\images\mboxConfirm.png" />
+    <Content Include="Test\Frontend\customs\reti4\images\mboxError.png" />
+    <Content Include="Test\Frontend\customs\reti4\images\mboxInformation.png" />
+    <Content Include="Test\Frontend\customs\reti4\images\mboxValid.png" />
+    <Content Include="Test\Frontend\customs\reti4\images\progress.gif" />
+    <Content Include="Test\Frontend\customs\reti4\images\tab.png" />
+    <Content Include="Test\Frontend\customs\reti4\images\user.png" />
+    <Content Include="Test\Frontend\customs\reti4\jquery.gridster.min.css" />
+    <Content Include="Test\Frontend\customs\reti4\pagestyle.css" />
+    <Content Include="Test\Frontend\fonts\css\font-awesome.css" />
+    <Content Include="Test\Frontend\fonts\css\font-awesome.min.css" />
+    <Content Include="Test\Frontend\fonts\fonts\fontawesome-webfont.svg" />
+    <Content Include="Test\Frontend\fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="Test\Frontend\scripts\autocomplete\countries.js" />
+    <Content Include="Test\Frontend\scripts\autocomplete\jquery.autocomplete.js" />
+    <Content Include="Test\Frontend\scripts\bootstrap.min.js" />
+    <Content Include="Test\Frontend\scripts\calendar\fullcalendar.min.js" />
+    <Content Include="Test\Frontend\scripts\chartjs\chart.min.js" />
+    <Content Include="Test\Frontend\scripts\colorpicker\bootstrap-colorpicker.js" />
+    <Content Include="Test\Frontend\scripts\colorpicker\docs.js" />
+    <Content Include="Test\Frontend\scripts\cropping\cropper.min.js" />
+    <Content Include="Test\Frontend\scripts\cropping\main.js" />
+    <Content Include="Test\Frontend\scripts\cropping\main2.js" />
+    <Content Include="Test\Frontend\scripts\custom.js" />
+    <Content Include="Test\Frontend\scripts\datatables\images\back_disabled.png" />
+    <Content Include="Test\Frontend\scripts\datatables\images\back_enabled.png" />
+    <Content Include="Test\Frontend\scripts\datatables\images\back_enabled_hover.png" />
+    <Content Include="Test\Frontend\scripts\datatables\images\favicon.ico" />
+    <Content Include="Test\Frontend\scripts\datatables\images\forward_disabled.png" />
+    <Content Include="Test\Frontend\scripts\datatables\images\forward_enabled.png" />
+    <Content Include="Test\Frontend\scripts\datatables\images\forward_enabled_hover.png" />
+    <Content Include="Test\Frontend\scripts\datatables\images\sort_asc.png" />
+    <Content Include="Test\Frontend\scripts\datatables\images\sort_asc_disabled.png" />
+    <Content Include="Test\Frontend\scripts\datatables\images\sort_both.png" />
+    <Content Include="Test\Frontend\scripts\datatables\images\sort_desc.png" />
+    <Content Include="Test\Frontend\scripts\datatables\images\sort_desc_disabled.png" />
+    <Content Include="Test\Frontend\scripts\datatables\js\jquery.dataTables.js" />
+    <Content Include="Test\Frontend\scripts\datatables\js\jquery.js" />
+    <Content Include="Test\Frontend\scripts\datatables\src\api\api.internal.js" />
+    <Content Include="Test\Frontend\scripts\datatables\src\api\api.methods.js" />
+    <Content Include="Test\Frontend\scripts\datatables\src\api\api.static.js" />
+    <Content Include="Test\Frontend\scripts\datatables\src\core\core.ajax.js" />
+    <Content Include="Test\Frontend\scripts\datatables\src\core\core.columns.js" />
+    <Content Include="Test\Frontend\scripts\datatables\src\core\core.compat.js" />
+    <Content Include="Test\Frontend\scripts\datatables\src\core\core.constructor.js" />
+    <Content Include="Test\Frontend\scripts\datatables\src\core\core.data.js" />
+    <Content Include="Test\Frontend\scripts\datatables\src\core\core.draw.js" />
+    <Content Include="Test\Frontend\scripts\datatables\src\core\core.filter.js" />
+    <Content Include="Test\Frontend\scripts\datatables\src\core\core.info.js" />
+    <Content Include="Test\Frontend\scripts\datatables\src\core\core.init.js" />
+    <Content Include="Test\Frontend\scripts\datatables\src\core\core.length.js" />
+    <Content Include="Test\Frontend\scripts\datatables\src\core\core.page.js" />
+    <Content Include="Test\Frontend\scripts\datatables\src\core\core.processing.js" />
+    <Content Include="Test\Frontend\scripts\datatables\src\core\core.scrolling.js" />
+    <Content Include="Test\Frontend\scripts\datatables\src\core\core.sizing.js" />
+    <Content Include="Test\Frontend\scripts\datatables\src\core\core.sort.js" />
+    <Content Include="Test\Frontend\scripts\datatables\src\core\core.state.js" />
+    <Content Include="Test\Frontend\scripts\datatables\src\core\core.support.js" />
+    <Content Include="Test\Frontend\scripts\datatables\src\DataTables.js" />
+    <Content Include="Test\Frontend\scripts\datatables\src\ext\ext.classes.js" />
+    <Content Include="Test\Frontend\scripts\datatables\src\ext\ext.paging.js" />
+    <Content Include="Test\Frontend\scripts\datatables\src\ext\ext.sorting.js" />
+    <Content Include="Test\Frontend\scripts\datatables\src\ext\ext.types.js" />
+    <Content Include="Test\Frontend\scripts\datatables\src\model\model.column.js" />
+    <Content Include="Test\Frontend\scripts\datatables\src\model\model.defaults.columns.js" />
+    <Content Include="Test\Frontend\scripts\datatables\src\model\model.defaults.js" />
+    <Content Include="Test\Frontend\scripts\datatables\src\model\model.ext.js" />
+    <Content Include="Test\Frontend\scripts\datatables\src\model\model.row.js" />
+    <Content Include="Test\Frontend\scripts\datatables\src\model\model.search.js" />
+    <Content Include="Test\Frontend\scripts\datatables\src\model\model.settings.js" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\.gitignore" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\examples\alter_buttons.xml" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\examples\bootstrap.xml" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\examples\button_text.xml" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\examples\collection.xml" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\examples\defaults.xml" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\examples\index.xml" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\examples\multiple_tables.xml" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\examples\multi_instance.xml" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\examples\new_init.xml" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\examples\pdf_message.xml" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\examples\plug-in.xml" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\examples\select_column.xml" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\examples\select_multi.xml" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\examples\select_os.xml" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\examples\select_single.xml" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\examples\simple.xml" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\examples\swf_path.xml" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\images\background.png" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\images\collection.png" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\images\collection_hover.png" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\images\copy.png" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\images\copy_hover.png" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\images\csv.png" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\images\csv_hover.png" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\images\pdf.png" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\images\pdf_hover.png" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\images\print.png" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\images\print_hover.png" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\images\xls.png" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\images\xls_hover.png" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\js\dataTables.tableTools.js" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\Readme.txt" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\src\dataTables.tableTools.js" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\src\TableTools.js" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\src\ZeroClipboard.js" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\swf\copy_csv_xls.swf" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\swf\copy_csv_xls_pdf.swf" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\.gitignore" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\css\dataTables.tableTools.css" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\examples\alter_buttons.xml" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\examples\bootstrap.xml" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\examples\button_text.xml" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\examples\collection.xml" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\examples\defaults.xml" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\examples\index.xml" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\examples\multiple_tables.xml" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\examples\multi_instance.xml" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\examples\new_init.xml" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\examples\pdf_message.xml" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\examples\plug-in.xml" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\examples\select_column.xml" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\examples\select_multi.xml" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\examples\select_os.xml" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\examples\select_single.xml" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\examples\simple.xml" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\examples\swf_path.xml" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\images\background.png" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\images\collection.png" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\images\collection_hover.png" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\images\copy.png" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\images\copy_hover.png" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\images\csv.png" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\images\csv_hover.png" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\images\pdf.png" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\images\pdf_hover.png" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\images\print.png" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\images\print_hover.png" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\images\xls.png" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\images\xls_hover.png" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\js\dataTables.tableTools.js" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\Readme.txt" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\src\dataTables.tableTools.js" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\src\TableTools.js" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\src\ZeroClipboard.js" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\swf\copy_csv_xls.swf" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\swf\copy_csv_xls_pdf.swf" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\controller.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\controller.php" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\index.html" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\performance\draw.html" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\performance\large.php" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\performance\page.html" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\performance\sort.html" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\templates\-complex_header.php" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\templates\2512.php" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\templates\6776.php" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\templates\complex_header_2.php" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\templates\deferred_table.php" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\templates\dom_data.php" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\templates\dom_data_th.php" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\templates\dom_data_two_headers.php" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\templates\dymanic_table.php" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\templates\empty_table.php" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\templates\html_table.php" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\templates\js_data.php" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\templates\js_data_mixed_types.php" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\templates\two_tables.php" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\-complex_header.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\-iDraw.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\2512.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\2530-2.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\2530.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\2569.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\2600.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\2608.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\2635.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\2746-stable-sort.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\2799.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\2840-restore-table-width.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\2914-state-save-sort.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\5396-fnUpdate-arrays-mData.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\5396-fnUpdate-arrays.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\5508-xscroll-zero-content.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\6776-scrolling-table-grows.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\aaSorting.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\aaSortingFixed.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\aoColumns.bSearchable.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\aoColumns.bSortable.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\aoColumns.bUseRendered.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\aoColumns.bVisible.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\aoColumns.bVisible2.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\aoColumns.fnRender.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\aoColumns.iDataSort.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\aoColumns.sClass.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\aoColumns.sName.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\aoColumns.sTitle.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\aoColumns.sWidth.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\aoSearchCols.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\asStripClasses.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\bAutoWidth.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\bFilter.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\bInfiniteScroll.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\bInfo.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\bJQueryUI.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\bLengthChange.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\bPaginate.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\bProcessing.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\bServerSide.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\bSort.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\bSortCellsTop.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\bSortClasses.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\fnCookieCallback.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\fnCreatedCell.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\fnCreatedRow.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\fnDeleteRow.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\fnDrawCallback.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\fnFilter.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\fnFooterCallback.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\fnHeaderCallback.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\fnInfoCallback.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\fnInitComplete.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\fnRowCallback.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\fnSetColumnVis.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\fnSetColumnVis2.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\gh125 - stripe stripping.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\html-autodetect-sort.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\iDisplayLength.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\oLanguage.oPaginate.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\oLanguage.sInfo.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\oLanguage.sInfoEmpty.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\oLanguage.sInfoPostFix.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\oLanguage.sLengthMenu.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\oLanguage.sProcessing.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\oLanguage.sSearch.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\oLanguage.sUrl.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\oLanguage.sZeroRecords.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\oSearch.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\sAjaxSource.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\sDom.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\sPaginationType.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\sScrollXY.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\th_in_body.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\_getDataFunctions.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\_setDataFunctions.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\1_dom\_zero_config.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\39-nested-null.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\6872-default-content-missing-props.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\8549--string-sorting-nonstrings.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\aaSorting.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\aaSortingFixed.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\aoColumns.bSearchable.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\aoColumns.bSortable.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\aoColumns.bUseRendered.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\aoColumns.bVisible.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\aoColumns.fnRender.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\aoColumns.iDataSort.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\aoColumns.sClass.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\aoColumns.sName.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\aoColumns.sTitle.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\aoColumns.sWidth.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\aoSearchCols.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\asStripClasses.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\bAutoWidth.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\bFilter.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\bInfo.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\bLengthChange.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\bPaginate.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\bProcessing.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\bServerSide.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\bSort.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\bSortClasses.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\fnCreatedCell.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\fnCreatedRow.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\fnDrawCallback.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\fnFooterCallback.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\fnHeaderCallback.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\fnInitComplete.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\fnRowCallback.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\iDisplayLength.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\js_data_mixed_types.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\oLanguage.oPaginate.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\oLanguage.sInfo.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\oLanguage.sInfoEmpty.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\oLanguage.sInfoPostFix.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\oLanguage.sLengthMenu.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\oLanguage.sProcessing.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\oLanguage.sSearch.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\oLanguage.sUrl.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\oLanguage.sZeroRecords.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\oSearch.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\sAjaxSource.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\sDom.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\sPaginationType.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\2_js\_zero_config.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\aaSorting.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\aaSortingFixed.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\aoColumns.bSearchable.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\aoColumns.bSortable.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\aoColumns.bUseRendered.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\aoColumns.bVisible.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\aoColumns.fnRender.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\aoColumns.iDataSort.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\aoColumns.sClass.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\aoColumns.sName.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\aoColumns.sTitle.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\aoColumns.sWidth.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\aoSearchCols.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\asStripClasses.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\bAutoWidth.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\bFilter.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\bInfo.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\bLengthChange.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\bPaginate.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\bProcessing.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\bServerSide.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\bSort.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\bSortClasses.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\fnCreatedCell.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\fnCreatedRow.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\fnDrawCallback.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\fnHeaderCallback.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\fnInitComplete.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\fnRowCallback.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\fnServerData.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\iDisplayLength.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\oLanguage.oPaginate.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\oLanguage.sInfo.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\oLanguage.sInfoEmpty.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\oLanguage.sInfoPostFix.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\oLanguage.sLengthMenu.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\oLanguage.sLoadingRecords.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\oLanguage.sProcessing.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\oLanguage.sSearch.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\oLanguage.sUrl.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\oLanguage.sZeroRecords.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\oSearch.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\sAjaxDataProp.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\sAjaxDataProp2.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\sAjaxSource.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\sDom.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\sPaginationType.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\3_ajax\_zero_config.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\-iDraw.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\2440.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\2569.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\2600.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\aaSorting.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\aaSortingFixed.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\aoColumns.bSearchable.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\aoColumns.bSortable.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\aoColumns.bUseRendered.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\aoColumns.bVisible.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\aoColumns.fnRender.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\aoColumns.sClass.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\aoColumns.sName.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\aoColumns.sTitle.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\aoColumns.sWidth.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\aoSearchCols.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\asStripClasses.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\bAutoWidth.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\bFilter.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\bInfiniteScroll.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\bInfo.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\bLengthChange.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\bPaginate.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\bProcessing.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\bServerSide.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\bSort.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\bSortClasses.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\fnCreatedCell.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\fnCreatedRow.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\fnDrawCallback.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\fnHeaderCallback.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\fnInitComplete.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\fnRowCallback.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\iDeferLoading.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\iDisplayLength.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\oLanguage.oPaginate.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\oLanguage.sInfo.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\oLanguage.sInfoEmpty.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\oLanguage.sInfoPostFix.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\oLanguage.sLengthMenu.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\oLanguage.sProcessing.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\oLanguage.sSearch.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\oLanguage.sUrl.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\oLanguage.sZeroRecords.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\oSearch.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\sAjaxDataProp.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\sAjaxSource.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\sDom.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\sPaginationType.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\4_server-side\_zero_config.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\aaSorting.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\aaSortingFixed.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\aoColumns.bSearchable.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\aoColumns.bSortable.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\aoColumns.bUseRendered.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\aoColumns.bVisible.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\aoColumns.fnRender.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\aoColumns.iDataSort.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\aoColumns.sClass.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\aoColumns.sName.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\aoColumns.sTitle.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\aoColumns.sWidth.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\aoSearchCols.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\asStripClasses.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\bAutoWidth.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\bFilter.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\bInfo.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\bLengthChange.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\bPaginate.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\bProcessing.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\bServerSide.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\bSort.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\bSortClasses.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\fnDrawCallback.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\fnHeaderCallback.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\fnInitComplete.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\fnRowCallback.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\fnServerData.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\iDisplayLength.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\oLanguage.oPaginate.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\oLanguage.sInfo.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\oLanguage.sInfoEmpty.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\oLanguage.sInfoPostFix.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\oLanguage.sLengthMenu.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\oLanguage.sProcessing.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\oLanguage.sSearch.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\oLanguage.sUrl.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\oLanguage.sZeroRecords.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\oSearch.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\sAjaxSource.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\sDom.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\sPaginationType.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\_zero_config.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\_zero_config_arrays_subobjects.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\_zero_config_deep.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\_zero_config_mDataProp.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\_zero_config_null_source.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\_zero_config_objects.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\5_ajax_objects\_zero_config_objects_subarrays.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\6_delayed_rendering\aaSorting.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\6_delayed_rendering\aaSortingFixed.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\6_delayed_rendering\aoColumns.bSearchable.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\6_delayed_rendering\aoColumns.bSortable.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\6_delayed_rendering\aoColumns.bUseRendered.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\6_delayed_rendering\aoColumns.bVisible.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\6_delayed_rendering\aoColumns.fnRender.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\6_delayed_rendering\aoColumns.iDataSort.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\6_delayed_rendering\aoColumns.sClass.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\6_delayed_rendering\aoColumns.sName.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\6_delayed_rendering\aoColumns.sTitle.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\6_delayed_rendering\aoColumns.sWidth.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\6_delayed_rendering\aoSearchCols.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\6_delayed_rendering\asStripClasses.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\6_delayed_rendering\bAutoWidth.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\6_delayed_rendering\bFilter.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\6_delayed_rendering\bInfo.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\6_delayed_rendering\bLengthChange.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\6_delayed_rendering\bPaginate.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\6_delayed_rendering\bProcessing.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\6_delayed_rendering\bServerSide.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\6_delayed_rendering\bSort.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\6_delayed_rendering\bSortClasses.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\6_delayed_rendering\fnDrawCallback.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\6_delayed_rendering\fnHeaderCallback.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\6_delayed_rendering\fnInitComplete.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\6_delayed_rendering\fnRowCallback.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\6_delayed_rendering\fnServerData.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\6_delayed_rendering\iDisplayLength.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\6_delayed_rendering\oLanguage.oPaginate.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\6_delayed_rendering\oLanguage.sInfo.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\6_delayed_rendering\oLanguage.sInfoEmpty.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\6_delayed_rendering\oLanguage.sInfoPostFix.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\6_delayed_rendering\oLanguage.sLengthMenu.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\6_delayed_rendering\oLanguage.sProcessing.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\6_delayed_rendering\oLanguage.sSearch.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\6_delayed_rendering\oLanguage.sUrl.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\6_delayed_rendering\oLanguage.sZeroRecords.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\6_delayed_rendering\oSearch.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\6_delayed_rendering\sAjaxDataProp.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\6_delayed_rendering\sAjaxDataProp2.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\6_delayed_rendering\sAjaxSource.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\6_delayed_rendering\sDom.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\6_delayed_rendering\sPaginationType.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\tests_onhold\6_delayed_rendering\_zero_config.js" />
+    <Content Include="Test\Frontend\scripts\datatables\unit_testing\unit_test.js" />
+    <Content Include="Test\Frontend\scripts\datepicker\daterangepicker.js" />
+    <Content Include="Test\Frontend\scripts\dropzone\dropzone.js" />
+    <Content Include="Test\Frontend\scripts\easypie\jquery.easypiechart.min.js" />
+    <Content Include="Test\Frontend\scripts\echart\echarts-all.js" />
+    <Content Include="Test\Frontend\scripts\echart\green.js" />
+    <Content Include="Test\Frontend\scripts\editor\bootstrap-wysiwyg.js" />
+    <Content Include="Test\Frontend\scripts\editor\external\google-code-prettify\lang-apollo.js" />
+    <Content Include="Test\Frontend\scripts\editor\external\google-code-prettify\lang-basic.js" />
+    <Content Include="Test\Frontend\scripts\editor\external\google-code-prettify\lang-clj.js" />
+    <Content Include="Test\Frontend\scripts\editor\external\google-code-prettify\lang-css.js" />
+    <Content Include="Test\Frontend\scripts\editor\external\google-code-prettify\lang-dart.js" />
+    <Content Include="Test\Frontend\scripts\editor\external\google-code-prettify\lang-erlang.js" />
+    <Content Include="Test\Frontend\scripts\editor\external\google-code-prettify\lang-go.js" />
+    <Content Include="Test\Frontend\scripts\editor\external\google-code-prettify\lang-hs.js" />
+    <Content Include="Test\Frontend\scripts\editor\external\google-code-prettify\lang-lisp.js" />
+    <Content Include="Test\Frontend\scripts\editor\external\google-code-prettify\lang-llvm.js" />
+    <Content Include="Test\Frontend\scripts\editor\external\google-code-prettify\lang-lua.js" />
+    <Content Include="Test\Frontend\scripts\editor\external\google-code-prettify\lang-matlab.js" />
+    <Content Include="Test\Frontend\scripts\editor\external\google-code-prettify\lang-ml.js" />
+    <Content Include="Test\Frontend\scripts\editor\external\google-code-prettify\lang-mumps.js" />
+    <Content Include="Test\Frontend\scripts\editor\external\google-code-prettify\lang-n.js" />
+    <Content Include="Test\Frontend\scripts\editor\external\google-code-prettify\lang-pascal.js" />
+    <Content Include="Test\Frontend\scripts\editor\external\google-code-prettify\lang-proto.js" />
+    <Content Include="Test\Frontend\scripts\editor\external\google-code-prettify\lang-r.js" />
+    <Content Include="Test\Frontend\scripts\editor\external\google-code-prettify\lang-rd.js" />
+    <Content Include="Test\Frontend\scripts\editor\external\google-code-prettify\lang-scala.js" />
+    <Content Include="Test\Frontend\scripts\editor\external\google-code-prettify\lang-sql.js" />
+    <Content Include="Test\Frontend\scripts\editor\external\google-code-prettify\lang-tcl.js" />
+    <Content Include="Test\Frontend\scripts\editor\external\google-code-prettify\lang-tex.js" />
+    <Content Include="Test\Frontend\scripts\editor\external\google-code-prettify\lang-vb.js" />
+    <Content Include="Test\Frontend\scripts\editor\external\google-code-prettify\lang-vhdl.js" />
+    <Content Include="Test\Frontend\scripts\editor\external\google-code-prettify\lang-wiki.js" />
+    <Content Include="Test\Frontend\scripts\editor\external\google-code-prettify\lang-xq.js" />
+    <Content Include="Test\Frontend\scripts\editor\external\google-code-prettify\lang-yaml.js" />
+    <Content Include="Test\Frontend\scripts\editor\external\google-code-prettify\prettify.js" />
+    <Content Include="Test\Frontend\scripts\editor\external\google-code-prettify\run_prettify.js" />
+    <Content Include="Test\Frontend\scripts\editor\external\jquery.hotkeys.js" />
+    <Content Include="Test\Frontend\scripts\flot\curvedLines.js" />
+    <Content Include="Test\Frontend\scripts\flot\date.js" />
+    <Content Include="Test\Frontend\scripts\flot\jquery.flot.js" />
+    <Content Include="Test\Frontend\scripts\flot\jquery.flot.orderBars.js" />
+    <Content Include="Test\Frontend\scripts\flot\jquery.flot.pie.js" />
+    <Content Include="Test\Frontend\scripts\flot\jquery.flot.resize.js" />
+    <Content Include="Test\Frontend\scripts\flot\jquery.flot.spline.js" />
+    <Content Include="Test\Frontend\scripts\flot\jquery.flot.stack.js" />
+    <Content Include="Test\Frontend\scripts\flot\jquery.flot.time.min.js" />
+    <Content Include="Test\Frontend\scripts\flot\jquery.flot.tooltip.min.js" />
+    <Content Include="Test\Frontend\scripts\gauge\gauge.min.js" />
+    <Content Include="Test\Frontend\scripts\gauge\gauge_demo.js" />
+    <Content Include="Test\Frontend\scripts\gridster\jquery.gridster.min.js" />
+    <Content Include="Test\Frontend\scripts\icheck\icheck.min.js" />
+    <Content Include="Test\Frontend\scripts\input_mask\jquery.inputmask.js" />
+    <Content Include="Test\Frontend\scripts\ion_range\ion.rangeSlider.min.js" />
+    <Content Include="Test\Frontend\scripts\jquery-ui.min.js" />
+    <Content Include="Test\Frontend\scripts\jquery.min.js" />
+    <Content Include="Test\Frontend\scripts\knob\jquery.knob.min.js" />
+    <Content Include="Test\Frontend\scripts\maps\gdp-data.js" />
+    <Content Include="Test\Frontend\scripts\maps\jquery-jvectormap-2.0.1.min.js" />
+    <Content Include="Test\Frontend\scripts\maps\jquery-jvectormap-us-aea-en.js" />
+    <Content Include="Test\Frontend\scripts\maps\jquery-jvectormap-world-mill-en.js" />
+    <Content Include="Test\Frontend\scripts\moment.min.js" />
+    <Content Include="Test\Frontend\scripts\moment.min2.js" />
+    <Content Include="Test\Frontend\scripts\moris\example.js" />
+    <Content Include="Test\Frontend\scripts\moris\jquery.min.js" />
+    <Content Include="Test\Frontend\scripts\moris\morris.js" />
+    <Content Include="Test\Frontend\scripts\moris\morris.min.js" />
+    <Content Include="Test\Frontend\scripts\moris\raphael-min.js" />
+    <Content Include="Test\Frontend\scripts\nicescroll\jquery.nicescroll.min.js" />
+    <Content Include="Test\Frontend\scripts\notify\pnotify.buttons.js" />
+    <Content Include="Test\Frontend\scripts\notify\pnotify.core.js" />
+    <Content Include="Test\Frontend\scripts\notify\pnotify.nonblock.js" />
+    <Content Include="Test\Frontend\scripts\nprogress.js" />
+    <Content Include="Test\Frontend\scripts\parsley\parsley.min.js" />
+    <Content Include="Test\Frontend\scripts\progressbar\bootstrap-progressbar.min.js" />
+    <Content Include="Test\Frontend\scripts\select\select2.full.js" />
+    <Content Include="Test\Frontend\scripts\sidebar\classie.js" />
+    <Content Include="Test\Frontend\scripts\sidebar\component.css" />
+    <Content Include="Test\Frontend\scripts\sidebar\modernizr.custom.js" />
+    <Content Include="Test\Frontend\scripts\sidebar\sidebarEffects.js" />
+    <Content Include="Test\Frontend\scripts\skycons\skycons.js" />
+    <Content Include="Test\Frontend\scripts\sparkline\jquery.sparkline.min.js" />
+    <Content Include="Test\Frontend\scripts\switchery\switchery.min.js" />
+    <Content Include="Test\Frontend\scripts\tags\jquery.tagsinput.min.js" />
+    <Content Include="Test\Frontend\scripts\textarea\autosize.min.js" />
+    <Content Include="Test\Frontend\scripts\validator\validator.js" />
+    <Content Include="Test\Frontend\scripts\wizard\jquery.smartWizard.js" />
+    <Content Include="Test\Index.aspx" />
+    <Content Include="Test\mMessageBox.ascx" />
+    <Content Include="WebPages\Configs.ascx" />
+    <Content Include="WebPages\App_LocalResources\Configs.ascx.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Configs.ascx.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
+    <Resource Include="Images\Mdm-logo-symbol.png" />
+    <Resource Include="Images\Mdm-logo.png" />
+    <Content Include="Modules\mConfig.ascx" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <None Include="Scripts\jquery-1.10.2.intellisense.js" />
+    <Content Include="Scripts\jquery-1.10.2.js" />
+    <Content Include="Scripts\jquery-1.10.2.min.js" />
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\modernizr-2.6.2.js" />
+    <Content Include="WebServices\WSMDMUtilityService\WSMDMUtilityService.svc" />
+    <EmbeddedResource Include="GlobalResources\Role.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Role.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GlobalResources\Menu.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Menu.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GlobalResources\Module.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Module.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <Content Include="Modules\App_LocalResources\mConfig.ascx.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>mConfig.ascx.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
+    <EmbeddedResource Include="GlobalResources\VirtualServices.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>VirtualServices.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Content Include="Modules\App_LocalResources\mConfigTab2.ascx.resx">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Modules\App_LocalResources\mConfigTab1.ascx.resx">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Modules\App_LocalResources\mBaseTaskVirtualServiceConfiguration.ascx.resx" />
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="fonts\glyphicons-halflings-regular.eot" />
+    <Content Include="Scripts\jquery-1.10.2.min.map" />
+    <Content Include="Test\Attachment.ashx" />
+    <Content Include="Test\Frontend\css\datatables\images\Sorting icons.psd" />
+    <Content Include="Test\Frontend\fonts\fonts\fontawesome-webfont.eot" />
+    <Content Include="Test\Frontend\fonts\fonts\fontawesome-webfont.ttf" />
+    <Content Include="Test\Frontend\fonts\fonts\fontawesome-webfont.woff" />
+    <Content Include="Test\Frontend\fonts\fonts\FontAwesome.otf" />
+    <Content Include="Test\Frontend\fonts\glyphicons-halflings-regular.eot" />
+    <Content Include="Test\Frontend\fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="Test\Frontend\fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="Test\Frontend\fonts\glyphicons-halflings-regular.woff2" />
+    <Content Include="Test\Frontend\fonts\less\bordered-pulled.less" />
+    <Content Include="Test\Frontend\fonts\less\core.less" />
+    <Content Include="Test\Frontend\fonts\less\fixed-width.less" />
+    <Content Include="Test\Frontend\fonts\less\font-awesome.less" />
+    <Content Include="Test\Frontend\fonts\less\icons.less" />
+    <Content Include="Test\Frontend\fonts\less\larger.less" />
+    <Content Include="Test\Frontend\fonts\less\list.less" />
+    <Content Include="Test\Frontend\fonts\less\mixins.less" />
+    <Content Include="Test\Frontend\fonts\less\path.less" />
+    <Content Include="Test\Frontend\fonts\less\rotated-flipped.less" />
+    <Content Include="Test\Frontend\fonts\less\spinning.less" />
+    <Content Include="Test\Frontend\fonts\less\stacked.less" />
+    <Content Include="Test\Frontend\fonts\less\variables.less" />
+    <Content Include="Test\Frontend\fonts\scss\font-awesome.scss" />
+    <Content Include="Test\Frontend\fonts\scss\_bordered-pulled.scss" />
+    <Content Include="Test\Frontend\fonts\scss\_core.scss" />
+    <Content Include="Test\Frontend\fonts\scss\_fixed-width.scss" />
+    <Content Include="Test\Frontend\fonts\scss\_icons.scss" />
+    <Content Include="Test\Frontend\fonts\scss\_larger.scss" />
+    <Content Include="Test\Frontend\fonts\scss\_list.scss" />
+    <Content Include="Test\Frontend\fonts\scss\_mixins.scss" />
+    <Content Include="Test\Frontend\fonts\scss\_path.scss" />
+    <Content Include="Test\Frontend\fonts\scss\_rotated-flipped.scss" />
+    <Content Include="Test\Frontend\fonts\scss\_spinning.scss" />
+    <Content Include="Test\Frontend\fonts\scss\_stacked.scss" />
+    <Content Include="Test\Frontend\fonts\scss\_variables.scss" />
+    <Content Include="Test\Frontend\scripts\datatables\images\Sorting icons.psd" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\as3\lib\AlivePDF.swc" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\as3\ZeroClipboard.as" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\as3\ZeroClipboardPdf.as" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\bower.json" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\images\psd\collection.psd" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\images\psd\copy document.psd" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\images\psd\file_types.psd" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\images\psd\printer.psd" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\make.sh" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\as3\lib\AlivePDF.swc" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\as3\ZeroClipboard.as" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\as3\ZeroClipboardPdf.as" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\bower.json" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\images\psd\collection.psd" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\images\psd\copy document.psd" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\images\psd\file_types.psd" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\images\psd\printer.psd" />
+    <Content Include="Test\Frontend\scripts\datatables\tools\TableTools-master\make.sh" />
+    <Content Include="Test\Frontend\scripts\maps\us-unemployment.json" />
+    <None Include="Web.config">
+      <SubType>Designer</SubType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{4A0DDDB5-7A95-4FBF-97CC-616D07737A77}" />
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="NSwag.Annotations">
+      <Version>13.20.0</Version>
+    </PackageReference>
+    <PackageReference Include="Terranova.EIP.Model">
+      <Version>6.2.0</Version>
+    </PackageReference>
+    <PackageReference Include="Unity.Abstractions">
+      <Version>5.11.7</Version>
+    </PackageReference>
+    <PackageReference Include="Unity.Container">
+      <Version>5.11.11</Version>
+    </PackageReference>
+    <PackageReference Include="Unity.WebAPI">
+      <Version>5.4.0</Version>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\CrossPlatform.Core\src\Diagnostics.OpenTelemetry\Terranova.CrossPlatform.Core.Diagnostics.OpenTelemetry.csproj">
+      <Project>{df85155f-30cf-4b65-9467-3faed770da55}</Project>
+      <Name>Terranova.CrossPlatform.Core.Diagnostics.OpenTelemetry</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Integration\MDM.Integration.Common.Abstractions\MDM.Integration.Common.Abstractions.csproj">
+      <Project>{c72fdc64-95e1-4c19-80f0-a33fe122ba18}</Project>
+      <Name>MDM.Integration.Common.Abstractions</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Integration\MDM.Integration.Erp.Abstractions\MDM.Integration.Erp.Abstractions.csproj">
+      <Project>{318c388d-bc81-47b7-bcef-c75f542688f6}</Project>
+      <Name>MDM.Integration.Erp.Abstractions</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Integration\MDM.Integration.TammMobile.Abstractions\MDM.Integration.TammMobile.Abstractions.csproj">
+      <Project>{bdb7b392-115e-4005-9b05-1640e1cd1c31}</Project>
+      <Name>MDM.Integration.TammMobile.Abstractions</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MDM.Abstractions\MDM.Abstractions.csproj">
+      <Project>{a69bbd3a-947c-4df4-b496-493ef1dd1a25}</Project>
+      <Name>MDM.Abstractions</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MDM.BL\MDM.BL.csproj">
+      <Project>{61e5e490-e913-4147-bfe8-b502a49a3abf}</Project>
+      <Name>MDM.BL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MDM.DAL\MDM.DAL.csproj">
+      <Project>{e8551142-c01e-48b4-8e40-499c27baded7}</Project>
+      <Name>MDM.DAL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\TranslationTier\TAMM.TranslationTier\TAMM.TranslationTier\TAMM.TranslationTier.csproj">
+      <Project>{20F7B4D0-43DF-42AC-BE52-92DA676B6202}</Project>
+      <Name>TAMM.TranslationTier</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\CrossPlatform.Core\src\Abstractions\Terranova.CrossPlatform.Core.Abstractions.csproj">
+      <Project>{5FA1CF90-B405-4231-B26B-63EFF1EA9475}</Project>
+      <Name>Terranova.CrossPlatform.Core.Abstractions</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\CrossPlatform.Core\src\Core\Terranova.CrossPlatform.Core.csproj">
+      <Project>{B46B5B06-F3A4-49C6-952F-82D243FCCA5C}</Project>
+      <Name>Terranova.CrossPlatform.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\CrossPlatform.Core\src\Data\Terranova.CrossPlatform.Core.Data.csproj">
+      <Project>{A7F67A6D-F02D-40B7-A2D9-056CCCA850D5}</Project>
+      <Name>Terranova.CrossPlatform.Core.Data</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\CrossPlatform.Core\src\Data.Oracle\Terranova.CrossPlatform.Core.Data.Oracle.csproj">
+      <Project>{094B7BDF-28E3-4D3C-850F-5AE4E06575AB}</Project>
+      <Name>Terranova.CrossPlatform.Core.Data.Oracle</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\CrossPlatform.Core\src\Data.PostgreSQL\Terranova.CrossPlatform.Core.Data.PostgreSQL.csproj">
+      <Project>{F0FD84CF-9778-435D-9A39-B83E07EA2322}</Project>
+      <Name>Terranova.CrossPlatform.Core.Data.PostgreSQL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\CrossPlatform.Core\src\Data.SqlServer\Terranova.CrossPlatform.Core.Data.SqlServer.csproj">
+      <Project>{72A0A993-FE63-44A4-AA23-2E59C965006C}</Project>
+      <Name>Terranova.CrossPlatform.Core.Data.SqlServer</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\CrossPlatform.Core\src\Data.Sqlite\Terranova.CrossPlatform.Core.Data.Sqlite.csproj">
+      <Project>{09374DBB-053F-41FB-BA23-15AFBF4AD2C6}</Project>
+      <Name>Terranova.CrossPlatform.Core.Data.Sqlite</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\CrossPlatform.WebApi\src\WebApi\Terranova.WebApi.csproj">
+      <Project>{39249B14-60E3-41E7-AF0C-A56CF9A0D26B}</Project>
+      <Name>Terranova.WebApi</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\..\TammSharedLibraries\src\Abstractions\Terranova.Tamm.Abstractions.csproj">
+      <Project>{6977A53E-74C1-4A8A-9496-A127F13A2967}</Project>
+      <Name>Terranova.Tamm.Abstractions</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>Mdm-logo-symbol.ico</ApplicationIcon>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>0</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:62991/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+  <!-- <Target Name="BeforeBuild">
+    <Message Text="MSBuildThisFileDirectory: '$(MSBuildThisFileDirectory)'" Importance="high" />
+    <Message Text="VSToolsPath: '$(VSToolsPath)'" Importance="high" />
+    <Message Text="MSBuildExtensionsPath: '$(MSBuildExtensionsPath)'" Importance="high" />
+    <Message Text="MSBuildExtensionsPath32: '$(MSBuildExtensionsPath32)'" Importance="high" />
+  </Target> -->
+</Project>

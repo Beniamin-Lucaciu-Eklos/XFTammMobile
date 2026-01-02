@@ -1,0 +1,95 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!-- ProjectGuid is a requirement for some tools -->
+		<ProjectGuid>{557AAFDA-8AF6-409B-8AA2-AE0E81DE7233}</ProjectGuid>
+		<Description>Units Of Work, Services, Repositories and Extensions for mobile applications</Description>
+		<Authors>Terranova USI 5 - USI 6</Authors>
+		<Company>Terranova S.r.l.</Company>
+		<TargetFramework>netstandard2.0</TargetFramework>
+		<Configurations>Debug;Release;Debug_Test_Features</Configurations>
+		<ApplicationIcon>Terranova.ico</ApplicationIcon>
+		<PackageIcon>Terranova.png</PackageIcon>
+		<Platforms>AnyCPU</Platforms>
+	</PropertyGroup>
+
+	<ItemGroup>
+	  <None Remove="Resources\Fonts\MaterialIcons-Regular.ttf" />
+	  <None Remove="Resources\Fonts\MaterialSymbolsOutlined.ttf" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <EmbeddedResource Include="Resources\Fonts\MaterialIcons-Regular.ttf" />
+	  <EmbeddedResource Include="Resources\Fonts\MaterialSymbolsOutlined.ttf" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Xamarin.Essentials" Version="1.8.1" />
+		<PackageReference Include="Xamarin.Forms" Version="5.0.0.2662" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="..\..\images\Terranova.png">
+			<Pack>True</Pack>
+			<PackagePath></PackagePath>
+		</None>
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\..\CrossPlatform.Core\src\Abstractions\Terranova.CrossPlatform.Core.Abstractions.csproj" />
+		<ProjectReference Include="..\..\..\CrossPlatform.Core\src\Diagnostics\Terranova.CrossPlatform.Core.Diagnostics.csproj" />
+		<ProjectReference Include="..\MVVM.Forms\Terranova.CrossPlatform.Mobile.MVVM.Forms.csproj" />
+		<ProjectReference Include="..\MVVM.Abstractions\Terranova.CrossPlatform.Mobile.MVVM.Abstractions.csproj" />
+		<ProjectReference Include="..\MVVM.Core\Terranova.CrossPlatform.Mobile.MVVM.Core.csproj" />
+		<ProjectReference Include="..\MVVM.Popups.Forms\Terranova.CrossPlatform.Mobile.MVVM.Popups.Forms.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Compile Update="Resources\Colors.xaml.cs">
+			<DependentUpon>%(Filename)</DependentUpon>
+		</Compile>
+		<Compile Update="Resources\Converters.xaml.cs">
+			<DependentUpon>%(Filename)</DependentUpon>
+		</Compile>
+		<Compile Update="Resources\Fonts.xaml.cs">
+			<DependentUpon>%(Filename)</DependentUpon>
+		</Compile>
+		<Compile Update="Resources\Margins.xaml.cs">
+			<DependentUpon>%(Filename)</DependentUpon>
+		</Compile>
+		<Compile Update="Resources\Strings.xaml.cs">
+			<DependentUpon>%(Filename)</DependentUpon>
+		</Compile>
+		<Compile Update="Resources\Styles.xaml.cs">
+			<DependentUpon>%(Filename)</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Controls\TrnNullableTimePicker.xaml.cs">
+			<DependentUpon>TrnNullableTimePicker.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Controls\TrnValidatedRadioButtonGroup.xaml.cs">
+		  <DependentUpon>TrnValidatedRadioButtonGroup.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Controls\TrnValidatedCheckboxGroup.xaml.cs">
+		  <DependentUpon>TrnValidatedCheckboxGroup.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Controls\TrnValidatedSearchBox.xaml.cs">
+		  <DependentUpon>TrnValidatedSearchBox.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Controls\TrnValidatedInlineDateTimePicker.xaml.cs">
+			<DependentUpon>TrnValidatedInlineDateTimePicker.xaml</DependentUpon>
+		</Compile>
+	</ItemGroup>
+
+	<ItemGroup>
+		<EmbeddedResource Update="Views\Controls\TrnValidatedEntryPassword.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+	</ItemGroup>
+
+	<Target Name="TrnCleanBinObj" Condition="'$(TrnCleanBinObjEnabled)' == 'true' ">
+		<Message Text="Deleting obj folder from $(MSBuildProjectName)..." Importance="high" />
+		<RemoveDir Directories="$(BaseIntermediateOutputPath)" Condition="Exists('$(BaseIntermediateOutputPath)')" ContinueOnError="WarnAndContinue" />
+		<Message Text="Deleting bin folder from $(MSBuildProjectName)..." Importance="high" />
+		<RemoveDir Directories="$(BaseOutputPath)" Condition="Exists('$(BaseOutputPath)')" ContinueOnError="WarnAndContinue" />
+	</Target>
+</Project>

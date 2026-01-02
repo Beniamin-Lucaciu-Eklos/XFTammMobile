@@ -1,0 +1,669 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:ser="http://schemas.microsoft.com/2003/10/Serialization/" xmlns:tns="http://schemas.datacontract.org/2004/07/RetiMDM.Common.ObjectModel" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/RetiMDM.Common.ObjectModel" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://server6gr.twsfi.local/TNV318709CAF10D8392/RetiMDM.DSL.MDMServiceAMM.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/RetiMDM.Common" />
+  <xs:import schemaLocation="http://server6gr.twsfi.local/TNV318709CAF10D8392/RetiMDM.DSL.MDMServiceAMM.svc?xsd=xsd3" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="http://server6gr.twsfi.local/TNV318709CAF10D8392/RetiMDM.DSL.MDMServiceAMM.svc?xsd=xsd0" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:complexType name="ArrayOfMDMKey">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="MDMKey" nillable="true" type="tns:MDMKey" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfMDMKey" nillable="true" type="tns:ArrayOfMDMKey" />
+  <xs:complexType name="MDMKey">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CODUTE" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DISCO" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IDTLT" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="KEY_BROADCAST" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="KEY_GARANTE" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="KEY_INSTALLER" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="KEY_MANAGEMENT" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="KEY_NETWORK" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PROF" type="xs:int" />
+      <xs:element minOccurs="0" name="PROFSTR" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PSW0" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PSW1" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UPD" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="UPS" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="USN0" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="USN0STR" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="USN1" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="USN1STR" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MDMKey" nillable="true" type="tns:MDMKey" />
+  <xs:complexType name="ArrayOfCurvaOraria">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CurvaOraria" nillable="true" type="tns:CurvaOraria" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCurvaOraria" nillable="true" type="tns:ArrayOfCurvaOraria" />
+  <xs:complexType name="CurvaOraria">
+    <xs:sequence>
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/RetiMDM.Common" minOccurs="0" name="Controlli" nillable="true" type="q1:ArrayOfValiditaDato" />
+      <xs:element xmlns:q2="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="Curva" nillable="true" type="q2:ArrayOfdouble" />
+      <xs:element minOccurs="0" name="DataCampionamento" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DataCampionamentoDT" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DataLettura" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DataLetturaDT" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="IDAzienda" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ID_CTO" type="ser:guid" />
+      <xs:element minOccurs="0" name="IdChannel" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="KOGG" nillable="true" type="xs:string" />
+      <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/RetiMDM.Common" minOccurs="0" name="OraLegale" nillable="true" type="q3:ArrayOfStatoOraLegale" />
+      <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/RetiMDM.Common" minOccurs="0" name="Typ" type="q4:GrandezzaTrace" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CurvaOraria" nillable="true" type="tns:CurvaOraria" />
+  <xs:complexType name="ArrayOfLettura">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Lettura" nillable="true" type="tns:Lettura" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfLettura" nillable="true" type="tns:ArrayOfLettura" />
+  <xs:complexType name="Lettura">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CNCID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CODOGG" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="D1F1" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="D1F2" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="D1F3" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="DMAX" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="DMIN" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="DNAH" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="DNAL" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="DTCL" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DTE" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DTFH" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="DTFL" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="DVAR" nillable="true" type="xs:double" />
+      <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/RetiMDM.Common" minOccurs="0" name="FST" type="q5:ValiditaDato" />
+      <xs:element minOccurs="0" name="IDC" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IDN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ID_LET" type="ser:guid" />
+      <xs:element minOccurs="0" name="KOGG" nillable="true" type="xs:string" />
+      <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/RetiMDM.Common" minOccurs="0" name="LEG" type="q6:StatoOraLegale" />
+      <xs:element minOccurs="0" name="NFA" type="xs:int" />
+      <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/RetiMDM.Common" minOccurs="0" name="TLE" type="q7:TipoLettura" />
+      <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/RetiMDM.Common" minOccurs="0" name="TYPL" type="q8:GrandezzaLettura" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Lettura" nillable="true" type="tns:Lettura" />
+  <xs:complexType name="ArrayOfEvento">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Evento" nillable="true" type="tns:Evento" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfEvento" nillable="true" type="tns:ArrayOfEvento" />
+  <xs:complexType name="Evento">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Codice" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DataEvento" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DataEventoDT" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DataLetturaEventoDT" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="EGID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Esadecimale" nillable="true" type="xs:string" />
+      <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/RetiMDM.Common" minOccurs="0" name="FlagDataEvento" type="q9:TipoDataEvento" />
+      <xs:element minOccurs="0" name="IDAzienda" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ID_EVE" type="ser:guid" />
+      <xs:element minOccurs="0" name="IdChannel" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="InfoAggiuntive1" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="InfoAggiuntive2" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="KOGG" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Messaggio" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SourceQueue" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Evento" nillable="true" type="tns:Evento" />
+  <xs:complexType name="ArrayOfCTV">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CTV" nillable="true" type="tns:CTV" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCTV" nillable="true" type="tns:ArrayOfCTV" />
+  <xs:complexType name="CTV">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DTLV" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DTV" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="IDC" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IDN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ID_CTV" type="ser:guid" />
+      <xs:element minOccurs="0" name="KOGG" nillable="true" type="xs:string" />
+      <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/RetiMDM.Common" minOccurs="0" name="TYPV1" nillable="true" type="q10:GrandezzaTraceVariabile" />
+      <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/RetiMDM.Common" minOccurs="0" name="TYPV10" nillable="true" type="q11:GrandezzaTraceVariabile" />
+      <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/RetiMDM.Common" minOccurs="0" name="TYPV11" nillable="true" type="q12:GrandezzaTraceVariabile" />
+      <xs:element xmlns:q13="http://schemas.datacontract.org/2004/07/RetiMDM.Common" minOccurs="0" name="TYPV12" nillable="true" type="q13:GrandezzaTraceVariabile" />
+      <xs:element xmlns:q14="http://schemas.datacontract.org/2004/07/RetiMDM.Common" minOccurs="0" name="TYPV2" nillable="true" type="q14:GrandezzaTraceVariabile" />
+      <xs:element xmlns:q15="http://schemas.datacontract.org/2004/07/RetiMDM.Common" minOccurs="0" name="TYPV3" nillable="true" type="q15:GrandezzaTraceVariabile" />
+      <xs:element xmlns:q16="http://schemas.datacontract.org/2004/07/RetiMDM.Common" minOccurs="0" name="TYPV4" nillable="true" type="q16:GrandezzaTraceVariabile" />
+      <xs:element xmlns:q17="http://schemas.datacontract.org/2004/07/RetiMDM.Common" minOccurs="0" name="TYPV5" nillable="true" type="q17:GrandezzaTraceVariabile" />
+      <xs:element xmlns:q18="http://schemas.datacontract.org/2004/07/RetiMDM.Common" minOccurs="0" name="TYPV6" nillable="true" type="q18:GrandezzaTraceVariabile" />
+      <xs:element xmlns:q19="http://schemas.datacontract.org/2004/07/RetiMDM.Common" minOccurs="0" name="TYPV7" nillable="true" type="q19:GrandezzaTraceVariabile" />
+      <xs:element xmlns:q20="http://schemas.datacontract.org/2004/07/RetiMDM.Common" minOccurs="0" name="TYPV8" nillable="true" type="q20:GrandezzaTraceVariabile" />
+      <xs:element xmlns:q21="http://schemas.datacontract.org/2004/07/RetiMDM.Common" minOccurs="0" name="TYPV9" nillable="true" type="q21:GrandezzaTraceVariabile" />
+      <xs:element minOccurs="0" name="V10MAX" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V10MIN" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V10NAH" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V10NAL" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V10TFH" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V10TFL" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V10TPMAX" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="V10TPMIN" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="V10VAR" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V11MAX" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V11MIN" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V11NAH" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V11NAL" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V11TFH" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V11TFL" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V11TPMAX" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="V11TPMIN" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="V11VAR" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V12MAX" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V12MIN" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V12NAH" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V12NAL" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V12TFH" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V12TFL" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V12TPMAX" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="V12TPMIN" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="V12VAR" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V1MAX" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V1MIN" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V1NAH" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V1NAL" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V1TFH" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V1TFL" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V1TPMAX" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="V1TPMIN" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="V1VAR" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V2MAX" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V2MIN" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V2NAH" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V2NAL" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V2TFH" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V2TFL" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V2TPMAX" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="V2TPMIN" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="V2VAR" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V3MAX" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V3MIN" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V3NAH" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V3NAL" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V3TFH" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V3TFL" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V3TPMAX" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="V3TPMIN" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="V3VAR" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V4MAX" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V4MIN" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V4NAH" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V4NAL" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V4TFH" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V4TFL" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V4TPMAX" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="V4TPMIN" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="V4VAR" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V5MAX" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V5MIN" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V5NAH" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V5NAL" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V5TFH" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V5TFL" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V5TPMAX" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="V5TPMIN" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="V5VAR" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V6MAX" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V6MIN" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V6NAH" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V6NAL" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V6TFH" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V6TFL" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V6TPMAX" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="V6TPMIN" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="V6VAR" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V7MAX" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V7MIN" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V7NAH" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V7NAL" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V7TFH" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V7TFL" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V7TPMAX" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="V7TPMIN" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="V7VAR" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V8MAX" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V8MIN" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V8NAH" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V8NAL" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V8TFH" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V8TFL" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V8TPMAX" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="V8TPMIN" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="V8VAR" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V9MAX" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V9MIN" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V9NAH" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V9NAL" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V9TFH" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V9TFL" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="V9TPMAX" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="V9TPMIN" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="V9VAR" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="VAL1" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="VAL10" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="VAL11" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="VAL12" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="VAL2" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="VAL3" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="VAL4" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="VAL5" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="VAL6" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="VAL7" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="VAL8" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="VAL9" nillable="true" type="xs:double" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CTV" nillable="true" type="tns:CTV" />
+  <xs:complexType name="ArrayOfCurvaQuartoraria">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CurvaQuartoraria" nillable="true" type="tns:CurvaQuartoraria" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCurvaQuartoraria" nillable="true" type="tns:ArrayOfCurvaQuartoraria" />
+  <xs:complexType name="CurvaQuartoraria">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="C0015" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C0030" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C0045" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C0100" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C0115" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C0130" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C0145" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C0200" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C0215" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C0230" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C0245" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C0300" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C0315" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C0330" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C0345" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C0400" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C0415" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C0430" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C0445" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C0500" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C0515" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C0530" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C0545" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C0600" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C0615" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C0630" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C0645" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C0700" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C0715" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C0730" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C0745" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C0800" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C0815" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C0830" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C0845" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C0900" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C0915" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C0930" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C0945" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C1000" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C1015" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C1030" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C1045" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C1100" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C1115" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C1130" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C1145" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C1200" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C1215" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C1230" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C1245" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C1300" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C1315" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C1330" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C1345" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C1400" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C1415" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C1430" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C1445" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C1500" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C1515" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C1530" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C1545" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C1600" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C1615" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C1630" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C1645" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C1700" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C1715" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C1730" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C1745" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C1800" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C1815" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C1830" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C1845" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C1900" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C1915" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C1930" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C1945" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C2000" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C2015" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C2030" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C2045" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C2100" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C2115" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C2130" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C2145" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C2200" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C2215" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C2230" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C2245" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C2300" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C2315" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C2330" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C2345" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C2400" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C2415" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C2430" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C2445" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="C2500" nillable="true" type="xs:string" />
+      <xs:element xmlns:q22="http://schemas.datacontract.org/2004/07/RetiMDM.Common" minOccurs="0" name="Controlli" nillable="true" type="q22:ArrayOfValiditaDato" />
+      <xs:element xmlns:q23="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="Curva" nillable="true" type="q23:ArrayOfdouble" />
+      <xs:element minOccurs="0" name="DataCampionamento" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DataCampionamentoDT" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DataLettura" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DataLetturaDT" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="H0015" type="xs:double" />
+      <xs:element minOccurs="0" name="H0030" type="xs:double" />
+      <xs:element minOccurs="0" name="H0045" type="xs:double" />
+      <xs:element minOccurs="0" name="H0100" type="xs:double" />
+      <xs:element minOccurs="0" name="H0115" type="xs:double" />
+      <xs:element minOccurs="0" name="H0130" type="xs:double" />
+      <xs:element minOccurs="0" name="H0145" type="xs:double" />
+      <xs:element minOccurs="0" name="H0200" type="xs:double" />
+      <xs:element minOccurs="0" name="H0215" type="xs:double" />
+      <xs:element minOccurs="0" name="H0230" type="xs:double" />
+      <xs:element minOccurs="0" name="H0245" type="xs:double" />
+      <xs:element minOccurs="0" name="H0300" type="xs:double" />
+      <xs:element minOccurs="0" name="H0315" type="xs:double" />
+      <xs:element minOccurs="0" name="H0330" type="xs:double" />
+      <xs:element minOccurs="0" name="H0345" type="xs:double" />
+      <xs:element minOccurs="0" name="H0400" type="xs:double" />
+      <xs:element minOccurs="0" name="H0415" type="xs:double" />
+      <xs:element minOccurs="0" name="H0430" type="xs:double" />
+      <xs:element minOccurs="0" name="H0445" type="xs:double" />
+      <xs:element minOccurs="0" name="H0500" type="xs:double" />
+      <xs:element minOccurs="0" name="H0515" type="xs:double" />
+      <xs:element minOccurs="0" name="H0530" type="xs:double" />
+      <xs:element minOccurs="0" name="H0545" type="xs:double" />
+      <xs:element minOccurs="0" name="H0600" type="xs:double" />
+      <xs:element minOccurs="0" name="H0615" type="xs:double" />
+      <xs:element minOccurs="0" name="H0630" type="xs:double" />
+      <xs:element minOccurs="0" name="H0645" type="xs:double" />
+      <xs:element minOccurs="0" name="H0700" type="xs:double" />
+      <xs:element minOccurs="0" name="H0715" type="xs:double" />
+      <xs:element minOccurs="0" name="H0730" type="xs:double" />
+      <xs:element minOccurs="0" name="H0745" type="xs:double" />
+      <xs:element minOccurs="0" name="H0800" type="xs:double" />
+      <xs:element minOccurs="0" name="H0815" type="xs:double" />
+      <xs:element minOccurs="0" name="H0830" type="xs:double" />
+      <xs:element minOccurs="0" name="H0845" type="xs:double" />
+      <xs:element minOccurs="0" name="H0900" type="xs:double" />
+      <xs:element minOccurs="0" name="H0915" type="xs:double" />
+      <xs:element minOccurs="0" name="H0930" type="xs:double" />
+      <xs:element minOccurs="0" name="H0945" type="xs:double" />
+      <xs:element minOccurs="0" name="H1000" type="xs:double" />
+      <xs:element minOccurs="0" name="H1015" type="xs:double" />
+      <xs:element minOccurs="0" name="H1030" type="xs:double" />
+      <xs:element minOccurs="0" name="H1045" type="xs:double" />
+      <xs:element minOccurs="0" name="H1100" type="xs:double" />
+      <xs:element minOccurs="0" name="H1115" type="xs:double" />
+      <xs:element minOccurs="0" name="H1130" type="xs:double" />
+      <xs:element minOccurs="0" name="H1145" type="xs:double" />
+      <xs:element minOccurs="0" name="H1200" type="xs:double" />
+      <xs:element minOccurs="0" name="H1215" type="xs:double" />
+      <xs:element minOccurs="0" name="H1230" type="xs:double" />
+      <xs:element minOccurs="0" name="H1245" type="xs:double" />
+      <xs:element minOccurs="0" name="H1300" type="xs:double" />
+      <xs:element minOccurs="0" name="H1315" type="xs:double" />
+      <xs:element minOccurs="0" name="H1330" type="xs:double" />
+      <xs:element minOccurs="0" name="H1345" type="xs:double" />
+      <xs:element minOccurs="0" name="H1400" type="xs:double" />
+      <xs:element minOccurs="0" name="H1415" type="xs:double" />
+      <xs:element minOccurs="0" name="H1430" type="xs:double" />
+      <xs:element minOccurs="0" name="H1445" type="xs:double" />
+      <xs:element minOccurs="0" name="H1500" type="xs:double" />
+      <xs:element minOccurs="0" name="H1515" type="xs:double" />
+      <xs:element minOccurs="0" name="H1530" type="xs:double" />
+      <xs:element minOccurs="0" name="H1545" type="xs:double" />
+      <xs:element minOccurs="0" name="H1600" type="xs:double" />
+      <xs:element minOccurs="0" name="H1615" type="xs:double" />
+      <xs:element minOccurs="0" name="H1630" type="xs:double" />
+      <xs:element minOccurs="0" name="H1645" type="xs:double" />
+      <xs:element minOccurs="0" name="H1700" type="xs:double" />
+      <xs:element minOccurs="0" name="H1715" type="xs:double" />
+      <xs:element minOccurs="0" name="H1730" type="xs:double" />
+      <xs:element minOccurs="0" name="H1745" type="xs:double" />
+      <xs:element minOccurs="0" name="H1800" type="xs:double" />
+      <xs:element minOccurs="0" name="H1815" type="xs:double" />
+      <xs:element minOccurs="0" name="H1830" type="xs:double" />
+      <xs:element minOccurs="0" name="H1845" type="xs:double" />
+      <xs:element minOccurs="0" name="H1900" type="xs:double" />
+      <xs:element minOccurs="0" name="H1915" type="xs:double" />
+      <xs:element minOccurs="0" name="H1930" type="xs:double" />
+      <xs:element minOccurs="0" name="H1945" type="xs:double" />
+      <xs:element minOccurs="0" name="H2000" type="xs:double" />
+      <xs:element minOccurs="0" name="H2015" type="xs:double" />
+      <xs:element minOccurs="0" name="H2030" type="xs:double" />
+      <xs:element minOccurs="0" name="H2045" type="xs:double" />
+      <xs:element minOccurs="0" name="H2100" type="xs:double" />
+      <xs:element minOccurs="0" name="H2115" type="xs:double" />
+      <xs:element minOccurs="0" name="H2130" type="xs:double" />
+      <xs:element minOccurs="0" name="H2145" type="xs:double" />
+      <xs:element minOccurs="0" name="H2200" type="xs:double" />
+      <xs:element minOccurs="0" name="H2215" type="xs:double" />
+      <xs:element minOccurs="0" name="H2230" type="xs:double" />
+      <xs:element minOccurs="0" name="H2245" type="xs:double" />
+      <xs:element minOccurs="0" name="H2300" type="xs:double" />
+      <xs:element minOccurs="0" name="H2315" type="xs:double" />
+      <xs:element minOccurs="0" name="H2330" type="xs:double" />
+      <xs:element minOccurs="0" name="H2345" type="xs:double" />
+      <xs:element minOccurs="0" name="H2400" type="xs:double" />
+      <xs:element minOccurs="0" name="H2415" type="xs:double" />
+      <xs:element minOccurs="0" name="H2430" type="xs:double" />
+      <xs:element minOccurs="0" name="H2445" type="xs:double" />
+      <xs:element minOccurs="0" name="H2500" type="xs:double" />
+      <xs:element minOccurs="0" name="IDAzienda" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ID_CTQ" type="ser:guid" />
+      <xs:element minOccurs="0" name="IdChannel" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="KOGG" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L0015" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L0030" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L0045" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L0100" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L0115" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L0130" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L0145" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L0200" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L0215" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L0230" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L0245" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L0300" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L0315" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L0330" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L0345" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L0400" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L0415" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L0430" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L0445" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L0500" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L0515" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L0530" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L0545" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L0600" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L0615" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L0630" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L0645" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L0700" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L0715" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L0730" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L0745" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L0800" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L0815" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L0830" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L0845" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L0900" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L0915" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L0930" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L0945" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L1000" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L1015" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L1030" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L1045" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L1100" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L1115" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L1130" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L1145" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L1200" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L1215" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L1230" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L1245" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L1300" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L1315" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L1330" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L1345" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L1400" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L1415" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L1430" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L1445" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L1500" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L1515" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L1530" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L1545" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L1600" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L1615" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L1630" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L1645" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L1700" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L1715" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L1730" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L1745" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L1800" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L1815" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L1830" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L1845" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L1900" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L1915" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L1930" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L1945" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L2000" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L2015" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L2030" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L2045" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L2100" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L2115" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L2130" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L2145" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L2200" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L2215" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L2230" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L2245" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L2300" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L2315" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L2330" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L2345" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L2400" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L2415" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L2430" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L2445" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="L2500" nillable="true" type="xs:string" />
+      <xs:element xmlns:q24="http://schemas.datacontract.org/2004/07/RetiMDM.Common" minOccurs="0" name="OraLegale" nillable="true" type="q24:ArrayOfStatoOraLegale" />
+      <xs:element minOccurs="0" name="Typ" nillable="true" type="xs:string" />
+      <xs:element xmlns:q25="http://schemas.datacontract.org/2004/07/RetiMDM.Common" minOccurs="0" name="TypQ" type="q25:GrandezzaTrace15min" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CurvaQuartoraria" nillable="true" type="tns:CurvaQuartoraria" />
+  <xs:complexType name="WOH">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CIT" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CODUTE" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CODWO" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DAZ" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DUT" nillable="true" type="xs:string" />
+      <xs:element xmlns:q26="http://schemas.datacontract.org/2004/07/RetiMDM.Common" minOccurs="0" name="ESI" nillable="true" type="q26:WOOutcome" />
+      <xs:element minOccurs="0" name="IDN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IDNEXT" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IDTLT" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IND" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="KUT" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="KWO" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ListWorkOrderAllarms" nillable="true" type="tns:ArrayOfWOAL" />
+      <xs:element minOccurs="0" name="ListWorkOrderRows" nillable="true" type="tns:ArrayOfWOR" />
+      <xs:element minOccurs="0" name="NTE" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PRO" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SENT" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UCD" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="UCS" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UPD" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="UPS" nillable="true" type="xs:string" />
+      <xs:element xmlns:q27="http://schemas.datacontract.org/2004/07/RetiMDM.Common" minOccurs="0" name="WOS" type="q27:WOStatus" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="WOH" nillable="true" type="tns:WOH" />
+  <xs:complexType name="ArrayOfWOAL">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="WOAL" nillable="true" type="tns:WOAL" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfWOAL" nillable="true" type="tns:ArrayOfWOAL" />
+  <xs:complexType name="WOAL">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DTIA" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="IDN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="KWOR" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NTEALLM" nillable="true" type="xs:string" />
+      <xs:element xmlns:q28="http://schemas.datacontract.org/2004/07/RetiMDM.Common" minOccurs="0" name="TAL" type="q28:AlarmType" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="WOAL" nillable="true" type="tns:WOAL" />
+  <xs:complexType name="ArrayOfWOR">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="WOR" nillable="true" type="tns:WOR" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfWOR" nillable="true" type="tns:ArrayOfWOR" />
+  <xs:complexType name="WOR">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DTF" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DTI" type="xs:dateTime" />
+      <xs:element xmlns:q29="http://schemas.datacontract.org/2004/07/RetiMDM.Common" minOccurs="0" name="ESI" nillable="true" type="q29:WOOutcome" />
+      <xs:element minOccurs="0" name="IDN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="KWO" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="KWOR" nillable="true" type="xs:string" />
+      <xs:element xmlns:q30="http://schemas.datacontract.org/2004/07/RetiMDM.Common" minOccurs="0" name="TOR" type="q30:WOActivityType" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="WOR" nillable="true" type="tns:WOR" />
+  <xs:complexType name="ArrayOfWORD">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="WORD" nillable="true" type="tns:WORD" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfWORD" nillable="true" type="tns:ArrayOfWORD" />
+  <xs:complexType name="WORD">
+    <xs:sequence>
+      <xs:element xmlns:q31="http://schemas.datacontract.org/2004/07/RetiMDM.Common" minOccurs="0" name="DOR" type="q31:WOBasicActivity" />
+      <xs:element minOccurs="0" name="DTE" type="xs:dateTime" />
+      <xs:element xmlns:q32="http://schemas.datacontract.org/2004/07/RetiMDM.Common" minOccurs="0" name="ESI" type="q32:WOOutcome" />
+      <xs:element minOccurs="0" name="IDN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="KWOR" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NTE" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="WORD" nillable="true" type="tns:WORD" />
+</xs:schema>

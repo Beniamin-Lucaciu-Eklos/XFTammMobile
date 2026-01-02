@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<StackLayout xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Terranova.CrossPlatform.Mobile.Core.Views.Controls.TrnPicker"
+             xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+             xmlns:android="clr-namespace:Xamarin.Forms.PlatformConfiguration.AndroidSpecific;assembly=Xamarin.Forms.Core"
+             x:Name="_self">
+    <Label Text="{Binding Header, Source={x:Reference _self}}" Style="{DynamicResource FormLabelStyle}" />
+    <Frame Margin="0,0,6,0" Padding="4,6" CornerRadius="4" BorderColor="{DynamicResource BorderColor}" HasShadow="False" x:Name="EntryBorder">
+        <AbsoluteLayout >
+            <Picker AbsoluteLayout.LayoutBounds="0,0,1,1" AbsoluteLayout.LayoutFlags="SizeProportional"
+                    android:VisualElement.IsLegacyColorModeEnabled="False"
+                    TextColor="{Binding TextColor, Source={x:Reference _self}}"
+                    ItemsSource="{Binding ItemsSource, Source={x:Reference _self}}"
+                    SelectedItem="{Binding SelectedItem, Source={x:Reference _self}}"
+                    x:Name="_picker"
+                    IsEnabled="{Binding IsEnabled, Source={x:Reference _self}}"/>
+            
+            <Label AbsoluteLayout.LayoutFlags="PositionProportional"
+                   FontAttributes="Bold" 
+                   AbsoluteLayout.LayoutBounds="1,0.5,25,25"
+                   InputTransparent="True"
+                   TextColor="{Binding TextColor,Source={x:Reference _picker}}"
+                   IsVisible="{Binding IsEnabled,Source={x:Reference _picker}}"
+                   Text="{x:Static r:TrnIconFont.KeyboardArrowDown}" 
+                   FontFamily="MaterialIcons" 
+                   FontSize="Large" 
+                   HorizontalOptions="End" 
+                   VerticalOptions="Center"  />
+        </AbsoluteLayout>
+    </Frame>
+</StackLayout>

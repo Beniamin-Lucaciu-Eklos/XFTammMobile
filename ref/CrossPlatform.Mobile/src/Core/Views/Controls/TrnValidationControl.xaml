@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Button xmlns="http://xamarin.com/schemas/2014/forms"
+        xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+      xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls"
+        x:Class="Terranova.CrossPlatform.Mobile.Core.Views.Controls.TrnValidationControl"
+        x:Name="_self"
+        Padding="0"  WidthRequest="25" HeightRequest="25" CornerRadius="13" VerticalOptions="Center" HorizontalOptions="Center"
+            IsVisible="{Binding Results[0], Converter={StaticResource ValidationResultToVisibleConverter}, Source={x:Reference _self}, TargetNullValue=false, FallbackValue=false}"
+            BackgroundColor="{Binding Results[0], Converter={StaticResource ValidationResultToColorConverter}, Source={x:Reference _self}}"
+            Text="{Binding Results[0], Converter={StaticResource ValidationResultToLabelConverter}, Source={x:Reference _self}}"
+           TextColor="White" 
+           FontSize="12" Clicked="Button_Clicked" >
+</Button>

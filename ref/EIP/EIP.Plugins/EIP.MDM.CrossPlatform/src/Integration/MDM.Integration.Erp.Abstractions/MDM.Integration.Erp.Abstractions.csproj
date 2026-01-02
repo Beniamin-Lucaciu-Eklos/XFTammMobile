@@ -1,0 +1,34 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!-- ProjectGuid is a requirement for some tools -->
+		<ProjectGuid>{318C388D-BC81-47B7-BCEF-C75F542688F6}</ProjectGuid>
+		<Description>MDM cross-platform common abstractions for ERP integration</Description>
+		<Authors>Terranova USI 5 - USI 6</Authors>
+		<Company>Terranova S.r.l.</Company>
+		<TargetFrameworks>net472;netstandard2.0</TargetFrameworks>
+		<RootNamespace>Terranova.EIP.Plugin.MDM.Abstractions</RootNamespace>
+		<Product>Terranova.EIP.MDM.Integration.Erp.Abstractions</Product>
+		<ApplicationIcon>Mdm-logo-symbol.ico</ApplicationIcon>
+		<PackageIcon>Mdm-logo-symbol.png</PackageIcon>
+		<PackageIconUrl>http://nuget.twsfi.local/images/Mdm-logo-symbol.png</PackageIconUrl>
+		<Configurations>Debug;Release;Debug_Test_Features</Configurations>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug_Test_Features|AnyCPU'">
+		<DefineConstants>$(DefineConstants);DEBUG</DefineConstants>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\MDM.Integration.Common.Abstractions\MDM.Integration.Common.Abstractions.csproj" />
+		<ProjectReference Include="..\..\..\..\..\..\TammSharedLibraries\src\Abstractions\Terranova.Tamm.Abstractions.csproj" />
+		<ProjectReference Include="..\..\..\..\..\..\TammSharedLibraries\src\Mappers.Erp\Terranova.Tamm.Mappers.Erp.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="..\..\..\images\Mdm-logo-symbol.png">
+			<Pack>True</Pack>
+			<PackagePath></PackagePath>
+		</None>
+	</ItemGroup>
+</Project>

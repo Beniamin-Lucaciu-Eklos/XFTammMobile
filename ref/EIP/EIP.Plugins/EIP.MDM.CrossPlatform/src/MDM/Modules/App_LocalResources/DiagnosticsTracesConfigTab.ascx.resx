@@ -1,0 +1,288 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="btnSave" xml:space="preserve">
+    <value>Salva le modifiche</value>
+  </data>
+  <data name="btnSelectAll" xml:space="preserve">
+    <value>Seleziona tutto</value>
+  </data>
+  <data name="CommTypePublish" xml:space="preserve">
+    <value>Publish</value>
+  </data>
+  <data name="CommTypeRequest" xml:space="preserve">
+    <value>Request</value>
+  </data>
+  <data name="CommTypeResponse" xml:space="preserve">
+    <value>Response</value>
+  </data>
+  <data name="CommunicationType" xml:space="preserve">
+    <value>Tipo comunicazione</value>
+  </data>
+  <data name="ContentType" xml:space="preserve">
+    <value>Tipo contenuto</value>
+  </data>
+  <data name="ContentTypeCommandOutcome" xml:space="preserve">
+    <value>COU - Command outcome</value>
+  </data>
+  <data name="ContentTypeCommandRequest" xml:space="preserve">
+    <value>CDR - Command request</value>
+  </data>
+  <data name="ContentTypeCommissioning" xml:space="preserve">
+    <value>CMG - Commissioning</value>
+  </data>
+  <data name="ContentTypeCustomerManagementOrder" xml:space="preserve">
+    <value>CMO - Customer management order</value>
+  </data>
+  <data name="ContentTypeDeviceKey" xml:space="preserve">
+    <value>KEY - Device Key</value>
+  </data>
+  <data name="ContentTypeFirmwareAlignment" xml:space="preserve">
+    <value>FRM - Firmware alignment</value>
+  </data>
+  <data name="ContentTypeLoadProfile" xml:space="preserve">
+    <value>LPR - Load profile</value>
+  </data>
+  <data name="ContentTypeLowVoltageNetworkInventory" xml:space="preserve">
+    <value>LVN - Low voltage network inventory</value>
+  </data>
+  <data name="ContentTypeMastefilesSupplyPointDevice" xml:space="preserve">
+    <value>MSD - Mastefiles - Supply point device</value>
+  </data>
+  <data name="ContentTypeMasterfilesDevice" xml:space="preserve">
+    <value>MFD - Masterfiles - Device</value>
+  </data>
+  <data name="ContentTypeMasterfilesOperationalUnit" xml:space="preserve">
+    <value>MOU - Masterfiles - Operational unit</value>
+  </data>
+  <data name="ContentTypeMasterfilesOperator" xml:space="preserve">
+    <value>MOP - Masterfiles - Operator</value>
+  </data>
+  <data name="ContentTypeMasterfilesSupplyPoint" xml:space="preserve">
+    <value>MFS - Masterfiles - Supply point</value>
+  </data>
+  <data name="ContentTypeHesProtocolsEnabled" xml:space="preserve">
+    <value>PRT - Protocolli SAC Abilitati</value>
+  </data>
+  <data name="ContentTypeOther" xml:space="preserve">
+    <value>OTH - Other</value>
+  </data>
+  <data name="ContentTypeReading" xml:space="preserve">
+    <value>REA - Reading</value>
+  </data>
+  <data name="ContentTypeReadingOrder" xml:space="preserve">
+    <value>RRO - Reading order</value>
+  </data>
+  <data name="ContentTypeUnplannedWorkOrder" xml:space="preserve">
+    <value>UNP - Unplanned work order</value>
+  </data>
+  <data name="ContentTypeVoltageinterruption" xml:space="preserve">
+    <value>VIR - Voltage interruption</value>
+  </data>
+  <data name="ContentTypeVoltageVariation" xml:space="preserve">
+    <value>VVR - Voltage variation</value>
+  </data>
+  <data name="ContentTypeWorkForceOrderOutcome" xml:space="preserve">
+    <value>WOU - Work force order outcome</value>
+  </data>
+  <data name="ContentTypeDeviceEvents" xml:space="preserve">
+    <value>EVE - Device events</value>
+  </data>
+  <data name="DataSuccessfullySaved" xml:space="preserve">
+    <value>Dati salvati con successo - Riavviare i servizi associati alle configurazioni salvate</value>
+  </data>
+  <data name="Direction" xml:space="preserve">
+    <value>Direzione</value>
+  </data>
+  <data name="DirectionIncoming" xml:space="preserve">
+    <value>In arrivo</value>
+  </data>
+  <data name="DirectionOutcoming" xml:space="preserve">
+    <value>In uscita</value>
+  </data>
+  <data name="ExternalSystem" xml:space="preserve">
+    <value>Sistema</value>
+  </data>
+  <data name="ExternalSystemAtlanticaHes" xml:space="preserve">
+    <value>Atlantica Hes</value>
+  </data>
+  <data name="ExternalSystemEnelTwoBeatHes" xml:space="preserve">
+    <value>Enel Two Beat Hes</value>
+  </data>
+  <data name="ExternalSystemIBMHes" xml:space="preserve">
+    <value>IBM Hes</value>
+  </data>
+  <data name="ExternalSystemMCDM" xml:space="preserve">
+    <value>MCDM</value>
+  </data>
+  <data name="ExternalSystemMDMM" xml:space="preserve">
+    <value>MDMM</value>
+  </data>
+  <data name="ExternalSystemMDMW" xml:space="preserve">
+    <value>MDMW</value>
+  </data>
+  <data name="ExternalSystemReti" xml:space="preserve">
+    <value>Reti</value>
+  </data>
+  <data name="ExternalSystemTerranovaHes" xml:space="preserve">
+    <value>Terranova Hes</value>
+  </data>
+  <data name="ExternalSystemZeccaHes" xml:space="preserve">
+    <value>Zecca Hes</value>
+  </data>
+  <data name="LoggingMessages" xml:space="preserve">
+    <value>Monitoraggio comunicazioni</value>
+  </data>
+  <data name="SelectAtLeast1Item" xml:space="preserve">
+    <value>Seleziona almeno 1 opzione</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Stato</value>
+  </data>
+  <data name="StatusFailed" xml:space="preserve">
+    <value>Fallita</value>
+  </data>
+  <data name="StatusOk" xml:space="preserve">
+    <value>Successo</value>
+  </data>
+  <data name="Technology" xml:space="preserve">
+    <value>Tecnologia</value>
+  </data>
+  <data name="TechnologyQueue" xml:space="preserve">
+    <value>Coda</value>
+  </data>
+  <data name="TechnologyWebApi" xml:space="preserve">
+    <value>Web Api</value>
+  </data>
+  <data name="TechnologyWebService" xml:space="preserve">
+    <value>Web Service</value>
+  </data>
+  <data name="TabDiagnosticTraceConfError" xml:space="preserve">
+    <value>Errore durante il recupero o la deserializzazione della configurazione per la tab Diagnostica - Trace</value>
+  </data>
+  <data name="ExternalSystemTerranovaRetiAMM" xml:space="preserve">
+    <value>RETIAMM</value>
+  </data>
+  <data name="DiagnosticsTraceConfigEnabled" xml:space="preserve">
+    <value>Abilita Diagnostica - Trace</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Configurazioni</value>
+  </data>
+</root>

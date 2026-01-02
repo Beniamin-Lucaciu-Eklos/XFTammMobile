@@ -1,0 +1,45 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!-- ProjectGuid is a requirement for some tools -->
+		<ProjectGuid>{A69BBD3A-947C-4DF4-B496-493EF1DD1A25}</ProjectGuid>
+		<Description>MDM abstractions</Description>
+		<Authors>Terranova USI 5 - USI 6</Authors>
+		<Company>Terranova S.r.l.</Company>
+		<TargetFramework>net472</TargetFramework>
+		<RootNamespace>Terranova.EIP.Plugin.MDM.Abstractions</RootNamespace>
+		<Product>Terranova.EIP.MDM.Abstractions</Product>
+		<ApplicationIcon>Mdm-logo-symbol.ico</ApplicationIcon>
+		<PackageIcon>Mdm-logo-symbol.png</PackageIcon>
+		<PackageIconUrl>http://nuget.twsfi.local/images/Mdm-logo-symbol.png</PackageIconUrl>
+		<Configurations>Debug;Release;Debug_Test_Features</Configurations>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug_Test_Features|AnyCPU'">
+	  <DefineConstants>$(DefineConstants);DEBUG</DefineConstants>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Reference Include="MDMM_MDMMisura_Domain">
+			<HintPath>..\..\lib\net46\MDMM_MDMMisura_Domain.dll</HintPath>
+		</Reference>
+		<Reference Include="WebLogic.Messaging">
+			<HintPath>..\..\lib\net46\WebLogic.Messaging.dll</HintPath>
+		</Reference>
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\..\..\..\..\CrossPlatform.Core\src\Diagnostics.OpenTelemetry\Terranova.CrossPlatform.Core.Diagnostics.OpenTelemetry.csproj" />
+		<ProjectReference Include="..\Integration\MDM.Integration.Common.Abstractions\MDM.Integration.Common.Abstractions.csproj" />
+		<ProjectReference Include="..\Integration\MDM.Integration.Erp.Abstractions\MDM.Integration.Erp.Abstractions.csproj" />
+		<ProjectReference Include="..\Integration\MDM.Integration.TammMobile.Abstractions\MDM.Integration.TammMobile.Abstractions.csproj" />
+		<ProjectReference Include="..\..\..\..\..\CrossPlatform.WebApi\src\WebApi\Terranova.WebApi.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="..\..\images\Mdm-logo-symbol.png">
+			<Pack>True</Pack>
+			<PackagePath></PackagePath>
+		</None>
+	</ItemGroup>
+
+</Project>

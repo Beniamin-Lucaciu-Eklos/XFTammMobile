@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<views:TrnContentView xmlns="http://xamarin.com/schemas/2014/forms"
+                xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                xmlns:views="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views;assembly=Terranova.CrossPlatform.Mobile.Core"
+                x:Class="Terranova.CrossPlatform.Mobile.Core.Views.Controls.TrnCard"
+                x:Name="_card">
+
+    <views:TrnContentView.Resources>
+        <ResourceDictionary>
+            <ControlTemplate x:Key="DefaultHeaderTemplate">
+                <StackLayout>
+                    <StackLayout Orientation="Horizontal">
+                        <Button BackgroundColor="{DynamicResource CardHeaderButtonBackgroundColor}"
+                                FontFamily="MaterialIcons"
+                                Text="{Binding HeaderSymbol, Source={x:Reference _card}}"
+                                ImageSource="{Binding HeaderImage, Source={x:Reference _card}}"
+                                TextColor="White"
+                                WidthRequest="40"
+                                HeightRequest="40"
+                                CornerRadius="20"
+                                Padding="8"
+                                FontSize="20"
+                                InputTransparent="True" />
+
+                        <Label Text="{Binding HeaderCaption, Source={x:Reference _card}}"
+                               VerticalOptions="Center"
+                               FontAttributes="Bold"
+                               FontSize="Medium"
+                               LineBreakMode="TailTruncation"
+                               TextColor="{DynamicResource CardHeaderCaptionTextColor}" />
+                    </StackLayout>
+                    <BoxView HeightRequest="1"
+                             BackgroundColor="{DynamicResource ToolbarPanelBackgroundColor}"
+                             Margin="{DynamicResource HeaderContentSeparatorMargin}" />
+                </StackLayout>
+            </ControlTemplate>
+        </ResourceDictionary>
+    </views:TrnContentView.Resources>
+
+    <views:TrnContentView.ControlTemplate>
+        <ControlTemplate>
+            <Frame BackgroundColor="White"
+                   Padding="12, 10"
+                   CornerRadius="8"
+                   HasShadow="True">
+                <StackLayout>
+                    <ContentView ControlTemplate="{StaticResource DefaultHeaderTemplate}">
+                        <ContentView.Triggers>
+                            <DataTrigger TargetType="ContentView"
+                                         Binding="{TemplateBinding Header, Converter={StaticResource ObjectToBoolConverter}}"
+                                         Value="True">
+                                <Setter Property="ControlTemplate">
+                                    <ControlTemplate>
+                                        <ContentView Content="{Binding Header, Source={x:Reference _card}}" />
+                                    </ControlTemplate>
+                                </Setter>
+                            </DataTrigger>
+                        </ContentView.Triggers>
+                    </ContentView>
+                    <ContentPresenter />
+                </StackLayout>
+            </Frame>
+        </ControlTemplate>
+    </views:TrnContentView.ControlTemplate>
+</views:TrnContentView>

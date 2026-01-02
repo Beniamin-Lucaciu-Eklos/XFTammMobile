@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<views:TrnContentView xmlns="http://xamarin.com/schemas/2014/forms"
+                xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                xmlns:views="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views;assembly=Terranova.CrossPlatform.Mobile.Core"
+                HorizontalOptions="FillAndExpand"
+                x:Class="Terranova.CrossPlatform.Mobile.Core.Views.Controls.TrnTabItem"
+                x:Name="_self">
+
+    <views:TrnContentView.Resources>
+        <ResourceDictionary>
+            <ControlTemplate x:Key="DefaultHeaderTemplate">
+                <Label Text="{Binding Header}"
+                       Style="{Binding HeaderStyle}"
+                       TextColor="{Binding HeaderTextSelectedColor}"
+                       HorizontalOptions="CenterAndExpand"
+                       BindingContext="{Binding Source={x:Reference _self}}"
+                       Margin="0, 10"/>
+            </ControlTemplate>
+        </ResourceDictionary>
+    </views:TrnContentView.Resources>
+
+    <views:TrnContentView.ControlTemplate>
+        <ControlTemplate>
+            <StackLayout Spacing="0"
+                         BackgroundColor="{TemplateBinding BackgroundColor}">
+                <ContentView ControlTemplate="{Binding HeaderTemplate, Source={x:Reference _self}, TargetNullValue={StaticResource DefaultHeaderTemplate}}" />
+
+                <BoxView BackgroundColor="{DynamicResource TerranovaAccent}"
+                         HeightRequest="3"
+                         Opacity="0">
+                    <BoxView.Triggers>
+                        <DataTrigger TargetType="BoxView"
+                                     Binding="{TemplateBinding IsSelected}"
+                                     Value="True">
+                            <Setter Property="Opacity"
+                                    Value="1" />
+                        </DataTrigger>
+                    </BoxView.Triggers>
+                </BoxView>
+            </StackLayout>
+        </ControlTemplate>
+    </views:TrnContentView.ControlTemplate>
+</views:TrnContentView>

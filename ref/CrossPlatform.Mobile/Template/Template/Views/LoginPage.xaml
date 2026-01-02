@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<views:TrnContentPage
+    xmlns:views="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views;assembly=Terranova.CrossPlatform.Mobile.Core"
+    xmlns="http://xamarin.com/schemas/2014/forms"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+    xmlns:ResClient="clr-namespace:Terranova.CrossPlatform.Mobile.Template.Resx"
+    x:Class="Terranova.CrossPlatform.Mobile.Template.Views.LoginPage"
+    Title="{x:Static ResClient:AppResources.General_AppTitle}"
+    Padding="12, 24"
+    Style="{DynamicResource PageStyle}"
+    x:Name="_page">
+
+    <views:TrnContentPage.ToolbarItems>
+        <ToolbarItem Command="{Binding NavigateToSettingsCommand}"
+                     Order="Secondary"
+                     Text="{x:Static ResClient:AppResources.General_Settings}" />
+    </views:TrnContentPage.ToolbarItems>
+    <ScrollView>
+        <StackLayout>
+            <c:TrnCard VerticalOptions="FillAndExpand">
+                <c:TrnCard.Header>
+                    <c:TrnImage  Source="TAMMLogo"/>
+                </c:TrnCard.Header>
+                <c:TrnTab  Margin="0, 15, 0, 0">
+                    <c:TrnTabItem Header="{x:Static ResClient:AppResources.General_FormTabHeader}" IsSelected="{Binding BindingContext.IsAuthenticationKindFormSelected, Source={x:Reference _page}, Mode=TwoWay}">
+                        <StackLayout Spacing="{DynamicResource DefaultItemSpacing}"
+                                     Padding="{DynamicResource DefaultMarginSize}"
+                                     BindingContext="{Binding BindingContext, Source={x:Reference _page}}">
+
+                            <c:TrnValidatedEntry Header="{x:Static ResClient:AppResources.General_UserName}"
+                                                   Text="{Binding UserName}"
+                                                   ValidationPath="UserName" />
+
+                            <c:TrnValidatedEntry Header="{x:Static ResClient:AppResources.General_Password}"
+                                                   Text="{Binding Password}"
+                                                   ValidationPath="Password"
+                                                   IsPassword="true"/>
+
+                            <c:TrnValidatedPicker Header="{x:Static ResClient:AppResources.General_Azienda}"
+                                                    ItemsSource="{Binding Companies}"
+                                                    SelectedItem="{Binding SelectedCompany}" 
+                                                    ValidationPath="SelectedCompany" />
+
+                            <Button Command="{Binding LoginCommand}"
+                                    Text="{x:Static ResClient:AppResources.General_Login}"
+                                    Style="{StaticResource PrimaryButtonStyle}"/>
+                        </StackLayout>
+                    </c:TrnTabItem>
+
+                    <c:TrnTabItem Header="{x:Static ResClient:AppResources.General_ActiveDirectoryTabHeader}" IsSelected="{Binding BindingContext.IsAuthenticationKindActiveDirectorySelected, Source={x:Reference _page}, Mode=TwoWay}">
+                        <StackLayout Spacing="{DynamicResource DefaultItemSpacing}"
+                                    Padding="{DynamicResource DefaultMarginSize}"
+                                     BindingContext="{Binding BindingContext, Source={x:Reference _page}}">
+                            <c:TrnValidatedEntry Header="{x:Static ResClient:AppResources.General_UserName}"
+                                                   Text="{Binding UserName}"
+                                                   ValidationPath="UserName" />
+
+                            <c:TrnValidatedEntry Header="{x:Static ResClient:AppResources.General_Password}"
+                                                   Text="{Binding Password}"
+                                                   ValidationPath="Password" 
+                                                   IsPassword="true"/>
+                            
+                            <Button Command="{Binding LoginCommand}"
+                                    Text="{x:Static ResClient:AppResources.General_Login}"
+                                    Style="{StaticResource PrimaryButtonStyle}">
+                            </Button>
+                        </StackLayout>
+                    </c:TrnTabItem>
+                </c:TrnTab>
+            </c:TrnCard>
+
+            <ContentView VerticalOptions="FillAndExpand" Margin="0,38,0,0">
+                <c:TrnImage  
+                   VerticalOptions="End"
+                   HorizontalOptions="Center" Source="terranova_new_large"/>
+            </ContentView>
+
+        </StackLayout>
+    </ScrollView>
+</views:TrnContentPage>

@@ -1,0 +1,24 @@
+﻿<Project Sdk="MSBuild.Sdk.Extras/3.0.44">
+
+	<PropertyGroup>
+		<!-- ProjectGuid is a requirement for some tools -->
+		<ProjectGuid>{9516D167-95C0-47A4-A6E1-DCC067A629BE}</ProjectGuid>
+		<TargetFrameworks>netstandard2.0;Xamarin.iOS10;MonoAndroid13.0</TargetFrameworks>
+		<Configurations>Debug;Release;Debug_Test_Features</Configurations>
+		<Platforms>AnyCPU</Platforms>
+		<!--<TargetFrameworks Condition=" '$(OS)' == 'Windows_NT' ">uap10.0.18362;$(TargetFrameworks)</TargetFrameworks>-->
+		<BuildWithMSBuildOnMono>true</BuildWithMSBuildOnMono>
+	</PropertyGroup>
+	
+	<ItemGroup>
+		<PackageReference Include="Rg.Plugins.Popup" Version="2.1.0" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\MVVM.Forms\Terranova.CrossPlatform.Mobile.MVVM.Forms.csproj" />
+	</ItemGroup>
+	
+	<ItemGroup Condition="'$(TargetFramework)' == 'MonoAndroid13.0'">
+		<PackageReference Include="Xamarin.AndroidX.RecyclerView" Version="1.3.2.2" />
+	</ItemGroup>
+</Project>

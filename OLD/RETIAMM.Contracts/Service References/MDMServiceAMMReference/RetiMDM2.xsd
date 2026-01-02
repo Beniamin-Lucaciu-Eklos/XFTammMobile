@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://server6gr.twsfi.local/TNV318709CAF10D8392/RetiMDM.DSL.MDMServiceAMM.svc?xsd=xsd0" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:import schemaLocation="http://server6gr.twsfi.local/TNV318709CAF10D8392/RetiMDM.DSL.MDMServiceAMM.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/RetiMDM.Common" />
+  <xs:import schemaLocation="http://server6gr.twsfi.local/TNV318709CAF10D8392/RetiMDM.DSL.MDMServiceAMM.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/RetiMDM.Common.ObjectModel" />
+  <xs:simpleType name="DataOutcomes">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Success" />
+      <xs:enumeration value="NoLogged" />
+      <xs:enumeration value="OtherErrors">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4095</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="LimitDownload">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4096</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="FileNoFound">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4097</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="UtenteNonPossiedeCredenziali">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4098</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="SelezionareAziendaDiRiferimento">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4099</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="NoActivateTSMLibrary">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4100</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="NoCreateFileXml">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4101</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="DataOutcomes" nillable="true" type="tns:DataOutcomes" />
+  <xs:complexType name="ArrayOfAZI_AMM">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="AZI_AMM" nillable="true" type="tns:AZI_AMM" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfAZI_AMM" nillable="true" type="tns:ArrayOfAZI_AMM" />
+  <xs:complexType name="AZI_AMM">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CODAZI" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DAZ" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DISCO" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="FCO" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IDN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IDNEX" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PATH" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AZI_AMM" nillable="true" type="tns:AZI_AMM" />
+  <xs:complexType name="ArrayOfOPE_AMM">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="OPE_AMM" nillable="true" type="tns:OPE_AMM" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfOPE_AMM" nillable="true" type="tns:ArrayOfOPE_AMM" />
+  <xs:complexType name="OPE_AMM">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:OPE_BASE_AMM">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="OPE_AMM" nillable="true" type="tns:OPE_AMM" />
+  <xs:complexType name="OPE_BASE_AMM">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CODOP" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="COG" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DTPSW" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="EML" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="FST" type="tns:OPE_BASE_AMM.Status" />
+      <xs:element minOccurs="0" name="IDN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="KOP" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LNG" type="tns:OPE_BASE_AMM.NeutralCulture" />
+      <xs:element minOccurs="0" name="NOM" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PSW" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="USN" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="OPE_BASE_AMM" nillable="true" type="tns:OPE_BASE_AMM" />
+  <xs:simpleType name="OPE_BASE_AMM.Status">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Active" />
+      <xs:enumeration value="Disabled" />
+      <xs:enumeration value="FirstAccess" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="OPE_BASE_AMM.Status" nillable="true" type="tns:OPE_BASE_AMM.Status" />
+  <xs:simpleType name="OPE_BASE_AMM.NeutralCulture">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="IT" />
+      <xs:enumeration value="EN" />
+      <xs:enumeration value="FR" />
+      <xs:enumeration value="CN" />
+      <xs:enumeration value="AR" />
+      <xs:enumeration value="ES" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="OPE_BASE_AMM.NeutralCulture" nillable="true" type="tns:OPE_BASE_AMM.NeutralCulture" />
+  <xs:complexType name="ArrayOfCFGNEG_AMM">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CFGNEG_AMM" nillable="true" type="tns:CFGNEG_AMM" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCFGNEG_AMM" nillable="true" type="tns:ArrayOfCFGNEG_AMM" />
+  <xs:complexType name="CFGNEG_AMM">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="IDN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PAR" type="tns:CFGNEG_AMM.ParamValues" />
+      <xs:element minOccurs="0" name="VAL" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CFGNEG_AMM" nillable="true" type="tns:CFGNEG_AMM" />
+  <xs:simpleType name="CFGNEG_AMM.ParamValues">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="FIP" />
+      <xs:enumeration value="FIM" />
+      <xs:enumeration value="DP1" />
+      <xs:enumeration value="DP2" />
+      <xs:enumeration value="DP3" />
+      <xs:enumeration value="DM3" />
+      <xs:enumeration value="CP1" />
+      <xs:enumeration value="CP2" />
+      <xs:enumeration value="CP3" />
+      <xs:enumeration value="CM3" />
+      <xs:enumeration value="WFI" />
+      <xs:enumeration value="RMB" />
+      <xs:enumeration value="OFG" />
+      <xs:enumeration value="DGC" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="CFGNEG_AMM.ParamValues" nillable="true" type="tns:CFGNEG_AMM.ParamValues" />
+  <xs:complexType name="ArrayOfFLATCFGNEG">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="FLATCFGNEG" nillable="true" type="tns:FLATCFGNEG" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfFLATCFGNEG" nillable="true" type="tns:ArrayOfFLATCFGNEG" />
+  <xs:complexType name="FLATCFGNEG">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="IDN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PAR" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="VAL" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="FLATCFGNEG" nillable="true" type="tns:FLATCFGNEG" />
+  <xs:simpleType name="LibraryMode">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="MassMarket" />
+      <xs:enumeration value="BigMarket" />
+      <xs:enumeration value="Gateway" />
+      <xs:enumeration value="DataCollectorSystem" />
+      <xs:enumeration value="HandHeldTerminal" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="LibraryMode" nillable="true" type="tns:LibraryMode" />
+  <xs:complexType name="LoginInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="EncryptedValue" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IPAddress" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Idn" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Mode" type="tns:LoginMode" />
+      <xs:element minOccurs="0" name="TokenDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Username" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LoginInfo" nillable="true" type="tns:LoginInfo" />
+  <xs:simpleType name="LoginMode">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="ByPassword" />
+      <xs:enumeration value="ByBarcode" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="LoginMode" nillable="true" type="tns:LoginMode" />
+  <xs:simpleType name="LoginOutcomes">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Success" />
+      <xs:enumeration value="SuccessAndMustChangePassword" />
+      <xs:enumeration value="WrongCredentials" />
+      <xs:enumeration value="WrongLoginInfo" />
+      <xs:enumeration value="AccessDenied" />
+      <xs:enumeration value="PasswordExpired" />
+      <xs:enumeration value="OtherErrors">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4095</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="LoginOutcomes" nillable="true" type="tns:LoginOutcomes" />
+  <xs:complexType name="UserAuthenticationResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Operator" nillable="true" type="tns:OPE_AMM" />
+      <xs:element minOccurs="0" name="Outcome" type="tns:LoginOutcomes" />
+      <xs:element minOccurs="0" name="Token" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="UserAuthenticationResult" nillable="true" type="tns:UserAuthenticationResult" />
+  <xs:complexType name="ArrayOfATC_AMM">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ATC_AMM" nillable="true" type="tns:ATC_AMM" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfATC_AMM" nillable="true" type="tns:ArrayOfATC_AMM" />
+  <xs:complexType name="ATC_AMM">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DESA" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IDN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="KATC" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TATC" nillable="true" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ATC_AMM" nillable="true" type="tns:ATC_AMM" />
+  <xs:complexType name="ArrayOfSHUCAR_AMM">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="SHUCAR_AMM" nillable="true" type="tns:SHUCAR_AMM" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfSHUCAR_AMM" nillable="true" type="tns:ArrayOfSHUCAR_AMM" />
+  <xs:complexType name="SHUCAR_AMM">
+    <xs:sequence>
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/RetiMDM.Common" minOccurs="0" name="COST" type="q1:Costruttore" />
+      <xs:element minOccurs="0" name="DESS" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IDCARSH" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IDN" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SHUCAR_AMM" nillable="true" type="tns:SHUCAR_AMM" />
+  <xs:simpleType name="UploadOutcomes">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Success" />
+      <xs:enumeration value="NoLogged" />
+      <xs:enumeration value="OtherErrors">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4095</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="UploadOutcomes" nillable="true" type="tns:UploadOutcomes" />
+  <xs:complexType name="WO_AMM">
+    <xs:sequence>
+      <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/RetiMDM.Common.ObjectModel" minOccurs="0" name="header" nillable="true" type="q2:WOH" />
+      <xs:element minOccurs="0" name="rows" nillable="true" type="tns:ArrayOfWOR_AMM" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="WO_AMM" nillable="true" type="tns:WO_AMM" />
+  <xs:complexType name="ArrayOfWOR_AMM">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="WOR_AMM" nillable="true" type="tns:WOR_AMM" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfWOR_AMM" nillable="true" type="tns:ArrayOfWOR_AMM" />
+  <xs:complexType name="WOR_AMM">
+    <xs:sequence>
+      <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/RetiMDM.Common.ObjectModel" minOccurs="0" name="detailsList" nillable="true" type="q3:ArrayOfWORD" />
+      <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/RetiMDM.Common.ObjectModel" minOccurs="0" name="row" nillable="true" type="q4:WOR" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="WOR_AMM" nillable="true" type="tns:WOR_AMM" />
+  <xs:complexType name="AndroidPackageInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="IsCriticalUpdate" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Package" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SizeInBytes" type="xs:long" />
+      <xs:element minOccurs="0" name="VersionCode" type="xs:int" />
+      <xs:element minOccurs="0" name="VersionName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AndroidPackageInfo" nillable="true" type="tns:AndroidPackageInfo" />
+  <xs:complexType name="AndroidPackage">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:AndroidPackageInfo">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="PackageContent" nillable="true" type="xs:base64Binary" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="AndroidPackage" nillable="true" type="tns:AndroidPackage" />
+</xs:schema>

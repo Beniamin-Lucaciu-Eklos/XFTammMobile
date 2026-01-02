@@ -1,0 +1,16 @@
+<Project>
+	<PropertyGroup>
+		<Company>Terranova S.r.l.</Company>
+		<Copyright>2019 Terranova S.r.l.</Copyright>
+		<Authors>Terranova USI 5 - USI 6</Authors>
+		<PackageId>$(AssemblyName)</PackageId>
+		<Version>3.5.12.3</Version>
+		<PackageReleaseNotes></PackageReleaseNotes>
+		<PackageProjectUrl>https://gitlab.twsfi.local/EIP/EIP.MDM</PackageProjectUrl>
+		<RepositoryType>git</RepositoryType>
+		<RepositoryUrl>https://gitlab.twsfi.local/EIP/EIP.MDM.git</RepositoryUrl>
+		<DefaultLanguage>en-US</DefaultLanguage>
+		<LangVersion>10.0</LangVersion>
+		<NoWarn>1701;1702;NU1803</NoWarn>
+	</PropertyGroup>
+</Project>

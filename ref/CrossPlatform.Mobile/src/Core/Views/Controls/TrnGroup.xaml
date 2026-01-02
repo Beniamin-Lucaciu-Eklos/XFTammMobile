@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<views:TrnContentView xmlns="http://xamarin.com/schemas/2014/forms"
+                xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"             
+                xmlns:views="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views;assembly=Terranova.CrossPlatform.Mobile.Core"
+                x:Class="Terranova.CrossPlatform.Mobile.Core.Views.Controls.TrnGroup">
+
+    <views:TrnContentView.ControlTemplate>
+        <ControlTemplate>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+                <Label Text="{TemplateBinding Header}"
+                       Style="{DynamicResource FormLabelStyle}"
+                       FontAttributes="Bold" />
+                <BoxView Style="{DynamicResource SeparatorStyle}"
+                         Margin="7, 0, 0, 0"
+                         Grid.Column="1"
+                         VerticalOptions="Center" />
+            </Grid>
+        </ControlTemplate>
+    </views:TrnContentView.ControlTemplate>
+</views:TrnContentView>

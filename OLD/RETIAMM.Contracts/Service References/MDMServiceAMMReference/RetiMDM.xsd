@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM.Pre_Protected" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM.Pre_Protected" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://server6gr.twsfi.local/TNV318709CAF10D8392/RetiMDM.DSL.MDMServiceAMM.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/RetiMDM.Common" />
+  <xs:import schemaLocation="http://server6gr.twsfi.local/TNV318709CAF10D8392/RetiMDM.DSL.MDMServiceAMM.svc?xsd=xsd3" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:complexType name="PreProtected_BaseRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="IDTLT" nillable="true" type="xs:string" />
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/RetiMDM.Common" name="TipoComando" type="q1:CommandSource" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PreProtected_BaseRequest" nillable="true" type="tns:PreProtected_BaseRequest" />
+  <xs:complexType name="PreProtected_EnableFWImageTransfer">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:PreProtected_BaseRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="ActivationDate" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="FileName" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Lenght" type="xs:unsignedInt" />
+          <xs:element minOccurs="0" name="Signature" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="PreProtected_EnableFWImageTransfer" nillable="true" type="tns:PreProtected_EnableFWImageTransfer" />
+  <xs:complexType name="PreProtected_ReadSnapShot">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:PreProtected_BaseRequest">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="PreProtected_ReadSnapShot" nillable="true" type="tns:PreProtected_ReadSnapShot" />
+  <xs:complexType name="PreProtected_RadioChannel">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:PreProtected_BaseRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="RadioChannel" type="xs:unsignedShort" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="PreProtected_RadioChannel" nillable="true" type="tns:PreProtected_RadioChannel" />
+  <xs:complexType name="PreProtected_ChangePdr">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:PreProtected_BaseRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="PDR" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="PreProtected_ChangePdr" nillable="true" type="tns:PreProtected_ChangePdr" />
+  <xs:complexType name="PreProtected_DisconnectControl">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:PreProtected_BaseRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="ActivationDate" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="ClosingWithSnapshot" type="xs:boolean" />
+          <xs:element minOccurs="0" name="OpenValidityTime" type="xs:unsignedShort" />
+          <xs:element minOccurs="0" name="Operation" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Password" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="PreProtected_DisconnectControl" nillable="true" type="tns:PreProtected_DisconnectControl" />
+  <xs:complexType name="PreProtected_DownloadFirmware">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:PreProtected_BaseRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="ActivationDate" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="FileName" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="PreProtected_DownloadFirmware" nillable="true" type="tns:PreProtected_DownloadFirmware" />
+  <xs:complexType name="PreProtected_PeriodicData">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:PreProtected_BaseRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="PeriodicUpdate" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="PreProtected_PeriodicData" nillable="true" type="tns:PreProtected_PeriodicData" />
+  <xs:complexType name="PreProtected_AskDbases">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:PreProtected_BaseRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="EndDate" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="StartDate" type="xs:dateTime" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="PreProtected_AskDbases" nillable="true" type="tns:PreProtected_AskDbases" />
+  <xs:complexType name="PreProtected_ShiftTime">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:PreProtected_BaseRequest">
+        <xs:sequence>
+          <xs:element name="ShiftDateTime" type="xs:short" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="PreProtected_ShiftTime" nillable="true" type="tns:PreProtected_ShiftTime" />
+  <xs:complexType name="PreProtected_MaintenanceWindow">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:PreProtected_BaseRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="ChannelAccessInfo" type="xs:unsignedShort" />
+          <xs:element minOccurs="0" name="NumberOfFramesInDrift" type="xs:unsignedShort" />
+          <xs:element minOccurs="0" name="NumberOfFramesInWindow" type="xs:unsignedShort" />
+          <xs:element minOccurs="0" name="NumberOfRepeat" type="xs:unsignedInt" />
+          <xs:element minOccurs="0" name="RepeaterOffsetTime" type="xs:unsignedInt" />
+          <xs:element minOccurs="0" name="Resolution" type="xs:unsignedShort" />
+          <xs:element minOccurs="0" name="SoftAddress" nillable="true" type="xs:base64Binary" />
+          <xs:element minOccurs="0" name="StartTimeUnix" type="xs:unsignedInt" />
+          <xs:element minOccurs="0" name="TimeBetweenRepeat" type="xs:unsignedShort" />
+          <xs:element xmlns:q2="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="WindowStartTimes" nillable="true" type="q2:ArrayOfunsignedShort" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="PreProtected_MaintenanceWindow" nillable="true" type="tns:PreProtected_MaintenanceWindow" />
+  <xs:complexType name="PreProtected_GatewayAssociation">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:PreProtected_BaseRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Key" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="PreProtected_GatewayAssociation" nillable="true" type="tns:PreProtected_GatewayAssociation" />
+  <xs:complexType name="PreProtected_BroadcastingAssociation">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:PreProtected_BaseRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Key" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="PreProtected_BroadcastingAssociation" nillable="true" type="tns:PreProtected_BroadcastingAssociation" />
+  <xs:complexType name="PreProtected_PowerLevelSelection">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:PreProtected_BaseRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="TxPowerLevel" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="PreProtected_PowerLevelSelection" nillable="true" type="tns:PreProtected_PowerLevelSelection" />
+  <xs:complexType name="PreProtected_OrphanedThreshold">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:PreProtected_BaseRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="DayThreshold" type="xs:unsignedShort" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="PreProtected_OrphanedThreshold" nillable="true" type="tns:PreProtected_OrphanedThreshold" />
+  <xs:complexType name="PreProtected_CF10">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:PreProtected_BaseRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Scheduler1ExecutionTime1" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="Scheduler1ExecutionTime2" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="Scheduler1ExecutionTime3" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="Scheduler1ExecutionTime4" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="Scheduler2ExecutionTime1" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="Scheduler2ExecutionTime2" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="Scheduler2ExecutionTime3" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="Scheduler2ExecutionTime4" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="Setup1AttibuteIndex" type="xs:byte" />
+          <xs:element minOccurs="0" name="Setup1ClassId" type="xs:unsignedShort" />
+          <xs:element minOccurs="0" name="Setup1DataIndex" type="xs:unsignedShort" />
+          <xs:element minOccurs="0" name="Setup1Logicalname" nillable="true" type="xs:base64Binary" />
+          <xs:element minOccurs="0" name="Setup1NumberOfRetries" type="xs:unsignedByte" />
+          <xs:element minOccurs="0" name="Setup1RandomisationStartInterval" type="xs:unsignedShort" />
+          <xs:element minOccurs="0" name="Setup1RepetitionDelay" type="xs:unsignedShort" />
+          <xs:element minOccurs="0" name="Setup2AttibuteIndex" type="xs:byte" />
+          <xs:element minOccurs="0" name="Setup2ClassId" type="xs:unsignedShort" />
+          <xs:element minOccurs="0" name="Setup2DataIndex" type="xs:unsignedShort" />
+          <xs:element minOccurs="0" name="Setup2Logicalname" nillable="true" type="xs:base64Binary" />
+          <xs:element minOccurs="0" name="Setup2NumberOfRetries" type="xs:unsignedByte" />
+          <xs:element minOccurs="0" name="Setup2RandomisationStartInterval" type="xs:unsignedShort" />
+          <xs:element minOccurs="0" name="Setup2RepetitionDelay" type="xs:unsignedShort" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="PreProtected_CF10" nillable="true" type="tns:PreProtected_CF10" />
+  <xs:complexType name="PreProtected_ManagementSecuritySetup">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:PreProtected_BaseRequest">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="client_system_title" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="PreProtected_ManagementSecuritySetup" nillable="true" type="tns:PreProtected_ManagementSecuritySetup" />
+  <xs:complexType name="ArrayOfPreProtectedManagementCommandFrame">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PreProtectedManagementCommandFrame" nillable="true" type="tns:PreProtectedManagementCommandFrame" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPreProtectedManagementCommandFrame" nillable="true" type="tns:ArrayOfPreProtectedManagementCommandFrame" />
+  <xs:complexType name="PreProtectedManagementCommandFrame">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Command" nillable="true" type="xs:base64Binary" />
+      <xs:element minOccurs="0" name="IndexFC" type="xs:unsignedInt" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PreProtectedManagementCommandFrame" nillable="true" type="tns:PreProtectedManagementCommandFrame" />
+</xs:schema>

@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ResourceDictionary xmlns="http://xamarin.com/schemas/2014/forms" 
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Terranova.CrossPlatform.Mobile.Core.ResourceDictionaries.Colors">
+
+    <Color x:Key="PrimaryColor">#33A1EA</Color>
+    <Color x:Key="SecondaryColor">#3054B0</Color>
+    <Color x:Key="AccentColor">#33A1EA</Color>
+    <Color x:Key="ReadOnlyColor">#F5F5F5</Color>
+
+    <Color x:Key="CardHeaderButtonBackgroundColor">#1C3269</Color>
+    <Color x:Key="CardHeaderCaptionTextColor">#1C3269</Color>
+
+    <Color x:Key="BorderColor">#8d8d8d</Color>
+
+    <Color x:Key="TabItemSelectedColor">#3054B0</Color>
+    <Color x:Key="TabItemDisabledTextColor">#bdbdbd</Color>
+    <Color x:Key="BgButtonDisabledColor">#bdbdbd</Color>
+
+    <Color x:Key="PageBackgroundColor">#EFEFEF</Color>
+    <Color x:Key="FormLabelTextColor">#808080</Color>
+    <Color x:Key="ToolbarPanelBackgroundColor">#D9D9D9</Color>
+
+    <Color x:Key="ValidationStatusUnknownColor">#FFEE58</Color>
+    <Color x:Key="ValidationStatusErrorColor">#E64A19</Color>
+    <Color x:Key="ValidationStatusWarningColor">#FFB74D</Color>
+    <Color x:Key="ValidationStatusOkColor">#7CB342</Color>
+
+</ResourceDictionary>

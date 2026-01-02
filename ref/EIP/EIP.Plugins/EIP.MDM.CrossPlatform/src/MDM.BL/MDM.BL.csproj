@@ -1,0 +1,55 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!-- ProjectGuid is a requirement for some tools -->
+		<ProjectGuid>{61E5E490-E913-4147-BFE8-B502A49A3ABF}</ProjectGuid>
+		<Description>MDM BL</Description>
+		<Authors>Terranova USI 5 - USI 6</Authors>
+		<Company>Terranova S.r.l.</Company>
+		<TargetFramework>net472</TargetFramework>
+		<RootNamespace>Terranova.EIP.Plugin.MDM.BL</RootNamespace>
+		<Product>Terranova.EIP.MDM.BL</Product>
+		<ApplicationIcon>Mdm-logo-symbol.ico</ApplicationIcon>
+		<PackageIcon>Mdm-logo-symbol.png</PackageIcon>
+		<PackageIconUrl>http://nuget.twsfi.local/images/Mdm-logo-symbol.png</PackageIconUrl>
+		<Configurations>Debug;Release;Debug_Test_Features</Configurations>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug_Test_Features|AnyCPU'">
+	  <DefineConstants>$(DefineConstants);DEBUG</DefineConstants>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Compile Remove="Services\V1\DeviceEvent\**" />
+		<EmbeddedResource Remove="Services\V1\DeviceEvent\**" />
+		<None Remove="Services\V1\DeviceEvent\**" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Compile Remove="Services\V1\Readings\ReadingV1UploadedContentInfo.cs" />
+	</ItemGroup>
+	<ItemGroup>
+		<Reference Include="MDMM_MDMMisura_Domain">
+			<HintPath>..\..\lib\net46\MDMM_MDMMisura_Domain.dll</HintPath>
+		</Reference>
+		<Reference Include="WebLogic.Messaging">
+			<HintPath>..\..\lib\net46\WebLogic.Messaging.dll</HintPath>
+		</Reference>
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\Integration\MDM.Integration.Common.Abstractions\MDM.Integration.Common.Abstractions.csproj" />
+		<ProjectReference Include="..\Integration\MDM.Integration.Erp.Abstractions\MDM.Integration.Erp.Abstractions.csproj" />
+		<ProjectReference Include="..\Integration\MDM.Integration.TammMobile.Abstractions\MDM.Integration.TammMobile.Abstractions.csproj" />
+		<ProjectReference Include="..\MDM.Abstractions\MDM.Abstractions.csproj" />
+		<ProjectReference Include="..\MDM.DAL\MDM.DAL.csproj" />
+		<ProjectReference Include="..\..\..\..\..\CrossPlatform.WebApi\src\WebApi\Terranova.WebApi.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="..\..\images\Mdm-logo-symbol.png">
+			<Pack>True</Pack>
+			<PackagePath></PackagePath>
+		</None>
+	</ItemGroup>
+
+</Project>

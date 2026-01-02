@@ -1,0 +1,110 @@
+#Terranova USI DevOps Tool Library
+
+#Conditions:
+.if-develop-branch: &if-develop-branch
+    if: "$CI_COMMIT_BRANCH == $DEV_BRANCH && $CI_COMMIT_TAG == null"
+
+.if-not-teams-cards: &if-not-teams-cards
+    if: '$TDEVOPS_TEAMS_CARD_ENABLED != "true"'
+
+variables:
+    #GIT_STRATEGY: clone
+    #GIT_SUBMODULE_STRATEGY: recursive
+    #SOURCE_CODE_DIRECTORY: 'src'
+    #BINARIES_DIRECTORY: 'bin'
+    #OBJECTS_DIRECTORY: 'obj'
+    #NUGET_PACKAGES: '$CI_PROJECT_DIR/nupkgs'
+    DEV_BRANCH: "develop"
+    PROD_BRANCH: "CI"
+
+#cache:
+#  key: '$CI_JOB_STAGE-$CI_COMMIT_REF_SLUG'
+#  paths:
+#  - '$SOURCE_CODE_DIRECTORY/*/$OBJECTS_DIRECTORY/project.assets.json'
+#  - '$SOURCE_CODE_DIRECTORY/*/$OBJECTS_DIRECTORY/*.csproj.nuget.*'
+#  - '$NUGET_PACKAGES_DIRECTORY'
+
+default:
+    before_script:
+        - echo "CI Pipeline on $CI_COMMIT_BRANCH $CI_PROJECT_DIR $CI_BUILD_REF"
+
+stages:
+    - test
+    - sonar
+    - deploy
+    - sendTeamsCard
+
+test:
+    stage: test
+    tags:
+        - vs
+    script:
+        - echo '.\Build.cmd -Clean 1 -Restore 1 -Build 1 -Test 1'
+    rules:
+        - if: "$CI_COMMIT_TAG =~ /^ci_test/"
+
+sonar:
+    stage: sonar
+    tags:
+        - vs
+    script:
+        - Invoke-DevOps -ProfileName DefaultPackages -Tasks Add-Databases, Clean, SwitchReferences, Restore, Sonar -ThisSolutionOnly
+    artifacts:
+        expire_in:
+            24 hour
+        paths:
+            - CoverletResults.Xml
+            - xUnitResults.Xml
+    rules:
+        - <<: *if-develop-branch
+
+.sendTeamsCard_job: &sendTeamsCard_job
+    stage: sendTeamsCard
+    script:
+        - $cardData =([PSCustomObject]@{"ProjectName"='EIP.MDM'; "ProjectUrl"= "https://gitlab.twsfi.local/EIP/EIP.MDM/-/pipelines"; "ProjectImageUrl"="$PROJECT_IMAGE_URL"; "BranchName"="$CI_COMMIT_BRANCH"; "ExecutionDate"=[datetime]::Now; "CommitAuthor"="$GITLAB_USER_EMAIL"; "CommitTitle"="$CI_COMMIT_TITLE"; "PipelineStatus"="$TDEVOPS_PIPELINE_RESULT"})
+        - Send-MessageCard $TDEVOPS_TEAMS_WEBHOOK $cardData
+
+sendTeamsCard_success:
+    <<: *sendTeamsCard_job
+    variables:
+        TDEVOPS_PIPELINE_RESULT: "Success"
+    rules:
+        - <<: *if-not-teams-cards
+          when: never
+        - <<: *if-develop-branch
+          when: on_success
+
+sendTeamsCard_failure:
+    <<: *sendTeamsCard_job
+    variables:
+        TDEVOPS_PIPELINE_RESULT: "Failed"
+    rules:
+        - <<: *if-not-teams-cards
+          when: never
+        - <<: *if-develop-branch
+          when: on_failure
+
+.deploy_template: &deploy
+    stage: deploy
+    script:
+        - echo '.\Build.cmd -Clean 1 -Restore 1 -Build 1 -Publish 1 -PublishFolder "$CI_PROJECT_DIR\MDM.precompiled" -Deploy 1 -DeployFolder $DEPLOY_FOLDER -DeployZipTag $DEPLOY_TAG'
+
+deploy_dev:
+    <<: *deploy
+    tags:
+        - vs
+    variables:
+        DEPLOY_FOLDER: $TDEVOPS_DEPLOY_DEV_FOLDER
+        DEPLOY_TAG: $CI_COMMIT_TAG
+    rules:
+        - if: $CI_COMMIT_BRANCH == $DEV_BRANCH && $CI_COMMIT_TAG =~ /^\d*\.\d*\.\d*\.\d*.dev$/
+
+deploy_prod:
+    <<: *deploy
+    tags:
+        - vs
+    variables:
+        DEPLOY_FOLDER: $TDEVOPS_DEPLOY_PROD_FOLDER
+        DEPLOY_TAG: $CI_COMMIT_TAG
+    rules:
+        - if: $CI_COMMIT_BRANCH == $PROD_BRANCH && $CI_COMMIT_TAG =~ /^\d*\.\d*\.\d*\.\d*$/

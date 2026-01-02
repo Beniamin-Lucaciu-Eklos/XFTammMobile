@@ -1,0 +1,439 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{28538390-44F9-474D-95F9-278EC6109D0A}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>TammMobile.Contracts</RootNamespace>
+    <AssemblyName>TammMobile.Contracts</AssemblyName>
+    <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>..\Output\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <CodeAnalysisUseTypeNameInSuppression>true</CodeAnalysisUseTypeNameInSuppression>
+    <CodeAnalysisModuleSuppressionsFile>GlobalSuppressions.cs</CodeAnalysisModuleSuppressionsFile>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <CodeAnalysisRuleSetDirectories>;C:\Program Files (x86)\Microsoft Visual Studio 10.0\Team Tools\Static Analysis Tools\\Rule Sets</CodeAnalysisRuleSetDirectories>
+    <CodeAnalysisRuleDirectories>;C:\Program Files (x86)\Microsoft Visual Studio 10.0\Team Tools\Static Analysis Tools\FxCop\\Rules</CodeAnalysisRuleDirectories>
+    <UseVSHostingProcess>true</UseVSHostingProcess>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
+    <OutputPath>..\Output\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <CodeAnalysisUseTypeNameInSuppression>true</CodeAnalysisUseTypeNameInSuppression>
+    <CodeAnalysisModuleSuppressionsFile>GlobalSuppressions.cs</CodeAnalysisModuleSuppressionsFile>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <CodeAnalysisRuleSetDirectories>;C:\Program Files (x86)\Microsoft Visual Studio 10.0\Team Tools\Static Analysis Tools\\Rule Sets</CodeAnalysisRuleSetDirectories>
+    <CodeAnalysisRuleDirectories>;C:\Program Files (x86)\Microsoft Visual Studio 10.0\Team Tools\Static Analysis Tools\FxCop\\Rules</CodeAnalysisRuleDirectories>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug_Test_Features|x86'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>..\Output\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;DEBUG_TEST_FEATURES</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <CodeAnalysisUseTypeNameInSuppression>true</CodeAnalysisUseTypeNameInSuppression>
+    <CodeAnalysisModuleSuppressionsFile>GlobalSuppressions.cs</CodeAnalysisModuleSuppressionsFile>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <CodeAnalysisRuleSetDirectories>;C:\Program Files (x86)\Microsoft Visual Studio 10.0\Team Tools\Static Analysis Tools\\Rule Sets</CodeAnalysisRuleSetDirectories>
+    <CodeAnalysisRuleDirectories>;C:\Program Files (x86)\Microsoft Visual Studio 10.0\Team Tools\Static Analysis Tools\FxCop\\Rules</CodeAnalysisRuleDirectories>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="DBEnum, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\DBEnum.1.0.0\lib\net45\DBEnum.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="RetiTSMLWrapper-X, Version=2.3.6.31846, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Terranova.TSMLWrapper.2.3.6\lib\net46\RetiTSMLWrapper-X.dll</HintPath>
+    </Reference>
+    <Reference Include="RetiTSMLWrapper-X.Framework, Version=2.3.6.31847, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Terranova.TSMLWrapper.2.3.6\lib\net46\RetiTSMLWrapper-X.Framework.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Apm\IAsyncResult.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Apm\IExclusiveAccessConsumer.cs" />
+    <Compile Include="Apm\ITask.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Apm\ITaskExecutor.cs" />
+    <Compile Include="Apm\ITaskResult.cs" />
+    <Compile Include="Apm\TaskEventArgs.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Attributes\MaxFlowAttribute.cs" />
+    <Compile Include="Attributes\MeteringPointIDMaxLengthAttribute.cs" />
+    <Compile Include="Attributes\SupportDLSBeginEndSettingsAttribute.cs" />
+    <Compile Include="Attributes\SupportDLSAttribute.cs" />
+    <Compile Include="Attributes\WSValueAttribute.cs" />
+    <Compile Include="Comm\ISerialPortInfo.cs" />
+    <Compile Include="Comm\Layers\IPhysicalConnectionCreator.cs" />
+    <Compile Include="Comm\Layers\IPhysicalConnectionSettings.cs" />
+    <Compile Include="Constants.cs" />
+    <Compile Include="Devices\BatteryChangeSettings.cs" />
+    <Compile Include="Devices\BatteryInfo.cs" />
+    <Compile Include="Devices\CcaCiaAssociations.cs" />
+    <Compile Include="Devices\LoadProfileStatusFlags.cs" />
+    <Compile Include="Devices\Enigma\EnigmaDisco.cs" />
+    <Compile Include="Devices\Enigma\EnigmaFirmwareToBeUploaded.cs" />
+    <Compile Include="Devices\GEOCoordinates.cs" />
+    <Compile Include="Devices\DeviceCommSessionData.cs" />
+    <Compile Include="Devices\EnumsModbus.cs" />
+    <Compile Include="Devices\IDeviceLocalTime.cs" />
+    <Compile Include="Devices\IJanzDeviceValues.cs" />
+    <Compile Include="Devices\Readings\Billing\EnergyLoadProfileCaptureObjects.cs" />
+    <Compile Include="Devices\Readings\DeviceEvent.cs" />
+    <Compile Include="Devices\Readings\DeviceEventsSearchCriteria.cs" />
+    <Compile Include="Devices\Readings\DeviceEventsSearchResult.cs" />
+    <Compile Include="Devices\Readings\DeviceReadingSample.cs" />
+    <Compile Include="Devices\Readings\DeviceReadingsSearchResult.cs" />
+    <Compile Include="Devices\Readings\DeviceReadingsSearchCriteria.cs" />
+    <Compile Include="Devices\Readings\Enums.cs" />
+    <Compile Include="Devices\Readings\Events\DLMSJanzDeviceEventsInfo.cs" />
+    <Compile Include="Devices\Readings\Events\DLMSJanzEventCode.cs" />
+    <Compile Include="Devices\Readings\Events\DeviceEventLevel.cs" />
+    <Compile Include="Devices\Readings\DeviceReading.cs" />
+    <Compile Include="Devices\RemoteClient.cs" />
+    <Compile Include="Devices\DeviceCommContext.cs" />
+    <Compile Include="Devices\DeviceCommContextHolder.cs" />
+    <Compile Include="Devices\Enigma\EnigmaChannelConfiguration.cs" />
+    <Compile Include="Devices\Enigma\Enums.cs" />
+    <Compile Include="Devices\EnumsMiniDL.cs" />
+    <Compile Include="Devices\FiotecHelpers.cs" />
+    <Compile Include="Devices\Enigma\EnigmaGprsCommunication.cs" />
+    <Compile Include="Devices\IEnigmaDeviceValues.cs" />
+    <Compile Include="Devices\IMiniDLFlowComputer.cs" />
+    <Compile Include="Devices\IMiniDLAnalysisData.cs" />
+    <Compile Include="Devices\IMiniDLDeviceValues.cs" />
+    <Compile Include="Devices\IMiniDLDigitalOutputSettings.cs" />
+    <Compile Include="Devices\PM1PowerLevel.cs" />
+    <Compile Include="Devices\EnumsCtr.cs" />
+    <Compile Include="Devices\Readings\Alarms\MiniDLAlarm.cs" />
+    <Compile Include="Devices\Readings\Alarms\MiniDLAlarms.cs" />
+    <Compile Include="Devices\MiniDLDigitalInputsAlarmsAndEventsSettings.cs" />
+    <Compile Include="Devices\Readings\DataReadingBase.cs" />
+    <Compile Include="Devices\Readings\Events\CTRDeviceEventsInfo.cs" />
+    <Compile Include="Devices\Readings\Events\CtrDownloadedEvents.cs" />
+    <Compile Include="Devices\Readings\Events\CTRUnitsEventCode.cs" />
+    <Compile Include="Devices\Readings\Events\EventSearch.cs" />
+    <Compile Include="Devices\Readings\Events\MeterEvent.cs" />
+    <Compile Include="Devices\Readings\Events\MiniDLEvents.cs" />
+    <Compile Include="Devices\Readings\Events\MiniDLEvent.cs" />
+    <Compile Include="Devices\Readings\Logging\MiniDLDownloadedLogRecords.cs" />
+    <Compile Include="Devices\Readings\Logging\MiniDLLoggingParameters.cs" />
+    <Compile Include="Devices\Readings\Logging\MiniDLLogRecord.cs" />
+    <Compile Include="Devices\Readings\Logging\MiniDLLogRecordValueItem.cs" />
+    <Compile Include="Devices\Readings\Logging\MiniDLSlaveLoggingSettings.cs" />
+    <Compile Include="Devices\Readings\MiniDLAlarmOrEventBase.cs" />
+    <Compile Include="Devices\Readings\MiniDLAlarmsOrEventsBase.cs" />
+    <Compile Include="Devices\Readings\Trace\MeterTrace.cs" />
+    <Compile Include="Devices\DeviceMicroOperationParams.cs" />
+    <Compile Include="Devices\EmptyDeviceOperationMap.cs" />
+    <Compile Include="Devices\EstimatedSeconds.cs" />
+    <Compile Include="Devices\Readings\Trace\MeterTraceBase.cs" />
+    <Compile Include="Devices\MiniDLFirmwareImageInfo.cs" />
+    <Compile Include="Devices\ModelParamMode.cs" />
+    <Compile Include="Devices\Readings\Trace\DownloadedMeterTrace.cs" />
+    <Compile Include="Devices\SequenceModelParam.cs" />
+    <Compile Include="Devices\DeviceField.cs" />
+    <Compile Include="Devices\DeviceFieldInfo.cs" />
+    <Compile Include="Devices\DeviceOperationInfo.cs" />
+    <Compile Include="Devices\DeviceOperationMap.cs" />
+    <Compile Include="Devices\DeviceAssociationType.cs" />
+    <Compile Include="Attributes\MaxLengthAttribute.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Comm\Layers\Enums.cs" />
+    <Compile Include="Comm\Layers\IConnectableLayer.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Comm\Layers\IConnectableLowerLayer.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Comm\Layers\ILayerSettings.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Devices\DeviceOperationActionType.cs" />
+    <Compile Include="Devices\DeviceOperationResult.cs" />
+    <Compile Include="Devices\DeviceOperationType.cs" />
+    <Compile Include="Devices\IKnownDeviceModels.cs" />
+    <Compile Include="Devices\MicroOperationParam.cs" />
+    <Compile Include="Devices\Readings\Enrolling\EnrollingCaptureObjects.cs" />
+    <Compile Include="Devices\UIModelParam.cs" />
+    <Compile Include="Devices\Readings\Billing\DailyLoadProfileCaptureObjects.cs" />
+    <Compile Include="Devices\Readings\Events\DLMSDeviceEventsInfo.cs" />
+    <Compile Include="Devices\Enums.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Devices\IDevice.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Devices\IDeviceAdapter.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Devices\IDeviceField.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Devices\IDeviceIdentity.cs" />
+    <Compile Include="Devices\IDeviceModel.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Devices\IDeviceOperation.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Devices\IDeviceSequence.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Comm\IDeviceTalker.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Devices\IDeviceValue.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Devices\IDeviceValues.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Devices\MiniDLAlarmThresholds.cs" />
+    <Compile Include="Devices\ModelParam.cs" />
+    <Compile Include="Devices\PhysicalChannelInformationPlan.cs" />
+    <Compile Include="Devices\PreProtectedInfo.cs" />
+    <Compile Include="Devices\Readings\CaptureObjects.cs" />
+    <Compile Include="Devices\Readings\CaptureObjectsSearch.cs" />
+    <Compile Include="Devices\Readings\Events\DLMSUniTSEventCodes.cs" />
+    <Compile Include="Devices\Readings\Events\EventCaptureObjects.cs" />
+    <Compile Include="Devices\Readings\Events\EventLogBookCaptureObjects.cs" />
+    <Compile Include="Devices\Readings\Events\MetrologicalEventLogBookCaptureObjects.cs" />
+    <Compile Include="Devices\CurrentDiagnosticsFlags.cs" />
+    <Compile Include="Devices\UIModelParamInfo.cs" />
+    <Compile Include="Devices\UniTSPM1NetworkStatusModeFlags.cs" />
+    <Compile Include="Enums.cs" />
+    <Compile Include="Events\WeakActionEventBase.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Events\WeakEventAction.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Events\WhenDoneAction.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Exceptions.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="FileTypes.cs" />
+    <Compile Include="FlagsDictionary.cs" />
+    <Compile Include="IValue\IClearable.cs" />
+    <Compile Include="IValue\IObservable.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="IValue\ITakingValues.cs" />
+    <Compile Include="IValue\ITrackingChanges.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="IValue\IValueConstants.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="IValue\IValueInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="IValue\IValueInfoBehavior.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="IValue\IValueInfoRule.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="IValue\IValueInfoValidationContext.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="IValue\IValueInfoValidationStatus.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="KnownTimeZoneValues.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RETIAMMDebug.cs" />
+    <Compile Include="Security\DeviceKeysOrigin.cs" />
+    <Compile Include="Security\IDeviceKeys.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Security\ILoginInfoExtended.cs" />
+    <Compile Include="Security\IUserContext.cs" />
+    <Compile Include="Security\LoginOutcomesExtended.cs" />
+    <Compile Include="Security\MDMSecurityKeys.cs" />
+    <Compile Include="Security\WebServiceStatus.cs" />
+    <Compile Include="SerializableDictionary.cs" />
+    <Compile Include="Service References\MDMServiceAMMReference\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Services\IAMMServiceProxy.cs" />
+    <Compile Include="Services\WebServiceOutcome.cs" />
+    <Compile Include="WorkOrder\DeviceActivityBase.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="WorkOrder\DeviceActivityCauses.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="WorkOrder\IDeviceActivity.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="WorkOrder\IDeviceActivityPerformer.cs" />
+    <Compile Include="WorkOrder\IDeviceActivityPerformEventArgs.cs" />
+    <Compile Include="WorkOrder\IOrganizerRows.cs" />
+    <Compile Include="WorkOrder\IPendingCapable.cs" />
+    <Compile Include="WorkOrder\IWorkOrder.cs" />
+    <Compile Include="WorkOrder\ProceedEventArgs.cs" />
+    <Compile Include="WorkOrder\ProceedResult.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+    <None Include="Service References\MDMServiceAMMReference\MDMServiceAMM.wsdl" />
+    <None Include="Service References\MDMServiceAMMReference\RetiMDM.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MDMServiceAMMReference\RetiMDM1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MDMServiceAMMReference\RetiMDM2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MDMServiceAMMReference\RetiMDM3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MDMServiceAMMReference\RetiMDM4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MDMServiceAMMReference\RetiMDM5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MDMServiceAMMReference\RetiMDM6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MDMServiceAMMReference\RetiMDM7.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\MDMServiceAMMReference\TammMobile.Contracts.MDMServiceAMMReference.AndroidPackage.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MDMServiceAMMReference\TammMobile.Contracts.MDMServiceAMMReference.AndroidPackageInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MDMServiceAMMReference\TammMobile.Contracts.MDMServiceAMMReference.ATC_AMM.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MDMServiceAMMReference\TammMobile.Contracts.MDMServiceAMMReference.AZI_AMM.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MDMServiceAMMReference\TammMobile.Contracts.MDMServiceAMMReference.CFGNEG_AMM.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MDMServiceAMMReference\TammMobile.Contracts.MDMServiceAMMReference.DataOutcomes.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MDMServiceAMMReference\TammMobile.Contracts.MDMServiceAMMReference.FLATCFGNEG.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MDMServiceAMMReference\TammMobile.Contracts.MDMServiceAMMReference.LoginOutcomes.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MDMServiceAMMReference\TammMobile.Contracts.MDMServiceAMMReference.MDMCollegamento.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MDMServiceAMMReference\TammMobile.Contracts.MDMServiceAMMReference.MDMFirmware.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MDMServiceAMMReference\TammMobile.Contracts.MDMServiceAMMReference.MDMKey.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MDMServiceAMMReference\TammMobile.Contracts.MDMServiceAMMReference.OPE_AMM.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MDMServiceAMMReference\TammMobile.Contracts.MDMServiceAMMReference.PreProtectedManagementCommandFrame.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MDMServiceAMMReference\TammMobile.Contracts.MDMServiceAMMReference.SHUCAR_AMM.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MDMServiceAMMReference\TammMobile.Contracts.MDMServiceAMMReference.UploadOutcomes.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\MDMServiceAMMReference\TammMobile.Contracts.MDMServiceAMMReference.UserAuthenticationResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\MDMServiceAMMReference\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\MDMServiceAMMReference\RetiMDM.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\MDMServiceAMMReference\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\MDMServiceAMMReference\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\MDMServiceAMMReference\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="..\..\packages\Terranova.TSMLWrapper.2.3.6\build\net46\Terranova.TSMLWrapper.targets" Condition="Exists('..\..\packages\Terranova.TSMLWrapper.2.3.6\build\net46\Terranova.TSMLWrapper.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\..\packages\Terranova.TSMLWrapper.2.3.6\build\net46\Terranova.TSMLWrapper.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\..\packages\Terranova.TSMLWrapper.2.3.6\build\net46\Terranova.TSMLWrapper.targets'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

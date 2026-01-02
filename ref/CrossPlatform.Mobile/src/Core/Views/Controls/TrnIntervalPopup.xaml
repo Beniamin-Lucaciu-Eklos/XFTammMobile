@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Frame xmlns="http://xamarin.com/schemas/2014/forms"
+            xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+            x:Class="Terranova.CrossPlatform.Mobile.Core.Views.Controls.TrnIntervalPopup"
+                   xmlns:ctrl="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls" x:Name="_self"
+            BorderColor="DarkGray" CornerRadius="12" HasShadow="True"  VerticalOptions="Center" HorizontalOptions="Fill"  Padding="20" Margin="20, 20, 20, 20">
+    
+    <StackLayout HorizontalOptions="Center">
+        <Grid x:Name="grid" RowSpacing="12"  ColumnSpacing="14" VerticalOptions="Center" Grid.ColumnDefinitions="Auto,Auto,Auto,Auto,Auto"  Grid.RowDefinitions="Auto,Auto"  HorizontalOptions="CenterAndExpand">
+            <Label IsVisible="{Binding IsHoursVisible,Source={x:Reference _self}}" TextColor="Black" Text="Ore" FontSize="Medium" HorizontalOptions="Center"/>
+            <Label Grid.Column="2" Text="Min" FontSize="Medium" HorizontalOptions="Center"  TextColor="Black"/>
+            <Label IsVisible="{Binding IsSecondsVisible,Source={x:Reference _self}}" Grid.Column="4" Text="Sec"  TextColor="Black" FontSize="Medium" HorizontalOptions="Center"/>
+            <ctrl:TrnPickerView SelectedIndex="{Binding SelectedHours,Source={x:Reference _self}}" IsVisible="{Binding IsHoursVisible,Source={x:Reference _self}}"  Grid.Row="1" FontSize="{Binding FontSize}" ItemsSource="{Binding HoursSource,Source={x:Reference _self}}"  />
+            <Label IsVisible="{Binding IsHoursVisible,Source={x:Reference _self}}" Grid.Column="1" Grid.Row="1" Text=":" FontSize="Large" VerticalOptions="Center"/>
+            <ctrl:TrnPickerView SelectedIndex="{Binding SelectedMinutes,Source={x:Reference _self}}" Grid.Column="2" Grid.Row="1" FontSize="{Binding FontSize}" ItemsSource="{Binding MinutesSource,Source={x:Reference _self}}" />
+            <Label IsVisible="{Binding IsSecondsVisible,Source={x:Reference _self}}" Grid.Column="3" Grid.Row="1" Text=":" FontSize="Large" VerticalOptions="Center"/>
+            <ctrl:TrnPickerView SelectedIndex="{Binding SelectedSeconds,Source={x:Reference _self}}" IsVisible="{Binding IsSecondsVisible,Source={x:Reference _self}}"  Grid.Column="4" Grid.Row="1" FontSize="{Binding FontSize}" ItemsSource="{Binding SecondsSource,Source={x:Reference _self}}"  />
+        </Grid>
+    
+        <StackLayout HorizontalOptions="Center" Orientation="Horizontal">
+            <Button Clicked="btnOk_Clicked" x:Name="btnOk" Text="Close" TextColor="Black" Padding="0" BackgroundColor="Transparent" ></Button>
+            <Line VerticalOptions="Center" Y2="50" Stroke="Black"/>
+            <Button Clicked="btnClear_Clicked" x:Name="btnClear" Text="Close" TextColor="Red" Padding="0" BackgroundColor="Transparent"></Button>
+            <Line x:Name="lineClear" VerticalOptions="Center" Y2="50" Stroke="Black"/>
+            <Button Clicked="btnCancel_Clicked" x:Name="btnCancel" Text="Close" TextColor="Black" Padding="0" BackgroundColor="Transparent"></Button>
+        </StackLayout>
+    </StackLayout>
+
+</Frame>
+
+
+
+

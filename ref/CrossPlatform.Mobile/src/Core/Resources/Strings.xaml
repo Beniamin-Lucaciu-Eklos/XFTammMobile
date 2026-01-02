@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ResourceDictionary xmlns="http://xamarin.com/schemas/2014/forms" 
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Terranova.CrossPlatform.Mobile.Core.ResourceDictionaries.Strings">
+
+    <x:String x:Key="CancelString">Cancel</x:String>
+    <x:String x:Key="OKString">OK</x:String>
+    <x:String x:Key="YesString">Yes</x:String>
+    <x:String x:Key="NoString">No</x:String>
+    <x:String x:Key="ClearString">Clear</x:String>
+
+</ResourceDictionary>

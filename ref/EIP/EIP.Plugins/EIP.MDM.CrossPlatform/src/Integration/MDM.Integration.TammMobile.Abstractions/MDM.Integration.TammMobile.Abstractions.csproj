@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!-- ProjectGuid is a requirement for some tools -->
+	    <ProjectGuid>{BDB7B392-115E-4005-9B05-1640E1CD1C31}</ProjectGuid>
+		<Description>MDM cross-platform abstractions for TammMobile</Description>
+		<Authors>Terranova USI 5 - USI 6</Authors>
+		<Company>Terranova S.r.l.</Company>
+    <TargetFrameworks>net472;netstandard2.0</TargetFrameworks>
+    <RootNamespace>Terranova.EIP.Plugin.MDM.Abstractions</RootNamespace>
+		<Product>Terranova.EIP.MDM.Integration.TammMobile.Abstractions</Product>
+		<ApplicationIcon>Mdm-logo-symbol.ico</ApplicationIcon>
+		<PackageIcon>TammMobileLogo.png</PackageIcon>
+		<PackageIconUrl>http://nuget.twsfi.local/images/Mdm-logo-symbol.png</PackageIconUrl>
+		<Configurations>Debug;Release;Debug_Test_Features</Configurations>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug_Test_Features|AnyCPU'">
+	  <DefineConstants>$(DefineConstants);DEBUG</DefineConstants>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\MDM.Integration.Common.Abstractions\MDM.Integration.Common.Abstractions.csproj" />
+	</ItemGroup>
+</Project>
