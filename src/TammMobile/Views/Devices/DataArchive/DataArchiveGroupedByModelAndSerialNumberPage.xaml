@@ -1,0 +1,99 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<deviceViews:DeviceContentPage
+    xmlns="http://xamarin.com/schemas/2014/forms"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:deviceViews="clr-namespace:TammMobile.Views.Devices"
+    xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+    xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+    xmlns:cvw="clr-namespace:TammMobile.Views.Controls"
+    x:Class="TammMobile.Views.Devices.DataArchive.DataArchiveGroupedByModelAndSerialNumberPage"
+    Style="{DynamicResource PageStyle}"
+    x:Name="_self">
+    <Grid
+        RowDefinitions="*,Auto">
+        <CollectionView
+            Margin="{DynamicResource OnlyVerticalMargin}"
+            ItemsSource="{Binding MeterArchiveItems}">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="12"/>
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <ContentView>
+                        <Frame
+                            Margin="12,0"
+                            HasShadow="False"
+                            CornerRadius="8"
+                            Padding="12"
+                            HeightRequest="40"
+                            BackgroundColor="{DynamicResource CommandButtonOnSecondaryColor}">
+                            <Grid
+                                ColumnSpacing="12"
+                                ColumnDefinitions="40,*,40,40">
+                                <BoxView
+                                    HeightRequest="40"
+                                    WidthRequest="40"
+                                    CornerRadius="20"
+                                    BackgroundColor="{Binding AmountUnSentLeft,Converter={StaticResource ItemsToSendToColorConverter}}"/>
+                                <Label
+                                    VerticalOptions="Center"
+                                    HorizontalOptions="Center"
+                                    TextColor="{DynamicResource CommandButtonOnSecondaryColor}"
+                                    FontSize="Small"
+                                    Text="{Binding Count}"/>
+                                <StackLayout
+                                    Orientation="Vertical"
+                                    VerticalOptions="Center"
+                                    Spacing="0"
+                                    Grid.Column="1">
+                                    <Label
+                                        TextColor="{DynamicResource DarkColor}"
+                                        Text="{Binding ModelKind}"
+                                        FontSize="Small"/>
+                                    <Label
+                                        TextColor="{DynamicResource CommandBarDisabledColor}"
+                                        Text="{Binding SerialNumber}"
+                                        FontSize="Small"/>
+                                </StackLayout>
+
+                                <Button Text="{x:Static r:TrnIconFont.Delete}"
+                                        Grid.Column="2"
+                                        Style="{DynamicResource IconBtnTransparentStyle}"
+                                        TextColor="{DynamicResource Terranova500}"
+                                        Command="{Binding Source={x:Reference _self},
+                                                                                Path=BindingContext.ArchiveDeleteCommand}"
+                                        CommandParameter="{Binding .}"
+                                        FontSize="24"/>
+
+                                <Button Text="{x:Static r:TrnIconFont.Visibility}"
+                                        Grid.Column="3"
+                                        Style="{DynamicResource IconBtnTransparentStyle}"
+                                        TextColor="{DynamicResource Terranova500}"
+                                        Command="{Binding Source={x:Reference _self},
+                                                                                Path=BindingContext.ArchiveDetailCommand}"
+                                        CommandParameter="{Binding .}"
+                                        FontSize="24"/>
+                            </Grid>
+                        </Frame>
+                    </ContentView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <ActivityIndicator VerticalOptions="Center" 
+                           HorizontalOptions="Center"
+                           IsRunning="{Binding IsBusy}"
+                           IsVisible="{Binding IsBusy}"/>
+
+        <StackLayout x:Name="commands" 
+             Style="{StaticResource ToolbarPanelStyle}">
+
+            <ContentView  HorizontalOptions="CenterAndExpand"/>
+            <cvw:CommandBarButtonView FontIconUnicode="{x:Static r:TrnIconFont.Autorenew}"
+                                      Command="{Binding SynchronizeCommand}"
+                                      Text="{x:Static ResClient:Resources.General_SynchronizeWithServer}"/>
+
+        </StackLayout>
+
+    </Grid>
+</deviceViews:DeviceContentPage>

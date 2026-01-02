@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<c:TrnCard xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+               xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+            xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+             x:Class="TammMobile.Views.Cards.Electric.SMPR.SMPRTrnDeviceCard"
+           HeaderCaption="{x:Static ResClient:Resources.General_Device}" HeaderSymbol="{x:Static r:TrnIconFont.PermDevice}">
+    <StackLayout Spacing="{DynamicResource DefaultItemSpacing}">
+        <c:TrnValidatedPicker Header="{x:Static ResClient:Resources.General_Model}"
+                                     ItemsSource="{Binding Models}"
+                                     SelectedItem="{Binding SelectedModel}"
+                                     IsEditable="{Binding IsSelectedModelEditable}"
+                                     ValidationPath="SelectedModel"/>
+
+        <c:TrnValidatedEntry Header="{x:Static ResClient:Resources.General_Matricola}"
+                                     IsEditable="{Binding IsSerialNumberEditable}"
+                                     Text="{Binding SerialNumber}"
+                                     MaxLength="17"
+                                     ValidationPath="SerialNumber" />
+        <!--<c:NullableDatePicker ButtonOkText="Conferma" ButtonClearText="Cancella" ButtonCancelText="Annulla"/>-->
+        <StackLayout Orientation="Horizontal"
+                                     Margin="0"
+                                     Spacing="{DynamicResource DefaultItemSpacing}">
+            <Label Text="{x:Static ResClient:Resources.General_DeviceKeyPresence}"
+                                   Style="{DynamicResource FormLabelStyle}"
+                                   Margin="{DynamicResource OnlyVerticalMargin}"
+                                   HorizontalOptions="StartAndExpand"
+                                   VerticalOptions="Center" />
+            <StackLayout Orientation="Horizontal"
+                                         Spacing="0"
+                                         Margin="0"
+                                         HorizontalOptions="End">
+                <Button Text="{x:Static r:TrnIconFont.ImportExport}"
+                                        Style="{StaticResource IconBtnTransparentStyle}" 
+                                        Margin="{DynamicResource OnlyVerticalMargin}"                                        
+                                        Command="{Binding DownloadDeviceSecurityKeysCommand}"
+                                       />
+
+                <Button Text="{x:Static r:TrnIconFont.Search}"
+                                        Style="{StaticResource IconBtnTransparentStyle}"
+                                        Margin="{DynamicResource OnlyVerticalMargin}"                                        
+                                        Command="{Binding ImportDeviceSecurityKeysCommandFromFile}"/>
+
+                <c:TrnBadge Text="{x:Static ResClient:Resources.General_ND}"
+                                            Margin="{DynamicResource OnlyVerticalMargin}"
+                                            Color="{StaticResource AndroidEventErrorColor}">
+                    <c:TrnBadge.Triggers>
+                        <DataTrigger TargetType="c:TrnBadge" 
+                                                     Binding="{Binding HasDeviceSecurityKeys}"
+                                                     Value="True">
+                            <Setter Property="Text" Value="{x:Static ResClient:Resources.General_OK}"/>
+                            <Setter Property="Color" Value="{StaticResource AndroidEventInfoColor}"/>
+                        </DataTrigger>
+                    </c:TrnBadge.Triggers>
+                </c:TrnBadge>
+            </StackLayout>
+        </StackLayout>
+    </StackLayout>
+</c:TrnCard>

@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<views:TrnContentPage 
+    xmlns="http://xamarin.com/schemas/2014/forms"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:d="http://xamarin.com/schemas/2014/forms/design"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:views="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views;assembly=Terranova.CrossPlatform.Mobile.Core"
+    Title="{Binding Title}"
+    Style="{DynamicResource PageStyle}"
+    mc:Ignorable="d"
+    x:Class="TammMobile.Views.Devices.Gas.DataReadings.GasDailyLoadProfilePage">
+
+    <Grid RowDefinitions="*,Auto">
+        <CollectionView ItemsSource="{Binding Totalizers}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid RowDefinitions="Auto,Auto,Auto,1"
+                          ColumnSpacing="0"
+                           Padding="0"
+                           Margin="0"
+                           BackgroundColor="White" >
+                        <Label
+                            Text="{Binding Path=TotalVolumeDescription}"
+                            Style="{StaticResource TotalVolumeDescriptionLabelStyle}" />
+                        <Label 
+                            Text="{Binding Path=TotalVolumeUnderAlarmDescription}"
+                            Style="{StaticResource TotalVolumeUnderAlarmDescriptionLabelStyle}"
+                            Grid.Row="1"/>
+                        <Label
+                            Margin="10,0,0,0"
+                            Text="{Binding Path=LocalTimeDescription}"
+                            Style="{StaticResource LocalTimeDescriptionLabelStyle}"
+                            Grid.Row="2"/>
+                        <BoxView 
+                            Style="{DynamicResource SeparatorStyle}"
+                            Grid.Row="3" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Label
+            Text="{Binding StatusBarMessage}"
+            Grid.Row="1" 
+            Style="{StaticResource StatusBarLabelStyle}"/>
+    </Grid>
+</views:TrnContentPage>

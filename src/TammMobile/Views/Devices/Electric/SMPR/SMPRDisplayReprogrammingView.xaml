@@ -1,0 +1,87 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<c:TrnCardStack
+        xmlns="http://xamarin.com/schemas/2014/forms" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+    xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+    xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+    xmlns:cards="clr-namespace:TammMobile.Views.Cards.Electric.SMPR"
+    x:Class="TammMobile.Views.Devices.Electric.SMPR.SMPRDisplayReprogrammingView">
+
+    <cards:SMPRTrnWorkOrderCard IsVisible="{Binding HasWorkOrder}" />
+
+    <cards:SMPRTrnDeviceCard />
+
+    <c:TrnCard HeaderCaption="{x:Static ResClient:Resources.Devices_Enel_SMPR_ConfigurationParametersCardHeader}"
+               HeaderSymbol="{x:Static r:TrnIconFont.Settings}">
+        <StackLayout Spacing="{StaticResource DefaultItemSpacing}">
+
+            <c:TrnValidatedPicker Header="{x:Static ResClient:Resources.Devices_DeviceElectricSupplyKind}"
+                      ItemsSource="{Binding SupplyTypes}"
+                      SelectedItem="{Binding SupplyType}"
+                      ValidationPath="SupplyType"
+                      IsEditable="{Binding IsSupplyTypeEditable}" />
+
+            <c:TrnValidatedEntry Header="{x:Static ResClient:Resources.Devices_Enel_SMPR_PegiCode}"
+                     Text="{Binding PegiCode}"
+                     ValidationPath="PegiCode"
+                     IsEditable="{Binding IsPegiCodeEditable}"/>
+
+            <c:TrnValidatedEntry Header="{x:Static ResClient:Resources.Devices_Enel_SMPR_DisplayCode}"
+                     Text="{Binding DisplayCode}"
+                     ValidationPath="DisplayCode"
+                     IsEditable="{Binding IsDisplayCodeEditable}"/>
+
+            <c:TrnValidatedEntry Header="{x:Static ResClient:Resources.Devices_Enel_SMPR_TraderDescription}"
+                     Text="{Binding TraderDescription}"
+                     ValidationPath="TraderDescription"
+                     IsEditable="{Binding IsTraderDescriptionEditable}"/>
+
+            <c:TrnValidatedEntry Header="{x:Static ResClient:Resources.Devices_Enel_SMPR_TraderPhone}"
+                     Text="{Binding TraderPhone}"
+                     ValidationPath="TraderPhone"
+                     IsEditable="{Binding IsTraderPhoneEditable}"/>
+
+            <c:TrnValidatedEntry Header="{x:Static ResClient:Resources.Devices_Enel_SMPR_CustomerCode}"
+                     Text="{Binding CustomerCode}"
+                     ValidationPath="CustomerCode"
+                     IsEditable="{Binding IsCustomerCodeEditable}"/>
+
+            <c:TrnValidatedEntryDate Header="{x:Static ResClient:Resources.Devices_Enel_SMPR_SupplyContractStartDate}"
+                         Date="{Binding SupplyContractStartDate}"
+                         Text="{Binding SupplyContractStartDateAsText}"
+                         ValidationPath="SupplyContractStartDate"  
+                         IsEditable="{Binding IsSupplyContractStartDateEditable}"
+                         DisplayAsDatePicker="{Binding IsSupplyContractStartDateEditable}"/>
+
+            <c:TrnValidatedEntry Header="{x:Static ResClient:Resources.Devices_Enel_SMPR_Message1}"
+                     Text="{Binding Message1}"
+                     ValidationPath="Message1"
+                     IsEditable="{Binding IsMessage1Editable}"/>
+
+            <c:TrnValidatedEntry Header="{x:Static ResClient:Resources.Devices_Enel_SMPR_Message2}"
+                     Text="{Binding Message2}"
+                     ValidationPath="Message2"
+                     IsEditable="{Binding IsMessage2Editable}"/>
+
+            <c:TrnValidatedEntry Header="{x:Static ResClient:Resources.Devices_Enel_SMPR_Message3}"
+                     Text="{Binding Message3}"
+                     ValidationPath="Message3"
+                     IsEditable="{Binding IsMessage3Editable}"/>
+
+            <c:TrnValidatedEntry Header="{x:Static ResClient:Resources.Devices_Enel_SMPR_Message4}"
+                     Text="{Binding Message4}"
+                     ValidationPath="Message4"
+                     IsEditable="{Binding IsMessage4Editable}"/>
+
+            <c:TrnValidatedEntry Header="{x:Static ResClient:Resources.Devices_Enel_SMPR_Message5}"
+                     Text="{Binding Message5}"
+                     ValidationPath="Message5"
+                     IsEditable="{Binding IsMessage5Editable}"/>
+
+        </StackLayout>
+    </c:TrnCard>
+
+    <cards:SMPRTrnTariffConfigurationsCard />
+
+</c:TrnCardStack>

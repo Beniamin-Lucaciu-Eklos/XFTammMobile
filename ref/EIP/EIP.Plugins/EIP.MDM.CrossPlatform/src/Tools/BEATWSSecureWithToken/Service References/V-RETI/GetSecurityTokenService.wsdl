@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="GetSecurityToken" targetNamespace="http://uup.enel.com/getsecuritytoken/1.0" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:srv="http://uup.enel.com/getsecuritytoken/1.0" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:to="http://uup.enel.com/getsecuritytoken/types/1.0" xmlns:sp="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/">
+  <wsdl:types>
+    <xs:schema attributeFormDefault="qualified" elementFormDefault="qualified" targetNamespace="http://uup.enel.com/getsecuritytoken/types/1.0" xmlns:to="http://uup.enel.com/getsecuritytoken/types/1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+           <xs:attribute name="requestId">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="36"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="user">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:maxLength value="344"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+            <xs:attribute name="responseStatus">
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:enumeration value="OK"/>
+                        <xs:enumeration value="KO"/>
+                        <xs:enumeration value="error"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="errorMessage" type="xs:string"/>
+            <xs:attribute name="errorCode">
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:length value="4"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="securityToken" type="xs:string"/>
+            <!-- data -->
+            <xs:element name="getSecurityTokenRequestData">
+                <xs:complexType>
+                    <xs:attribute ref="to:requestId" use="required"/>
+                    <xs:attribute ref="to:user" use="required"/>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="getSecurityTokenResponseData">
+                <xs:complexType>
+                    <xs:attribute ref="to:requestId" use="required"/>                    
+                    <xs:attribute ref="to:responseStatus" use="required"/>
+                    <xs:attribute ref="to:errorCode" use="optional"/>
+                    <xs:attribute ref="to:errorMessage" use="optional"/>
+                    <xs:attribute ref="to:securityToken" use="required"/>
+                </xs:complexType>
+            </xs:element>
+        </xs:schema>
+  </wsdl:types>
+  <wsdl:message name="getSecurityTokenResponseMessage">
+    <wsdl:part name="parameter" element="to:getSecurityTokenResponseData">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getSecurityTokenRequestMessage">
+    <wsdl:part name="parameter" element="to:getSecurityTokenRequestData">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="GetSecurityTokenPortType">
+    <wsdl:operation name="getSecurityToken">
+      <wsdl:input message="srv:getSecurityTokenRequestMessage">
+    </wsdl:input>
+      <wsdl:output message="srv:getSecurityTokenResponseMessage">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="GetSecurityTokenSOAPBinding" type="srv:GetSecurityTokenPortType">
+    <wsp:Policy Id="SigEnc" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy">
+            <wsp:ExactlyOne>
+                <wsp:All>
+                    <sp:AsymmetricBinding xmlns:sp="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy">
+                        <wsp:Policy>
+                            <sp:InitiatorToken>
+                                <wsp:Policy>
+                                    <sp:X509Token sp:IncludeToken="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy/IncludeToken/Never">
+                                        <wsp:Policy>
+                                            <sp:RequireThumbprintReference/>
+                                            <sp:WssX509V3Token10/>
+                                        </wsp:Policy>
+                                    </sp:X509Token>
+                                </wsp:Policy>
+                            </sp:InitiatorToken>
+                            <sp:RecipientToken>
+                                <wsp:Policy>
+                                    <sp:X509Token sp:IncludeToken="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy/IncludeToken/Never">
+                                        <wsp:Policy>
+                                            <sp:RequireThumbprintReference/>
+                                            <sp:WssX509V3Token10/>
+                                        </wsp:Policy>
+                                    </sp:X509Token>
+                                </wsp:Policy>
+                            </sp:RecipientToken>
+                            <sp:AlgorithmSuite>
+                                <wsp:Policy>
+                                    <sp:TripleDesRsa15/>
+                                </wsp:Policy>
+                            </sp:AlgorithmSuite>
+                            <sp:Layout>
+                                <wsp:Policy>
+                                    <sp:Strict/>
+                                </wsp:Policy>
+                            </sp:Layout>
+                            <sp:OnlySignEntireHeadersAndBody/>
+                        </wsp:Policy>
+                    </sp:AsymmetricBinding>
+                    <sp:SignedParts xmlns:sp="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy">
+                        <sp:Body/>
+                    </sp:SignedParts>
+                    <sp:EncryptedParts xmlns:sp="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy">
+                        <sp:Body/>
+                    </sp:EncryptedParts>
+                    <sp:Wss10 xmlns:sp="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy">
+                        <wsp:Policy>
+                            <sp:MustSupportRefKeyIdentifier/>
+                            <sp:MustSupportRefIssuerSerial/>
+                        </wsp:Policy>
+                    </sp:Wss10>
+                </wsp:All>
+            </wsp:ExactlyOne>
+        </wsp:Policy>
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getSecurityToken">
+      <soap:operation soapAction="urn:getSecurityToken" soapActionRequired="false" style="document"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="GetSecurityTokenService">
+    <wsdl:port name="GetSecurityTokenPort" binding="srv:GetSecurityTokenSOAPBinding">
+      <soap:address location="http://asbqas01.webamm.it:8080/SBBServicesWeb/services/GetSecurityTokenService/"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

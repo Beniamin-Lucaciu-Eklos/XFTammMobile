@@ -1,0 +1,205 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<tmViews:TMContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:tmViews="clr-namespace:TammMobile.Views;assembly=TammMobile"
+             x:Class="TammMobile.Views.HomePage"
+             xmlns:devvw="clr-namespace:TammMobile.Views.Devices"
+             xmlns:dataArchivevw ="clr-namespace:TammMobile.Views.Devices.DataArchive"
+             xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+             xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+             xmlns:h="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Helpers;assembly=Terranova.CrossPlatform.Mobile.Core"
+             xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+             xmlns:ios="clr-namespace:Xamarin.Forms.PlatformConfiguration.iOSSpecific;assembly=Xamarin.Forms.Core"
+             ios:Page.UseSafeArea="true"
+             NavigationPage.BackButtonTitle=""
+             Title="{x:Static ResClient:Resources.General_Home}"
+             Style="{DynamicResource PageStyle}"
+             x:Name="_page">
+
+    <ScrollView>
+        <StackLayout
+            Padding="12,24"
+            Spacing="24">
+            <!--Dispositivi elettrici BT-->
+            <Frame Style="{StaticResource NavigationMenuItemFrameStyle}"
+                   IsVisible="{Binding IsDeviceGroupElectricalBTVisible}">
+                <c:TrnExpander>
+                    <c:TrnExpander.Header>
+                        <StackLayout Spacing="0"
+                                     Orientation="Horizontal">
+                            <Frame Style="{DynamicResource MenuItemHeaderFrameStyle}">
+                                <Label Text="{x:Static r:TrnIconFont.Tungsten}" 
+                                       Style="{StaticResource MenuItemHeaderLabelIconStyle}"
+                                       x:Name="_headerE"/>
+                            </Frame>
+                            <Label Style="{StaticResource MenuItemHeaderCaptionLabelStyle}"
+                                   Text="{x:Static ResClient:Resources.DeviceGroup_Electrical_BT}"/>
+                        </StackLayout>
+                    </c:TrnExpander.Header>
+
+                    <StackLayout Spacing="0">
+                        <Label h:Margin.Left="{Binding Source={x:Reference _headerE},Path=Width}"
+                               VerticalTextAlignment="Center"
+                               Text="{x:Static ResClient:Resources.MenuItemStandAlone}"
+                               FontSize="Subtitle"
+                               Padding="0,12"
+                               IsVisible="{Binding IsElectricBTStandAloneVisible}">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ElectricBTStandAloneCommand}"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+
+                        <BoxView HeightRequest="1"
+                                 Color="LightGray"
+                                 IsVisible="{Binding IsElectricBTStandAloneVisible}"/>
+
+                        <Label h:Margin.Left="{Binding Source={x:Reference _headerE},Path=Width}"
+                               VerticalTextAlignment="Center"
+                               Text="{x:Static ResClient:Resources.MenuItemBOActivities}"
+                               FontSize="Subtitle"
+                               Padding="0,12,0,0"
+                               IsVisible="{Binding IsElectricBTBackOfficeVisible}">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ElectricBTBackOfficeCommand}"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </StackLayout>
+                </c:TrnExpander>
+            </Frame>
+            <!--Dispositivi elettrici GME-->
+            <Frame Style="{StaticResource NavigationMenuItemFrameStyle}"
+                   IsVisible="{Binding IsElectricGmeStandAloneVisible}">
+                <c:TrnExpander>
+                    <c:TrnExpander.Header>
+                        <StackLayout Spacing="0"
+                                     Orientation="Horizontal">
+                            <Frame Style="{DynamicResource MenuItemHeaderFrameStyle}">
+                                <Label Text="{x:Static r:TrnIconFont.Bolt}"  
+                                       Style="{StaticResource MenuItemHeaderLabelIconStyle}"
+                                       x:Name="_headerG"/>
+                            </Frame>
+                            <Label Style="{StaticResource MenuItemHeaderCaptionLabelStyle}"
+                                   Text="{x:Static ResClient:Resources.DeviceGroup_Electrical_GME}"/>
+                        </StackLayout>
+                    </c:TrnExpander.Header>
+
+                    <StackLayout
+                        Spacing="0">
+                        <Label h:Margin.Left="{Binding Source={x:Reference _headerG},Path=Width}"
+                               VerticalTextAlignment="Center"
+                               Text="{x:Static ResClient:Resources.MenuItemStandAlone}"
+                               FontSize="Subtitle"
+                               Padding="0,12">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ElectricGMEStandAloneCommand}"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </StackLayout>
+                </c:TrnExpander>
+            </Frame>
+
+            <!--Dispositivi elettrici GAS-->
+            <Frame Style="{StaticResource NavigationMenuItemFrameStyle}"
+                   IsVisible="{Binding IsGasStandAloneVisible}">
+                <c:TrnExpander>
+                    <c:TrnExpander.Header>
+                        <StackLayout
+                            Spacing="0"
+                        Orientation="Horizontal">
+                            <Frame Style="{DynamicResource MenuItemHeaderFrameStyle}">
+                                <Label Text="{x:Static r:TrnIconFont.GasMeter}"   
+                                       Style="{StaticResource MenuItemHeaderLabelIconStyle}"
+                                       x:Name="_headerGa"/>
+                            </Frame>
+
+                            <Label Style="{StaticResource MenuItemHeaderCaptionLabelStyle}"
+                                       Text="{x:Static ResClient:Resources.DeviceGroup_Gas}"/>
+                        </StackLayout>
+                    </c:TrnExpander.Header>
+
+                    <StackLayout
+                        Spacing="0">
+                        <Label h:Margin.Left="{Binding Source={x:Reference _headerGa},Path=Width}"
+                               VerticalTextAlignment="Center"
+                               Text="{x:Static ResClient:Resources.MenuItemStandAlone}"
+                               FontSize="Subtitle"
+                               Padding="0,12">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding GasStandAloneCommand}"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </StackLayout>
+                </c:TrnExpander>
+            </Frame>
+
+            <!--Dispositivi Water-->
+            <Frame Style="{StaticResource NavigationMenuItemFrameStyle}"
+                   IsVisible="{Binding IsWaterGroupVisible}">
+                <c:TrnExpander>
+                    <c:TrnExpander.Header>
+                        <StackLayout Spacing="0"
+                                     Orientation="Horizontal">
+                            <Frame Style="{DynamicResource MenuItemHeaderFrameStyle}">
+                                <Label Text="{x:Static r:TrnIconFont.WaterDrop}"  
+                                       Style="{StaticResource MenuItemHeaderLabelIconStyle}"
+                                       x:Name="_headerW" />
+                            </Frame>
+
+                            <Label Style="{StaticResource MenuItemHeaderCaptionLabelStyle}"
+                                   Text="{x:Static ResClient:Resources.DeviceGroup_Water}"/>
+                        </StackLayout>
+                    </c:TrnExpander.Header>
+
+                    <StackLayout Spacing="0">
+
+                        <Label h:Margin.Left="{Binding Source={x:Reference _headerW},Path=Width}"
+                               VerticalTextAlignment="Center"
+                               Text="{x:Static ResClient:Resources.MenuItemWaterConfigurator}"
+                               FontSize="Subtitle"
+                               Padding="0,12"
+                               IsVisible="{Binding IsWaterConfiguratorVisible}">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding WaterConfiguratorCommand}"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+
+                        <BoxView HeightRequest="1"
+                                 Color="LightGray"
+                                 IsVisible="{Binding IsWaterConfiguratorVisible}"/>
+
+                        <Label h:Margin.Left="{Binding Source={x:Reference _headerW},Path=Width}"
+                                VerticalTextAlignment="Center"
+                                Text="{x:Static ResClient:Resources.MenuItemWaterWalkByStandAlone}"
+                                FontSize="Subtitle"
+                                Padding="0,12"
+                                IsVisible="{Binding IsWaterWalkByStandAloneVisible}">
+
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding WaterWalkByStandAloneCommand}"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+
+                        <BoxView HeightRequest="1"
+                                 Color="LightGray"
+                                 IsVisible="{Binding IsWaterWalkByStandAloneVisible}"/>
+
+                        <Label h:Margin.Left="{Binding Source={x:Reference _headerW},Path=Width}"
+                               VerticalTextAlignment="Center"
+                               Text="{x:Static ResClient:Resources.MenuItemWaterWalkByBackOffice}"
+                               FontSize="Subtitle"
+                               Padding="0,12,0,0"
+                               IsVisible="{Binding IsWaterWalkByBackOfficeVisible}">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding WaterWalkByBackOfficeCommand}"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </StackLayout>
+                </c:TrnExpander>
+            </Frame>
+
+            <!--Archivio dati-->
+            <dataArchivevw:DataArchiveSummaryView BindingContext="{Binding DataArchiveSummary}" />
+
+        </StackLayout>
+    </ScrollView>
+</tmViews:TMContentPage>

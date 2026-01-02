@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<tm:ReadingOrderRequest
+	tm:RequestId="091caeec-4578-4568-ad2a-21fbb5001er1"
+	tm:RequestTimestamp="2022-12-30T12:00:00"
+	tm:Action="Cancel"
+	tm:CompanyCode="0001"
+	xmlns:tm="http://tamm.terranovasoftware.eu/workorders/readingorders/requests/1.0"
+  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://tamm.terranovasoftware.eu/workorders/readingorders/requests/1.0 ReadingOrderRequest-1.0.xsd">
+  <tm:Cancel
+      tm:OrdersCount="2">
+    <tm:RequestId>9b1caeec-0a17-4568-ad2a-21fbb5001c51</tm:RequestId>
+    <tm:RequestId>9b1caeec-0a17-4568-ad2a-21fbb5001c52</tm:RequestId>
+  </tm:Cancel>
+</tm:ReadingOrderRequest>

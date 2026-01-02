@@ -1,0 +1,124 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tm="http://tamm.terranovasoftware.eu/workorders/readingorders/requests/1.0" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://tamm.terranovasoftware.eu/workorders/readingorders/requests/1.0">
+  <xs:element name="ReadingOrderRequest">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Create" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Order" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="SupplyPointCode" type="tm:SupplyPointCodeType" />
+                    <xs:element name="MeterSerialNumber" type="tm:MeterSerialNumberType" />
+                    <xs:element name="ExecutionMode" type="tm:ExecutionModeType" />
+                    <xs:element name="StartDate" type="xs:dateTime" />
+                    <xs:element name="DueDate" type="xs:dateTime" />
+                    <xs:element name="ReadingPeriod" type="tm:ReadingPeriodType" />
+                    <xs:element name="PhysicalQuantity" type="tm:PhysicalQuantityType" minOccurs="0" maxOccurs="unbounded" />
+                    <xs:element name="ExternalId" type="tm:FreeTextType" minOccurs="0" />
+                  </xs:sequence>
+                  <xs:attribute ref="tm:RequestId" use="required" />
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+            <xs:attribute ref="tm:OrdersCount" use="optional" />
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Cancel" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="RequestId" type="tm:IdType" maxOccurs="unbounded" />
+            </xs:sequence>
+            <xs:attribute ref="tm:OrdersCount" use="optional" />
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute ref="tm:RequestId" use="required" />
+      <xs:attribute ref="tm:RequestTimestamp" use="optional" />
+      <xs:attribute ref="tm:Action" use="required" />
+      <xs:attribute ref="tm:CompanyCode" use="optional" />
+    </xs:complexType>
+  </xs:element>
+
+  <xs:simpleType name="SupplyPointCodeType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Z0-9_]{1,32}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="MeterSerialNumberType">
+    <xs:restriction base="xs:string"/>
+  </xs:simpleType>
+
+  <xs:simpleType name="ExecutionModeType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Remote"/>
+      <xs:enumeration value="WorkForce"/>
+      <xs:enumeration value="Auto"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ReadingPeriodType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="LastBillingPeriod"/>
+      <xs:enumeration value="PreviousBillingPeriod"/>
+      <xs:enumeration value="Current"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="PhysicalQuantityType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="ImportedActiveEnergy"/>
+      <xs:enumeration value="ExportedActiveEnergy"/>
+      <xs:enumeration value="ImportedReactiveInductiveEnergy"/>
+      <xs:enumeration value="ExportedReactiveInductiveEnergy"/>
+      <xs:enumeration value="ImportedReactiveCapacitiveEnergy"/>
+      <xs:enumeration value="ExportedReactiveCapacitiveEnergy"/>
+      <xs:enumeration value="ImportedActivePeakPower"/>
+      <xs:enumeration value="ExportedActivePeakPower"/>
+      <xs:enumeration value="ImportedReactiveInductivePeakPower"/>
+      <xs:enumeration value="ExportedReactiveInductivePeakPower"/>
+      <xs:enumeration value="ImportedReactiveCapacitivePeakPower"/>
+      <xs:enumeration value="ExportedReactiveCapacitivePeakPower"/>
+      <xs:enumeration value="ImportedActivePeakPowerAverage"/>
+      <xs:enumeration value="ExportedActivePeakPowerAverage"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="FreeTextType">
+    <xs:restriction base="xs:string">
+      <xs:whiteSpace value="preserve"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:attribute name="OrdersCount" type="xs:positiveInteger" />
+
+  <xs:attribute name="RequestId" type="tm:IdType" />
+
+  <xs:attribute name="RequestTimestamp" type="xs:dateTime" />
+
+  <xs:simpleType name="IdType">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="36"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:attribute name="Action" >
+    <xs:simpleType>
+      <xs:restriction base="xs:string">
+        <xs:enumeration value="Create"/>
+        <xs:enumeration value="Cancel"/>
+      </xs:restriction>
+    </xs:simpleType>
+  </xs:attribute>
+
+  <xs:attribute name="CompanyCode" type="tm:CompanyCodeType" />
+
+  <xs:simpleType name="CompanyCodeType">
+    <xs:restriction base = "xs:string">
+      <xs:length value = "4"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+</xs:schema>

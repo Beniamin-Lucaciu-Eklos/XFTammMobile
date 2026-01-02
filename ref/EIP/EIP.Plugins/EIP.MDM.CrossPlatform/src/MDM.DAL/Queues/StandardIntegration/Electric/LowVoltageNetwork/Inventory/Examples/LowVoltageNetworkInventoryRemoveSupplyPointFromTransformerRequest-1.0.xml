@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<tm:LowVoltageNetworkInventoryRequest
+	tm:RequestId="9b1caeec-0a17-4568-ad2a-21fbb5001c50"
+	tm:RequestTimestamp="2023-01-01T12:00:00"
+	tm:Action="RemoveSupplyPointFromTransformer"
+	tm:CompanyCode="0001"
+	xmlns:tm="http://tamm.terranovasoftware.eu/lowvoltagenetwork/inventory/requests/1.0"
+  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://tamm.terranovasoftware.eu/lowvoltagenetwork/inventory/requests/1.0 LowVoltageNetworkInventoryRequest-1.0.xsd">
+  <tm:RemoveSupplyPointFromTransformer>
+    <tm:SupplyPointCode>IT005E00000001</tm:SupplyPointCode>
+    <tm:TransformerExternalId>1232132131</tm:TransformerExternalId>
+  </tm:RemoveSupplyPointFromTransformer>
+</tm:LowVoltageNetworkInventoryRequest>

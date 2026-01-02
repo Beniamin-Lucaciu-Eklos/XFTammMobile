@@ -1,0 +1,85 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<!-- ProjectGuid is a requirement for some tools -->
+		<ProjectGuid>{DC55DB16-5F6E-4CE5-98A1-D00A501FC588}</ProjectGuid>
+		<Description>TAMM Mobile NetStandard tests</Description>
+		<TargetFramework>net472</TargetFramework>
+		<Configurations>Debug;Release;Debug_Test_Features</Configurations>
+		<IsPackable>false</IsPackable>
+		<GenerateProgramFile>false</GenerateProgramFile>
+		<OutputType>Exe</OutputType>
+		<!-- Exclude the project from analysis -->
+		<SonarQubeExclude>true</SonarQubeExclude>
+		<Platforms>AnyCPU</Platforms>
+	</PropertyGroup>
+
+	<ItemGroup>
+	  <Compile Remove="App\**" />
+	  <Compile Remove="Data\**" />
+	  <EmbeddedResource Remove="App\**" />
+	  <EmbeddedResource Remove="Data\**" />
+	  <None Remove="App\**" />
+	  <None Remove="Data\**" />
+	</ItemGroup>
+	
+	<ItemGroup>
+		<PackageReference Include="Moq" Version="4.20.72" />
+		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+		<PackageReference Include="xunit" Version="2.9.2" />
+		<PackageReference Include="xunit.runner.msbuild" Version="2.9.2">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+		<PackageReference Include="xunit.runner.visualstudio" Version="2.8.2">
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+			<PrivateAssets>all</PrivateAssets>
+		</PackageReference>
+		<PackageReference Include="XunitXml.TestLogger" Version="4.1.0" />
+		<PackageReference Include="coverlet.collector" Version="6.0.2">
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+			<PrivateAssets>all</PrivateAssets>
+		</PackageReference>
+		<PackageReference Include="coverlet.msbuild" Version="6.0.2">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\..\ref\TammSharedLibraries\src\Abstractions\Terranova.Tamm.Abstractions.csproj" />
+		<ProjectReference Include="..\..\ref\TammSharedLibraries\src\Mappers.Erp\Terranova.Tamm.Mappers.Erp.csproj" />
+		<ProjectReference Include="..\..\ref\TammSharedLibraries\src\Mappers.Hes\Terranova.Tamm.Mappers.Hes.csproj" />
+		<ProjectReference Include="..\..\ref\TammSharedLibraries\src\Protocols\Terranova.Tamm.Protocols.csproj" />
+		<ProjectReference Include="..\..\ref\CrossPlatform.Core\src\Abstractions\Terranova.CrossPlatform.Core.Abstractions.csproj" />
+		<ProjectReference Include="..\..\ref\CrossPlatform.Core\src\Core\Terranova.CrossPlatform.Core.csproj" />
+		<ProjectReference Include="..\..\ref\CrossPlatform.Core\src\Data\Terranova.CrossPlatform.Core.Data.csproj" />
+		<ProjectReference Include="..\..\ref\CrossPlatform.Core\src\Data.Oracle\Terranova.CrossPlatform.Core.Data.Oracle.csproj" />
+		<ProjectReference Include="..\..\ref\CrossPlatform.Core\src\Data.PostgreSQL\Terranova.CrossPlatform.Core.Data.PostgreSQL.csproj" />
+		<ProjectReference Include="..\..\ref\CrossPlatform.Core\src\Data.SqlServer\Terranova.CrossPlatform.Core.Data.SqlServer.csproj" />
+		<ProjectReference Include="..\..\ref\CrossPlatform.Core\src\Data.Sqlite\Terranova.CrossPlatform.Core.Data.Sqlite.csproj" />
+		<ProjectReference Include="..\..\ref\CrossPlatform.Core\src\Diagnostics\Terranova.CrossPlatform.Core.Diagnostics.csproj" />
+		<ProjectReference Include="..\..\ref\TammSharedLibraries\src\Sac\PersistentStore.Shared\PersistentStore.Shared.csproj" />
+		<ProjectReference Include="..\..\ref\TammSharedLibraries\src\Sac\SacObjects.Abstractions\SacObjects.Abstractions.csproj" />
+		<ProjectReference Include="..\..\ref\TammSharedLibraries\src\Sac\SacObjects.Communications.Shared\SacObjects.Communications.Shared.csproj" />
+		<ProjectReference Include="..\..\ref\TammSharedLibraries\src\Sac\SacObjects.Extra\SACObjects.Extra.csproj" />
+		<ProjectReference Include="..\..\ref\TammSharedLibraries\src\Sac\SharedDataStore.Shared\SharedDataStore.Shared.csproj" />
+		<ProjectReference Include="..\..\src\comm\TammMobile.Comm.Dlms\TammMobile.Comm.Dlms.csproj" />
+		<ProjectReference Include="..\..\src\comm\TammMobile.Comm.Enel\TammMobile.Comm.Enel.csproj" />
+		<ProjectReference Include="..\..\src\comm\TammMobile.Comm.IEC21.Shared\TammMobile.Comm.IEC21.Shared.csproj" />
+		<ProjectReference Include="..\..\src\comm\TammMobile.Comm.IEC21\TammMobile.Comm.IEC21.csproj" />
+		<ProjectReference Include="..\..\src\comm\TammMobile.Comm.Oms\TammMobile.Comm.Oms.csproj" />
+		<ProjectReference Include="..\..\src\comm\TammMobile.Comm.Shared\TammMobile.Comm.Shared.csproj" />
+		<ProjectReference Include="..\..\src\comm\TammMobile.Comm\TammMobile.Comm.csproj" />
+		<ProjectReference Include="..\..\src\TammMobile.Core\TammMobile.Core.csproj" />
+		<ProjectReference Include="..\..\src\TammMobile.Resources\TammMobile.Resources.csproj" />
+		<ProjectReference Include="..\..\src\TammMobile\TammMobile.csproj" />
+	</ItemGroup>
+	<ItemGroup>
+	  <Reference Include="Windows.Foundation.UniversalApiContract">
+	    <HintPath>..\..\ref\..\Program Files (x86)\Windows Kits\10\References\10.0.19041.0\Windows.Foundation.UniversalApiContract\10.0.0.0\Windows.Foundation.UniversalApiContract.winmd</HintPath>
+	  </Reference>
+	</ItemGroup>
+	<Import Project="..\Shared\TammMobile.Test.Shared.projitems" Label="Shared" />
+
+</Project>
+
+

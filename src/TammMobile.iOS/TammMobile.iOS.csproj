@@ -1,0 +1,626 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">iPhoneSimulator</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{B25002D3-9DF8-4C79-8E44-633ABBDDE314}</ProjectGuid>
+    <ProjectTypeGuids>{FEACFBD2-3405-455C-9665-78FE426C6842};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>TammMobile.iOS</RootNamespace>
+    <IPhoneResourcePrefix>Resources</IPhoneResourcePrefix>
+    <AssemblyName>TammMobile.iOS</AssemblyName>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <ProvisioningType>automatic</ProvisioningType>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|iPhoneSimulator' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>portable</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\iPhoneSimulator\Debug</OutputPath>
+    <DefineConstants>DEBUG</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <MtouchArch>x86_64</MtouchArch>
+    <MtouchLink>None</MtouchLink>
+    <MtouchDebug>true</MtouchDebug>
+    <CodesignEntitlements>Entitlements.plist</CodesignEntitlements>
+   <MtouchExtraArgs>--interpreter</MtouchExtraArgs>
+    <CodesignProvision>TammMobile Develop Profile</CodesignProvision>
+    <CodesignKey>Apple Development: Dan Ardelean (CJ7LKRR3UA)</CodesignKey>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug_Test_Features|iPhoneSimulator' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>portable</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\iPhoneSimulator\Debug</OutputPath>
+    <DefineConstants>__IOS__;__MOBILE__;__UNIFIED__;DEBUG;DEBUG_TEST_FEATURES</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <MtouchArch>x86_64</MtouchArch>
+    <MtouchLink>Full</MtouchLink>
+    <MtouchDebug>true</MtouchDebug>
+    <MtouchExtraArgs>--interpreter</MtouchExtraArgs>
+    <CodesignEntitlements>Entitlements.plist</CodesignEntitlements>
+    <CodesignProvision>TammMobile Develop Profile</CodesignProvision>
+    <CodesignKey>Apple Development: Giuseppe Bondi (Y2R6V926F2)</CodesignKey>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|iPhoneSimulator' ">
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\iPhoneSimulator\Release</OutputPath>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <MtouchLink>None</MtouchLink>
+    <MtouchArch>x86_64</MtouchArch>
+    <CodesignProvision>Automatic:AdHoc</CodesignProvision>
+    <CodesignKey>Apple Distribution: Terranova societa a responsabilita limitata (9G5HU43R9R)</CodesignKey>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug_Test_Features|iPhone' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>portable</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\iPhone\Debug</OutputPath>
+    <DefineConstants>__IOS__;__MOBILE__;__UNIFIED__;DEBUG;DEBUG_TEST_FEATURES</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <MtouchArch>ARM64</MtouchArch>
+    <MtouchDebug>true</MtouchDebug>
+    <CodesignEntitlements>Entitlements.plist</CodesignEntitlements>
+    <MtouchLink>None</MtouchLink>
+    <MtouchInterpreter>-all</MtouchInterpreter>
+    <CodesignProvision>
+    </CodesignProvision>
+    <CodesignKey>iPhone Developer</CodesignKey>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|iPhone' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>portable</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\iPhone\Debug</OutputPath>
+    <DefineConstants>DEBUG</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <MtouchArch>ARM64</MtouchArch>
+    <MtouchDebug>true</MtouchDebug>
+    <CodesignEntitlements>Entitlements.plist</CodesignEntitlements>
+    <MtouchLink>None</MtouchLink>
+    <MtouchInterpreter>all</MtouchInterpreter>
+    <CodesignProvision>VS: eu.terranovasoftware.tammmobile Development</CodesignProvision>
+    <CodesignKey>Apple Development: Created via API (GY3V29LJQU)</CodesignKey>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|iPhone' ">
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\iPhone\Release</OutputPath>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <MtouchArch>ARM64</MtouchArch>
+    <CodesignEntitlements>Entitlements.plist</CodesignEntitlements>
+    <MtouchInterpreter>-all</MtouchInterpreter>
+    <UseInterpreter>true</UseInterpreter>
+    <CodesignKey>Apple Distribution: Terranova societa a responsabilita limitata (9G5HU43R9R)</CodesignKey>
+    <CodesignProvision>TAMMMobile Store Upload</CodesignProvision>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(RunConfiguration)' == 'Default' ">
+    <AppExtensionDebugBundleId />
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="App\TMiOSAppBuilder.cs" />
+    <Compile Include="Devices\Enel\SMPR\SMPRiOSLauncherServiceFactory.cs" />
+    <Compile Include="Main.cs" />
+    <Compile Include="AppDelegate.cs" />
+    <None Include="Entitlements.plist" />
+    <None Include="Info.plist" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="App\TMiOSPlatformService.cs" />
+    <Compile Include="Devices\Enel\SMPR\SMPRiOSLauncherService.cs" />
+    <Compile Include="Devices\Enel\SMPR\SMPRiOSBundleFactory.cs" />
+    <Compile Include="Data\TrniOSBundle.cs" />
+    <Compile Include="Data\TrniOSBundleDictionary.cs" />
+    <Compile Include="App\BLEPermission.cs" />
+    <Compile Include="TMBleCommDevice.cs" />
+    <Compile Include="TMBleCommConnection.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ImageAsset Include="Assets.xcassets\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\TammIcon.appiconset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\TAMMLogo.imageset\TAMMLogo.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\TAMMLogo.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Menu.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\More.imageset\morevert48.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\More.imageset\morevert96.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\More.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\Menu.imageset\Hamburger 2.pdf">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\TammIcon.appiconset\1024.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\TammIcon.appiconset\76.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\TammIcon.appiconset\60.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\TammIcon.appiconset\120 1.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\TammIcon.appiconset\58.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\TammIcon.appiconset\167.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\TammIcon.appiconset\114.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\TammIcon.appiconset\128.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\TammIcon.appiconset\120.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\TammIcon.appiconset\136.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\TammIcon.appiconset\180.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\TammIcon.appiconset\80.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\TammIcon.appiconset\40.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\TammIcon.appiconset\192.jpg">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\TammIcon.appiconset\87.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\TammIcon.appiconset\152.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\impostazioni_avanzate.imageset\impostazioni_avanzate 2.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\impostazioni_avanzate.imageset\impostazioni_avanzate 1.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\impostazioni_avanzate.imageset\impostazioni_avanzate.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\impostazioni_avanzate.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\icl_action_search.imageset\icl_action_search 1.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\icl_action_search.imageset\icl_action_search 2.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\icl_action_search.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\icl_action_search.imageset\icl_action_search.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\informazioni_dispositivo.imageset\informazioni_dispositivo 2.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\informazioni_dispositivo.imageset\informazioni_dispositivo 1.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\informazioni_dispositivo.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\informazioni_dispositivo.imageset\informazioni_dispositivo.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\firmware.imageset\firmware 2.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\firmware.imageset\firmware 1.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\firmware.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\firmware.imageset\firmware.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\gestione_comunicazione.imageset\gestione_comunicazione 1.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\gestione_comunicazione.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\gestione_comunicazione.imageset\gestione_comunicazione 2.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\gestione_comunicazione.imageset\gestione_comunicazione.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\moduli_radio.imageset\moduli_radio.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\moduli_radio.imageset\moduli_radio 2.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\moduli_radio.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\moduli_radio.imageset\moduli_radio 1.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\impostazioni_sac.imageset\impostazioni_sac.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\impostazioni_sac.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\impostazioni_sac.imageset\impostazioni_sac 1.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\impostazioni_sac.imageset\impostazioni_sac 2.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\data_e_ora.imageset\data_e_ora 2.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\data_e_ora.imageset\data_e_ora.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\data_e_ora.imageset\data_e_ora 1.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\data_e_ora.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\batteria_scarica.imageset\batteria_scarica.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\batteria_scarica.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\batteria_scarica.imageset\batteria_scarica 2.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\batteria_scarica.imageset\batteria_scarica 1.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\consumi.imageset\consumi.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\consumi.imageset\consumi 2.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\consumi.imageset\consumi 1.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\consumi.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\mezza_batteria.imageset\mezza_batteria 2.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\mezza_batteria.imageset\mezza_batteria 1.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\mezza_batteria.imageset\mezza_batteria.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\mezza_batteria.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\reset_diagnostica_misuratore.imageset\reset_diagnostica_misuratore.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\reset_diagnostica_misuratore.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\reset_diagnostica_misuratore.imageset\reset_diagnostica_misuratore 2.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\reset_diagnostica_misuratore.imageset\reset_diagnostica_misuratore 1.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\misure.imageset\misure 1.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\misure.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\misure.imageset\misure 2.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\misure.imageset\misure.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\icl_action_settings.imageset\icl_action_settings 1.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\icl_action_settings.imageset\icl_action_settings 2.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\icl_action_settings.imageset\icl_action_settings.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\icl_action_settings.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\importa_configurazioni_da_file.imageset\importa_configurazioni_da_file.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\importa_configurazioni_da_file.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\importa_configurazioni_da_file.imageset\importa_configurazioni_da_file 2.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\importa_configurazioni_da_file.imageset\importa_configurazioni_da_file 1.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\impostazioni_sim.imageset\impostazioni_sim.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\impostazioni_sim.imageset\impostazioni_sim 1.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\impostazioni_sim.imageset\impostazioni_sim 2.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\impostazioni_sim.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\chiudi_valvola.imageset\chiudi_valvola 2.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\chiudi_valvola.imageset\chiudi_valvola 1.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\chiudi_valvola.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\chiudi_valvola.imageset\chiudi_valvola.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\impostazioni_canali_rf.imageset\impostazioni_canali_rf 2.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\impostazioni_canali_rf.imageset\impostazioni_canali_rf.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\impostazioni_canali_rf.imageset\impostazioni_canali_rf 1.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\impostazioni_canali_rf.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\impostazioni_di_risveglio.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\impostazioni_di_risveglio.imageset\impostazioni_di_risveglio 1.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\impostazioni_di_risveglio.imageset\impostazioni_di_risveglio 2.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\impostazioni_di_risveglio.imageset\impostazioni_di_risveglio.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\impostazioni_gprs.imageset\impostazioni_gprs 1.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\impostazioni_gprs.imageset\impostazioni_gprs 2.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\impostazioni_gprs.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\impostazioni_gprs.imageset\impostazioni_gprs.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\impostazioni_installazione.imageset\impostazioni_installazione.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\impostazioni_installazione.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\impostazioni_installazione.imageset\impostazioni_installazione 2.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\impostazioni_installazione.imageset\impostazioni_installazione 1.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\impostazioni_test_tenuta.imageset\impostazioni_test_tenuta 1.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\impostazioni_test_tenuta.imageset\impostazioni_test_tenuta.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\impostazioni_test_tenuta.imageset\impostazioni_test_tenuta 2.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\impostazioni_test_tenuta.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\stato_e_diagnostica_dispositivo.imageset\stato_e_diagnostica_dispositivo 2.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\stato_e_diagnostica_dispositivo.imageset\stato_e_diagnostica_dispositivo 1.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\stato_e_diagnostica_dispositivo.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\stato_e_diagnostica_dispositivo.imageset\stato_e_diagnostica_dispositivo.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\apri_valvola.imageset\apri_valvola 1.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\apri_valvola.imageset\apri_valvola 2.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\apri_valvola.imageset\apri_valvola.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\apri_valvola.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\valvola.imageset\valvola 2.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\valvola.imageset\valvola 1.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\valvola.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\valvola.imageset\valvola.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\impostazioni_valvola.imageset\impostazioni_valvola.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\impostazioni_valvola.imageset\impostazioni_valvola 1.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\impostazioni_valvola.imageset\impostazioni_valvola 2.png">
+      <Visible>false</Visible>
+    </ImageAsset>
+    <ImageAsset Include="Assets.xcassets\impostazioni_valvola.imageset\Contents.json">
+      <Visible>false</Visible>
+    </ImageAsset>
+  </ItemGroup>
+  <ItemGroup>
+    <InterfaceDefinition Include="Resources\LaunchScreen.storyboard" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Core" />
+    <Reference Include="Xamarin.iOS" />
+    <Reference Include="System.Runtime.Serialization" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Xamarin.Essentials">
+      <Version>1.8.1</Version>
+    </PackageReference>
+    <PackageReference Include="Xamarin.Forms">
+      <Version>5.0.0.2662</Version>
+    </PackageReference>
+    <PackageReference Include="Terranova.TSMLWrapper">
+      <Version>2.4.4-b11</Version>
+    </PackageReference>
+    <PackageReference Include="System.Diagnostics.PerformanceCounter">
+      <Version>7.0.0</Version>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Bcl.AsyncInterfaces">
+      <Version>8.0.0</Version>
+    </PackageReference>
+    <PackageReference Include="System.Threading.Channels">
+      <Version>7.0.0</Version>
+    </PackageReference>
+    <PackageReference Include="Bogus">
+      <Version>35.6.1</Version>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\ref\CrossPlatform.Core\src\Abstractions\Terranova.CrossPlatform.Core.Abstractions.csproj">
+      <Project>{5fa1cf90-b405-4231-b26b-63eff1ea9475}</Project>
+      <Name>Terranova.CrossPlatform.Core.Abstractions</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ref\CrossPlatform.Core\src\Diagnostics\Terranova.CrossPlatform.Core.Diagnostics.csproj">
+      <Project>{62d97e7c-1dba-4499-af67-25453813b3be}</Project>
+      <Name>Terranova.CrossPlatform.Core.Diagnostics</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ref\EIP\EIP.Plugins\EIP.MDM.CrossPlatform\src\Integration\MDM.Integration.Common.Abstractions\MDM.Integration.Common.Abstractions.csproj">
+      <Project>{C72FDC64-95E1-4C19-80F0-A33FE122BA18}</Project>
+      <Name>MDM.Integration.Common.Abstractions</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ref\EIP\EIP.Plugins\EIP.MDM.CrossPlatform\src\Integration\MDM.Integration.TammMobile.Abstractions\MDM.Integration.TammMobile.Abstractions.csproj">
+      <Project>{BDB7B392-115E-4005-9B05-1640E1CD1C31}</Project>
+      <Name>MDM.Integration.TammMobile.Abstractions</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ref\CrossPlatform.Mobile\src\Core\Terranova.CrossPlatform.Mobile.Core.csproj">
+      <Project>{557AAFDA-8AF6-409B-8AA2-AE0E81DE7233}</Project>
+      <Name>Terranova.CrossPlatform.Mobile.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\comm\TammMobile.Comm.Enel\TammMobile.Comm.Enel.csproj">
+      <Project>{39C36C97-9507-4CF3-A22A-02CA2528655C}</Project>
+      <Name>TammMobile.Comm.Enel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\TammMobile.Core\TammMobile.Core.csproj">
+      <Project>{6F5B9F11-711A-4119-AB4C-1BAE4E32EA35}</Project>
+      <Name>TammMobile.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\TammMobile.Resources\TammMobile.Resources.csproj">
+      <Project>{683A4D18-D4D5-4B7E-92B2-2B3FC5641997}</Project>
+      <Name>TammMobile.Resources</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\TammMobile\TammMobile.csproj">
+      <Project>{3B5B16F5-A68C-4E4D-B1E8-DDAFA1950892}</Project>
+      <Name>TammMobile</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ref\CrossPlatform.Mobile\src\MVVM.DryIoc.Forms\Terranova.CrossPlatform.Mobile.MVVM.DryIoc.Forms.csproj">
+      <Name>Terranova.CrossPlatform.Mobile.MVVM.DryIoc.Forms</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ref\CrossPlatform.Mobile\src\MVVM.Forms\Terranova.CrossPlatform.Mobile.MVVM.Forms.csproj">
+      <Name>Terranova.CrossPlatform.Mobile.MVVM.Forms</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ref\CrossPlatform.Mobile\src\MVVM.Abstractions\Terranova.CrossPlatform.Mobile.MVVM.Abstractions.csproj">
+      <Project>{18857B6A-BEE7-46D8-BBEC-90C561B98B39}</Project>
+      <Name>Terranova.CrossPlatform.Mobile.MVVM.Abstractions</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ref\CrossPlatform.Mobile\src\MVVM.Container.DryIoc\Terranova.CrossPlatform.Mobile.MVVM.Container.DryIoc.csproj">
+      <Project>{50E7D50D-10C0-4E4A-9428-C10DA3B02075}</Project>
+      <Name>Terranova.CrossPlatform.Mobile.MVVM.Container.DryIoc</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ref\CrossPlatform.Mobile\src\MVVM.Events\Terranova.CrossPlatform.Mobile.MVVM.Events.csproj">
+      <Project>{9064218D-B674-47A2-B9AB-790043AA690F}</Project>
+      <Name>Terranova.CrossPlatform.Mobile.MVVM.Events</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ref\CrossPlatform.Mobile\src\MVVM.Popups.Forms\Terranova.CrossPlatform.Mobile.MVVM.Popups.Forms.csproj">
+      <Project>{9516D167-95C0-47A4-A6E1-DCC067A629BE}</Project>
+      <Name>Terranova.CrossPlatform.Mobile.MVVM.Popups.Forms</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ref\CrossPlatform.Mobile\src\iOS\Terranova.CrossPlatform.Mobile.iOS.csproj">
+      <Name>Terranova.CrossPlatform.Mobile.iOS</Name>
+      <IsAppExtension>false</IsAppExtension>
+      <IsWatchApp>false</IsWatchApp>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Renderers\" />
+  </ItemGroup>
+  <ItemGroup>
+    <NativeReference Include="libtsctsm.a">
+      <Kind>Static</Kind>
+    </NativeReference>
+    <NativeReference Include="libtsmw.a">
+      <Kind>Static</Kind>
+    </NativeReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildExtensionsPath)\Xamarin\iOS\Xamarin.iOS.CSharp.targets" />
+</Project>

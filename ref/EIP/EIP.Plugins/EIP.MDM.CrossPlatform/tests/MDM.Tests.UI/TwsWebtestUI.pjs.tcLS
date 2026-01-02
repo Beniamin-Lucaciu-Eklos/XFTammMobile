@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE Nodes [
+
+<!ENTITY % NameValue "CDATA">
+<!ENTITY % PropType "(I|S|D|L|H|B)">
+<!ENTITY % VersionValue "CDATA">
+
+<!ELEMENT Prp (#PCDATA)>
+<!ELEMENT Node (Node|Prp)*>
+<!ELEMENT Nodes (Node)+>
+
+<!ATTLIST Nodes version CDATA "1">
+
+<!ATTLIST Node name CDATA #REQUIRED>
+
+<!ATTLIST Prp name CDATA #REQUIRED>
+<!ATTLIST Prp type CDATA #REQUIRED>
+<!ATTLIST Prp value CDATA #REQUIRED>
+]>
+<Nodes version="1">
+	<Node name="root">
+		<Node name="data">
+			<Node name="{13d98b58-1caf-4b94-848e-6f35b01a7dd6}">
+				<Prp name="relpath" type="S" value="AggiornamentoAnagraficaInHes\AggiornamentoAnagraficaInHes\AggiornamentoAnagraficaInHes.mds.tcLS"/>
+			</Node>
+			<Node name="{24b6fa0b-0143-461a-9758-aeb9e9a9428b}">
+				<Prp name="default project" type="S" value="{65169FF0-6B8B-44CD-9EB8-30E70DD4D5FB}"/>
+			</Node>
+			<Node name="{31dedd4a-e2b9-412b-a956-11cb7ebc620d}">
+				<Prp name="relpath" type="S" value="..\RimozioneAnagraficaInHes1\RimozioneAnagraficaInHes1\RimozioneAnagraficaInHes1.mds.tcLS"/>
+			</Node>
+			<Node name="{4ea825f9-67e3-42e5-9a3c-06925293d1d9}">
+				<Prp name="relpath" type="S" value="MainTests\MainTests.mds.tcLS"/>
+			</Node>
+			<Node name="{532866c7-bbf2-4a75-8e10-9be7602bf634}">
+				<Prp name="relpath" type="S" value="..\..\..\..\..\..\..\Users\ldiana\Desktop\TestComplete\RimozioneAnagraficaInHes1\RimozioneAnagraficaInHes1\RimozioneAnagraficaInHes1.mds.tcLS"/>
+			</Node>
+			<Node name="{5a717bca-6460-4c8b-aad0-551143e38296}">
+				<Prp name="relpath" type="S" value="RimozioneAnagraficaInHes1\RimozioneAnagraficaInHes1\RimozioneAnagraficaInHes1.mds.tcLS"/>
+			</Node>
+			<Node name="{65169ff0-6b8b-44cd-9eb8-30e70dd4d5fb}">
+				<Prp name="relpath" type="S" value="MainTests\MainTests.mds.tcLS"/>
+			</Node>
+			<Node name="{6b073fe8-0315-45f3-b811-afd57e543cad}">
+				<Prp name="relpath" type="S" value="AggiornamentoAnagraficaInHes\AggiornamentoAnagraficaInHes\AggiornamentoAnagraficaInHes.mds.tcLS"/>
+			</Node>
+			<Node name="{80a44563-a847-4d09-8a05-ad338a52dd3c}">
+				<Prp name="relpath" type="S" value="AllineamentoHesCreazioneAnagrafica\AllineamentoHesCreazioneAnagrafica\AllineamentoHesCreazioneAnagrafica.mds.tcLS"/>
+			</Node>
+			<Node name="{8334c42a-3644-4de7-ad8a-b8ada604310a}">
+				<Prp name="relpath" type="S" value="AggiornamentoAnagraficaInHes\AggiornamentoAnagraficaInHes\AggiornamentoAnagraficaInHes.mds.tcLS"/>
+			</Node>
+			<Node name="{92a4ff6c-6307-4783-93c1-444921626268}">
+				<Prp name="relpath" type="S" value="MainTests\MainTests.mds.tcLS"/>
+			</Node>
+			<Node name="{acdf7661-b9f4-4349-804f-57840e4035fa}">
+				<Prp name="relpath" type="S" value="..\..\..\..\..\..\..\Users\ldiana\Desktop\TestComplete\RimozioneAnagraficaInHes1\RimozioneAnagraficaInHes1\RimozioneAnagraficaInHes1.mds.tcLS"/>
+			</Node>
+			<Node name="{b76ff54d-6710-456e-828c-1553e9bd9128}">
+				<Prp name="relpath" type="S" value="AllineamentoHesCreazioneAnagrafica\AllineamentoHesCreazioneAnagrafica\AllineamentoHesCreazioneAnagrafica.mds.tcLS"/>
+			</Node>
+			<Node name="{c797e777-5583-43ca-9ce6-3405bb633895}">
+				<Prp name="relpath" type="S" value="RimozioneAnagraficaInHes1\RimozioneAnagraficaInHes1\RimozioneAnagraficaInHes1.mds.tcLS"/>
+			</Node>
+			<Node name="{db06b6a2-e4c0-4dea-a08b-29dc007c4399}">
+				<Prp name="relpath" type="S" value="SampleRecordedTests\SampleRecordedTests.mds.tcLS"/>
+			</Node>
+			<Node name="{e965f1cd-e8a4-4f0f-971b-60dcac089c3b}">
+				<Prp name="relpath" type="S" value="..\RimozioneAnagraficaInHes1\RimozioneAnagraficaInHes1\RimozioneAnagraficaInHes1.mds.tcLS"/>
+			</Node>
+			<Node name="{f179ee8a-00a7-4b3c-b74c-625d2f82f4e3}">
+				<Prp name="relpath" type="S" value="MainTests\MainTests.mds.tcLS"/>
+			</Node>
+			<Node name="{fcdd6a80-9bec-4080-b0eb-2bcced2a377c}">
+				<Prp name="relpath" type="S" value="DeleteProjectTest1\DeleteProjectTest1.mds.tcLS"/>
+			</Node>
+			<Node name="logs">
+				<Prp name="key" type="S" value="{91451ABB-231A-4A76-B949-74B798CF1B43}"/>
+				<Prp name="relpath" type="S" value="Log"/>
+			</Node>
+			<Node name="variables"/>
+		</Node>
+		<Prp name="signature" type="S" value="{71078212-FAEB-4856-A901-B237C89E6B5C}"/>
+	</Node>
+</Nodes>

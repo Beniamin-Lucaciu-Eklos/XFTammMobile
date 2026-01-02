@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:id="@+id/linearLayout1">
+
+
+    <include
+        android:id="@+id/toolbar"
+        layout="@layout/toolbar" />
+
+    <ScrollView
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        android:layout_below="@id/toolbar"
+        android:padding="@dimen/abc_control_padding_material">
+
+        <LinearLayout
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="10dp"
+            android:orientation="vertical">
+            <Button
+                android:id="@+id/btnTestSupplyActivation"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAllCaps="false"
+                android:layout_marginBottom="14dp"
+                android:text="Test TammMobileWorkOrderCode SupplyActivation" />
+
+            <Button
+                android:id="@+id/btnTestSupplyDisconnection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAllCaps="false"
+                android:layout_marginBottom="14dp"
+                android:text="Test TammMobileWorkOrderCode SupplyDisconnection" />
+
+            <Button
+                android:id="@+id/btnTestContractDataVariations"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAllCaps="false"
+                android:layout_marginBottom="14dp"
+                android:text="Test TammMobileWorkOrderCode ContractDataVariations" />
+
+            <Button
+                android:id="@+id/btnTestAccountTransfer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAllCaps="false"
+                android:layout_marginBottom="14dp"
+                android:text="Test TammMobileWorkOrderCode AccountTransfer" />
+
+            <Button
+                android:id="@+id/btnTestDeviceReprogramming"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAllCaps="false"
+                android:layout_marginBottom="14dp"
+                android:text="Test TammMobileWorkOrderCode DeviceReprogramming" />
+
+            <Button
+                android:id="@+id/btnTestDataReading"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAllCaps="false"
+                android:layout_marginBottom="14dp"
+                android:text="Test TammMobileWorkOrderCode DataReading" />
+
+            <Button
+                android:id="@+id/btnTestSupplyReductionForArrearage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAllCaps="false"
+                android:layout_marginBottom="14dp"
+                android:text="Test TammMobileWorkOrderCode SupplyReductionForArrearage" />
+
+            <Button
+                android:id="@+id/btnTestSupplyDisconnectionForArrearage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAllCaps="false"
+                android:layout_marginBottom="14dp"
+                android:text="Test TammMobileWorkOrderCode SupplyDisconnectionForArrearage" />
+
+            <Button
+                android:id="@+id/btnTestSupplyActivationPostArrearage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAllCaps="false"
+                android:layout_marginBottom="14dp"
+                android:text="Test TammMobileWorkOrderCode SupplyActivationPostArrearage" />
+
+            <Button
+                android:id="@+id/btnTestInstallation"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAllCaps="false"
+                android:layout_marginBottom="14dp"
+                android:text="Test TammMobileWorkOrderCode Installation" />
+
+            <Button
+                android:id="@+id/btnTestRemoval"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAllCaps="false"
+                android:layout_marginBottom="14dp"
+                android:text="Test TammMobileWorkOrderCode Removal" />
+
+            <Button
+                android:id="@+id/btnTestShifting"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAllCaps="false"
+                android:layout_marginBottom="14dp"
+                android:text="Test TammMobileWorkOrderCode Shifting" />
+
+            <Button
+                android:id="@+id/btnTestSubstitution"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAllCaps="false"
+                android:layout_marginBottom="14dp"
+                android:text="Test TammMobileWorkOrderCode Substitution" />
+
+            <Button
+                android:id="@+id/btnTestSubstitutionWithoutReprogramming"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAllCaps="false"
+                android:layout_marginBottom="14dp"
+                android:text="Test TammMobileWorkOrderCode SubstitutionWithoutReprogramming" />
+
+            <Button
+                android:id="@+id/btnTestEmergencySubstitution"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAllCaps="false"
+                android:layout_marginBottom="14dp"
+                android:text="Test TammMobileWorkOrderCode EmergencySubstitution" />
+
+            <Button
+                android:id="@+id/btnTestDiagnosticsReset"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAllCaps="false"
+                android:layout_marginBottom="14dp"
+                android:text="Test TammMobileWorkOrderCode DiagnosticsReset" />
+
+            <TextView
+                android:text="Large Text"
+                android:textAppearance="?android:attr/textAppearanceLarge"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:scrollbars="vertical"
+                android:layout_marginBottom="14dp"
+                android:id="@+id/txtResult" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

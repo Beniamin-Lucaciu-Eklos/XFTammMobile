@@ -1,0 +1,109 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Frame xmlns="http://xamarin.com/schemas/2014/forms"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:d="http://xamarin.com/schemas/2014/forms/design"
+       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+       xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+       xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+       Style="{DynamicResource DialogFrameStyle}"
+       Padding="0"
+       mc:Ignorable="d"
+       x:Name="_self"
+       x:Class="TammMobile.Views.Devices.Gas.Firmware.GasFirmwareFromArchivePickerDialog">
+
+    <Frame.Resources>
+        <Style x:Key="FirmwareButtonStyle" TargetType="Button" BasedOn="{StaticResource IconBtnTransparentStyle}">
+            <Setter Property="CornerRadius" Value="25"/>
+            <Setter Property="WidthRequest" Value="50"/>
+            <Setter Property="HeightRequest" Value="50"/>
+            <Setter Property="VerticalOptions" Value="Center"/>
+            <Setter Property="HorizontalOptions" Value="Center"/>
+            <Setter Property="InputTransparent" Value="True" />
+            <Setter Property="Text" Value="{x:Static r:TrnIconFont.FileDownload}" />
+            <Setter Property="FontSize" Value="25"/>
+            <Setter Property="Margin" Value="15,15,0,15"/>
+            <Setter Property="TextColor" Value="{DynamicResource ReadOnlyColor}"/>
+            <Style.Triggers>
+                <DataTrigger TargetType="Button"
+                             Binding="{Binding Path=IsFirmwareImageDownloaded}" Value="True">
+                    <Setter Property="Text" Value="{x:Static r:TrnIconFont.Done}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="FirmwareStatusLabelStyle" TargetType="Label" BasedOn="{StaticResource FormLabelStyle}">
+            <Setter Property="Margin" Value="0,0,0,3" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="Text" Value="{x:Static ResClient:Resources.UIDownloadFromServer}" />
+            <Setter Property="VerticalOptions" Value="Start" />
+            <Setter Property="TextColor" Value="Black"/>
+            <Style.Triggers>
+                <DataTrigger TargetType="Label"
+                             Binding="{Binding Path=IsFirmwareImageDownloaded}" Value="True">
+                    <Setter Property="Text" Value="{x:Static ResClient:Resources.UIAvailable}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="FirmwareVersionLabelStyle" TargetType="Label" BasedOn="{StaticResource FormLabelStyle}">
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="Text" Value="{Binding Path=VF}" />
+            <Setter Property="TextColor" Value="Black"/>
+            <Setter Property="LineBreakMode" Value="NoWrap"/>
+        </Style>
+
+        <Style x:Key="SelectedFirmwareVersionGridStyle" TargetType="Grid">
+            <Setter Property="ColumnSpacing" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="VerticalOptions" Value="StartAndExpand" />
+        </Style>
+
+        <Style x:Key="FirmwareVersionsCollectionView" TargetType="CollectionView">
+            <Setter Property="SelectionMode" Value="Single" />
+            <Setter Property="ItemsSource" Value="{Binding FirmwareVersions}" />
+        </Style>
+
+        <Style x:Key="StatusBarLabelStyle" TargetType="Label" BasedOn="{StaticResource FormLabelStyle}">
+            <Setter Property="VerticalOptions" Value="End"/>
+            <Setter Property="Text" Value="{Binding StatusBarMessage}"/>
+            <Setter Property="BackgroundColor" Value="{DynamicResource SecondaryColor}"/>
+            <Setter Property="Padding" Value="25,15"/>
+            <Setter Property="TextColor" Value="White"/>
+        </Style>
+    </Frame.Resources>
+
+    <Grid RowDefinitions="Auto,*" Margin="0" Padding="0">
+        <TemplatedView ControlTemplate="{StaticResource DialogTitleControlTemplate}"/>
+
+        <StackLayout x:Name="content" Grid.Row="1">
+            <CollectionView x:Name="listViewFirmwareVersions" Style="{StaticResource FirmwareVersionsCollectionView}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid RowSpacing="0" RowDefinitions="*,1" Style="{StaticResource SelectedFirmwareVersionGridStyle}">
+                            <Grid ColumnDefinitions="Auto, *">
+                                <Button Style="{StaticResource FirmwareButtonStyle}"/>
+                                
+                                <StackLayout Grid.Column="1" Margin="{DynamicResource DefaultItemSpacing}" VerticalOptions="Center">
+                                    <Label Style="{StaticResource FirmwareStatusLabelStyle}" />
+                                    <Label Style="{StaticResource FirmwareVersionLabelStyle}" />
+                                </StackLayout>
+                            </Grid>
+                            <BoxView Style="{DynamicResource SeparatorStyle}"
+                                     Grid.Row="1"/>
+                            
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="FirmwareVersionCell_Tapped" NumberOfTapsRequired="1"/>
+                                <TapGestureRecognizer Tapped="FirmwareVersionCell_Tapped" NumberOfTapsRequired="2"/>
+                                <TapGestureRecognizer Command="{Binding Source={x:Reference _self}, Path=BindingContext.SelectFirmwareVersionCommand}" 
+                                                      CommandParameter="{Binding}" NumberOfTapsRequired="2"/>
+                            </Grid.GestureRecognizers>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label Style="{StaticResource StatusBarLabelStyle}"/>
+        </StackLayout>
+    </Grid>
+</Frame>    

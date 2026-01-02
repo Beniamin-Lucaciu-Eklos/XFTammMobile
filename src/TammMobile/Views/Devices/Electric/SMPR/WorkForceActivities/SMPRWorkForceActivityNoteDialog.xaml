@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Frame xmlns="http://xamarin.com/schemas/2014/forms"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:mvvm="http://terranovasoftware.eu"
+       mvvm:DialogLayout.CloseOnBackgroundTapped="{Binding DialogCanBeCanceled}"
+       x:Class="TammMobile.Views.Devices.Electric.SMPR.WorkForceActivities.SMPRWorkForceActivityNoteDialog"
+       xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"       
+       Style="{DynamicResource DialogFrameStyle}">
+
+    <Grid RowDefinitions="Auto,*">
+        <TemplatedView ControlTemplate="{StaticResource DialogTitleControlTemplate}"/>
+
+        <ScrollView Grid.Row="1">
+            <StackLayout Margin="{DynamicResource CenterDialogContentMargin}">
+                <Label Text="{x:Static ResClient:Resources.General_NotesForOperator}"/>
+                <Frame Padding="4,6"  CornerRadius="2" BorderColor="#8d8d8d" HasShadow="False"  BackgroundColor="{StaticResource ReadOnlyColor}"  >
+                    <Editor IsReadOnly="True"  AutoSize="TextChanges" FontSize="Small" FontAttributes="Bold" Text="{Binding NotesForOperator}"/>
+                </Frame>
+
+                <!--<c:TrnEntry Header="{x:Static ResClient:Resources.General_NotesForOperator}"
+                            Margin="0"
+                            IsReadOnly="True"
+                            Text="{Binding NotesForOperator}"/>-->
+
+                <Label Margin="0,12,0,0" Text="{x:Static ResClient:Resources.General_WorkForceActivityNotes}"/>
+                <Frame Padding="4,6" CornerRadius="2" BorderColor="#8d8d8d" HasShadow="False" x:Name="EntryBorder"  >
+                    <Editor IsReadOnly="False" AutoSize="TextChanges"  Text="{Binding OperatorNotes}"  MaxLength="255" Focused="Editor_Focused" Unfocused="Editor_Unfocused"/>
+                </Frame>
+
+                <StackLayout Style="{StaticResource CommandButtonsContainerStackLayoutStyle}">
+
+                    <Button Command="{Binding DialogCancelCommand}"
+                            Text="{x:Static ResClient:Resources.Quit}"
+                            Style="{StaticResource CommandButtonStyle}"
+                            HorizontalOptions="FillAndExpand"/>
+
+                    <Button Command="{Binding SaveCommand}"
+                            Text="{x:Static ResClient:Resources.Save}" 
+                            Style="{StaticResource CommandPrimaryButtonStyle}"
+                            HorizontalOptions="FillAndExpand"/>
+                </StackLayout>
+            </StackLayout>
+        </ScrollView>
+    </Grid>
+</Frame>

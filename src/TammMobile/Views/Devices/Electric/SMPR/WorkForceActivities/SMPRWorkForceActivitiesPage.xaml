@@ -1,0 +1,170 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<tmViews:TMContentPage 
+    xmlns:tmViews="clr-namespace:TammMobile.Views;assembly=TammMobile"
+    xmlns="http://xamarin.com/schemas/2014/forms"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:prism="http://prismlibrary.com"
+    xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+    xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+    xmlns:cvw="clr-namespace:TammMobile.Views.Controls"
+    xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+    xmlns:d="http://xamarin.com/schemas/2014/forms/design"
+    xmlns:data="clr-namespace:TammMobile.Core.Data;assembly=TammMobile.Core"
+    Title="{Binding Title}"
+    Style="{DynamicResource PageStyle}"
+    xmlns:cc="clr-namespace:TammMobile.Views.Controls"
+    xmlns:vm="clr-namespace:TammMobile.ViewModels.Devices.Electric.SMPR.WorkForceActivities"
+    x:Class="TammMobile.Views.Devices.Electric.SMPR.WorkForceActivities.SMPRWorkForceActivitiesPage">
+
+    <tmViews:TMContentPage.ToolbarItems>
+        <ToolbarItem Order="Primary"
+                     Command="{Binding ToggleSearchBarCommand}">
+            <ToolbarItem.IconImageSource>
+                <OnPlatform x:TypeArguments="ImageSource">
+                    <On Platform="Android" Value="ic_search_white.png"/>
+                    <On Platform="UWP" Value="Assets/ic_search_white.png"/>
+                </OnPlatform>
+            </ToolbarItem.IconImageSource>
+        </ToolbarItem>
+    </tmViews:TMContentPage.ToolbarItems>
+
+    <tmViews:TMContentPage.Resources>
+        <Style TargetType="ListView">
+            <Setter Property="BackgroundColor" Value="White"/>
+            <Setter Property="SeparatorColor" Value="Gray" />
+            <Setter Property="RowHeight" Value="100" />
+            <Setter Property="VerticalOptions" Value="FillAndExpand" />
+        </Style>
+
+        <Style x:Key="CircleButtonStyle" TargetType="Button">
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="FontFamily" Value="{DynamicResource IconsFontFamily}"/>
+            <Setter Property="BackgroundColor" Value="{DynamicResource AndroidEventErrorColor}"/>
+            <Setter Property="CornerRadius" Value="25"/>
+            <Setter Property="WidthRequest" Value="50"/>
+            <Setter Property="HeightRequest" Value="50"/>
+            <Setter Property="BorderColor" Value="Black"/>
+            <Setter Property="HorizontalOptions" Value="Start"/>
+            <Setter Property="Margin" Value="{DynamicResource OnlyLeftMargin}" />
+            <Setter Property="VerticalOptions" Value="Center"/>
+            <Setter Property="FontSize" Value="25" />
+        </Style>
+
+        <Style x:Key="NoteLabelStyle" TargetType="Label" BasedOn="{StaticResource FormLabelStyle}">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="LineBreakMode" Value="TailTruncation"/>
+            <Setter Property="InputTransparent" Value="True"/>
+            <Setter Property="TextColor" Value="Black"/>
+            <Setter Property="IsVisible" 
+                    Value="{Binding Source={x:RelativeSource Mode=Self},Path=Text, 
+                                    Converter={StaticResource StringToIsVisibleConverter}}"/>
+        </Style>
+
+    </tmViews:TMContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*,Auto,Auto" VerticalOptions="Fill">
+        <BoxView HeightRequest="42" BackgroundColor="{DynamicResource SecondaryColor}" IsVisible="{Binding IsSearchBarVisible}"/>
+        <c:TrnSearchBar Margin="{DynamicResource OnlyHorizontalMargin}" IsVisible="{Binding IsSearchBarVisible}"
+                        Text="{Binding SearchWorkForceActivityTerm}" HeightRequest="35"
+                        SearchCommand="{Binding SearchWorkForceActivitiesCommand}" VerticalOptions="Center"
+                        />
+
+        <ActivityIndicator  Grid.Row="1" VerticalOptions="Center" HorizontalOptions="Center" IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}"/>
+
+        <CollectionView ItemsSource="{Binding WorkForceActivities}"
+                        SelectionMode="None"
+                        Grid.Row="1">
+            <CollectionView.ItemTemplate>
+                <DataTemplate >
+                    <Grid CompressedLayout.IsHeadless="true"
+                          
+                          ColumnDefinitions="75,*" 
+                          RowDefinitions="Auto,11"
+                          Padding="{DynamicResource OnlyTopMargin}"
+                          RowSpacing="0"
+                          ColumnSpacing="0" BackgroundColor="White" >
+
+                        <Button Style="{StaticResource CircleButtonStyle}"
+                                Text="{Binding IsSelected,Converter={StaticResource SelectedToTextConverter}}"
+                                TextColor="White"
+                                BackgroundColor="{Binding Activity.Status,Converter={StaticResource StatusToColorConverter}}"
+                                BorderColor="{Binding Activity.Status,Converter={StaticResource StatusToBorderColorConverter}}"
+                                BorderWidth="1"
+                                Margin="{DynamicResource OnlyHorizontalMargin}" 
+                                Grid.RowSpan="2" 
+                                VerticalOptions="Center" 
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:SMPRWorkForceActivitiesPageViewModel}},Path=ToggleItemSelectionCommand}" 
+                                CommandParameter="{Binding}" 
+                                >
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button"
+                                             Binding="{Binding Activity.Status}"
+                                             Value="{x:Static data:WorkForceActivityStatus.WithDrawal}">
+                                    <Setter Property="TextColor" Value="Black"/>
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+
+                        <StackLayout
+                            BindingContext="{Binding Activity}"
+                            Grid.Column="1"
+                            VerticalOptions="Start">
+                            <StackLayout.GestureRecognizers>
+                                <TapGestureRecognizer  Command="{Binding Source={RelativeSource AncestorType={x:Type vm:SMPRWorkForceActivitiesPageViewModel}},Path=NavigateToActivityExecutionCommand}" CommandParameter="{Binding }"/>
+                            </StackLayout.GestureRecognizers>
+                            <Label 
+                                   Text="{Binding ExternalId}"
+                                   Style="{StaticResource NoteLabelStyle}"/>
+                            <Label 
+                                Text="{Binding WorkOrderDescription}"
+                                Style="{StaticResource NoteLabelStyle}"/>
+                            <Label
+                                Text="{Binding NotesForOperator}"
+                                Style="{StaticResource NoteLabelStyle}"/>
+                            <Label
+                                Text="{Binding SupplyPointCode}"
+                                Style="{StaticResource NoteLabelStyle}"/>
+                            <Label
+                                Text="{Binding DueDate, Converter={StaticResource DueDateConverter}}" 
+                                Style="{StaticResource NoteLabelStyle}"/>
+                        </StackLayout>
+
+                        <Label Text="{x:Static r:TrnIconFont.Edit}"
+                               FontFamily="MaterialIcons"
+                               FontSize="32"
+                               TextColor="{StaticResource TerranovaAccent}"
+                               IsVisible="{Binding IsNavigateToDetailsVisible}"
+                               Grid.Column="1"
+                               VerticalOptions="End"
+                               HorizontalOptions="End"
+                               Margin="{DynamicResource OnlyHorizontalMargin}">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer  Command="{Binding Source={RelativeSource AncestorType={x:Type vm:SMPRWorkForceActivitiesPageViewModel}},Path=OpenActivityNoteCommand}"
+                                    CommandParameter="{Binding}"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <BoxView Grid.ColumnSpan="2" Grid.Row="1" VerticalOptions="End" HeightRequest="1" BackgroundColor="DarkGray" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <StackLayout Grid.Row="2" x:Name="commands" 
+                     Style="{StaticResource ToolbarPanelStyle}"
+                     VerticalOptions="End" HorizontalOptions="FillAndExpand">
+
+            <cvw:CommandBarButtonView FontIconUnicode="{x:Static r:TrnIconFont.FileUpload}"
+                                      Command="{Binding UploadCommand}" />
+
+            <cvw:CommandBarButtonView FontIconUnicode="{x:Static r:TrnIconFont.FileDownload}"
+                                      Command="{Binding DownloadCommand}" />
+
+            <cvw:CommandBarButtonView FontIconUnicode="{x:Static r:TrnIconFont.Add}" 
+                                      Command="{Binding AddCommand}" HorizontalOptions="EndAndExpand"  
+                                      Style="{DynamicResource CommandBarButtonViewPrimaryStyle}"/>
+
+        </StackLayout>
+
+        <cc:StatusBar Grid.Row="3" VerticalOptions="End" IsVisible="False"/>
+    </Grid>
+</tmViews:TMContentPage>

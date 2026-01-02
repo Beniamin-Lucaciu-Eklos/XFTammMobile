@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Frame xmlns="http://xamarin.com/schemas/2014/forms" 
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:d="http://xamarin.com/schemas/2014/forms/design"
+       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+       xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+       xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+       xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+       mc:Ignorable="d"
+       x:Class="TammMobile.Views.Cards.Gas.Read.GasDataReadingDownloadedInfoCard"
+       HeightRequest="130"
+       HasShadow="False"
+       CornerRadius="8"
+       Padding="12"
+       BackgroundColor="{DynamicResource SecondaryColor}">
+    <Grid
+        RowDefinitions="Auto,*,Auto">
+        <StackLayout
+            Orientation="Horizontal">
+            <Label
+                Text="{x:Static r:TrnIconFont.Info}"  
+                Style="{DynamicResource LabelIconStyle}"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                TextColor="White"/>
+            <Label
+                VerticalOptions="Center"
+                Text="{x:Static ResClient:Resources.AcquiredData}"
+                TextColor="White"
+                FontSize="Medium"/>
+        </StackLayout>
+        <Label
+            Margin="28,0,0,0"
+            Grid.Row="1"
+            VerticalOptions="Center"
+            Text="{x:Static ResClient:Resources.AcquiredLabel}"
+            TextColor="{DynamicResource ReadOnlyColor}"
+            FontSize="Small"/>
+        <Label
+            Text="{x:Static ResClient:Resources.ActionViewData}"
+            TextColor="White"
+            Grid.Row="2"
+            FontSize="Medium"
+            HorizontalOptions="End">
+            <Label.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding ShowReadingsDetailsCommand}"/>
+            </Label.GestureRecognizers>
+        </Label>
+    </Grid>
+</Frame>

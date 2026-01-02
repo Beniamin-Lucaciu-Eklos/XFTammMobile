@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<tmViews:TMContentPage
+    xmlns:tmViews="clr-namespace:TammMobile.Views;assembly=TammMobile"
+    xmlns="http://xamarin.com/schemas/2014/forms"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="TammMobile.Views.Devices.DebugTSMLPage">
+    
+    <ScrollView>
+        <StackLayout>
+            <StackLayout Orientation="Horizontal">
+                <Button Text="Get Device Id" Command="{Binding GetDeviceIdCommand}"  HorizontalOptions="FillAndExpand"/>
+                <Button Text="Activate license" Command="{Binding ActivateLicenseCommand}"  HorizontalOptions="FillAndExpand"/>
+                <Button Text="Get Comm Device" Command="{Binding GetCommDeviceCommand}"  HorizontalOptions="FillAndExpand"/>
+                <Button Text="Test Hdlc Public" Command="{Binding TestIMConnectionCommand}"  HorizontalOptions="FillAndExpand"/>
+            </StackLayout>
+
+            <StackLayout>
+                <Entry Text="{Binding Info}" HorizontalOptions="Center" VerticalOptions="End"/>
+            </StackLayout>
+        </StackLayout>
+    </ScrollView>
+</tmViews:TMContentPage>

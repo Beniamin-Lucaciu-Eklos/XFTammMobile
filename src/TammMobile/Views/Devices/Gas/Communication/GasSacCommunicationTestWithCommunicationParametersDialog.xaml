@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Frame xmlns="http://xamarin.com/schemas/2014/forms"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:converter="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Converters;assembly=Terranova.CrossPlatform.Mobile.Core"
+       x:Class="TammMobile.Views.Devices.Gas.Communication.GasSacCommunicationTestWithCommunicationParametersDialog"
+       xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+       Padding="0"
+       xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+       Style="{DynamicResource DialogFrameStyle}">
+    <Frame.Resources>
+        <converter:TrnStringToIsVisibleConverter x:Key="TrnStringToIsVisibleConverter" />
+    </Frame.Resources>
+    <Grid RowDefinitions="Auto,*,Auto" Margin="0" Padding="0">
+       <TemplatedView ControlTemplate="{StaticResource DialogTitleControlTemplate}"/>
+
+        <StackLayout Margin="{DynamicResource CenterDialogContentMargin}" 
+                     Spacing="{DynamicResource DefaultLeftRightMarginSize}"
+                     Grid.Row="1">
+                <c:TrnValidatedEntry Header="{x:Static ResClient:Resources.SelectedManualCommunicationDelay}"
+                                     TextAsInt="{Binding SelectedManualCommunicationDelay}"
+                                     ValidationPath="SelectedManualCommunicationDelay"/>
+
+                <c:TrnValidatedPicker Header="{x:Static ResClient:Resources.ManualCommunicationPushIndex}"
+                                      ItemsSource="{Binding ManualCommunicationPushIndexes}"
+                                      SelectedItem="{Binding SelectedManualCommunicationPushIndex}"
+                                      ValidationPath="SelectedManualCommunicationPushIndex"/>
+                <c:TrnLabel
+                    Text="{Binding AdditionalMessage}"
+                    IsVisible="{Binding AdditionalMessage, Converter={StaticResource TrnStringToIsVisibleConverter}}"/>
+        </StackLayout>
+        
+        <StackLayout Style="{StaticResource CommandButtonsContainerStackLayoutStyle}"
+                     Grid.Row="2">
+            <Button Command="{Binding StartCommunicationTestCommand}"
+                    HorizontalOptions="FillAndExpand"
+                    Text="{x:Static ResClient:Resources.StartCommunicationTest}"
+                    Style="{DynamicResource CommandPrimaryButtonStyle}"/>
+        </StackLayout>
+    </Grid>
+</Frame>

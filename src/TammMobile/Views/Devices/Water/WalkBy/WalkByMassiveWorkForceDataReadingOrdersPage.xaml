@@ -1,0 +1,177 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<tmViews:TMContentPage 
+    xmlns:tmViews="clr-namespace:TammMobile.Views;assembly=TammMobile"
+    xmlns="http://xamarin.com/schemas/2014/forms"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:prism="http://prismlibrary.com"
+    xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+    xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+    xmlns:cvw="clr-namespace:TammMobile.Views.Controls"
+    xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+    xmlns:data="clr-namespace:TammMobile.Core.Data;assembly=TammMobile.Core"
+    Title="{x:Static ResClient:Resources.WalkByPageTitle}"
+    Style="{DynamicResource PageStyle}"
+    xmlns:localConv="clr-namespace:TammMobile.Core.ResourceDictionaries;assembly=TammMobile.Core"
+     xmlns:local="clr-namespace:TammMobile.ViewModels.Devices.Water.WalkBy.MassiveWorkForceActivities"
+    xmlns:cc="clr-namespace:TammMobile.Views.Controls"
+    x:DataType="local:WalkByMassiveWorkForceDataReadingOrdersPageViewModel"
+    x:Class="TammMobile.Views.Devices.Water.WalkBy.WalkByMassiveWorkForceDataReadingOrdersPage"
+    x:Name="workForceOrderPage">
+   
+    <tmViews:TMContentPage.Resources>
+        <localConv:ActivitiesStatusToColorConverter x:Key="ActivitiesStatusToColorConverter"/>
+        <Style TargetType="ListView">
+            <Setter Property="BackgroundColor" Value="White"/>
+            <Setter Property="SeparatorColor" Value="Gray" />
+            <Setter Property="RowHeight" Value="100" />
+            <Setter Property="VerticalOptions" Value="FillAndExpand" />
+        </Style>
+
+        <Style x:Key="CircleButtonStyle" TargetType="Button">
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="FontFamily" Value="{DynamicResource IconsFontFamily}"/>
+            <Setter Property="BackgroundColor" Value="{DynamicResource AndroidEventErrorColor}"/>
+            <Setter Property="CornerRadius" Value="25"/>
+            <Setter Property="WidthRequest" Value="50"/>
+            <Setter Property="HeightRequest" Value="50"/>
+            <Setter Property="BorderColor" Value="Black"/>
+            <Setter Property="HorizontalOptions" Value="Start"/>
+            <Setter Property="Margin" Value="{DynamicResource OnlyLeftMargin}" />
+            <Setter Property="VerticalOptions" Value="Center"/>
+            <Setter Property="FontSize" Value="25" />
+        </Style>
+
+        <Style x:Key="NoteLabelStyle" TargetType="Label" BasedOn="{StaticResource FormLabelStyle}">
+            <Setter Property="FontSize" Value="Title"/>
+            <Setter Property="LineBreakMode" Value="TailTruncation"/>
+            <Setter Property="InputTransparent" Value="True"/>
+            <Setter Property="TextColor" Value="Black"/>
+            <Setter Property="IsVisible" 
+                    Value="{Binding Source={x:RelativeSource Mode=Self},Path=Text, 
+                                    Converter={StaticResource StringToIsVisibleConverter}}"/>
+        </Style>
+
+    </tmViews:TMContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*,Auto,Auto" VerticalOptions="Fill">
+        <CollectionView ItemsSource="{Binding Orders}"
+                        SelectionMode="None"
+                        Grid.Row="1">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="local:WalkByMassiveWorkForceDataReadingOrderViewModel" >
+                    <SwipeView>
+                        <SwipeView.LeftItems>
+                            <SwipeItems>
+                                <SwipeItem Text="{x:Static ResClient:Resources.General_Cancel}"
+                                           BackgroundColor="{StaticResource DeepOrangeColor}"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type local:WalkByMassiveWorkForceDataReadingOrdersPageViewModel}},Path=CancelCampaignCommand}" 
+                                            CommandParameter="{Binding}"
+                                       
+                                           />
+                            </SwipeItems>
+                        </SwipeView.LeftItems>
+                         <SwipeView.RightItems>
+                            <SwipeItems>
+                                <SwipeItem Text="{x:Static ResClient:Resources.WorkForceActivityNotePageTitle}"
+                                               
+                                           BackgroundColor="{StaticResource TerranovaAccent}"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type local:WalkByMassiveWorkForceDataReadingOrdersPageViewModel}},Path=EditCampaignNotesCommand}" 
+                                            CommandParameter="{Binding}"
+                                           >
+                                    <SwipeItem.IconImageSource>
+                                        <FontImageSource Glyph="{x:Static r:TrnIconFont.Edit}"
+                                                         FontFamily="MaterialIcons"/>
+
+                                    </SwipeItem.IconImageSource>
+                                    </SwipeItem>
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+                        <Grid CompressedLayout.IsHeadless="true"
+                          ColumnDefinitions="75,*" 
+                          RowDefinitions="Auto,11"
+                          RowSpacing="0"
+                          ColumnSpacing="0" BackgroundColor="White" >
+
+                            <Button Style="{StaticResource CircleButtonStyle}"
+                                Text="{Binding IsSelected,Converter={StaticResource SelectedToTextConverter}}"
+                                TextColor="White"
+                                BorderColor="{Binding Order.Status,Converter={StaticResource StatusToBorderColorConverter}}"
+                                BorderWidth="1"
+                                Margin="{StaticResource DefaultMarginSize}" 
+                                Grid.RowSpan="2" 
+                                VerticalOptions="Center" 
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type local:WalkByMassiveWorkForceDataReadingOrdersPageViewModel}},Path=ToggleItemSelectionCommand}" 
+                                CommandParameter="{Binding}" 
+                                >
+                                <Button.BackgroundColor>
+                                    <MultiBinding Converter="{StaticResource ActivitiesStatusToColorConverter}">
+                                        <Binding Path="Order"/>
+                                        <Binding Path="Activities"/>
+                                    </MultiBinding>
+                                </Button.BackgroundColor>
+                                <!--<Button.Triggers>
+                                <DataTrigger TargetType="Button"
+                                             Binding="{Binding Order.Status}"
+                                             Value="{x:Static data:MassiveWorkForceDataReadingOrderStatus.WithDrawal}">
+                                    <Setter Property="TextColor" Value="Black"/>
+                                </DataTrigger>
+                            </Button.Triggers>-->
+                            </Button>
+
+                            <StackLayout
+                            Grid.Column="1"
+                            VerticalOptions="Start"
+                            Spacing="0">
+                                <StackLayout.GestureRecognizers>
+                                    <TapGestureRecognizer  Command="{Binding Source={RelativeSource AncestorType={x:Type local:WalkByMassiveWorkForceDataReadingOrdersPageViewModel}},Path=NavigateToOrderExecutionCommand}" CommandParameter="{Binding }"/>
+                                </StackLayout.GestureRecognizers>
+                                <Label 
+                                   Text="{Binding Order.ExternalId}"
+                                   FontSize="Small"
+                                   FontAttributes="Bold"/>
+                                <Label 
+                                Text="{Binding Order.ExternalCode}"
+                                Style="{StaticResource NoteLabelStyle}"
+                                FontSize="Medium"/>
+                                <!--<Label 
+                                Text="{Binding Order.WorkOrderData}"
+                                Style="{StaticResource NoteLabelStyle}"
+                                FontSize="Subtitle"/>-->
+                                <!--<Label
+                                Text="{Binding NotesForOperator}"
+                                Style="{StaticResource NoteLabelStyle}"/>
+                            <Label
+                                Text="{Binding SupplyPointCode}"
+                                Style="{StaticResource NoteLabelStyle}"/>-->
+                                <Label
+                                Text="{Binding Order.DueDate, Converter={StaticResource DueDateConverter}}" 
+                                FontSize="Small"
+                                FontAttributes="Bold"/>
+                            </StackLayout>
+                            <BoxView Grid.ColumnSpan="2" Grid.Row="1" VerticalOptions="End" HeightRequest="1" BackgroundColor="DarkGray" />
+                        </Grid>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <ActivityIndicator  Grid.Row="1"
+                             VerticalOptions="Center"
+                             HorizontalOptions="Center"
+                             IsRunning="{Binding IsBusy}"
+                             IsVisible="{Binding IsBusy}"/>
+        <StackLayout Grid.Row="2" x:Name="commands" 
+                     Style="{StaticResource ToolbarPanelStyle}"
+                     VerticalOptions="End" HorizontalOptions="FillAndExpand">
+
+            <cvw:CommandBarButtonView FontIconUnicode="{x:Static r:TrnIconFont.FileUpload}"
+                                      Command="{Binding UploadCommand}" />
+
+            <cvw:CommandBarButtonView FontIconUnicode="{x:Static r:TrnIconFont.FileDownload}"
+                                      Command="{Binding DownloadCommand}" />
+
+
+        </StackLayout>
+        <cc:StatusBar Grid.Row="3" VerticalOptions="End" IsVisible="False"/>
+    </Grid>
+</tmViews:TMContentPage>
+

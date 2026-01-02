@@ -1,0 +1,300 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Runtime.InteropServices;
+using PersistentStore;
+using Terranova.CrossPlatform.Core.Diagnostics.TUF;
+using SACObjects.Communications.Devices;
+
+namespace SACObjects.Communications.Protocols
+{
+    public class CTRV6SMSProtocol : CTRSMSBaseProtocol
+    {
+        const int ixFunct = 4;          // indice byte iniziale campo Funct
+        const int ixAleo = 5;           // indice byte iniziale campo Aleo
+        const int ixStruct = 6;         // indice byte iniziale campo Struct
+        const int ixCPA = 8;            // indice byte iniziale campo CPA
+
+        [StructLayout(LayoutKind.Sequential, Pack = 1)] 
+        public class CTRSMSPacket      // pacchetto CTR (connessione SMS)
+        {
+            public byte byAdd2;         // indirizzo
+            public byte byAdd1;
+            public byte byAdd0;
+            public byte byProfi;        // Ldt + Profilo del Client
+            public byte byFunct;        // codice della funzione
+            public byte byAleo;         // usato per criptatura pacchetto
+            public byte byStruct;       // codice della struttura dati
+            public byte byChan;         // canale di misura
+            public byte byCPA1;         // codice protezione aggiuntivo dati
+            public byte byCPA0;
+            [MarshalAs(UnmanagedType.ByValArray, SizeConst = 128)]
+            public byte[] packetData;   // dati del pacchetto
+            public byte byCRC1;         // CRC del pacchetto
+            public byte byCRC0;
+        }
+
+        public CTRV6SMSProtocol() //only for outbound
+        {
+            protoc = Protocolli.CTRV6;
+            cmod = StrategyMode.SMS_Outbound;
+        }
+
+        public CTRV6SMSProtocol(SMSDevice smsDev) : this()
+        {
+            this.smsDev = smsDev;
+            bInitMsg = smsDev.HasInitMessage();
+            cmod = StrategyMode.SMS_Inbound;
+        }
+        
+        public override CommunicationResult Identification(ref string sResult)
+        {
+            LoggerManager.Debug(string.Format("{0}: Inizio metodo Identification", LogHelper.CurrentMethodName()), LoggerLevel.Information, LoggerType.TextFile);
+            try
+            {
+                string sPdr = string.Empty;
+                string sPdrByAnagr = string.Empty;
+                sResult = UnknownIdentification;
+                CommunicationResult commResult = CommunicationResult.OK_OK;
+
+                if (smsDev.HasInitMessage())    // comunicazione inbound (il Server chiama il Client)
+                {
+                    // se ho il numero di telefono del chiamante, cerco nel dizionario nella Cache
+                    // le informazioni di minima (key e password) necessarie per decrittare l'sms
+                    // se ricevuto in formato criptato
+                    if (smsDev.NumTelMisuratore.Length > 0)
+                    {
+                        sResult = smsDev.NumTelMisuratore;
+                        byte[] KEY_MANAGEMENT = new byte[16];
+                        byte[] key = new byte[8];
+                        byte[] passw = new byte[6];
+
+                        //TODO: Profilo non cablato
+                        if (!PDRCache.GetKeysByNumTel(smsDev.NumTelMisuratore, 0, ref sPdrByAnagr, ref KEY_MANAGEMENT, ref key, ref passw))
+                        {
+                            // Num Tel non presente nel DB
+                            LoggerManager.Debug(string.Format("{0}: Dati misuratore {1} profilo {2} non presenti nel DB", LogHelper.CurrentMethodName(), smsDev.NumTelMisuratore, 0), LoggerLevel.Warning, LoggerType.TextFile);
+                            commResult = CommunicationResult.KO_SecurityMissing;
+                            return commResult;
+                        }
+
+                        KEY_MANAGEMENT = KEY_MANAGEMENT;
+                        Passw = passw;
+                    }
+                    // legge direttamente il pacchetto (SMS) gia' ricevuto e lo interpreta
+                    CTRPacket smsPack = new CTRPacket();
+                    int nRx = ReceiveUnpack(ref smsPack, 10);
+                    if (nRx <= 0)
+                    {
+                        LoggerManager.Debug(string.Format("{0}: Arrivata una risposta non valida: ReceiveUnpack ha restituito {1}", LogHelper.CurrentMethodName(), nRx), LoggerLevel.Error, LoggerType.TextFile);
+                        return mapReceiveError(nRx);
+                    }
+
+                    StatoPacchetto pktStatus = ValidaPacchettoRx(smsPack, CTRFunctions.F_IGNORE, CTRStructs.S_IGNORE);
+                    if (pktStatus == StatoPacchetto.Pacchetto_NACK)     /*Non può arrivare Inatteso perchè c'è F_IGNORE*/
+                    {
+                        LoggerManager.Debug(string.Format("{0}: Arrivata una risposta non valida", LogHelper.CurrentMethodName()), LoggerLevel.Error, LoggerType.TextFile);
+                        commResult = CommunicationResult.NOK_MalformedPacket;
+                        return commResult;
+                    }
+
+                    LoggerManager.Debug(string.Format("{0}: pacchetto SMS valido", LogHelper.CurrentMethodName()), LoggerLevel.Information, LoggerType.TextFile);
+                    // salva il pacchetto preelaborato, che dovra' essere successivamente utilizzato anche
+                    // per estrarne le altre informazioni
+                    lastPacket = smsPack;
+                    // il CRC complessivo e il CPA dei dati sono gia' stati controllati da ReceiveUnpack,
+                    // per cui e' possibile estrarre il PDR (primi 7 byte del campo dati)
+                    byte[] byPdr = new byte[7];
+                    for (int ix = 0; ix < 7; ++ix)
+                        byPdr[ix] = smsPack.packetData[ix];
+                    sPdr = PDRCache.ByteArrayToString(byPdr);
+                    if (sPdrByAnagr.Length > 0 && sPdrByAnagr != sPdr)
+                    {
+                        LoggerManager.Debug(string.Format("Identification(): PDR in SMS ({0}) diverso da PDR in Cache ({1})", sPdr, sPdrByAnagr), LoggerLevel.Warning, LoggerType.TextFile);
+                        sPdr = sPdrByAnagr;     // in caso di conflitto usa il PDR ricavato dal numero di telefono
+                        commResult = CommunicationResult.OK_WarningUserCode;
+                    }
+                    sResult = sPdr;
+                }
+                else                            // comunicazione outbound (il Client chiama il Server)
+                {
+                    LoggerManager.Debug(string.Format("{0}: Ricevuto pacchetto non di tipo Voluntary!", LogHelper.CurrentMethodName()), LoggerLevel.Error, LoggerType.TextFile);
+                    // @@@@@@@@@@@@@@@@@@@@@@@ se non c'e' init message si tratta di una comunicazione outbound
+                    // @@@@@@@@@@@@@@@@@@@@@@@ iniziata dal Client che quindi dovrebbe mandare una richiesta Iden-
+                    // @@@@@@@@@@@@@@@@@@@@@@@ tification e gestire la relativa risposta (o fidarsi del numero di
+                    // @@@@@@@@@@@@@@@@@@@@@@@ telefono a cui ha inviato l'SMS per decidere l'identita' del Server)
+                }
+                return commResult;
+            }
+            catch (Exception ex)
+            {
+                LoggerManager.Debug(string.Format("{0}: metodo Identification ha incontrato un errore {1}: {2}", LogHelper.CurrentMethodName(), ex.GetType().FullName, ex.Message), LoggerLevel.Error, LoggerType.TextFile);
+                LoggerManager.(ex.StackTrace, LoggerLevel.Error, LoggerType.TextFile);
+                throw;
+            }
+            finally
+            {
+                LoggerManager.Debug(string.Format("{0}: Fine metodo Identification", LogHelper.CurrentMethodName()), LoggerLevel.Information, LoggerType.TextFile);
+            }
+        }
+
+        public override void EndSession(bool waitForAnswer)
+        {
+            // non va fatta la smsDev.CloseCom() (che comunque e' vuota)
+        }
+
+        public string GetIdentificationExtendedData()
+        {
+            throw new NotImplementedException();
+        }
+
+        public override void PackSend(CTRPacket packetInfo, bool bCrittografiaOn)
+        {
+            CTRSMSPacket packet = new CTRSMSPacket();
+            int packetSize = Marshal.SizeOf(packet);
+            byte[] packedData;
+
+            packet.byAdd2 = (byte)((packetInfo.address & 0xff0000) >> 16);
+            packet.byAdd1 = (byte)((packetInfo.address & 0xff00) >> 8);
+            packet.byAdd0 = (byte)(packetInfo.address & 0xff);
+            packet.byProfi = packetInfo.byProfi;
+            packet.byFunct = packetInfo.byFunct;
+            packet.byStruct = packetInfo.byStruct;
+            packet.byChan = packetInfo.byChan;
+            packet.packetData = packetInfo.packetData;
+            ushort dataCRC = CTRCrcDnp.CalcolaCRC(packetInfo.packetData, 0, packetInfo.packetData.Length);
+            // ATTENZIONE: memorizzato low endian (erroneamente)
+            packet.byCPA0 = (byte)((dataCRC & 0xff00) >> 8);
+            packet.byCPA1 = (byte)(dataCRC & 0xff);
+            if (bCrittografiaOn)
+            {
+                packet.byFunct |= 0x80;     // imposta il flag di pacchetto crittografato
+                packet.byAleo = (byte)autoRand.Next(255);       // valorizza aleo
+            }
+
+            // costruisce dal pacchetto il byte array con i dati da trasmettere
+            packedData = StructToByteArray(packet);
+            if (packedData == null)         // fallito marshalling, impossibile proseguire
+                return;
+
+            string sTraceUncrypted = HexFormat(packedData);    // @@@@@@@@@@ condizionare
+            LoggerManager.Debug(string.Format("sTraceUncrypted (SMS): {0}", sTraceUncrypted), LoggerLevel.Information, LoggerType.TextFile);
+
+            if (bCrittografiaOn)
+            {
+                // lavora direttamente su packedData, perche' deve fare operazioni che si
+                // estendono su piu' di un campo (anche parzialmente)
+                int ix;
+
+                // addiziona un progressivo (da 1 a 132) ai campi CPA e DATI
+                for (ix = 0; ix < 130; ++ix)
+                    packedData[ixCPA + ix] += (byte)(ix + 1);
+
+                // effettua lo xor logico con aleo di 127 byte a partire dal campo STRUCT
+                for (ix = 0; ix < 127; ++ix)
+                    packedData[ixStruct + ix] ^= packet.byAleo;
+
+                // crittografa mediante AES 8 blocchi di 16 byte ciascuno a partire da Struct
+                CrittografaBuffer(ref packedData, ixStruct, 8);
+            }
+            // calcola e memorizza il CRC complessivo del pacchetto da inviare (va fatto
+            // dopo l'eventuale encryption del pacchetto)
+            // ATTENZIONE: memorizzato low endian (erroneamente)
+            ushort totCRC = CTRCrcDnp.CalcolaCRC(packedData, 0, packetSize - 2);
+            packedData[packetSize - 1] = (byte)((totCRC & 0xff00) >> 8);
+            packedData[packetSize - 2] = (byte)(totCRC & 0xff);
+
+            string sTraceToBeSent = HexFormat(packedData);    // @@@@@@@@@@ condizionare
+            LoggerManager.Debug(string.Format("sTraceToBeSent (SMS): {0}", sTraceToBeSent), LoggerLevel.Information, LoggerType.TextFile);
+
+            // invia il pacchetto
+            smsDev.Send(packedData);
+            IncrementMessageSentCounter();
+        }
+
+        public override int ReceiveUnpack(ref CTRPacket packetInfo, int timeOut)
+        {
+            bool bCrittografiaOn = false;
+            CTRSMSPacket packet = new CTRSMSPacket();
+            int packetSize = Marshal.SizeOf(packet);
+            // se l'ultimo pacchetto (SMS) ricevuto era stato utilizzato solo per l'identificazione,
+            // lo riutilizza direttamente per l'elaborazione vera e propria del contenuto
+            if (lastPacket != null)
+            {
+                packetInfo = lastPacket;
+                lastPacket = null;
+                return packetSize;
+            }
+            byte[] packedData = new byte[packetSize];
+
+            // riceve il pacchetto
+            int nRxBytes = smsDev.Receive(ref packedData, packetSize, timeOut);
+            IncrementMessageReceivedCounter();
+
+            string sTraceReceived = HexFormat(packedData);    // @@@@@@@@@@ condizionare
+            LoggerManager.Debug(string.Format("sTraceReceived (SMS): {0}", sTraceReceived), LoggerLevel.Information, LoggerType.TextFile);           
+
+            // verifica se sono stati ricevuti tutti i byte attesi
+            //Gestisco questo tipo di pacchetto non valido come gli altri restituendo un valore minore di 0.
+            if (nRxBytes != packetSize)
+                //return nRxBytes;
+                return -5;
+
+            // controlla il CRC del pacchetto
+            // ATTENZIONE: memorizzato low endian (erroneamente)
+            ushort totCRC = CTRCrcDnp.CalcolaCRC(packedData, 0, packetSize - 2);
+            if (packedData[packetSize - 1] != (byte)((totCRC & 0xff00) >> 8) ||
+                packedData[packetSize - 2] != (byte)(totCRC & 0xff))
+                return -2;          // @@@@@@ -2 = CRC errato
+
+            if ((packedData[ixFunct] & 0x80) != 0)
+            {
+                bCrittografiaOn = true;     // richiesta crittografia pacchetto
+
+                // lavora direttamente su packedData, perche' deve fare operazioni che si
+                // estendono su piu' di un campo (anche parzialmente)
+                int ix;
+
+                // decritta mediante AES 8 blocchi di 16 byte ciascuno a partire da Struct
+                DecrittaBuffer(ref packedData, ixStruct, 8);
+
+                // effettua lo xor logico con aleo di 127 byte a partire dal campo STRUCT
+                for (ix = 0; ix < 127; ++ix)
+                    packedData[ixStruct + ix] ^= packedData[ixAleo];
+
+                // sottrae un progressivo (da 1 a 132) ai campi CPA e DATI
+                for (ix = 0; ix < 132; ++ix)
+                    packedData[ixCPA + ix] -= (byte)(ix + 1);
+            }
+
+            string sTraceUncrypted = HexFormat(packedData);    // @@@@@@@@@@ condizionare
+            LoggerManager.Debug(string.Format("sTraceUncrypted (SMS): {0}", sTraceUncrypted), LoggerLevel.Information, LoggerType.TextFile);
+
+            // ricostruisce il pacchetto dal byte array ricevuto
+            packet = (CTRSMSPacket)ByteArrayToStruct(packedData, typeof(CTRSMSPacket));
+            if (packet == null)                 // fallito marshalling, impossibile proseguire
+                return -4;                      // @@@@@@ -4 = fallito marshalling
+
+            // verifica la validita' del CPA
+            // ATTENZIONE: memorizzato low endian (erroneamente)
+            ushort dataCRC = CTRCrcDnp.CalcolaCRC(packet.packetData, 0, packet.packetData.Length);
+            if (packet.byCPA0 != (byte)((dataCRC & 0xff00) >> 8) || packet.byCPA1 != (byte)(dataCRC & 0xff))
+                return -3;                      // @@@@@@ -3 = CPA errato
+
+            if (bCrittografiaOn)
+                packet.byFunct &= 0x7f;         // rimuove il flag di pacchetto crittografato
+
+            // trasferisce i risultati in packetInfo
+            packetInfo.address = (uint)((ushort)(packet.byAdd1) << 8 | (ushort)(packet.byAdd0));
+            packetInfo.byProfi = packet.byProfi;
+            packetInfo.byFunct = packet.byFunct;
+            packetInfo.byStruct = packet.byStruct;
+            packetInfo.byChan = packet.byChan;
+            packetInfo.packetData = packet.packetData;
+
+            return packetSize;
+        }
+    }
+
+}

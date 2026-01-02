@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Frame xmlns="http://xamarin.com/schemas/2014/forms"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       x:Class="TammMobile.Views.Devices.Water.Configurator.Communication.WaterSacCommunicationTestWithCommunicationParametersDialog"
+       xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+       Padding="0"
+       xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+       Style="{DynamicResource DialogFrameStyle}">
+
+    <Grid RowDefinitions="Auto,*,Auto" Margin="0" Padding="0">
+
+        <TemplatedView ControlTemplate="{StaticResource DialogTitleControlTemplate}"/>
+
+        <StackLayout Margin="{DynamicResource CenterDialogContentMargin}" 
+                     Spacing="{DynamicResource DefaultLeftRightMarginSize}"
+                     Grid.Row="1">
+            
+            <c:TrnValidatedPicker Header="{x:Static ResClient:Resources.Modality}"
+                                  ItemsSource="{Binding ManualCommunicationPushIndexes}"
+                                  SelectedItem="{Binding SelectedManualCommunicationPushIndex}"
+                                  ValidationPath="SelectedManualCommunicationPushIndex"/>
+        </StackLayout>
+        
+        <StackLayout Style="{StaticResource CommandButtonsContainerStackLayoutStyle}"
+                     Grid.Row="2">
+            <Button Command="{Binding StartCommunicationTestCommand}"
+                    HorizontalOptions="CenterAndExpand"
+                    Text="{x:Static ResClient:Resources.StartCommunicationTest}"
+                    Style="{DynamicResource CommandPrimaryButtonStyle}"/>
+        </StackLayout>
+    </Grid>
+</Frame>

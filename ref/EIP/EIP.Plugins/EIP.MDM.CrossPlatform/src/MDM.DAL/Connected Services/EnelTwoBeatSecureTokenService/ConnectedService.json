@@ -1,0 +1,17 @@
+{
+  "ExtendedData": {
+    "inputs": [
+      "../../Service References/EnelTwoBeatSecurityTokenService/GetSecurityTokenService.wsdl"
+    ],
+    "collectionTypes": [
+      "System.Array",
+      "System.Collections.Generic.Dictionary`2"
+    ],
+    "namespaceMappings": [
+      "*, EnelTwoBeatSecureTokenService"
+    ],
+    "sync": true,
+    "targetFramework": "net46",
+    "typeReuseMode": "None"
+  }
+}

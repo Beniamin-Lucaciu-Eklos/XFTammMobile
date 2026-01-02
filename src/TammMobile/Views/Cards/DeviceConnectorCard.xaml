@@ -1,0 +1,128 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<c:TrnCard xmlns="http://xamarin.com/schemas/2014/forms" 
+           xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+           x:Class="TammMobile.Views.Cards.DeviceConnectorCard"
+           xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+           xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core" 
+           HeaderCaption="{x:Static ResClient:Resources.General_Device}"
+           HeaderSymbol="{x:Static r:TrnIconFont.PermDevice}"
+           xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources">
+
+    <c:TrnCard.Resources>
+        <ResourceDictionary>
+            <Style x:Key="EditorFrameStyle" TargetType="Frame">
+                <Setter Property="Padding" Value="4,6"/>
+                <Setter Property="CornerRadius" Value="2"/>
+                <Setter Property="BorderColor" Value="{DynamicResource BorderColor}"/>
+                <Setter Property="BackgroundColor" Value="{DynamicResource ReadOnlyColor}"/>
+                <Setter Property="HasShadow" Value="False"/>
+            </Style>
+
+            <Style x:Key="EditorStyle" TargetType="Editor">
+                <Setter Property="IsReadOnly" Value="True"/>
+                <Setter Property="AutoSize" Value="TextChanges"/>
+                <Setter Property="BackgroundColor" Value="{DynamicResource ReadOnlyColor}"/>
+                <Setter Property="HeightRequest" Value="120" />
+            </Style>
+        </ResourceDictionary>
+    </c:TrnCard.Resources>
+
+    <StackLayout x:Name="content" Spacing="{DynamicResource DefaultItemSpacing}">
+        <c:TrnValidatedPicker Header="{x:Static ResClient:Resources.General_Model}"
+                              ItemsSource="{Binding ModelDataSource}"
+                              SelectedItem="{Binding SelectedModel}"  
+                              ValidationPath="SelectedModel"
+                              IsEditable="{Binding IsSelectedModelEditable}"/>
+
+        <c:TrnExpander Margin="{DynamicResource OnlyTopMargin}"
+                            IsVisible="{Binding IsOpticalPortVisible}">
+            <c:TrnExpander.Header>
+                <Label Text="{x:Static ResClient:Resources.General_OpticalPort}"
+                           LineBreakMode="TailTruncation"
+                           TextColor="{DynamicResource FormLabelStyle}" />
+            </c:TrnExpander.Header>
+                <Frame Style="{StaticResource EditorFrameStyle}">
+                <ScrollView HeightRequest="150" Orientation="Vertical">
+                    <Label Text="{Binding MessageOpticalPortForModel}"></Label>
+                </ScrollView>
+            </Frame>
+        </c:TrnExpander>
+
+        <c:TrnValidatedPicker Header="{x:Static ResClient:Resources.General_BaudRate}"
+                              ItemsSource="{Binding BaudRates}"
+                              SelectedItem="{Binding SelectedBaudRate}"  
+                              ValidationPath="SelectedBaudRate"
+                              IsVisible="{Binding IsBaudRatesVisible}"/>
+
+        <c:TrnValidatedEntry Header="{x:Static ResClient:Resources.General_Matricola}"  
+                             Text="{Binding SerialNumber}"  
+                             ValidationPath="SerialNumber"
+                             IsVisible="{Binding CanEditSerialNumber}"
+                             MaxLength="17"/>
+
+        <c:TrnGroup Header="{x:Static ResClient:Resources.General_Security}" 
+                    IsVisible="{Binding MustUseKeys}"/>
+
+        <c:TrnSwitch Header="{x:Static ResClient:Resources.General_MaintenanceOnProgrammedDevice}"
+                     IsToggled="{Binding IsMaintenanceOnProgrammedDevice}"
+                     IsVisible="{Binding CanEditMaintenanceOnProgrammedDevice}"/>
+
+        <StackLayout x:Name="keysSection" 
+                     Margin="0"
+                     Padding="0"
+                     IsVisible="{Binding MustUseKeys}">
+
+            <c:TrnSwitch Header="{x:Static ResClient:Resources.General_MustDownloadKeys}"
+                         IsToggled="{Binding MustDownloadKeys, Mode=TwoWay}"/>
+
+            <StackLayout Orientation="Horizontal"
+                         Margin="0"
+                         Padding="0"
+                         Spacing="{DynamicResource DefaultItemSpacing}"
+                         IsVisible="{Binding MustDownloadKeys, Converter={StaticResource InverseBoolConverter}}">
+
+                <Label Text="{x:Static ResClient:Resources.General_DeviceKeyPresence}"
+                       Style="{DynamicResource FormLabelStyle}"
+                       Margin="{DynamicResource OnlyVerticalMargin}"
+                       HorizontalOptions="StartAndExpand"        
+                       VerticalOptions="Center" />
+
+                <StackLayout Orientation="Horizontal"
+                             Spacing="0"
+                             Margin="0"
+                             HorizontalOptions="End">
+
+                    <Button Text="{x:Static r:TrnIconFont.Search}"
+                            Style="{StaticResource IconBtnTransparentStyle}"
+                            Margin="{DynamicResource OnlyVerticalMargin}"    
+                                Command="{Binding ImportDeviceSecurityKeysFromFileCommand}"
+                                IsVisible="{Binding IsImportDeviceSecurityKeysFromFileSupported}"/>
+
+                    <c:TrnBadge Text="{x:Static ResClient:Resources.General_ND}"
+                                Margin="{DynamicResource OnlyVerticalMargin}"
+                                Color="{StaticResource AndroidEventErrorColor}">
+                        <c:TrnBadge.Triggers>
+                            <DataTrigger TargetType="c:TrnBadge"
+                                         Binding="{Binding HasKeys}"
+                                         Value="True">
+                                <Setter Property="Text" Value="{x:Static ResClient:Resources.General_OK}"/>
+                                <Setter Property="Color" Value="{StaticResource AndroidEventInfoColor}"/>
+                            </DataTrigger>
+                        </c:TrnBadge.Triggers>
+                    </c:TrnBadge>
+                </StackLayout>
+            </StackLayout>
+
+            <c:TrnValidatedEntryPassword Header="{x:Static ResClient:Resources.Key}"
+                                         IsVisible="{Binding MustEditDevicePassword}"
+                                         Text="{Binding DevicePassword}"
+                                         ValidationPath="DevicePassword"/>
+        </StackLayout>
+
+        <Button Command="{Binding IdentifyDeviceCommand}"
+                Text="{x:Static ResClient:Resources.General_Connect}"
+                Style="{DynamicResource CommandPrimaryButtonStyle}"
+                HorizontalOptions="Fill"
+                VerticalOptions="End"/>
+    </StackLayout>
+</c:TrnCard>

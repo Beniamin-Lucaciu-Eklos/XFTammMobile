@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<StackLayout xmlns="http://xamarin.com/schemas/2014/forms" 
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:d="http://xamarin.com/schemas/2014/forms/design"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+             BackgroundColor="Transparent"
+             mc:Ignorable="d"
+             x:Class="TammMobile.Views.Controls.ConfigurationImportFileSelectorView"
+             x:Name="_self">
+    
+    <StackLayout Orientation="Horizontal" 
+                 BindingContext="{x:Reference _self}"
+                 Margin="{DynamicResource OnlyBottomMargin}">
+        <c:TrnEntry IsHeaderVisible="False" 
+                    Margin="0"
+                    HorizontalOptions="FillAndExpand"
+                    Style="{StaticResource ReadOnlyEntryStyle}"
+                    Text="{Binding XmlFileName}"
+                    x:Name="lblXmlFilename"/>
+        
+        <Button Command="{Binding AcquireFileCommand}"
+                Text="..."
+                Margin="0"
+                Style="{StaticResource BrowseFileButtonStyle}"/>
+    </StackLayout>
+
+    <Button Command="{Binding LoadFileCommand}"
+            Text="{Binding LoadFileText}"
+            IsVisible="{Binding LoadFileIsVisible}"
+            IsEnabled="{Binding IsLoadFileEnabledCommand}"
+            Style="{StaticResource LoadFileButtonStyle}"
+            BindingContext="{x:Reference _self}" />  
+</StackLayout>

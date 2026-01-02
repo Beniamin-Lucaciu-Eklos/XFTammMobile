@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Frame xmlns="http://xamarin.com/schemas/2014/forms"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:mvvm="http://terranovasoftware.eu"
+       mvvm:DialogLayout.CloseOnBackgroundTapped="{Binding DialogCanBeCanceled}"
+       xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+       xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+       xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+       xmlns:vm="clr-namespace:TammMobile.ViewModels"
+       xmlns:vwCards="clr-namespace:TammMobile.Views.Cards"
+       x:DataType="vm:DeviceConnectorDialogViewModel"
+       x:Class="TammMobile.Views.DeviceConnectorDialog"
+       Style="{DynamicResource DialogFrameStyle}"
+       x:Name="_page">
+
+    <Grid RowSpacing="0" RowDefinitions="Auto,Auto,Auto">
+         <TemplatedView ControlTemplate="{StaticResource DialogTitleControlTemplate}"/>
+
+        <BoxView Style="{DynamicResource SeparatorStyle}" Grid.Row="1"
+                 Margin="1,0"/>
+
+        <StackLayout Margin="{DynamicResource CenterDialogContentMargin}" 
+                     Spacing="{DynamicResource DefaultLeftRightMarginSize}"
+                     Grid.Row="2">
+            <vwCards:DeviceConnectorCard BindingContext="{Binding DeviceConnectorCard}"/>
+                </StackLayout>
+    </Grid>
+</Frame>

@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <MSBuildAllProjects>$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
+    <HasSharedItems>true</HasSharedItems>
+    <SharedGUID>28F73449-24B0-4AC1-A96D-8A1B78348F28</SharedGUID>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration">
+    <Import_RootNamespace>TammMobile.Tests.Core</Import_RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)Devices\KeepAliveTester.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Tester.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Extensions\TMDateTimeExtensionsTester.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Data\DatabaseTester.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Devices\ActivityTests.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Devices\Dlms\DlmsInfo.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Devices\Dlms\DlmsLayerStack.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Devices\Dlms\DLMSTester.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Devices\DeviceTester.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Devices\Dlms\DlmsHelper.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Devices\ItronCorus\ItronCorusTester.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Devices\ItronGallus\ItronGallusCellTester.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Devices\ItronGallus\ItronGallusNetKTest.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Devices\ItronGallus\ItronGallusNetHTester.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Devices\Metersit\MetersitIecTest.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Devices\ReadingsExportTester.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Devices\SiconiaMeteritalia\SiconiaNBIoTMeteritaliaTester.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Devices\WaterTech\WaterTechTester.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Devices\Zenner\ZennerTester.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Mock\NavigationHelper.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Resources\ResourcesTester.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)TMTest.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="$(MSBuildThisFileDirectory)Devices\WaterTech\" />
+    <Folder Include="$(MSBuildThisFileDirectory)Web\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)Mock\PageNavigationMock.cs" />
+  </ItemGroup>
+</Project>

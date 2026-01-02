@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<c:TrnCard xmlns="http://xamarin.com/schemas/2014/forms" 
+           xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" 
+           x:Class="TammMobile.Views.Cards.Gas.Write.GasClockCard"
+           xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+           xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+           xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+           HeaderCaption="{x:Static ResClient:Resources.DateAndTime}"
+          HeaderSymbol="{x:Static r:TrnIconFont.Schedule}">
+    <StackLayout x:Name="content" Spacing="{DynamicResource DefaultItemSpacing}">
+        <c:TrnValidatedEntry Header="{x:Static ResClient:Resources.DateAndTime}"
+                             Text="{Binding ClockSynchronization}"
+                             IsEditable="False"
+                             ValidationPath="ClockSynchronization"/>
+
+        <c:TrnValidatedPicker Header="{x:Static ResClient:Resources.TimeZone}"
+                              ItemsSource="{Binding TimeZones}"
+                              SelectedItem="{Binding TimeZone}"
+                              ValidationPath="TimeZone"/>
+
+        <c:TrnValidatedSwitch Header="{x:Static ResClient:Resources.DaylightSavingsEnabled}"
+                              IsToggled="{Binding DaylightSavingsEnabled}"
+                              IsEnabled="{Binding SupportsDaylightSavingTime}"
+                              ValidationPath="DaylightSavingsEnabled"/>
+    </StackLayout>
+</c:TrnCard>

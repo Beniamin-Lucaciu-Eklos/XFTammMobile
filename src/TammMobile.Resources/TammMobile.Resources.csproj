@@ -1,0 +1,1159 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<!-- ProjectGuid is a requirement for some tools -->
+		<ProjectGuid>{683A4D18-D4D5-4B7E-92B2-2B3FC5641997}</ProjectGuid>
+		<TargetFramework>netstandard2.0</TargetFramework>
+		<Configurations>Debug;Release;Debug_Test_Features</Configurations>
+		<EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+		<EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+		<Platforms>AnyCPU</Platforms>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Xamarin.Forms" Version="5.0.0.2662" />
+	</ItemGroup>
+	<ItemGroup>
+		<None Remove="Images\alloggiamento_batteria_explorer_mini.png" />
+		<None Remove="Images\arrowLeft.png" />
+		<None Remove="Images\batteria_explorer_plus.png" />
+		<None Remove="Images\btnComplete.gif" />
+		<None Remove="Images\Calendar.gif" />
+		<None Remove="Images\Cat1\drawable-mdpi\agenda_interventi_36x36.png" />
+		<None Remove="Images\Cat1\drawable-xxhdpi\agenda_interventi_48x48.png" />
+		<None Remove="Images\Cat1\drawable-xxhdpi\aggiornamento_firmware_48x48.png" />
+		<None Remove="Images\Cat1\drawable-xxhdpi\dati_isola.png" />
+		<None Remove="Images\Cat1\drawable-xxhdpi\diagnostica_dispositivo_48x48.png" />
+		<None Remove="Images\Cat1\drawable-xxhdpi\gestione_comunicazione_48x48.png" />
+		<None Remove="Images\Cat1\drawable-xxhdpi\gestione_parametri_48x48.png" />
+		<None Remove="Images\Cat1\drawable-xxhdpi\gestione_valvola_48x48.png" />
+		<None Remove="Images\Cat1\drawable-xxhdpi\impostazioni_48x48.png" />
+		<None Remove="Images\Cat1\drawable-xxhdpi\invia_dati_radio_48x48.png" />
+		<None Remove="Images\Cat1\drawable-xxhdpi\invio_messaggi_pre-protetti_48x48.png" />
+		<None Remove="Images\Cat1\drawable-xxhdpi\lettura_dati_48x48.png" />
+		<None Remove="Images\Cat1\drawable-xxhdpi\login_48x48.png" />
+		<None Remove="Images\Cat1\drawable-xxhdpi\nuova_installazione_48x48.png" />
+		<None Remove="Images\Cat1\drawable-xxhdpi\nuovo_intervento_48x48.png" />
+		<None Remove="Images\Cat1\drawable-xxhdpi\refresh_48x48.png" />
+		<None Remove="Images\Cat1\drawable-xxhdpi\reset_diagnostica_misuratore_48x48.png" />
+		<None Remove="Images\Cat1\drawable-xxhdpi\sostituzione_batteria_48x48.png" />
+		<None Remove="Images\Cat1\drawable-xxhdpi\test_tenuta_misuratore_48x48.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\aggiornamento_dati_16x16.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\aggiornamento_dati_24x24.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\aggiornamento_dati_32x32.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\barcode_16x16.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\barcode_24x24.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\barcode_32x32.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\batterie_16x16.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\batterie_24x24.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\batterie_32x32.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\consumi.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\data_e_ora_16x16.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\data_e_ora_24x24.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\data_e_ora_32x32.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\firmware_16x16.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\firmware_24x24.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\firmware_32x32.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\ic_action_web_site.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\importa _configurazioni_da_file_16x16.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\importa _configurazioni_da_file_24x24.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\importa _configurazioni_da_file_32x32.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\importa_chiave_di_crittografia_da_file_16x16.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\importa_chiave_di_crittografia_da_file_24x24.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\importa_chiave_di_crittografia_da_file_32x32.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\importa_chiave_di_crittografia_da_server_16x16.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\importa_chiave_di_crittografia_da_server_24x24.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\importa_chiave_di_crittografia_da_server_32x32.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\impostazioni_affiliazione_con_concentratore_16x16.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\impostazioni_affiliazione_con_concentratore_24x24.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\impostazioni_affiliazione_con_concentratore_32x32.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\impostazioni_di_risveglio_16x16.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\impostazioni_di_risveglio_24x24.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\impostazioni_di_risveglio_32x32.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\impostazioni_gprs_16x16.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\impostazioni_gprs_24x24.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\impostazioni_gprs_32x32.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\impostazioni_sac_16x16.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\impostazioni_sac_24x24.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\impostazioni_sac_32x32.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\impostazioni_sim_16x16.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\impostazioni_sim_24x24.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\impostazioni_sim_32x32.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\imposta_dati_sul_misuratore_16x16.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\imposta_dati_sul_misuratore_24x24.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\imposta_dati_sul_misuratore_32x32.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\informazioni_dispositivo_16x16.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\informazioni_dispositivo_24x24.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\informazioni_dispositivo_32x32.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\logout_16x16.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\logout_24x24.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\logout_32x32.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\moduli_radio_16x16.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\moduli_radio_24x24.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\moduli_radio_32x32.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\parametri_fatturazioni_16x16.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\parametri_fatturazioni_24x24.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\parametri_fatturazioni_32x32.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\reset_valori_inseriti_sui_controlli_16x16.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\reset_valori_inseriti_sui_controlli_24x24.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\reset_valori_inseriti_sui_controlli_32x32.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\rileva_misuratore_16x16.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\rileva_misuratore_24x24.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\rileva_misuratore_32x32.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\salva_16x16.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\salva_24x24.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\salva_32x32.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\seleziona_file_16x16.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\seleziona_file_24x24.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\seleziona_file_32x32.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\sincronizza_dati_con_server_16x16.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\sincronizza_dati_con_server_24x24.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\sincronizza_dati_con_server_32x32.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\stato_e_diagnostica_dispositivo_16x16.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\stato_e_diagnostica_dispositivo_24x24.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\stato_e_diagnostica_dispositivo_32x32.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\test_comunicazione_con_il_sac_16x16.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\test_comunicazione_con_il_sac_24x24.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\test_comunicazione_con_il_sac_32x32.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\valvola_16x16.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\valvola_24x24.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\valvola_32x32.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\versione_software_16x16.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\versione_software_24x24.png" />
+		<None Remove="Images\Cat2\drawable-xxhdpi\versione_software_32x32.png" />
+		<None Remove="Images\Cat3\drawable-hdpi\Bianche\agenda_interventi_16x16.png" />
+		<None Remove="Images\Cat3\drawable-hdpi\Bianche\aggiornamento_firmware_16x16.png" />
+		<None Remove="Images\Cat3\drawable-hdpi\Bianche\diagnostica_dispositivo_16x16.png" />
+		<None Remove="Images\Cat3\drawable-hdpi\Bianche\gestione_comunicazione_16x16.png" />
+		<None Remove="Images\Cat3\drawable-hdpi\Bianche\gestione_parametri_test_tenuta_16x16.png" />
+		<None Remove="Images\Cat3\drawable-hdpi\Bianche\gestione_valvola_16x16.png" />
+		<None Remove="Images\Cat3\drawable-hdpi\Bianche\impostazioni_16x16.png" />
+		<None Remove="Images\Cat3\drawable-hdpi\Bianche\invia_dati_radio_16x16.png" />
+		<None Remove="Images\Cat3\drawable-hdpi\Bianche\invia_messaggi_pre-protetti_16x16.png" />
+		<None Remove="Images\Cat3\drawable-hdpi\Bianche\lettura_dati_16x16.png" />
+		<None Remove="Images\Cat3\drawable-hdpi\Bianche\login_16x16.png" />
+		<None Remove="Images\Cat3\drawable-hdpi\Bianche\manutenzione_16x16.png" />
+		<None Remove="Images\Cat3\drawable-hdpi\Bianche\nuova_installazione_16x16.png" />
+		<None Remove="Images\Cat3\drawable-hdpi\Bianche\nuovo_intervento_16x16.png" />
+		<None Remove="Images\Cat3\drawable-hdpi\Bianche\reset_diagnostica_16x16.png" />
+		<None Remove="Images\Cat3\drawable-hdpi\Bianche\sostituzione_batteria_16x16.png" />
+		<None Remove="Images\Cat3\drawable-hdpi\Bianche\test_tenuta_misuratore_16x16.png" />
+		<None Remove="Images\Cat3\drawable-xxhdpi\aggiornamento_firmware_16x16.png" />
+		<None Remove="Images\Cat3\drawable-xxhdpi\diagnostica_dispositivo_16x16.png" />
+		<None Remove="Images\Cat3\drawable-xxhdpi\gestione_comunicazione_16x16.png" />
+		<None Remove="Images\Cat3\drawable-xxhdpi\gestione_parametri_test_tenuta_16x16.png" />
+		<None Remove="Images\Cat3\drawable-xxhdpi\gestione_valvola_16x16.png" />
+		<None Remove="Images\Cat3\drawable-xxhdpi\invia_dati_radio_16x16.png" />
+		<None Remove="Images\Cat3\drawable-xxhdpi\invia_messaggi_pre-protetti_16x16.png" />
+		<None Remove="Images\Cat3\drawable-xxhdpi\lettura_dati_16x16.png" />
+		<None Remove="Images\Cat3\drawable-xxhdpi\manutenzione_16x16.png" />
+		<None Remove="Images\Cat3\drawable-xxhdpi\nuova_installazione_16x16.png" />
+		<None Remove="Images\Cat3\drawable-xxhdpi\reset_diagnostica_16x16.png" />
+		<None Remove="Images\Cat3\drawable-xxhdpi\sostituzione_batteria_16x16.png" />
+		<None Remove="Images\Cat3\drawable-xxhdpi\test_tenuta_misuratore.png" />
+		<None Remove="Images\Cat3\drawable-xxhdpi\test_tenuta_misuratore_16x16.png" />
+		<None Remove="Images\Cat4\approved.png" />
+		<None Remove="Images\Cat4\Error07.png" />
+		<None Remove="Images\Cat4\ErrorDash.png" />
+		<None Remove="Images\Cat4\ErrorMismatch.png" />
+		<None Remove="Images\Cat4\ErrorRequired.png" />
+		<None Remove="Images\Cat4\WarningDash.png" />
+		<None Remove="Images\Cat4\WarningSlash.png" />
+		<None Remove="Images\Cat4\WarningUnknown.png" />
+		<None Remove="Images\Cat5\drawable-xxhdpi\impostazioni_20x20.png" />
+		<None Remove="Images\Cat5\drawable-xxhdpi\i_20x20.png" />
+		<None Remove="Images\Cat5\drawable-xxhdpi\menu_20x20.png" />
+		<None Remove="Images\checkList.gif" />
+		<None Remove="Images\collegamento_batteria_explorer_mini.png" />
+		<None Remove="Images\deleteItem.gif" />
+		<None Remove="Images\display_1_explorer_plus.png" />
+		<None Remove="Images\display_login_explorer_plus.png" />
+		<None Remove="Images\download.gif" />
+		<None Remove="Images\empty.gif" />
+		<None Remove="Images\FileChooser.png" />
+		<None Remove="Images\FolderClosed.png" />
+		<None Remove="Images\FolderOpen.png" />
+		<None Remove="Images\HardDisk.ico" />
+		<None Remove="Images\icl_action_important.png" />
+		<None Remove="Images\Icons\Categoria2\BATTERIE.png" />
+		<None Remove="Images\Icons\Categoria2\SALVA.png" />
+		<None Remove="Images\ic_action_accept.png" />
+		<None Remove="Images\ic_action_download.png" />
+		<None Remove="Images\ic_action_search.png" />
+		<None Remove="Images\ic_action_warning.png" />
+		<None Remove="Images\interno_dx_itron_corus.png" />
+		<None Remove="Images\interno_meteritalia_ecor4.png" />
+		<None Remove="Images\interno_tecnosystem_pitagora.png" />
+		<None Remove="Images\ItronCorus\battery_change_itron_corus_step1.png" />
+		<None Remove="Images\ItronCorus\battery_change_itron_corus_step2.png" />
+		<None Remove="Images\ItronCorus\battery_change_itron_corus_step3.png" />
+		<None Remove="Images\ItronCorus\battery_change_itron_corus_step4.png" />
+		<None Remove="Images\ItronCorus\battery_change_itron_corus_step5.png" />
+		<None Remove="Images\ItronCorus\battery_change_itron_corus_step6.png" />
+		<None Remove="Images\ItronCorus\battery_change_itron_corus_step7.png" />
+		<None Remove="Images\ItronCorus\comm_test_itron_corus_step1.png" />
+		<None Remove="Images\ItronCorus\comm_test_itron_corus_step2.png" />
+		<None Remove="Images\ItronCorus\comm_test_itron_corus_step3.png" />
+		<None Remove="Images\ItronCorus\comm_test_itron_corus_step4.png" />
+		<None Remove="Images\ItronCorus\comm_test_itron_focus_step1.png" />
+		<None Remove="Images\ItronCorus\comm_test_itron_focus_step2.png" />
+		<None Remove="Images\ItronCorus\comm_test_itron_focus_step3.png" />
+		<None Remove="Images\ItronCorus\comm_test_itron_focus_step4.png" />
+		<None Remove="Images\ItronCorus\remaining_battery_itron_corus_step1.png" />
+		<None Remove="Images\ItronCorus\remaining_battery_itron_corus_step2.png" />
+		<None Remove="Images\leftpanelbg.png" />
+		<None Remove="Images\Logo\logo_Terranova_senza-payoff.png" />
+		<None Remove="Images\Logo\TAMM.png" />
+		<None Remove="Images\Logo\TAMMWhite.png" />
+		<None Remove="Images\Logo\Terranova_payoff_trasparente.png" />
+		<None Remove="Images\menu_config_alimentazione1_itron_corus.png" />
+		<None Remove="Images\menu_config_alimentazione2_itron_corus.png" />
+		<None Remove="Images\menu_config_itron_corus.png" />
+		<None Remove="Images\metroexplorerlogo.png" />
+		<None Remove="Images\PushData.png" />
+		<None Remove="Images\Reset.gif" />
+		<None Remove="Images\RESET_DIAGNOSTICA.png" />
+		<None Remove="Images\RetiAMM.ico" />
+		<None Remove="Images\RETIAMMAppIco.png" />
+		<None Remove="Images\RETIAMMLogo.png" />
+		<None Remove="Images\RETIAMMLogoWhite.png" />
+		<None Remove="Images\Settings.png" />
+		<None Remove="Images\switch_explorer_mini.png" />
+		<None Remove="Images\switch_explorer_plus.png" />
+		<None Remove="Images\switch_meteritalia_ecor4.png" />
+		<None Remove="Images\synchronize.png" />
+		<None Remove="Images\tasto_prog_tecnosystem_pitagora.png" />
+		<None Remove="Images\Tools.gif" />
+		<None Remove="Images\Transparent.png" />
+		<None Remove="Images\Up-Arrow-48x48.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Compile Include="BL\Resources.Designer.cs">
+		  <DesignTime>True</DesignTime>
+		  <AutoGen>True</AutoGen>
+		  <DependentUpon>Resources.resx</DependentUpon>
+		</Compile>
+		<Compile Include="BL\ResourcesHelper.cs" />
+		<Compile Include="Client\Resources.Designer.cs">
+		  <DesignTime>True</DesignTime>
+		  <AutoGen>True</AutoGen>
+		  <DependentUpon>Resources.resx</DependentUpon>
+		</Compile>
+		<Compile Include="Common\Resources.Designer.cs">
+		  <DesignTime>True</DesignTime>
+		  <AutoGen>True</AutoGen>
+		  <DependentUpon>Resources.resx</DependentUpon>
+		</Compile>
+		<Compile Include="Common\ResourcesHelper.cs" />
+		<Compile Include="Comm\Resources.Designer.cs">
+		  <DesignTime>True</DesignTime>
+		  <AutoGen>True</AutoGen>
+		  <DependentUpon>Resources.resx</DependentUpon>
+		</Compile>
+		<Compile Include="Comm\ResourcesHelper.cs" />
+		<Compile Include="Dictionaries\Resources.Designer.cs">
+		  <DesignTime>True</DesignTime>
+		  <AutoGen>True</AutoGen>
+		  <DependentUpon>Resources.resx</DependentUpon>
+		</Compile>
+		<Compile Include="Forms\Resources.Designer.cs">
+		  <DesignTime>True</DesignTime>
+		  <AutoGen>True</AutoGen>
+		  <DependentUpon>Resources.resx</DependentUpon>
+		</Compile>
+		<Compile Include="Forms\ResourcesHelper.cs" />
+		<Compile Include="TrnImageResourceExtension.cs" />
+		<Compile Include="ResourcesHelper.cs" />
+		<Compile Include="TMResourceService.cs" />
+		<Compile Include="TrnLocalizeExtension.cs" />
+		<EmbeddedResource Include="BL\Resources.it.resx">
+		  <SubType>Designer</SubType>
+		  <LastGenOutput>Resources.it.Designer.cs</LastGenOutput>
+		  <Generator>PublicResXFileCodeGenerator</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Include="BL\Resources.en.resx">
+			<SubType>Designer</SubType>
+		</EmbeddedResource>
+		<EmbeddedResource Include="BL\Resources.es.resx">
+			<SubType>Designer</SubType>
+		</EmbeddedResource>
+		<EmbeddedResource Include="BL\Resources.resx">
+			<Generator>PublicResXFileCodeGenerator</Generator>
+			<LastGenOutput>Resources.Designer.cs</LastGenOutput>
+			<SubType>Designer</SubType>
+		</EmbeddedResource>
+		<EmbeddedResource Include="Client\Resources.it.resx">
+		  <SubType>Designer</SubType>
+		  <LastGenOutput>Resources.it.Designer.cs</LastGenOutput>
+		  <Generator>PublicResXFileCodeGenerator</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Include="Client\Resources.en.resx">
+			<Generator></Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Include="Client\Resources.es.resx">
+			<Generator>PublicResXFileCodeGenerator</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Include="Client\Resources.resx">
+			<Generator>PublicResXFileCodeGenerator</Generator>
+			<LastGenOutput>Resources.Designer.cs</LastGenOutput>
+		</EmbeddedResource>
+		<EmbeddedResource Include="Common\Resources.it.resx">
+		  <SubType>Designer</SubType>
+		  <LastGenOutput>Resources.it.Designer.cs</LastGenOutput>
+		  <Generator>PublicResXFileCodeGenerator</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Include="Common\Resources.es.resx">
+			<SubType>Designer</SubType>
+		</EmbeddedResource>
+		<EmbeddedResource Include="Common\Resources.en.resx">
+			<SubType>Designer</SubType>
+		</EmbeddedResource>
+		<EmbeddedResource Include="Common\Resources.resx">
+			<Generator>PublicResXFileCodeGenerator</Generator>
+			<LastGenOutput>Resources.Designer.cs</LastGenOutput>
+			<SubType>Designer</SubType>
+		</EmbeddedResource>
+		<EmbeddedResource Include="Comm\Resources.it.resx">
+		  <SubType>Designer</SubType>
+		  <LastGenOutput>Resources.it.Designer.cs</LastGenOutput>
+		  <Generator>PublicResXFileCodeGenerator</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Include="Comm\Resources.es.resx">
+			<SubType>Designer</SubType>
+		</EmbeddedResource>
+		<EmbeddedResource Include="Comm\Resources.en.resx">
+			<SubType>Designer</SubType>
+		</EmbeddedResource>
+		<EmbeddedResource Include="Comm\Resources.resx">
+			<Generator>PublicResXFileCodeGenerator</Generator>
+			<LastGenOutput>Resources.Designer.cs</LastGenOutput>
+			<SubType>Designer</SubType>
+		</EmbeddedResource>
+		<EmbeddedResource Include="Dictionaries\Resources.resx">
+			<Generator>PublicResXFileCodeGenerator</Generator>
+			<LastGenOutput>Resources.Designer.cs</LastGenOutput>
+		</EmbeddedResource>
+		<EmbeddedResource Include="Forms\Resources.en.resx">
+			<SubType>Designer</SubType>
+		</EmbeddedResource>
+		<EmbeddedResource Include="Forms\Resources.resx">
+			<SubType>Designer</SubType>
+			<LastGenOutput>Resources.Designer.cs</LastGenOutput>
+			<Generator>PublicResXFileCodeGenerator</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Include="Images\alloggiamento_batteria_explorer_mini.png" />
+		<EmbeddedResource Include="Images\arrowLeft.png" />
+		<EmbeddedResource Include="Images\batteria_explorer_plus.png" />
+		<EmbeddedResource Include="Images\btnComplete.gif" />
+		<EmbeddedResource Include="Images\Calendar.gif" />
+		<EmbeddedResource Include="Images\Cat1\drawable-mdpi\agenda_interventi_36x36.png" />
+		<EmbeddedResource Include="Images\Cat1\drawable-xxhdpi\agenda_interventi_48x48.png" />
+		<EmbeddedResource Include="Images\Cat1\drawable-xxhdpi\aggiornamento_firmware_48x48.png" />
+		<EmbeddedResource Include="Images\Cat1\drawable-xxhdpi\dati_isola.png" />
+		<EmbeddedResource Include="Images\Cat1\drawable-xxhdpi\diagnostica_dispositivo_48x48.png" />
+		<EmbeddedResource Include="Images\Cat1\drawable-xxhdpi\gestione_comunicazione_48x48.png" />
+		<EmbeddedResource Include="Images\Cat1\drawable-xxhdpi\gestione_parametri_48x48.png" />
+		<EmbeddedResource Include="Images\Cat1\drawable-xxhdpi\gestione_valvola_48x48.png" />
+		<EmbeddedResource Include="Images\Cat1\drawable-xxhdpi\impostazioni_48x48.png" />
+		<EmbeddedResource Include="Images\Cat1\drawable-xxhdpi\invia_dati_radio_48x48.png" />
+		<EmbeddedResource Include="Images\Cat1\drawable-xxhdpi\invio_messaggi_pre-protetti_48x48.png" />
+		<EmbeddedResource Include="Images\Cat1\drawable-xxhdpi\lettura_dati_48x48.png" />
+		<EmbeddedResource Include="Images\Cat1\drawable-xxhdpi\login_48x48.png" />
+		<EmbeddedResource Include="Images\Cat1\drawable-xxhdpi\nuova_installazione_48x48.png" />
+		<EmbeddedResource Include="Images\Cat1\drawable-xxhdpi\nuovo_intervento_48x48.png" />
+		<EmbeddedResource Include="Images\Cat1\drawable-xxhdpi\refresh_48x48.png" />
+		<EmbeddedResource Include="Images\Cat1\drawable-xxhdpi\reset_diagnostica_misuratore_48x48.png" />
+		<EmbeddedResource Include="Images\Cat1\drawable-xxhdpi\sostituzione_batteria_48x48.png" />
+		<EmbeddedResource Include="Images\Cat1\drawable-xxhdpi\test_tenuta_misuratore_48x48.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\aggiornamento_dati_16x16.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\aggiornamento_dati_24x24.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\aggiornamento_dati_32x32.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\barcode_16x16.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\barcode_24x24.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\barcode_32x32.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\batterie_16x16.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\batterie_24x24.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\batterie_32x32.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\consumi.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\data_e_ora_16x16.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\data_e_ora_24x24.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\data_e_ora_32x32.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\firmware_16x16.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\firmware_24x24.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\firmware_32x32.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\ic_action_web_site.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\importa _configurazioni_da_file_16x16.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\importa _configurazioni_da_file_24x24.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\importa _configurazioni_da_file_32x32.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\importa_chiave_di_crittografia_da_file_16x16.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\importa_chiave_di_crittografia_da_file_24x24.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\importa_chiave_di_crittografia_da_file_32x32.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\importa_chiave_di_crittografia_da_server_16x16.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\importa_chiave_di_crittografia_da_server_24x24.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\importa_chiave_di_crittografia_da_server_32x32.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\impostazioni_affiliazione_con_concentratore_16x16.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\impostazioni_affiliazione_con_concentratore_24x24.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\impostazioni_affiliazione_con_concentratore_32x32.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\impostazioni_di_risveglio_16x16.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\impostazioni_di_risveglio_24x24.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\impostazioni_di_risveglio_32x32.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\impostazioni_gprs_16x16.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\impostazioni_gprs_24x24.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\impostazioni_gprs_32x32.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\impostazioni_sac_16x16.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\impostazioni_sac_24x24.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\impostazioni_sac_32x32.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\impostazioni_sim_16x16.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\impostazioni_sim_24x24.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\impostazioni_sim_32x32.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\imposta_dati_sul_misuratore_16x16.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\imposta_dati_sul_misuratore_24x24.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\imposta_dati_sul_misuratore_32x32.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\informazioni_dispositivo_16x16.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\informazioni_dispositivo_24x24.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\informazioni_dispositivo_32x32.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\logout_16x16.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\logout_24x24.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\logout_32x32.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\moduli_radio_16x16.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\moduli_radio_24x24.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\moduli_radio_32x32.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\parametri_fatturazioni_16x16.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\parametri_fatturazioni_24x24.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\parametri_fatturazioni_32x32.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\reset_valori_inseriti_sui_controlli_16x16.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\reset_valori_inseriti_sui_controlli_24x24.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\reset_valori_inseriti_sui_controlli_32x32.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\rileva_misuratore_16x16.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\rileva_misuratore_24x24.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\rileva_misuratore_32x32.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\salva_16x16.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\salva_24x24.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\salva_32x32.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\seleziona_file_16x16.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\seleziona_file_24x24.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\seleziona_file_32x32.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\sincronizza_dati_con_server_16x16.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\sincronizza_dati_con_server_24x24.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\sincronizza_dati_con_server_32x32.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\stato_e_diagnostica_dispositivo_16x16.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\stato_e_diagnostica_dispositivo_24x24.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\stato_e_diagnostica_dispositivo_32x32.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\test_comunicazione_con_il_sac_16x16.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\test_comunicazione_con_il_sac_24x24.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\test_comunicazione_con_il_sac_32x32.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\valvola_16x16.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\valvola_24x24.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\valvola_32x32.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\versione_software_16x16.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\versione_software_24x24.png" />
+		<EmbeddedResource Include="Images\Cat2\drawable-xxhdpi\versione_software_32x32.png" />
+		<EmbeddedResource Include="Images\Cat3\drawable-hdpi\Bianche\agenda_interventi_16x16.png" />
+		<EmbeddedResource Include="Images\Cat3\drawable-hdpi\Bianche\aggiornamento_firmware_16x16.png" />
+		<EmbeddedResource Include="Images\Cat3\drawable-hdpi\Bianche\diagnostica_dispositivo_16x16.png" />
+		<EmbeddedResource Include="Images\Cat3\drawable-hdpi\Bianche\gestione_comunicazione_16x16.png" />
+		<EmbeddedResource Include="Images\Cat3\drawable-hdpi\Bianche\gestione_parametri_test_tenuta_16x16.png" />
+		<EmbeddedResource Include="Images\Cat3\drawable-hdpi\Bianche\gestione_valvola_16x16.png" />
+		<EmbeddedResource Include="Images\Cat3\drawable-hdpi\Bianche\impostazioni_16x16.png" />
+		<EmbeddedResource Include="Images\Cat3\drawable-hdpi\Bianche\invia_dati_radio_16x16.png" />
+		<EmbeddedResource Include="Images\Cat3\drawable-hdpi\Bianche\invia_messaggi_pre-protetti_16x16.png" />
+		<EmbeddedResource Include="Images\Cat3\drawable-hdpi\Bianche\lettura_dati_16x16.png" />
+		<EmbeddedResource Include="Images\Cat3\drawable-hdpi\Bianche\login_16x16.png" />
+		<EmbeddedResource Include="Images\Cat3\drawable-hdpi\Bianche\manutenzione_16x16.png" />
+		<EmbeddedResource Include="Images\Cat3\drawable-hdpi\Bianche\nuova_installazione_16x16.png" />
+		<EmbeddedResource Include="Images\Cat3\drawable-hdpi\Bianche\nuovo_intervento_16x16.png" />
+		<EmbeddedResource Include="Images\Cat3\drawable-hdpi\Bianche\reset_diagnostica_16x16.png" />
+		<EmbeddedResource Include="Images\Cat3\drawable-hdpi\Bianche\sostituzione_batteria_16x16.png" />
+		<EmbeddedResource Include="Images\Cat3\drawable-hdpi\Bianche\test_tenuta_misuratore_16x16.png" />
+		<EmbeddedResource Include="Images\Cat3\drawable-xxhdpi\aggiornamento_firmware_16x16.png" />
+		<EmbeddedResource Include="Images\Cat3\drawable-xxhdpi\diagnostica_dispositivo_16x16.png" />
+		<EmbeddedResource Include="Images\Cat3\drawable-xxhdpi\gestione_comunicazione_16x16.png" />
+		<EmbeddedResource Include="Images\Cat3\drawable-xxhdpi\gestione_parametri_test_tenuta_16x16.png" />
+		<EmbeddedResource Include="Images\Cat3\drawable-xxhdpi\gestione_valvola_16x16.png" />
+		<EmbeddedResource Include="Images\Cat3\drawable-xxhdpi\invia_dati_radio_16x16.png" />
+		<EmbeddedResource Include="Images\Cat3\drawable-xxhdpi\invia_messaggi_pre-protetti_16x16.png" />
+		<EmbeddedResource Include="Images\Cat3\drawable-xxhdpi\lettura_dati_16x16.png" />
+		<EmbeddedResource Include="Images\Cat3\drawable-xxhdpi\manutenzione_16x16.png" />
+		<EmbeddedResource Include="Images\Cat3\drawable-xxhdpi\nuova_installazione_16x16.png" />
+		<EmbeddedResource Include="Images\Cat3\drawable-xxhdpi\reset_diagnostica_16x16.png" />
+		<EmbeddedResource Include="Images\Cat3\drawable-xxhdpi\sostituzione_batteria_16x16.png" />
+		<EmbeddedResource Include="Images\Cat3\drawable-xxhdpi\test_tenuta_misuratore.png" />
+		<EmbeddedResource Include="Images\Cat3\drawable-xxhdpi\test_tenuta_misuratore_16x16.png" />
+		<EmbeddedResource Include="Images\Cat4\approved.png" />
+		<EmbeddedResource Include="Images\Cat4\Error07.png" />
+		<EmbeddedResource Include="Images\Cat4\ErrorDash.png" />
+		<EmbeddedResource Include="Images\Cat4\ErrorMismatch.png" />
+		<EmbeddedResource Include="Images\Cat4\ErrorRequired.png" />
+		<EmbeddedResource Include="Images\Cat4\WarningDash.png" />
+		<EmbeddedResource Include="Images\Cat4\WarningSlash.png" />
+		<EmbeddedResource Include="Images\Cat4\WarningUnknown.png" />
+		<EmbeddedResource Include="Images\Cat5\drawable-xxhdpi\impostazioni_20x20.png" />
+		<EmbeddedResource Include="Images\Cat5\drawable-xxhdpi\i_20x20.png" />
+		<EmbeddedResource Include="Images\Cat5\drawable-xxhdpi\menu_20x20.png" />
+		<EmbeddedResource Include="Images\checkList.gif" />
+		<EmbeddedResource Include="Images\collegamento_batteria_explorer_mini.png" />
+		<EmbeddedResource Include="Images\deleteItem.gif" />
+		<EmbeddedResource Include="Images\display_1_explorer_plus.png" />
+		<EmbeddedResource Include="Images\display_login_explorer_plus.png" />
+		<EmbeddedResource Include="Images\download.gif" />
+		<EmbeddedResource Include="Images\empty.gif" />
+		<EmbeddedResource Include="Images\FileChooser.png" />
+		<EmbeddedResource Include="Images\FolderClosed.png" />
+		<EmbeddedResource Include="Images\FolderOpen.png" />
+		<EmbeddedResource Include="Images\HardDisk.ico" />
+		<EmbeddedResource Include="Images\icl_action_important.png" />
+		<EmbeddedResource Include="Images\Icons\Categoria2\BATTERIE.png" />
+		<EmbeddedResource Include="Images\Icons\Categoria2\SALVA.png" />
+		<EmbeddedResource Include="Images\ic_action_accept.png" />
+		<EmbeddedResource Include="Images\ic_action_download.png" />
+		<EmbeddedResource Include="Images\ic_action_search.png" />
+		<EmbeddedResource Include="Images\ic_action_warning.png" />
+		<EmbeddedResource Include="Images\interno_dx_itron_corus.png" />
+		<EmbeddedResource Include="Images\interno_meteritalia_ecor4.png" />
+		<EmbeddedResource Include="Images\interno_tecnosystem_pitagora.png" />
+		<EmbeddedResource Include="Images\ItronCorus\battery_change_itron_corus_step1.png" />
+		<EmbeddedResource Include="Images\ItronCorus\battery_change_itron_corus_step2.png" />
+		<EmbeddedResource Include="Images\ItronCorus\battery_change_itron_corus_step3.png" />
+		<EmbeddedResource Include="Images\ItronCorus\battery_change_itron_corus_step4.png" />
+		<EmbeddedResource Include="Images\ItronCorus\battery_change_itron_corus_step5.png" />
+		<EmbeddedResource Include="Images\ItronCorus\battery_change_itron_corus_step6.png" />
+		<EmbeddedResource Include="Images\ItronCorus\battery_change_itron_corus_step7.png" />
+		<EmbeddedResource Include="Images\ItronCorus\comm_test_itron_corus_step1.png" />
+		<EmbeddedResource Include="Images\ItronCorus\comm_test_itron_corus_step2.png" />
+		<EmbeddedResource Include="Images\ItronCorus\comm_test_itron_corus_step3.png" />
+		<EmbeddedResource Include="Images\ItronCorus\comm_test_itron_corus_step4.png" />
+		<EmbeddedResource Include="Images\ItronCorus\comm_test_itron_focus_step1.png" />
+		<EmbeddedResource Include="Images\ItronCorus\comm_test_itron_focus_step2.png" />
+		<EmbeddedResource Include="Images\ItronCorus\comm_test_itron_focus_step3.png" />
+		<EmbeddedResource Include="Images\ItronCorus\comm_test_itron_focus_step4.png" />
+		<EmbeddedResource Include="Images\ItronCorus\remaining_battery_itron_corus_step1.png" />
+		<EmbeddedResource Include="Images\ItronCorus\remaining_battery_itron_corus_step2.png" />
+		<EmbeddedResource Include="Images\leftpanelbg.png" />
+		<EmbeddedResource Include="Images\Logo\logo_Terranova_senza-payoff.png" />
+		<EmbeddedResource Include="Images\Logo\TAMM.png" />
+		<EmbeddedResource Include="Images\Logo\TAMMWhite.png" />
+		<EmbeddedResource Include="Images\Logo\Terranova_payoff_trasparente.png" />
+		<EmbeddedResource Include="Images\menu_config_alimentazione1_itron_corus.png" />
+		<EmbeddedResource Include="Images\menu_config_alimentazione2_itron_corus.png" />
+		<EmbeddedResource Include="Images\menu_config_itron_corus.png" />
+		<EmbeddedResource Include="Images\metroexplorerlogo.png" />
+		<EmbeddedResource Include="Images\PushData.png" />
+		<EmbeddedResource Include="Images\Reset.gif" />
+		<EmbeddedResource Include="Images\RESET_DIAGNOSTICA.png" />
+		<EmbeddedResource Include="Images\RetiAMM.ico" />
+		<EmbeddedResource Include="Images\RETIAMMAppIco.png" />
+		<EmbeddedResource Include="Images\RETIAMMLogo.png" />
+		<EmbeddedResource Include="Images\RETIAMMLogoWhite.png" />
+		<EmbeddedResource Include="Images\Settings.png" />
+		<EmbeddedResource Include="Images\switch_explorer_mini.png" />
+		<EmbeddedResource Include="Images\switch_explorer_plus.png" />
+		<EmbeddedResource Include="Images\switch_meteritalia_ecor4.png" />
+		<EmbeddedResource Include="Images\synchronize.png" />
+		<EmbeddedResource Include="Images\tasto_prog_tecnosystem_pitagora.png" />
+		<EmbeddedResource Include="Images\Tools.gif" />
+		<EmbeddedResource Include="Images\Transparent.png" />
+		<EmbeddedResource Include="Images\Up-Arrow-48x48.png" />
+		<AppDesigner Include="Properties\" />
+	</ItemGroup>
+	<ItemGroup>
+	  <ProjectReference Include="..\..\ref\CrossPlatform.Core\src\Abstractions\Terranova.CrossPlatform.Core.Abstractions.csproj" />
+	  <ProjectReference Include="..\..\ref\CrossPlatform.Core\src\Diagnostics\Terranova.CrossPlatform.Core.Diagnostics.csproj" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\alloggiamento_batteria_explorer_mini.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\arrowLeft.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\batteria_explorer_plus.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\btnComplete.gif" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Calendar.gif" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat1\drawable-mdpi\agenda_interventi_36x36.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat1\drawable-xxhdpi\agenda_interventi_48x48.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat1\drawable-xxhdpi\aggiornamento_firmware_48x48.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat1\drawable-xxhdpi\dati_isola.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat1\drawable-xxhdpi\diagnostica_dispositivo_48x48.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat1\drawable-xxhdpi\gestione_comunicazione_48x48.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat1\drawable-xxhdpi\gestione_parametri_48x48.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat1\drawable-xxhdpi\gestione_valvola_48x48.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat1\drawable-xxhdpi\impostazioni_48x48.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat1\drawable-xxhdpi\invia_dati_radio_48x48.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat1\drawable-xxhdpi\invio_messaggi_pre-protetti_48x48.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat1\drawable-xxhdpi\lettura_dati_48x48.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat1\drawable-xxhdpi\login_48x48.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat1\drawable-xxhdpi\nuova_installazione_48x48.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat1\drawable-xxhdpi\nuovo_intervento_48x48.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat1\drawable-xxhdpi\refresh_48x48.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat1\drawable-xxhdpi\reset_diagnostica_misuratore_48x48.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat1\drawable-xxhdpi\sostituzione_batteria_48x48.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat1\drawable-xxhdpi\test_tenuta_misuratore_48x48.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\aggiornamento_dati_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\aggiornamento_dati_24x24.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\aggiornamento_dati_32x32.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\barcode_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\barcode_24x24.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\barcode_32x32.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\batterie_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\batterie_24x24.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\batterie_32x32.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\consumi.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\data_e_ora_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\data_e_ora_24x24.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\data_e_ora_32x32.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\firmware_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\firmware_24x24.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\firmware_32x32.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\ic_action_web_site.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\importa _configurazioni_da_file_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\importa _configurazioni_da_file_24x24.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\importa _configurazioni_da_file_32x32.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\importa_chiave_di_crittografia_da_file_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\importa_chiave_di_crittografia_da_file_24x24.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\importa_chiave_di_crittografia_da_file_32x32.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\importa_chiave_di_crittografia_da_server_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\importa_chiave_di_crittografia_da_server_24x24.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\importa_chiave_di_crittografia_da_server_32x32.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\imposta_dati_sul_misuratore_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\imposta_dati_sul_misuratore_24x24.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\imposta_dati_sul_misuratore_32x32.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\impostazioni_affiliazione_con_concentratore_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\impostazioni_affiliazione_con_concentratore_24x24.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\impostazioni_affiliazione_con_concentratore_32x32.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\impostazioni_di_risveglio_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\impostazioni_di_risveglio_24x24.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\impostazioni_di_risveglio_32x32.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\impostazioni_gprs_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\impostazioni_gprs_24x24.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\impostazioni_gprs_32x32.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\impostazioni_sac_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\impostazioni_sac_24x24.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\impostazioni_sac_32x32.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\impostazioni_sim_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\impostazioni_sim_24x24.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\impostazioni_sim_32x32.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\informazioni_dispositivo_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\informazioni_dispositivo_24x24.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\informazioni_dispositivo_32x32.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\logout_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\logout_24x24.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\logout_32x32.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\moduli_radio_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\moduli_radio_24x24.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\moduli_radio_32x32.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\parametri_fatturazioni_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\parametri_fatturazioni_24x24.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\parametri_fatturazioni_32x32.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\reset_valori_inseriti_sui_controlli_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\reset_valori_inseriti_sui_controlli_24x24.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\reset_valori_inseriti_sui_controlli_32x32.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\rileva_misuratore_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\rileva_misuratore_24x24.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\rileva_misuratore_32x32.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\salva_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\salva_24x24.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\salva_32x32.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\seleziona_file_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\seleziona_file_24x24.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\seleziona_file_32x32.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\sincronizza_dati_con_server_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\sincronizza_dati_con_server_24x24.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\sincronizza_dati_con_server_32x32.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\stato_e_diagnostica_dispositivo_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\stato_e_diagnostica_dispositivo_24x24.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\stato_e_diagnostica_dispositivo_32x32.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\test_comunicazione_con_il_sac_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\test_comunicazione_con_il_sac_24x24.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\test_comunicazione_con_il_sac_32x32.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\valvola_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\valvola_24x24.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\valvola_32x32.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\versione_software_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\versione_software_24x24.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat2\drawable-xxhdpi\versione_software_32x32.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat3\drawable-hdpi\Bianche\agenda_interventi_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat3\drawable-hdpi\Bianche\aggiornamento_firmware_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat3\drawable-hdpi\Bianche\diagnostica_dispositivo_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat3\drawable-hdpi\Bianche\gestione_comunicazione_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat3\drawable-hdpi\Bianche\gestione_parametri_test_tenuta_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat3\drawable-hdpi\Bianche\gestione_valvola_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat3\drawable-hdpi\Bianche\impostazioni_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat3\drawable-hdpi\Bianche\invia_dati_radio_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat3\drawable-hdpi\Bianche\invia_messaggi_pre-protetti_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat3\drawable-hdpi\Bianche\lettura_dati_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat3\drawable-hdpi\Bianche\login_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat3\drawable-hdpi\Bianche\manutenzione_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat3\drawable-hdpi\Bianche\nuova_installazione_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat3\drawable-hdpi\Bianche\nuovo_intervento_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat3\drawable-hdpi\Bianche\reset_diagnostica_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat3\drawable-hdpi\Bianche\sostituzione_batteria_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat3\drawable-hdpi\Bianche\test_tenuta_misuratore_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat3\drawable-xxhdpi\aggiornamento_firmware_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat3\drawable-xxhdpi\diagnostica_dispositivo_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat3\drawable-xxhdpi\gestione_comunicazione_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat3\drawable-xxhdpi\gestione_parametri_test_tenuta_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat3\drawable-xxhdpi\gestione_valvola_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat3\drawable-xxhdpi\invia_dati_radio_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat3\drawable-xxhdpi\invia_messaggi_pre-protetti_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat3\drawable-xxhdpi\lettura_dati_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat3\drawable-xxhdpi\manutenzione_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat3\drawable-xxhdpi\nuova_installazione_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat3\drawable-xxhdpi\reset_diagnostica_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat3\drawable-xxhdpi\sostituzione_batteria_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat3\drawable-xxhdpi\test_tenuta_misuratore.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat3\drawable-xxhdpi\test_tenuta_misuratore_16x16.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat4\approved.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat4\Error07.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat4\ErrorDash.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat4\ErrorMismatch.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat4\ErrorRequired.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat4\WarningDash.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat4\WarningSlash.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat4\WarningUnknown.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat5\drawable-xxhdpi\i_20x20.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat5\drawable-xxhdpi\impostazioni_20x20.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Cat5\drawable-xxhdpi\menu_20x20.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\checkList.gif" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\collegamento_batteria_explorer_mini.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\deleteItem.gif" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\display_1_explorer_plus.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\display_login_explorer_plus.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\download.gif" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\empty.gif" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\FileChooser.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\FolderClosed.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\FolderOpen.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\HardDisk.ico" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\ic_action_accept.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\ic_action_download.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\ic_action_search.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\ic_action_warning.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\icl_action_important.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Icons\Categoria2\BATTERIE.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Icons\Categoria2\SALVA.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\interno_dx_itron_corus.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\interno_tecnosystem_pitagora.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\leftpanelbg.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Logo\logo_Terranova_senza-payoff.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Logo\TAMM.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Logo\TAMMWhite.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Logo\Terranova_payoff_trasparente.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\menu_config_alimentazione1_itron_corus.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\menu_config_alimentazione2_itron_corus.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\menu_config_itron_corus.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\metroexplorerlogo.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\PushData.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Reset.gif" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\RESET_DIAGNOSTICA.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\RetiAMM.ico" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\RETIAMMAppIco.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\RETIAMMLogo.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\RETIAMMLogoWhite.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Settings.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\switch_explorer_mini.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\switch_explorer_plus.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\synchronize.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\tasto_prog_tecnosystem_pitagora.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Tools.gif" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Transparent.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\Up-Arrow-48x48.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\interno_meteritalia_ecor4.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Images\switch_meteritalia_ecor4.png" />
+	</ItemGroup>
+	<ItemGroup>
+		<None Update="Dictionaries\Brushes.xaml">
+			<Generator></Generator>
+			<SubType>Designer</SubType>
+		</None>
+	</ItemGroup>
+
+	<Target Name="TrnCleanBinObj" Condition="'$(TrnCleanBinObjEnabled)' == 'true' ">
+		<Message Text="Deleting obj folder from $(MSBuildProjectName)..." Importance="high" />
+		<RemoveDir Directories="$(BaseIntermediateOutputPath)" Condition="Exists('$(BaseIntermediateOutputPath)')" ContinueOnError="WarnAndContinue" />
+		<Message Text="Deleting bin folder from $(MSBuildProjectName)..." Importance="high" />
+		<RemoveDir Directories="$(BaseOutputPath)" Condition="Exists('$(BaseOutputPath)')" ContinueOnError="WarnAndContinue" />
+	</Target>
+</Project>

@@ -1,0 +1,644 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary xmlns="http://xamarin.com/schemas/2014/forms"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                    xmlns:helpers="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Helpers;assembly=Terranova.CrossPlatform.Mobile.Core"
+                    xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+                    xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+                    xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+                    xmlns:cc="clr-namespace:TammMobile.Views.Controls"
+                    x:Class="TammMobile.ResourceDictionaries.AppStyles">
+
+    <ControlTemplate x:Key="WorkOrderCardTemplate">
+        <Frame BackgroundColor="White"
+                       Padding="12, 10"
+                       CornerRadius="8"
+                       HasShadow="True">
+            <c:TrnExpander Content="{TemplateBinding Content}"
+                                BindingContext="{TemplateBinding .}">
+                <c:TrnExpander.Header>
+                    <StackLayout Orientation="Horizontal">
+                        <Button BackgroundColor="{DynamicResource SecondaryColor}"
+                                        FontFamily="{DynamicResource IconsFontFamily}"
+                                        Text="{Binding HeaderSymbol}"
+                                        TextColor="White"
+                                        WidthRequest="32"
+                                        HeightRequest="32"
+                                        CornerRadius="16"
+                                        Padding="0"
+                                        FontSize="{x:Static helpers:FontHelper.DefaultIconButtonFontSize}"
+                                        InputTransparent="True" />
+                        <Label Text="{Binding HeaderCaption}"
+                                       VerticalOptions="Center"
+                                       FontAttributes="Bold"
+                                       FontSize="Medium"
+                                       TextColor="{DynamicResource SecondaryColor}" />
+                    </StackLayout>
+                </c:TrnExpander.Header>
+            </c:TrnExpander>
+        </Frame>
+    </ControlTemplate>
+
+    <Style x:Key="WorkOrderCardStyle"
+                   TargetType="c:TrnCard">
+        <Setter Property="HeaderCaption"
+                        Value="Ordine di lavoro" />
+        <Setter Property="HeaderSymbol"
+                        Value="{x:Static r:TrnIconFont.Build}" />
+        <Setter Property="Content">
+            <StackLayout Spacing="{DynamicResource DefaultItemSpacing}">
+                <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_Enel_SMPR_WorkOrderDescription}"
+                                     IsReadOnly="True"
+                                     Text="{Binding WorkOrderDescription}" />
+                <c:TrnEntry Header="{x:Static ResClient:Resources.General_WorkOrderExternalId}"
+                                     IsReadOnly="True"
+                                     Text="{Binding WorkOrderExternalId}" />
+            </StackLayout>
+        </Setter>
+    </Style>
+
+    <Style x:Key="DeviceCardStyle"
+                   TargetType="c:TrnCard">
+        <Setter Property="HeaderCaption"
+                        Value="{x:Static ResClient:Resources.General_Device}" />
+        <Setter Property="HeaderSymbol"
+                        Value="{x:Static r:TrnIconFont.PermDevice}" />
+        <Setter Property="Content">
+            <StackLayout Spacing="{DynamicResource DefaultItemSpacing}">
+                <c:TrnValidatedPicker Header="{x:Static ResClient:Resources.General_Model}"
+                                     ItemsSource="{Binding Models}"
+                                     SelectedItem="{Binding SelectedModel}"
+                                     IsEditable="{Binding IsSelectedModelEditable}"
+                                     ValidationPath="SelectedModel"/>
+
+                <c:TrnValidatedEntry Header="{x:Static ResClient:Resources.General_Matricola}"
+                                     IsEditable="{Binding IsSerialNumberEditable}"
+                                     Text="{Binding SerialNumber}"
+                                     MaxLength="17"
+                                     ValidationPath="SerialNumber" />
+                <!--<c:NullableDatePicker ButtonOkText="Conferma" ButtonClearText="Cancella" ButtonCancelText="Annulla"/>-->
+                <StackLayout Orientation="Horizontal"
+                                     Margin="0"
+                                     Spacing="{DynamicResource DefaultItemSpacing}">
+                    <Label Text="{x:Static ResClient:Resources.General_DeviceKeyPresence}"
+                                   Style="{DynamicResource FormLabelStyle}"
+                                   Margin="{DynamicResource OnlyVerticalMargin}"
+                                   HorizontalOptions="StartAndExpand"
+                                   VerticalOptions="Center" />
+                    <StackLayout Orientation="Horizontal"
+                                         Spacing="0"
+                                         Margin="0"
+                                         HorizontalOptions="End">
+                        <Button Text="{x:Static r:TrnIconFont.ImportExport}"
+                                        Style="{StaticResource IconBtnTransparentStyle}" 
+                                        Margin="{DynamicResource OnlyVerticalMargin}"                                        
+                                        Command="{Binding DownloadDeviceSecurityKeysCommand}"
+                                       />
+
+                        <Button Text="{x:Static r:TrnIconFont.Search}"
+                                        Style="{StaticResource IconBtnTransparentStyle}"
+                                        Margin="{DynamicResource OnlyVerticalMargin}"                                        
+                                        Command="{Binding ImportDeviceSecurityKeysCommandFromFile}"/>
+
+                        <c:TrnBadge Text="{x:Static ResClient:Resources.General_ND}"
+                                            Margin="{DynamicResource OnlyVerticalMargin}"
+                                            Color="{DynamicResource AndroidEventErrorColor}">
+                            <c:TrnBadge.Triggers>
+                                <DataTrigger TargetType="c:TrnBadge" 
+                                                     Binding="{Binding HasDeviceSecurityKeys}"
+                                                     Value="True">
+                                    <Setter Property="Text" Value="{x:Static ResClient:Resources.General_OK}"/>
+                                    <Setter Property="Color" Value="{DynamicResource AndroidEventInfoColor}"/>
+                                </DataTrigger>
+                            </c:TrnBadge.Triggers>
+                        </c:TrnBadge>
+                    </StackLayout>
+                </StackLayout>
+            </StackLayout>
+        </Setter>
+    </Style>
+
+    <Style x:Key="OperationsPageStyle"
+                   TargetType="ContentPage"
+                   BasedOn="{StaticResource PageStyle}">
+        <Setter Property="ControlTemplate">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Grid >
+                        <StackLayout Margin="0" Style="{StaticResource ToolbarPanelStyle}"
+                                             BindingContext="{TemplateBinding BindingContext}"
+                                             VerticalOptions="EndAndExpand">
+                            <Button Text="{x:Static r:TrnIconFont.Close}"
+                                            IsVisible="{Binding HasWorkOrder}"
+                                            Command="{Binding CompleteWorkOrderCommand}"
+                                            Style="{DynamicResource IconBtnStyle}"
+                                            BackgroundColor="{DynamicResource AndroidEventErrorColor}"
+                                            HorizontalOptions="StartAndExpand">
+                                <Button.Triggers>
+                                    <MultiTrigger TargetType="Button">
+                                        <MultiTrigger.Conditions>
+                                            <BindingCondition Binding="{Binding IsActivityPerformed}" Value="True" />
+                                            <BindingCondition Binding="{Binding IsActivityPerformSuccessful}" Value="True" />
+                                        </MultiTrigger.Conditions>
+
+                                        <Setter Property="Text" Value="{x:Static r:TrnIconFont.Done}"/>
+                                        <Setter Property="BackgroundColor" Value="{DynamicResource AndroidEventInfoColor}"/>
+                                    </MultiTrigger>
+
+                                    <MultiTrigger TargetType="Button">
+                                        <MultiTrigger.Conditions>
+                                            <BindingCondition Binding="{Binding IsActivityPerformed}" Value="True" />
+                                            <BindingCondition Binding="{Binding IsActivityPerformSuccessful}" Value="false" />
+                                        </MultiTrigger.Conditions>
+
+                                        <Setter Property="Text" Value="{x:Static r:TrnIconFont.Done}"/>
+                                        <Setter Property="BackgroundColor" Value="{DynamicResource AndroidEventErrorColor}"/>
+                                    </MultiTrigger>
+
+                                </Button.Triggers>
+                            </Button>
+
+                            <Button Text="{x:Static r:TrnIconFont.CompareArrows}"
+                                            Command="{Binding ProceedCommand}"
+                                            Style="{DynamicResource IconBtnStyle}"
+                                            BackgroundColor="{DynamicResource PrimaryColor}"
+                                            TextColor="{DynamicResource SecondaryColor}"
+                                            HorizontalOptions="EndAndExpand" />
+                        </StackLayout>
+
+                        <cc:StatusBar VerticalOptions="End"
+                                      IsVisible="False"
+                                      BindingContext="{TemplateBinding BindingContext}" />
+                        <ContentPresenter Margin="0,0,0,84" VerticalOptions="FillAndExpand" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="FileNameTextBoxFrameStyle" TargetType="Frame">
+        <Setter Property="BorderColor" Value="{DynamicResource BorderColor}" />
+        <Setter Property="BackgroundColor" Value="{DynamicResource ReadOnlyColor}" />
+        <Setter Property="CornerRadius" Value="0" />
+        <Setter Property="HorizontalOptions" Value="FillAndExpand"/>
+        <Setter Property="Padding" Value="5" />
+    </Style>
+
+    <Style x:Key="FileNameLabelStyle" TargetType="Label">
+        <Setter Property="TextColor" Value="Black" />
+        <Setter Property="VerticalOptions" Value="Center" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="Padding" Value="3,0"/>
+    </Style>
+
+    <Style x:Key="FileNameButtonInnerLabelStyle" TargetType="Label">
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+        <Setter Property="TextColor" Value="White" />
+        <Setter Property="VerticalOptions" Value="Center" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="Padding" Value="5" />
+    </Style>
+
+    <Style x:Key="CurrentDiagnosticLabelStyle" TargetType="Label" BasedOn="{StaticResource FormLabelStyle}">
+        <Setter Property="BackgroundColor" Value="Red" />
+        <Setter Property="TextColor" Value="White" />
+        <Setter Property="Padding" Value="5,10" />
+    </Style>
+
+    <OnIdiom x:Key="ButtonHeightRequest"
+                 x:TypeArguments="x:Double"
+                 Tablet="50"
+                 Desktop="50"
+                 Phone="50"/>
+
+    <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+        <Setter Property="FontSize" Value="Default"/>
+        <Setter Property="TextColor" Value="White"/>
+        <Setter Property="Margin" Value="0,15"/>
+        <Setter Property="FontAttributes" Value="Bold"/>
+        <Setter Property="BackgroundColor" Value="{StaticResource Terranova500}"/>
+        <Style.Triggers>
+            <Trigger TargetType="Button"
+                     Property="IsEnabled"
+                     Value="False">
+                <Setter Property="TextColor" Value="{DynamicResource CommandBarDisabledColor}"/>
+                <Setter Property="BackgroundColor" Value="{DynamicResource CommandBarButtonDisabledBackgroundColor}"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!--<Setter Property="HeightRequest" Value="{StaticResource ButtonHeightRequest}"/>-->
+
+    <!--<OnIdiom x:Key="CommandButtonPadding"
+                     x:TypeArguments="Thickness"
+                     Tablet="30,2"
+                     Desktop="30,2"
+                     Phone="10,2"/>-->
+
+    <Style x:Key="BrowseFileButtonStyle" TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}">
+        <Setter Property="Margin" Value="{DynamicResource OnlyBottomMargin}" />
+        <Setter Property="BackgroundColor" Value="{DynamicResource SecondaryColor}"/>
+        <Setter Property="TextColor" Value="White"/>
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="HeightRequest" Value="40" />
+    </Style>
+
+    <Style x:Key="LoadFileButtonStyle" TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}">
+        <Setter Property="Margin" Value="{DynamicResource OnlyBottomMargin}" />
+        <Setter Property="TextColor" Value="White"/>
+        <Setter Property="BackgroundColor" Value="{DynamicResource SecondaryColor}"/>
+        <Setter Property="TextTransform" Value="None" />
+    </Style>
+
+    <Style x:Key="DownloadPreProtectedButtonStyle" TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}">
+        <Setter Property="Margin" Value="{DynamicResource OnlyBottomMargin}" />
+        <Setter Property="BackgroundColor" Value="{DynamicResource SecondaryColor}"/>
+        <Setter Property="TextColor" Value="White"/>
+        <Setter Property="TextTransform" Value="None" />
+        <Style.Triggers>
+            <DataTrigger TargetType="Button"
+                     Binding="{Binding Source={RelativeSource Mode=Self}, Path=IsEnabled}"
+                     Value="False">
+                <Setter Property="BackgroundColor" Value="{DynamicResource ReadOnlyColor}"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="DownloadKeyCButtonStyle" TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}">
+        <Setter Property="Margin" Value="{DynamicResource OnlyBottomMargin}" />
+        <Setter Property="BackgroundColor" Value="{DynamicResource SecondaryColor}"/>
+        <Setter Property="TextTransform" Value="None" />
+        <Style.Triggers>
+            <DataTrigger TargetType="Button"
+                     Binding="{Binding Source={RelativeSource Mode=Self}, Path=IsEnabled}"
+                     Value="true">
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="ReadOnlyEntryStyle" TargetType="c:TrnEntry">
+        <Setter Property="IsReadOnly" Value="True"/>
+        <Style.Triggers>
+            <Trigger TargetType="c:TrnEntry" Property="IsReadOnly" Value="True">
+                <Setter Property="EntryBackgroundColor" Value="{DynamicResource ReadOnlyColor}"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="CircleRedFilledButtonStyle" TargetType="Button" BasedOn="{StaticResource IconBtnStyle}">
+        <Setter Property="BackgroundColor" Value="{DynamicResource AndroidEventErrorColor}" />
+        <Setter Property="HorizontalOptions" Value="Start" />
+    </Style>
+
+    <Style x:Key="CircleOrangeFilledButtonStyle" TargetType="Button" BasedOn="{StaticResource IconBtnStyle}">
+        <Setter Property="BackgroundColor" Value="Orange" />
+        <Setter Property="HorizontalOptions" Value="Start" />
+    </Style>
+
+    <Style x:Key="CircleDoneOrangeFilledButtonStyle" TargetType="Button" BasedOn="{StaticResource CircleOrangeFilledButtonStyle}">
+        <Setter Property="Text" Value="{x:Static r:TrnIconFont.Done}" />
+    </Style>
+
+    <Style x:Key="ReadingsInputContentView" TargetType="ContentView">
+        <Setter Property="Margin" Value="0"/>
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Content">
+            <Setter.Value>
+                <StackLayout Spacing="{DynamicResource DefaultItemSpacing}" Margin="0">
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_ActiveEnergyT1}"
+                                Text="{Binding ActiveEnergykWhT1}"
+                                IsReadOnly="True" />
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_ActiveEnergyT2}"
+                                Text="{Binding ActiveEnergykWhT2}"
+                                IsReadOnly="True" />
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_ActiveEnergyT3}"
+                                Text="{Binding ActiveEnergykWhT3}"
+                                IsReadOnly="True" />
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_ActiveEnergyT4}"
+                                Text="{Binding ActiveEnergykWhT4}"
+                                IsReadOnly="True" />
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_ActiveEnergyT5}"
+                                Text="{Binding ActiveEnergykWhT5}"
+                                IsReadOnly="True" />
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_ActiveEnergyT6}"
+                                Text="{Binding ActiveEnergykWhT6}"
+                                IsReadOnly="True" />
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_ReactiveEnergyT1}"
+                                Text="{Binding ReactiveEnergykvarhT1}"
+                                IsReadOnly="True" />
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_ReactiveEnergyT2}"
+                                Text="{Binding ReactiveEnergykvarhT2}"
+                                IsReadOnly="True" />
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_ReactiveEnergyT3}"
+                                Text="{Binding ReactiveEnergykvarhT3}"
+                                IsReadOnly="True" />
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_ReactiveEnergyT4}"
+                                Text="{Binding ReactiveEnergykvarhT4}"
+                                IsReadOnly="True" />
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_ReactiveEnergyT5}"
+                                Text="{Binding ReactiveEnergykvarhT5}"
+                                IsReadOnly="True" />
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_ReactiveEnergyT6}"
+                                Text="{Binding ReactiveEnergykvarhT6}"
+                                IsReadOnly="True" />
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_PeakPowerT1}"
+                                Text="{Binding PeakPowerkWT1}"
+                                IsReadOnly="True" />
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_ActivePeakPowerT1Timestamp}"
+                                Text="{Binding ActivePeakPowerT1Timestamp}"
+                                IsReadOnly="True" />
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_PeakPowerT2}"
+                                Text="{Binding PeakPowerkWT2}"
+                                IsReadOnly="True" />
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_ActivePeakPowerT2Timestamp}"
+                                Text="{Binding ActivePeakPowerT2Timestamp}"
+                                IsReadOnly="True" />
+
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_PeakPowerT3}"
+                                Text="{Binding PeakPowerkWT3}"
+                                IsReadOnly="True" />
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_ActivePeakPowerT3Timestamp}"
+                                Text="{Binding ActivePeakPowerT3Timestamp}"
+                                IsReadOnly="True" />
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_PeakPowerT4}"
+                                Text="{Binding PeakPowerkWT4}"
+                                IsReadOnly="True" />
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_ActivePeakPowerT4Timestamp}"
+                                Text="{Binding ActivePeakPowerT4Timestamp}"
+                                IsReadOnly="True" />
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_PeakPowerT5}"
+                                Text="{Binding PeakPowerkWT5}"
+                                IsReadOnly="True" />
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_ActivePeakPowerT5Timestamp}"
+                            Text="{Binding ActivePeakPowerT5Timestamp}"
+                                IsReadOnly="True" />
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_PeakPowerT6}"
+                                Text="{Binding PeakPowerkWT6}"
+                                IsReadOnly="True" />
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_ActivePeakPowerT6Timestamp}"
+                                Text="{Binding ActivePeakPowerT6Timestamp}"
+                                IsReadOnly="True" />
+                </StackLayout>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="ReadingsOutputContentView" TargetType="ContentView">
+        <Setter Property="Margin" Value="0"/>
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Content">
+            <Setter.Value>
+                <StackLayout Spacing="{DynamicResource DefaultItemSpacing}" Margin="0">
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_ActiveEnergyInOutputT1}"
+                                Text="{Binding ActiveEnergyInOutputT1}"
+                                IsReadOnly="True" />
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_ActiveEnergyInOutputT2}"
+                                Text="{Binding ActiveEnergyInOutputT2}"
+                                IsReadOnly="True" />
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_ActiveEnergyInOutputT3}"
+                                Text="{Binding ActiveEnergyInOutputT3}"
+                                IsReadOnly="True" />
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_ActiveEnergyInOutputT4}"
+                                Text="{Binding ActiveEnergyInOutputT4}"
+                                IsReadOnly="True" />
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_ActiveEnergyInOutputT5}"      
+                                Text="{Binding ActiveEnergyInOutputT5}"
+                                IsReadOnly="True" />
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_ActiveEnergyInOutputT6}"
+                                Text="{Binding ActiveEnergyInOutputT6}"
+                                IsReadOnly="True" />
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_ReactiveEnergyInOutputT1}"
+                                Text="{Binding ReactiveEnergyInOutputT1}"
+                                IsReadOnly="True" />
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_ReactiveEnergyInOutputT2}"
+                                Text="{Binding ReactiveEnergyInOutputT2}"
+                                IsReadOnly="True" />
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_ReactiveEnergyInOutputT3}"
+                                Text="{Binding ReactiveEnergyInOutputT3}"
+                                IsReadOnly="True" />
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_ReactiveEnergyInOutputT4}"
+                                Text="{Binding ReactiveEnergyInOutputT4}"
+                                IsReadOnly="True" />
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_ReactiveEnergyInOutputT5}"
+                                Text="{Binding ReactiveEnergyInOutputT5}"
+                                IsReadOnly="True" />
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_ReactiveEnergyInOutputT6}"
+                                Text="{Binding ReactiveEnergyInOutputT6}"
+                                IsReadOnly="True" />
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_PeakPowerInOutputT1}"
+                                Text="{Binding PeakPowerInOutputT1}"
+                                IsReadOnly="True" />
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_ActivePeakPowerInOutputT1Timestamp}"
+                                Text="{Binding ActivePeakPowerInOutputT1Timestamp}"
+                                IsReadOnly="True" />
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_PeakPowerInOutputT2}"
+                                Text="{Binding PeakPowerInOutputT2}"
+                                IsReadOnly="True" />
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_ActivePeakPowerInOutputT2Timestamp}"
+                                Text="{Binding ActivePeakPowerInOutputT2Timestamp}"
+                                IsReadOnly="True" />
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_PeakPowerInOutputT3}"
+                                Text="{Binding PeakPowerInOutputT3}"
+                                IsReadOnly="True" />
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_ActivePeakPowerInOutputT3Timestamp}"
+                                Text="{Binding ActivePeakPowerInOutputT3Timestamp}"
+                                IsReadOnly="True" />
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_PeakPowerInOutputT4}"
+                                Text="{Binding PeakPowerInOutputT4}"
+                                IsReadOnly="True" />
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_ActivePeakPowerInOutputT4Timestamp}"
+                                Text="{Binding ActivePeakPowerInOutputT4Timestamp}"
+                                IsReadOnly="True" />
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_PeakPowerInOutputT5}"
+                                Text="{Binding PeakPowerInOutputT5}"
+                                IsReadOnly="True" />
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_ActivePeakPowerInOutputT5Timestamp}"
+                                Text="{Binding ActivePeakPowerInOutputT5Timestamp}"
+                                IsReadOnly="True" />
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_PeakPowerInOutputT6}"
+                                Text="{Binding PeakPowerInOutputT6}"
+                                IsReadOnly="True" />
+
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_ActivePeakPowerInOutputT6Timestamp}"
+                                Text="{Binding ActivePeakPowerInOutputT6Timestamp}"
+                                IsReadOnly="True" />
+                </StackLayout>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="CommandButtonsContainerStackLayoutStyle" TargetType="StackLayout">
+        <Setter Property="Margin" Value="{DynamicResource EndDialogContentMargin}" />
+        <Setter Property="Spacing" Value="8" />
+        <Setter Property="Orientation" Value="Horizontal" />
+    </Style>
+
+    <Style x:Key="GeneralBoxDialogStyle" TargetType="Frame">
+        <Setter Property="BackgroundColor" Value="White"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="CornerRadius" Value="0"/>
+    </Style>
+    
+    <Style x:Key="GeneralBoxWithPaddingDialogStyle" TargetType="Frame">
+        <Setter Property="BackgroundColor" Value="#F0F0F0"/>
+        <Setter Property="Padding" Value="10"/>
+        <Setter Property="CornerRadius" Value="0"/>
+    </Style>
+
+    <Style x:Key="HelpIconButtonStyle" TargetType="Button" BasedOn="{StaticResource IconBtnStyle}">
+        <Setter Property="TextColor" Value="#858585" />
+        <Setter Property="WidthRequest" Value="50" />
+        <Setter Property="HeightRequest" Value="50" />
+        <Setter Property="CornerRadius" Value="25" />
+        <Setter Property="FontSize" Value="50" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="InputTransparent" Value="True" />
+    </Style>
+
+    <Style x:Key="NoDeviceFoundLabelStyle" TargetType="Label">
+        <Setter Property="Margin" Value="0,5,0,0" />
+        <Setter Property="HorizontalOptions" Value="Center"/>
+        <Setter Property="FontSize" Value="22" />
+        <Setter Property="TextColor" Value="Black"/>
+    </Style>
+    
+    <Style x:Key="NoDeviceModelDescriptionLabelStyle" TargetType="Label">
+        <Setter Property="Margin" Value="0,5,0,0" />
+        <Setter Property="HorizontalOptions" Value="Center"/>
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="TextColor" Value="#8A000000"/>
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+    </Style>
+    
+    <Style x:Key="NavigationMenuItemFrameStyle" TargetType="Frame">
+        <Setter Property="Padding" Value="0,12,12,12" />
+        <Setter Property="BackgroundColor" Value="White" />
+        <Setter Property="CornerRadius" Value="8" />
+    </Style>
+
+    <Style x:Key="MenuItemHeaderFrameStyle" TargetType="Frame">
+        <Setter Property="Margin" Value="12,0"/>
+        <Setter Property="Padding" Value="6"/>
+        <Setter Property="HeightRequest" Value="24"/>
+        <Setter Property="WidthRequest" Value="24"/>
+         <Setter Property="CornerRadius" Value="18"/>
+        <Setter Property="BackgroundColor" Value="{StaticResource Terranova700}"/>
+    </Style>
+
+    <Style x:Key="MenuItemHeaderTransparentFrameStyle" TargetType="Frame" BasedOn="{StaticResource MenuItemHeaderFrameStyle}">
+        <Setter Property="Margin" Value="0"/>
+        <Setter Property="BackgroundColor" Value="Transparent"/>
+    </Style>
+
+    <Style x:Key="MenuItemHeaderLabelIconStyle" TargetType="Label" BasedOn="{StaticResource LabelIconStyle}">
+        <Setter Property="Margin" Value="0"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="TextColor" Value="White" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
+    <Style x:Key="MenuItemHeaderCaptionLabelStyle" TargetType="Label">
+        <Setter Property="FontAttributes" Value="Bold"/>
+        <Setter Property="VerticalOptions" Value="Center"/>
+        <Setter Property="FontSize" Value="Subtitle"/>
+        <Setter Property="TextColor" Value="{StaticResource Terranova700}"/>
+    </Style>
+
+    <Style x:Key="CommandBarButtonViewPrimaryStyle" TargetType="{x:Type cc:CommandBarButtonView}">
+        <Setter Property="ButtonBackgroundColor" Value="{DynamicResource PrimaryColor}"/>
+        <Setter Property="ButtonTextColor" Value="White"/>
+    </Style>
+
+    <!-- Download events -->
+    <Style x:Key="TotalVolumeDescriptionLabelStyle" TargetType="Label" BasedOn="{StaticResource FormLabelStyle}">
+        <Setter Property="FontSize" Value="Medium" />
+        <Setter Property="Margin" Value="10,5,0,0" />
+        <Setter Property="VerticalOptions" Value="Start" />
+        <Setter Property="TextColor" Value="Black"/>
+        <Setter Property="LineBreakMode" Value="NoWrap"/>
+    </Style>
+
+    <Style x:Key="QbcDescriptionLabelStyle" TargetType="Label" BasedOn="{StaticResource FormLabelStyle}">
+        <Setter Property="FontSize" Value="Medium" />
+        <Setter Property="Margin" Value="10,5,0,0" />
+        <Setter Property="VerticalOptions" Value="Start" />
+        <Setter Property="TextColor" Value="Black"/>
+        <Setter Property="LineBreakMode" Value="WordWrap"/>
+    </Style>
+
+    <Style x:Key="TotalVolumeUnderAlarmDescriptionLabelStyle" TargetType="Label" BasedOn="{StaticResource FormLabelStyle}">
+        <Setter Property="FontSize" Value="Medium" />
+        <Setter Property="Margin" Value="10,0,0,0" />
+        <Setter Property="TextColor" Value="Black"/>
+        <Setter Property="LineBreakMode" Value="NoWrap"/>
+    </Style>
+
+    <Style x:Key="EventLevelCircleButtonStyle" TargetType="Button">
+        <Setter Property="CornerRadius" Value="25"/>
+        <Setter Property="WidthRequest" Value="50"/>
+        <Setter Property="HeightRequest" Value="50"/>
+        <Setter Property="VerticalOptions" Value="Center"/>
+        <Setter Property="HorizontalOptions" Value="Center"/>
+        <Setter Property="InputTransparent" Value="True" />
+        <Setter Property="TextColor" Value="White"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Margin" Value="0"/>
+    </Style>
+
+    <Style x:Key="LocalizedEventDescriptionLabelStyle" TargetType="Label" BasedOn="{StaticResource FormLabelStyle}">
+        <Setter Property="FontSize" Value="Medium" />
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="Text" Value="{Binding Path=LocalizedEventDescription}" />
+        <Setter Property="VerticalOptions" Value="Start" />
+        <Setter Property="TextColor" Value="Black"/>
+    </Style>
+</ResourceDictionary>

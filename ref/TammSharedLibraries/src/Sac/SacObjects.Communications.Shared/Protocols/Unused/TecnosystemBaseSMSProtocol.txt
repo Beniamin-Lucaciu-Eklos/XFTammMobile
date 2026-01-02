@@ -1,0 +1,55 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+
+using SACObjects.Communications.Devices;
+using SACObjects.Communications;
+
+namespace SACObjects.Communications.Protocols
+{
+    public abstract class TecnosystemBaseSMSProtocol : BaseProtocol, ISMSBaseProtocol
+    {
+        //protected List<SmsReceived> _messagesReceived;
+        protected List<SmsToSendData> _messagesToSent;
+        protected Feedback feedbackDelegate;
+
+        protected TecnosystemBaseSMSProtocol()
+        {
+            _messagesToSent = new List<SmsToSendData>();
+            //_messagesReceived = new List<SmsReceived>();
+        }
+
+        //public List<SmsReceived> getReceivedSMSList()
+        //{
+        //    return _messagesReceived;
+        //}
+
+        public List<SmsToSendData> getSMSToSendList()
+        {
+            return _messagesToSent;
+        }
+
+        public void EnqueueSmsToSend(byte[] content)
+        {
+            SmsToSendData smsToEnqueue = new SmsToSendData();
+            smsToEnqueue.byteArraySmsData = content.Clone() as byte[];
+            smsToEnqueue.feedbackMethod += feedbackDelegate;
+            _messagesToSent.Add(smsToEnqueue);
+        }
+
+        public void EnqueueSmsToSend(byte[] content, string GSMPhoneNumber)
+        {
+            SmsToSendData smsToEnqueue = new SmsToSendData();
+            smsToEnqueue.PhoneNumber = GSMPhoneNumber;
+            smsToEnqueue.byteArraySmsData = content.Clone() as byte[];
+            smsToEnqueue.feedbackMethod += feedbackDelegate;
+            _messagesToSent.Add(smsToEnqueue);
+        }
+
+        public void setFeedbackDelegate(Feedback feedbackMethod)
+        {
+            feedbackDelegate = feedbackMethod;
+        }
+    }
+}

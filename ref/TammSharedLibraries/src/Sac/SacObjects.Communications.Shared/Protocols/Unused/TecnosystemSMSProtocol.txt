@@ -1,0 +1,123 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using PersistentStore;
+using SACObjects.Common;
+using SACObjects.Communications;
+using SACObjects.Communications.Devices;
+using Terranova.CrossPlatform.Core.Diagnostics.TUF;
+using TCS_NEXT_Library;
+using SACObjects.Communications.Protocols;
+using SharedDataStore;
+
+namespace SACObjects.Communications.Protocols
+{
+    public class TecnosystemSMSProtocol : TecnosystemBaseSMSProtocol
+    {
+
+        protected SMSDevice _SMSDevice { get { return (SMSDevice)_device; } }
+
+        public TecnosystemSMSProtocol() 
+        {
+            protoc = Protocolli.TECNOSYSTEM;
+            cmod = StrategyMode.SMS_Inbound;
+        }
+
+        public TecnosystemSMSProtocol(SMSDevice smsDev) : this()
+        {
+            _device = smsDev;
+            cmod = StrategyMode.SMS_Inbound;
+        }
+
+        public byte[] GetReceivedSMS()
+        {
+            //return _SMSDevice.GetReceivedSMS();
+            byte[] smsData = null;
+            _SMSDevice.Receive(out smsData, 140, 10);
+            return smsData;
+        }
+
+        public DateTime GetReceivedMessageDateTime() 
+        {
+            return _SMSDevice.MsgReceivedDateTime;
+        }
+
+        protected override CommunicationResult Identification(out IdentifyData identifData)
+        {
+            CommunicationResult commResult = CommunicationResult.OK_OK;
+            //this.identifData = identifData;
+            identifData = new IdentifyData(Globals.UNKNOWN_IDENTIFIER, Costruttore.FIORENTINI_NEXT); //Come faccio a distinguere fra Next e Done?
+            //identifData.idtlt = Globals.UNKNOWN_IDENTIFIER;
+            //identifData.cost = Costruttore.FIORENTINI_NEXT;
+            LoggerManager.Debug("Inizio identification SMS");
+
+            try
+            {
+                string sIDTLT;
+                //Prevedo il posto per le chiavi, così come accade per il CTR, anche se in questo caso le chiavi sono sempre le stesse
+                byte[] key_management;
+                byte[] key_garante;
+                byte[] passw;
+
+                
+                if (!PDRCache.GetKeysByNumTel(_device.RemoteAddress, 0, out sIDTLT, out key_management, out key_garante, out passw))
+                {
+                    //Se non è salvato nel PDR store, sono volatili per diabetici, provo a leggere l'sms e capire se si tratta di una cartolina ne recupero la matricola
+                    return (string.IsNullOrEmpty(_device.RemoteAddress)) ? CommunicationResult.KO_SecurityMissing : CommunicationResult.KO_AmbiguousID;
+                }
+                else 
+                {
+                    //Probabilmente conviene recuperare le informazioni contenute nella srTMP StrategyRegistry
+                    identifData.idtlt = sIDTLT.ToUpper();
+
+                    if (identifData.idtlt.Contains("NXT"))
+                    {
+                        //NEXT
+                        identifData.cost = Costruttore.FIORENTINI_NEXT;
+                    }
+                    else
+                    {
+                        //DRONE KOMPACT
+                        identifData.cost = Costruttore.FIORENTINI_DK;
+                    }
+
+                    commResult = CommunicationResult.OK_OK;
+                    LoggerManager.Warn("Identificato SMS arrivato dal dispositivo {1}@{0}!", _device.RemoteAddress, sIDTLT);
+                }
+            }
+            catch (Exception ex)
+            {
+                LoggerManager.Error("ID {0} - Exception {1}", _device.RemoteAddress, ex.Message);
+                identifData.idtlt = "N.D.";
+                commResult = CommunicationResult.KO_HostDisconnected;
+            }
+            return commResult;
+        }
+
+        public void DECODE_DATI_GIORNALIERI(cls_ProtNext.REP_GIORNALIERO objDATI_DISPOSITIVO, ref List<Tecnosystem.CAMPIONE_DATI> LISTA_DATI_GIORNALIERI)
+        {
+            if (identifData.cost == Costruttore.FIORENTINI_NEXT)
+            {
+                TecnosystemProtocol.DECODE_DATA_UTILITY.DECODE_DATI_GIORNALIERI(objDATI_DISPOSITIVO,  Tecnosystem.DEVICE_TYPE.NEXT, ref LISTA_DATI_GIORNALIERI);
+            }
+            else
+            {
+                TecnosystemProtocol.DECODE_DATA_UTILITY.DECODE_DATI_GIORNALIERI(objDATI_DISPOSITIVO, Tecnosystem.DEVICE_TYPE.DRONE_KOMPACT, ref LISTA_DATI_GIORNALIERI);
+            }
+        }
+
+        public void SendSMSAnswer(byte[] DATA, string GSMNumber)
+        {
+            EnqueueSmsToSend(DATA, GSMNumber);
+            IncrementMessageSentCounter(DATA.Length);
+        }
+
+        public override void EndSession(bool waitForAnswer)
+        {
+            // non va fatta la smsDev.CloseCom() (che comunque e' vuota)
+        }
+
+
+    }
+}

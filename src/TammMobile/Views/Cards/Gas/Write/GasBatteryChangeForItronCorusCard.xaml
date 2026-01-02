@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<c:TrnCard xmlns="http://xamarin.com/schemas/2014/forms" 
+           xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+           xmlns:d="http://xamarin.com/schemas/2014/forms/design"
+           xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+           xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+           xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+           xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+           xmlns:local="clr-namespace:TammMobile.Core.Comm;assembly=TammMobile.Core"
+           HeaderCaption="{x:Static ResClient:Resources.BatteryChangeDisplayName}"
+           HeaderSymbol="{x:Static r:TrnIconFont.Battery5Bar}"
+           mc:Ignorable="d"
+           x:Class="TammMobile.Views.Cards.Gas.Write.GasBatteryChangeForItronCorusCard">
+    
+    
+    <StackLayout x:Name="content" Spacing="{DynamicResource DefaultItemSpacing}">
+        <!--<Image Source="{local:EmbeddedImage ResourceId= TammMobile.Resources.Images.ItronCorus.battery_change_itron_corus_step1.png}"/>-->
+        
+
+    </StackLayout>
+</c:TrnCard>

@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary xmlns="http://xamarin.com/schemas/2014/forms"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                    xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+                    xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+                    x:Class="Terranova.CrossPlatform.Mobile.Template.ResourceDictionaries.AppStyles">
+
+
+    <Style x:Key="CommandButtonsContainerStackLayoutStyle" TargetType="StackLayout">
+        <Setter Property="Margin" Value="{DynamicResource EndDialogContentMargin}" />
+        <Setter Property="Spacing" Value="8" />
+        <Setter Property="Orientation" Value="Horizontal" />
+    </Style>
+
+
+    <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="TextColor" Value="White"/>
+        <Setter Property="Margin" Value="{DynamicResource OnlyVerticalMargin}"/>
+        <Setter Property="BackgroundColor" Value="{DynamicResource PrimaryColor}"/>
+    </Style>
+
+
+
+
+
+</ResourceDictionary>

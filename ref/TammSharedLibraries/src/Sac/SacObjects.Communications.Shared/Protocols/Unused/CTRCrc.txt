@@ -1,0 +1,143 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+
+namespace SACObjects.Communications.Protocols
+{
+    /// <summary>
+    /// Classe statica con le funzioni per il calcolo del CRC16-CCITT
+    /// con il polinomio generatore utilizzato dal protocollo CTR
+    /// </summary>
+    static class CTRCrc
+    {
+        const ushort polynomial = 0x3D65;
+        static ushort[] table;
+
+        /// <summary>
+        /// Costruttore statico della classe: genera (una sola volta)
+        /// la tabella di lookup necessaria al calcolo veloce del CRC
+        /// </summary>
+        static CTRCrc()
+        {
+            table = new ushort[256];
+            ushort temp, a;
+            for (int i = 0; i < table.Length; ++i)
+            {
+                temp = 0;
+                a = (ushort)(i << 8);
+                for (int j = 0; j < 8; ++j) 
+                {
+                    if (((temp ^ a) & 0x8000) != 0) 
+                    {
+                        temp = (ushort)((temp << 1) ^ polynomial);
+                    }
+                    else
+                    {
+                        temp <<= 1;
+                    }
+                    a <<= 1;
+                }
+                table[i] = temp;
+            }
+        }
+
+        /// <summary>
+        /// Calcola il CRC dell'array di byte specificato (o di un suo subset)
+        /// </summary>
+        /// <param name="data">array di byte di cui calcolare il CRC (anche parziale)</param>
+        /// <param name="offset">offset del primo byte dell'array da cui calcolare il CRC</param>
+        /// <param name="len">numero di byte dell'array su cui calcolare il CRC</param>
+        /// <returns>CRC calcolato</returns>
+        public static ushort CalcolaCRC(byte[] data, int offset, int len)
+        {
+            ushort crc = 0xffff;
+            for (int i = offset; i < offset + len; ++i)
+            {
+                crc = (ushort)((crc << 8) ^ table[((crc >> 8) ^ data[i])]);
+            }
+            return (ushort)(~crc);
+        }
+
+        /// <summary>
+        /// Calcola il CRC dell'array di byte specificato (o di un suo subset)
+        /// </summary>
+        /// <param name="data">array di byte di cui calcolare il CRC (anche parziale)</param>
+        /// <param name="offset">offset del primo byte dell'array da cui calcolare il CRC</param>
+        /// <param name="len">numero di byte dell'array su cui calcolare il CRC</param>
+        /// <returns>CRC calcolato (come array di 2 byte)</returns>
+        public static byte[] CalcolaByteCRC(byte[] data, int offset, int len)
+        {
+            ushort crc = CalcolaCRC(data, offset, len);
+            return BitConverter.GetBytes(crc);
+        }
+    }
+
+    /// <summary>
+    /// Classe statica con le funzioni per il calcolo del CRC16-DNP
+    /// con il polinomio generatore utilizzato dal protocollo CTR
+    /// </summary>
+    static class CTRCrcDnp
+    {
+        const ushort polynomial = 0xA6BC;
+        static ushort[] table;
+
+        /// <summary>
+        /// Costruttore statico della classe: genera (una sola volta)
+        /// la tabella di lookup necessaria al calcolo veloce del CRC
+        /// </summary>
+        static CTRCrcDnp()
+        {
+            table = new ushort[256];
+            ushort crc, c;
+            for (int i = 0; i < table.Length; ++i)
+            {
+                crc = 0;
+                c = (ushort)i;
+                for (int j = 0; j < 8; ++j)
+                {
+                    if (((crc ^ c) & 0x0001) != 0)
+                    {
+                        crc = (ushort)((crc >> 1) ^ polynomial);
+                    }
+                    else
+                    {
+                        crc >>= 1;
+                    }
+                    c >>= 1;
+                }
+                table[i] = crc;
+            }
+        }
+
+        /// <summary>
+        /// Calcola il CRC dell'array di byte specificato (o di un suo subset)
+        /// </summary>
+        /// <param name="data">array di byte di cui calcolare il CRC (anche parziale)</param>
+        /// <param name="offset">offset del primo byte dell'array da cui calcolare il CRC</param>
+        /// <param name="len">numero di byte dell'array su cui calcolare il CRC</param>
+        /// <returns>CRC calcolato</returns>
+        public static ushort CalcolaCRC(byte[] data, int offset, int len)
+        {
+            ushort crc = 0;
+            for (int i = offset; i < offset + len; ++i)
+            {
+                crc = (ushort)((crc >> 8) ^ table[(crc ^ data[i]) & 0xff]);
+            }
+            return (ushort)(~crc);
+        }
+
+        /// <summary>
+        /// Calcola il CRC dell'array di byte specificato (o di un suo subset)
+        /// </summary>
+        /// <param name="data">array di byte di cui calcolare il CRC (anche parziale)</param>
+        /// <param name="offset">offset del primo byte dell'array da cui calcolare il CRC</param>
+        /// <param name="len">numero di byte dell'array su cui calcolare il CRC</param>
+        /// <returns>CRC calcolato (come array di 2 byte)</returns>
+        public static byte[] CalcolaByteCRC(byte[] data, int offset, int len)
+        {
+            ushort crc = CalcolaCRC(data, offset, len);
+            return BitConverter.GetBytes(crc);
+        }
+    }
+}

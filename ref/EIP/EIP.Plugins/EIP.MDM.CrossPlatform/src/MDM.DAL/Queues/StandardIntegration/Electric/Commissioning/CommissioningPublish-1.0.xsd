@@ -1,0 +1,82 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tm="http://tamm.terranovasoftware.eu/commissioning/publishes/1.0" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://tamm.terranovasoftware.eu/commissioning/publishes/1.0">
+  <xs:element name="CommissioningPublish">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Outcome" type="tm:OutcomeType" />
+        <xs:element name="CommissioningTimestamp" type="xs:dateTime" />
+        <xs:element name="SupplyPointCode" type="tm:SupplyPointCodeType" />
+        <xs:element name="MeterSerialNumber" type="tm:MeterSerialNumberType" />
+        <xs:element name="MeterStatus" type="tm:MeterStatusType" />
+        <xs:element name="ExecutionTimestamp" type="xs:dateTime" minOccurs="0" />
+        <xs:element name="LinePhase" type="xs:string" minOccurs="0" />
+        <xs:element name="InvertedPhase" type="xs:boolean" minOccurs="0" />
+        <xs:element name="Source" type="tm:SourceType" minOccurs="0" />
+        <xs:element name="ErrorCode" type="tm:ErrorCodeType" minOccurs="0" />
+        <xs:element name="ErrorMessage" type="xs:string" minOccurs="0" />
+      </xs:sequence>
+      <xs:attribute ref="tm:MessageId" use="required" />
+      <xs:attribute ref="tm:MessageTimestamp" use="required" />
+      <xs:attribute ref="tm:CompanyCode" use="optional" />
+    </xs:complexType>
+  </xs:element>
+
+  <xs:simpleType name="OutcomeType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Success"/>
+      <xs:enumeration value="Failed"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="SupplyPointCodeType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Z0-9_]{1,32}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="MeterSerialNumberType">
+    <xs:restriction base="xs:string"/>
+  </xs:simpleType>
+
+  <xs:simpleType name="MeterStatusType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Installed"/>
+      <xs:enumeration value="Removed"/>
+      <xs:enumeration value="Reachable"/>
+      <xs:enumeration value="Unreachable"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="SourceType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="PLC"/>
+      <xs:enumeration value="RF"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ErrorCodeType">
+    <xs:restriction base = "xs:string">
+      <xs:length value = "4"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:attribute name="MessageId" type="tm:IdType" />
+
+  <xs:attribute name="MessageTimestamp" type="xs:dateTime" />
+
+  <xs:simpleType name="IdType">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="36"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:attribute name="CompanyCode" type="tm:CompanyCodeType" />
+
+  <xs:simpleType name="CompanyCodeType">
+    <xs:restriction base = "xs:string">
+      <xs:length value = "4"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+</xs:schema>
+

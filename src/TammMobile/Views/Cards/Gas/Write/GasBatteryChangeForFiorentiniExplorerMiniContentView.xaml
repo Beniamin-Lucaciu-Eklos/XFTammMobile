@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ContentView xmlns="http://xamarin.com/schemas/2014/forms" 
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:d="http://xamarin.com/schemas/2014/forms/design"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+             xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+             xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+             xmlns:res="clr-namespace:TammMobile.Resources;assembly=TammMobile.Resources"
+             xmlns:local="clr-namespace:TammMobile.Core.Comm;assembly=TammMobile.Core"
+             mc:Ignorable="d"
+             x:Class="TammMobile.Views.Cards.Gas.Write.GasBatteryChangeForFiorentiniExplorerMiniContentView">
+
+    <ContentView.Resources>
+        <Style x:Key="DescriptionLabelStyle" TargetType="Label" BasedOn="{StaticResource FormLabelStyle}">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="TextColor" Value="Black"/>
+            <Setter Property="Margin" Value="{DynamicResource OnlyTopMargin}"/>
+        </Style>
+
+        <Style x:Key="StepImageStyle" TargetType="Image">
+            <Setter Property="Aspect" Value="Fill"/>
+            <Setter Property="WidthRequest" Value="200"/>
+            <Setter Property="HeightRequest" Value="300"/>
+            <Setter Property="Margin" Value="{DynamicResource OnlyTopMargin}"/>
+            <Setter Property="VerticalOptions" Value="StartAndExpand"/>
+        </Style>
+    </ContentView.Resources>    
+    
+    <StackLayout x:Name="content" Spacing="0">
+        <Label Text="{x:Static ResClient:Resources.BatteryChangeForFiorentiniExplorerMiniStephw1}" 
+               Style="{DynamicResource DescriptionLabelStyle}"/>
+
+        <Label Text="{x:Static ResClient:Resources.BatteryChangeForFiorentiniExplorerMiniStephw2}" 
+               Style="{DynamicResource DescriptionLabelStyle}"/>
+
+        <Image Source="{res:TrnImageResource Source=TammMobile.Resources.Images.collegamento_batteria_explorer_mini.png}"    
+               Style="{StaticResource StepImageStyle}"/>
+
+        <Label Text="{x:Static ResClient:Resources.BatteryChangeForFiorentiniExplorerMiniStephw3}"
+               Style="{DynamicResource DescriptionLabelStyle}"/>
+
+        <Image Source="{res:TrnImageResource Source=TammMobile.Resources.Images.alloggiamento_batteria_explorer_mini.png}"   
+               Style="{StaticResource StepImageStyle}"/>
+
+        <Label Text="{x:Static ResClient:Resources.BatteryChangeForFiorentiniExplorerMiniStephw4}"
+               Style="{DynamicResource DescriptionLabelStyle}"/>
+        
+        <Label Text="{x:Static ResClient:Resources.BatteryChangeForFiorentiniExplorerMiniStephw5}"
+               Style="{DynamicResource DescriptionLabelStyle}"/>
+        
+        <Label Text="{x:Static ResClient:Resources.BatteryChangeForFiorentiniExplorerMiniStephw6}"
+               Style="{DynamicResource DescriptionLabelStyle}"/>
+
+        <Label Text="{x:Static ResClient:Resources.SelectBatteries}"
+               Style="{DynamicResource FormLabelStyle}"
+               Margin="{DynamicResource OnlyTopMargin}"/>
+        <c:TrnValidatedSwitch Header="{x:Static ResClient:Resources.BatteryEVCD}" 
+                     IsToggled="{Binding IsBatteryEVCDToggled}"
+                     IsVisible="{Binding IsBatteryEVCDSupported}"
+                     Margin="{DynamicResource OnlyTopMargin}"/>
+        <c:TrnValidatedSwitch Header="{x:Static ResClient:Resources.BatteryModem}" 
+                     IsToggled="{Binding IsBatteryModemToggled}"
+                     IsVisible="{Binding IsBatteryModemSupported}"
+                     Margin="{DynamicResource OnlyTopMargin}"/>
+
+        <c:TrnValidatedPicker Header="{x:Static ResClient:Resources.BatteryType}"
+                              ItemsSource="{Binding BatteriesType}"
+                              SelectedItem="{Binding SelectedBatteryType}"
+                              ValidationPath="SelectedBatteryType"
+                              IsEditable="{Binding IsSelectedBatteryTypeEditable}"
+                              Margin="{DynamicResource OnlyTopMargin}"/>
+    </StackLayout>
+</ContentView>

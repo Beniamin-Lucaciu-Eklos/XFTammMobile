@@ -1,0 +1,89 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tm="http://tamm.terranovasoftware.eu/masterfiles/operators/requests/1.0" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://tamm.terranovasoftware.eu/masterfiles/operators/requests/1.0">
+  <xs:element name="OperatorRequest">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Create" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="OperatorId" type="tm:OperatorIdType" />
+              <xs:element name="OperatorDescription" type="tm:OperatorDescriptionType" />
+              <xs:element name="OperatorEmail" type="tm:EmailType" minOccurs="0" />
+              <xs:element name="OperationalUnitId" type="tm:OperationalUnitIdType" minOccurs="0" maxOccurs="unbounded" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Update" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="OperatorId" type="tm:OperatorIdType" />
+              <xs:element name="OperatorDescription" type="tm:OperatorDescriptionType" />
+              <xs:element name="OperatorEmail" type="tm:EmailType" minOccurs="0" />
+              <xs:element name="OperationalUnitId" type="tm:OperationalUnitIdType" minOccurs="0" maxOccurs="unbounded" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Delete" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="OperatorId" type="tm:OperatorIdType" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute ref="tm:RequestId" use="required" />
+      <xs:attribute ref="tm:RequestTimestamp" use="optional" />
+      <xs:attribute ref="tm:Action" use="required" />
+      <xs:attribute ref="tm:CompanyCode" use="optional" />
+    </xs:complexType>
+  </xs:element>
+
+  <xs:simpleType name="OperatorIdType">
+    <xs:restriction base="xs:string"/>
+  </xs:simpleType>
+
+  <xs:simpleType name="OperatorDescriptionType">
+    <xs:restriction base="xs:string">
+      <xs:whiteSpace value="preserve"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="OperationalUnitIdType">
+    <xs:restriction base="xs:string"/>
+  </xs:simpleType>
+
+  <xs:simpleType name="EmailType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[^@]+@[^\.]+\..+"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:attribute name="RequestId" type="tm:IdType" />
+
+  <xs:attribute name="RequestTimestamp" type="xs:dateTime" />
+
+  <xs:simpleType name="IdType">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="36"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:attribute name="Action" >
+    <xs:simpleType>
+      <xs:restriction base="xs:string">
+        <xs:enumeration value="Create"/>
+        <xs:enumeration value="Update"/>
+        <xs:enumeration value="Delete"/>
+      </xs:restriction>
+    </xs:simpleType>
+  </xs:attribute>
+
+  <xs:attribute name="CompanyCode" type="tm:CompanyCodeType" />
+
+  <xs:simpleType name="CompanyCodeType">
+    <xs:restriction base = "xs:string">
+      <xs:length value = "4"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+</xs:schema>

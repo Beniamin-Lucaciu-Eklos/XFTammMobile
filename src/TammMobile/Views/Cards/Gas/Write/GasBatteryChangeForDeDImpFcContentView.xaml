@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ContentView xmlns="http://xamarin.com/schemas/2014/forms" 
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:d="http://xamarin.com/schemas/2014/forms/design"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+             xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+             xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+             xmlns:res="clr-namespace:TammMobile.Resources;assembly=TammMobile.Resources"
+             xmlns:local="clr-namespace:TammMobile.Core.Comm;assembly=TammMobile.Core"
+             mc:Ignorable="d"
+             x:Class="TammMobile.Views.Cards.Gas.Write.GasBatteryChangeForDeDImpFcContentView">
+
+    <ContentView.Resources>
+        <Style x:Key="DescriptionLabelStyle" TargetType="Label" BasedOn="{StaticResource FormLabelStyle}">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="TextColor" Value="Black"/>
+            <Setter Property="Margin" Value="{DynamicResource OnlyTopMargin}"/>
+        </Style>
+
+        <Style x:Key="DisplayNameGroupLabelStyle" TargetType="Label" BasedOn="{StaticResource DescriptionLabelStyle}">
+            <Setter Property="FontAttributes" Value="Bold"/>
+        </Style>
+
+        <Style x:Key="HorizantalDialogSignImageStyle" TargetType="c:TrnImage">
+            <Setter Property="HorizontalOptions" Value="Fill"/>
+            <Setter Property="VerticalOptions" Value="Fill"/>
+        </Style>
+    </ContentView.Resources>    
+    
+    <StackLayout x:Name="content" Spacing="0">
+        <Label Text="{x:Static ResClient:Resources.BatteryChangeDeDImpFcStep1}" 
+               Style="{DynamicResource DescriptionLabelStyle}"/>
+        
+        <c:TrnImage Style="{DynamicResource DialogSignImageStyle}" 
+                    Source="battery_change_DeDImpFc_step1"
+                    Margin="{DynamicResource OnlyTopMargin}"/>
+
+        <Label Text="{x:Static ResClient:Resources.BatteryChangeDeDImpFcStep2Header}" 
+               Style="{DynamicResource DisplayNameGroupLabelStyle}"/>
+        <Label Text="{x:Static ResClient:Resources.BatteryChangeDeDImpFcStep2}" 
+               Style="{DynamicResource DescriptionLabelStyle}"/>
+        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto" Margin="{DynamicResource OnlyTopMargin}" HeightRequest="200">
+            <c:TrnImage Style="{DynamicResource HorizantalDialogSignImageStyle}" 
+                        Source="battery_change_DeDImpFc_step2A"/>
+
+            <c:TrnImage Style="{DynamicResource HorizantalDialogSignImageStyle}" 
+                        Source="battery_change_DeDImpFc_step2B"
+                        Grid.Column="1"/>
+        </Grid>
+
+        <Label Text="{x:Static ResClient:Resources.BatteryChangeDeDImpFcStep3Header}" 
+               Style="{DynamicResource DisplayNameGroupLabelStyle}"/>
+        <Label Text="{x:Static ResClient:Resources.BatteryChangeDeDImpFcStep3}" 
+               Style="{DynamicResource DescriptionLabelStyle}"/>
+        <c:TrnImage Style="{DynamicResource DialogSignImageStyle}" 
+                    Source="battery_change_DeDImpFc_step3"
+                    Margin="{DynamicResource OnlyTopMargin}"/>
+        <Label Text="{x:Static ResClient:Resources.BatteryChangeDeDImpFcStep3End}" 
+               Style="{DynamicResource DescriptionLabelStyle}"/>
+
+        <Label Text="{x:Static ResClient:Resources.BatteryChangeDeDImpFcStep4}" 
+               Style="{DynamicResource DescriptionLabelStyle}"/>
+        <c:TrnImage Style="{DynamicResource DialogSignImageStyle}" 
+                    Source="battery_change_DeDImpFc_step4"
+                    Margin="{DynamicResource OnlyTopMargin}"/>
+    </StackLayout>
+</ContentView>

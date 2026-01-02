@@ -1,0 +1,31 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!-- ProjectGuid is a requirement for some tools -->
+		<ProjectGuid>{D9207ABF-127B-4A00-9C4B-ED47E7A185F4}</ProjectGuid>
+		<TargetFramework>netstandard2.0</TargetFramework>
+		<Configurations>Debug;Release;Debug_Test_Features</Configurations>
+		<GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+		<Platforms>AnyCPU</Platforms>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\..\ref\TammSharedLibraries\src\Sac\SacObjects.Abstractions\SacObjects.Abstractions.csproj" />
+		<ProjectReference Include="..\..\..\ref\TammSharedLibraries\src\Sac\SacObjects.Communications.Shared\SacObjects.Communications.Shared.csproj" />
+		<ProjectReference Include="..\..\TammMobile.Core\TammMobile.Core.csproj" />
+		<ProjectReference Include="..\TammMobile.Comm.IEC21.Shared\TammMobile.Comm.IEC21.Shared.csproj" />
+		<ProjectReference Include="..\TammMobile.Comm.Shared\TammMobile.Comm.Shared.csproj" />
+	</ItemGroup>
+
+	<ItemGroup Condition="'$(Configuration)'=='Debug_Test_Features'">
+		<PackageReference Include="Bogus" Version="35.6.1" />
+	</ItemGroup>
+
+	<Target Name="TrnCleanBinObj" Condition="'$(TrnCleanBinObjEnabled)' == 'true' ">
+		<Message Text="Deleting obj folder from $(MSBuildProjectName)..." Importance="high" />
+		<RemoveDir Directories="$(BaseIntermediateOutputPath)" Condition="Exists('$(BaseIntermediateOutputPath)')" ContinueOnError="WarnAndContinue" />
+		<Message Text="Deleting bin folder from $(MSBuildProjectName)..." Importance="high" />
+		<RemoveDir Directories="$(BaseOutputPath)" Condition="Exists('$(BaseOutputPath)')" ContinueOnError="WarnAndContinue" />
+	</Target>
+</Project>

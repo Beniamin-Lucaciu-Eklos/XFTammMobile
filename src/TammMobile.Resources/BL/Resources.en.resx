@@ -1,0 +1,264 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ActivationTSMLibrary" xml:space="preserve">
+    <value>Enabling TSML licence...</value>
+  </data>
+  <data name="MessageImportErrorInvalidCausaleMask" xml:space="preserve">
+    <value>Reason {0} is not valid</value>
+  </data>
+  <data name="MessageImportErrorInvalidVersionMask" xml:space="preserve">
+    <value>The version {0} of {1} is not valid</value>
+  </data>
+  <data name="MessageImportInvalidContentMask" xml:space="preserve">
+    <value>The content of file {0} is not compliant</value>
+  </data>
+  <data name="MessageImportWorkOrderErrorInvalidKOPMask" xml:space="preserve">
+    <value>Operator {0} is not valid</value>
+  </data>
+  <data name="MessageImportWorkOrderErrorUnrecognizableIDNMask" xml:space="preserve">
+    <value>IDN {0} is not aknowledged</value>
+  </data>
+  <data name="WorkOrderErrorCodes_NoActivitiesToImport" xml:space="preserve">
+    <value>No activity to be performed in the received intervention</value>
+  </data>
+  <data name="WorkOrderErrorCodes_None" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="WorkOrderErrorCodes_NoWorkOrderToImport" xml:space="preserve">
+    <value>No intervention to be executed received</value>
+  </data>
+  <data name="WorkOrderErrorCodes_Others" xml:space="preserve">
+    <value>Others</value>
+  </data>
+  <data name="UnableToActivateTSMLibrary" xml:space="preserve">
+    <value>Unable to activate TSML licence</value>
+  </data>
+  <data name="DBAccesException" xml:space="preserve">
+    <value>Error accessing to database:</value>
+  </data>
+  <data name="NoDeviceKeyObtained" xml:space="preserve">
+    <value>No key obtained</value>
+  </data>
+  <data name="DeviceWorkOrderDescriptions_Installation" xml:space="preserve">
+    <value>New installation</value>
+  </data>
+  <data name="DeviceWorkOrderDescriptions_ReadDiagnostics" xml:space="preserve">
+    <value>Diagnostics</value>
+  </data>
+  <data name="DeviceWorkOrderDescriptions_ValveConfiguration" xml:space="preserve">
+    <value>Valve Management</value>
+  </data>
+  <data name="DeviceWorkOrderDescriptions_ValveStateManagement" xml:space="preserve">
+    <value>Valve State Management</value>
+  </data>
+  <data name="DeviceWorkOrderDescriptions_BatteryChange" xml:space="preserve">
+    <value>Battery Change</value>
+  </data>
+  <data name="DeviceWorkOrderDescriptions_AdvancedSettings" xml:space="preserve">
+    <value>Advanced Settings</value>
+  </data>
+  <data name="DeviceWorkOrderDescriptions_ResetCurrentDiagnostics" xml:space="preserve">
+    <value>Diagnostics Reset</value>
+  </data>
+  <data name="DeviceWorkOrderDescriptions_CommunicationManagement" xml:space="preserve">
+    <value>Communication Management</value>
+  </data>
+  <data name="DeviceWorkOrderDescriptions_DataReadings" xml:space="preserve">
+    <value>Readings</value>
+  </data>
+  <data name="DeviceWorkOrderDescriptions_PushData" xml:space="preserve">
+    <value>Push Data</value>
+  </data>
+  <data name="DeviceWorkOrderDescriptions_FirmwareUpdate" xml:space="preserve">
+    <value>Firmware Update</value>
+  </data>
+  <data name="DeviceWorkOrderDescriptions_VolumesAlignment" xml:space="preserve">
+    <value>Volumes Alignment</value>
+  </data>
+  <data name="UnableAccessService" xml:space="preserve">
+    <value>Unable to access the service</value>
+  </data>
+  <data name="ServiceRefusedRequest" xml:space="preserve">
+    <value>Service refused the request</value>
+  </data>
+  <data name="DeviceFirmwareNotReceived" xml:space="preserve">
+    <value>Firmware not acquired</value>
+  </data>
+  <data name="General_MessageAMMServiceAddressMandatory" xml:space="preserve">
+    <value>Set the url of TAMM web service</value>
+  </data>
+  <data name="General_MessageIOPortMandatory" xml:space="preserve">
+    <value>Choose the serial port for communication</value>
+  </data>
+  <data name="General_MessageSynchronizationMandatory" xml:space="preserve">
+    <value>Synchronize data with web service</value>
+  </data>
+  <data name="MessageConfigurationFieldsMandatory" xml:space="preserve">
+    <value>Before using the application</value>
+  </data>
+  <data name="MessageIntegrationErrorInvalidIntegrationCodeMask" xml:space="preserve">
+    <value>Invalid integration code ({0})</value>
+  </data>
+  <data name="MessageIntegrationErrorMissingLicense" xml:space="preserve">
+    <value>Missing License</value>
+  </data>
+  <data name="MessageIntegrationErrorWrongParametersMask" xml:space="preserve">
+    <value>Wrong parameters ({0}:{1})</value>
+  </data>
+  <data name="MessageIntegrationErrorTooManyParametersMask" xml:space="preserve">
+    <value>Too many parameters ({0}:{1})</value>
+  </data>
+  <data name="MessageIntegrationIncompleteWorkOrder" xml:space="preserve">
+    <value>Incomplete work order</value>
+  </data>
+  <data name="NotCompliantFWVersion" xml:space="preserve">
+    <value>Not compliant fw version</value>
+  </data>
+  <data name="DeviceWorkOrderDescriptions_BatteryChangeReset" xml:space="preserve">
+    <value>Battery Change Reset</value>
+  </data>
+  <data name="DeviceWorkOrderDescriptions_CloneConfiguration" xml:space="preserve">
+    <value>CloneConfiguration</value>
+  </data>
+  <data name="DeviceWorkOrderDescriptions_CommunicationTest" xml:space="preserve">
+    <value>Communication Test</value>
+  </data>
+  <data name="DeviceWorkOrderDescriptions_CrossCall" xml:space="preserve">
+    <value>Cross Call</value>
+  </data>
+  <data name="DeviceWorkOrderDescriptions_PM1Affiliation" xml:space="preserve">
+    <value>PM1 Affiliation</value>
+  </data>
+  <data name="DeviceWorkOrderDescriptions_RealTime" xml:space="preserve">
+    <value>Real time</value>
+  </data>
+  <data name="DeviceWorkOrderDescriptions_PostcardSMS" xml:space="preserve">
+    <value>Postcard SMS</value>
+  </data>
+  <data name="DeviceWorkOrderDescriptions_ModemDiagnosticsRealTime" xml:space="preserve">
+    <value>Modem diagnostics real time</value>
+  </data>
+  <data name="SynchronizingATC" xml:space="preserve">
+    <value>Synchronizing ATC...</value>
+  </data>
+  <data name="SynchronizingSHUCAR" xml:space="preserve">
+    <value>Synchronizing SHUCAR...</value>
+  </data>
+</root>

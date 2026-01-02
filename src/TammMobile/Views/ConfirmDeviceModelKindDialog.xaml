@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Frame xmlns="http://xamarin.com/schemas/2014/forms"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:mvvm="http://terranovasoftware.eu"
+       mvvm:DialogLayout.CloseOnBackgroundTapped="False"
+       xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+       xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+       x:Class="TammMobile.Views.ConfirmDeviceModelKindDialog"
+       Style="{DynamicResource DialogFrameStyle}"
+       x:Name="_page">
+
+    <Grid RowSpacing="0" RowDefinitions="Auto,Auto,Auto,Auto">
+        <TemplatedView ControlTemplate="{StaticResource DialogTitleControlTemplate}"/>
+
+        <StackLayout Margin="{DynamicResource CenterDialogContentMargin}" 
+                     Spacing="{DynamicResource DefaultLeftRightMarginSize}"
+                     Grid.Row="1">
+            <Label Text="{x:Static ResClient:Resources.General_DifferentDeviceThanSelectedOne}"
+                       Style="{DynamicResource FormLabelStyle}"/>
+
+            <c:TrnGroup Header="{x:Static ResClient:Resources.General_SelectedModel}" />
+            <c:TrnEntry Header="{x:Static ResClient:Resources.General_DeviceModelKind}"
+                            Text="{Binding SelectedDeviceModelKind}"
+                            IsReadOnly="True" />
+
+            <c:TrnGroup Header="{x:Static ResClient:Resources.General_ModelDetected}" />
+            <c:TrnEntry Header="{x:Static ResClient:Resources.General_DeviceModelKind}"
+                        Text="{Binding DetectedDeviceModelKind}"
+                        IsReadOnly="True" />
+
+            <c:TrnEntry Header="{x:Static ResClient:Resources.General_Matricola}" 
+                        Text="{Binding DetectedDeviceSerialNumber}"
+                        IsReadOnly="True" />
+        </StackLayout>
+        
+        <StackLayout Grid.Row="2"
+                     Style="{StaticResource CommandButtonsContainerStackLayoutStyle}">
+                <Button Command="{Binding DialogCancelCommand}"
+                        Text="{x:Static ResClient:Resources.General_Cancel}"
+                        Style="{DynamicResource CommandButtonStyle}"
+                        BackgroundColor="{DynamicResource SecondaryColor}"
+                        HorizontalOptions="FillAndExpand" />
+
+                <Button Command="{Binding ConfirmCommand}"
+                        Text="{x:Static ResClient:Resources.General_Continue}"
+                        Style="{DynamicResource CommandPrimaryButtonStyle}"
+                        HorizontalOptions="FillAndExpand" />
+        </StackLayout>
+    </Grid>
+</Frame>

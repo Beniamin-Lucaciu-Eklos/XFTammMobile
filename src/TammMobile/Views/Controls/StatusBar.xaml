@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<views:TrnContentView xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:views="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views;assembly=Terranova.CrossPlatform.Mobile.Core"
+             x:Class="TammMobile.Views.Controls.StatusBar">
+
+    <views:TrnContentView.Resources>
+        <ResourceDictionary>
+            <Style x:Key="StatusStyle" TargetType="Button">
+                <Setter Property="CornerRadius"
+                        Value="10" />
+                <Setter Property="WidthRequest"
+                        Value="20" />
+                <Setter Property="HeightRequest"
+                        Value="20" />
+                <Setter Property="HorizontalOptions"
+                        Value="Center" />
+                <Setter Property="VerticalOptions"
+                        Value="Center" />
+            </Style>
+        </ResourceDictionary>
+    </views:TrnContentView.Resources>
+    <views:TrnContentView.Content>
+        <StackLayout Orientation="Horizontal"
+                     Padding="5, 3">
+            <Label Text="{Binding User.Name}"
+                   VerticalOptions="Center"
+                   HorizontalOptions="EndAndExpand" />
+            <Button Style="{StaticResource StatusStyle}"
+                    BackgroundColor="{DynamicResource StatusBarButtonBackgroundColor}"
+                    Margin="10, 0" />
+            <Button Style="{StaticResource StatusStyle}"
+                    BackgroundColor="Red" />
+        </StackLayout>
+    </views:TrnContentView.Content>
+</views:TrnContentView>

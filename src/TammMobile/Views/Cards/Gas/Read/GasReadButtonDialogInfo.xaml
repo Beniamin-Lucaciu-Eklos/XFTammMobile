@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Button xmlns="http://xamarin.com/schemas/2014/forms" 
+        xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+        xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+        xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+        Padding="0"
+        WidthRequest="25" 
+        HeightRequest="25" 
+        CornerRadius="13"
+        VerticalOptions="Center"
+        HorizontalOptions="Start"
+        BackgroundColor="{DynamicResource ReadButtonDialogInfoBackgroundColor}"
+        Text="i"
+        TextColor="White" 
+        FontSize="14"
+        x:Class="TammMobile.Views.Cards.Gas.Read.GasReadButtonDialogInfo">
+</Button>

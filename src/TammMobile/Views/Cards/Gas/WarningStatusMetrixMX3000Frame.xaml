@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Frame xmlns="http://xamarin.com/schemas/2014/forms" 
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+       xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+       BackgroundColor="{DynamicResource PinkColor}"
+       CornerRadius="8"
+       Padding="12"
+       Margin="{DynamicResource DefaultMarginSize}"
+       x:Class="TammMobile.Views.WarningStatusMetrixMX3000Frame">
+
+    <Grid HorizontalOptions="StartAndExpand" 
+          VerticalOptions="Center"
+          ColumnDefinitions="40,*"
+          RowDefinitions="Auto"
+          ColumnSpacing="12">
+        <Label Text="{x:Static r:TrnIconFont.Star}"
+               Style="{DynamicResource LabelIconStyle}"
+               FontSize="32"
+               TextColor="White">
+        </Label>
+
+        <StackLayout Grid.Column="1" VerticalOptions="StartAndExpand">
+            
+            <Label FontSize="Small"
+                   TextColor="White"
+                   Text="{x:Static ResClient:Resources.ActivityWarningOnDeviceStatusNC_MX3000}"
+                   VerticalOptions="StartAndExpand"
+                   x:Name="lblMessage"/>
+        </StackLayout>
+    </Grid>
+
+</Frame>

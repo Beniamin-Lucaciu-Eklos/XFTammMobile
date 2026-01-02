@@ -1,0 +1,64 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!-- ProjectGuid is a requirement for some tools -->
+		<ProjectGuid>{6F5B9F11-711A-4119-AB4C-1BAE4E32EA35}</ProjectGuid>
+		<TargetFramework>netstandard2.0</TargetFramework>
+		<Configurations>Debug;Release;Debug_Test_Features</Configurations>
+		<GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+		<Platforms>AnyCPU</Platforms>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Bcl.AsyncInterfaces" Version="8.0.0" />
+		<PackageReference Include="Terranova.TSMLWrapper" Version="2.4.4-b11" />
+		<PackageReference Include="Xamarin.Essentials" Version="1.8.1" />
+		<PackageReference Include="Xamarin.Forms" Version="5.0.0.2662" />
+		<PackageReference Include="Quartz" Version="3.9.0" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<!--<ItemGroup Condition="Exists(..\..\ref\EIP\EIP.Plugins\EIP.MDM.CrossPlatform\src\Integration\MDM.Integration.Common.Abstractions\MDM.Integration.Common.Abstractions.csproj)">
+			<ProjectReference Include="..\..\ref\EIP\EIP.Plugins\EIP.MDM.CrossPlatform\src\Integration\MDM.Integration.Common.Abstractions\MDM.Integration.Common.Abstractions.csprojj" />
+		</ItemGroup>-->
+		<ProjectReference Include="..\..\ref\EIP\EIP.Plugins\EIP.MDM.CrossPlatform\src\Integration\MDM.Integration.Common.Abstractions\MDM.Integration.Common.Abstractions.csproj" />
+		<ProjectReference Include="..\..\ref\EIP\EIP.Plugins\EIP.MDM.CrossPlatform\src\Integration\MDM.Integration.TammMobile.Abstractions\MDM.Integration.TammMobile.Abstractions.csproj" />
+		<ProjectReference Include="..\..\ref\CrossPlatform.Core\src\Abstractions\Terranova.CrossPlatform.Core.Abstractions.csproj" />
+		<ProjectReference Include="..\..\ref\CrossPlatform.Core\src\Diagnostics.NLog\Terranova.CrossPlatform.Core.Diagnostics.NLog.csproj" />
+		<ProjectReference Include="..\..\ref\CrossPlatform.Core\src\Data.Sqlite\Terranova.CrossPlatform.Core.Data.Sqlite.csproj" />
+		<ProjectReference Include="..\..\ref\CrossPlatform.Core\src\Data\Terranova.CrossPlatform.Core.Data.csproj" />
+		<ProjectReference Include="..\..\ref\CrossPlatform.Core\src\Core\Terranova.CrossPlatform.Core.csproj" />
+		<ProjectReference Include="..\..\ref\CrossPlatform.Mobile\src\Core\Terranova.CrossPlatform.Mobile.Core.csproj" />
+		<ProjectReference Include="..\..\ref\TammSharedLibraries\src\Mappers.Hes\Terranova.Tamm.Mappers.Hes.csproj" />
+		<ProjectReference Include="..\..\ref\TammSharedLibraries\src\Protocols\Terranova.Tamm.Protocols.csproj" />
+		<ProjectReference Include="..\..\ref\TammSharedLibraries\src\Sac\SacObjects.Abstractions\SacObjects.Abstractions.csproj" />
+		<ProjectReference Include="..\..\ref\TammSharedLibraries\src\Sac\SharedDataStore.Shared\SharedDataStore.Shared.csproj" />
+		<ProjectReference Include="..\TammMobile.Resources\TammMobile.Resources.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Update="ResourceDictionaries\Colors.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="ResourceDictionaries\Converters.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="ResourceDictionaries\Fonts.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="ResourceDictionaries\Margins.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="ResourceDictionaries\Styles.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+	</ItemGroup>
+
+	<Target Name="TrnCleanBinObj" Condition="'$(TrnCleanBinObjEnabled)' == 'true' ">
+		<Message Text="Deleting obj folder from $(MSBuildProjectName)..." Importance="high" />
+		<RemoveDir Directories="$(BaseIntermediateOutputPath)" Condition="Exists('$(BaseIntermediateOutputPath)')" ContinueOnError="WarnAndContinue" />
+		<Message Text="Deleting bin folder from $(MSBuildProjectName)..." Importance="high" />
+		<RemoveDir Directories="$(BaseOutputPath)" Condition="Exists('$(BaseOutputPath)')" ContinueOnError="WarnAndContinue" />
+	</Target>
+</Project>

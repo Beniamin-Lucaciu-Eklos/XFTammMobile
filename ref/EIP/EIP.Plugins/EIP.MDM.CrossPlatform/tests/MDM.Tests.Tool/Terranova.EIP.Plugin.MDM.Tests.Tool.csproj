@@ -1,0 +1,42 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
+
+	<PropertyGroup>
+		<!-- ProjectGuid is a requirement for some tools -->
+		<ProjectGuid>{EB50E2DD-DD5D-44A2-9379-DF7F34F018D0}</ProjectGuid>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net472</TargetFramework>
+		<UseWPF>true</UseWPF>
+		<ApplicationIcon>Mdm-logo-symbol.ico</ApplicationIcon>
+		<Configurations>Debug;Release;Debug_Test_Features</Configurations>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug_Test_Features|AnyCPU'">
+	  <DefineConstants>$(DefineConstants);DEBUG</DefineConstants>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.AspNet.SignalR.Client" Version="2.4.2" />
+		<PackageReference Include="Terranova.EIP.Model" Version="6.2.0" />
+		<PackageReference Include="Terranova.TSMLWrapper" Version="2.4.4-b4" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Reference Include="System.Web" />
+		<Reference Include="WebLogic.Messaging">
+			<HintPath>..\..\lib\net46\WebLogic.Messaging.dll</HintPath>
+		</Reference>
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\src\Integration\MDM.Integration.Common.Abstractions\MDM.Integration.Common.Abstractions.csproj" />
+		<ProjectReference Include="..\..\src\Integration\MDM.Integration.Erp.Abstractions\MDM.Integration.Erp.Abstractions.csproj" />
+		<ProjectReference Include="..\..\src\Integration\MDM.Integration.TammMobile.Abstractions\MDM.Integration.TammMobile.Abstractions.csproj" />
+		<ProjectReference Include="..\..\src\MDM.Abstractions\MDM.Abstractions.csproj" />
+		<ProjectReference Include="..\..\src\MDM.BL\MDM.BL.csproj" />
+		<ProjectReference Include="..\..\src\MDM.DAL\MDM.DAL.csproj" />
+		<ProjectReference Include="..\..\src\MDM\MDM.csproj" />
+		<ProjectReference Include="..\MDM.Tests.SampleData\Terranova.EIP.Plugin.MDM.Tests.SampleData.csproj" />
+		<ProjectReference Include="..\MDM.Tests\Terranova.EIP.Plugin.MDM.Tests.csproj" />
+	</ItemGroup>
+
+</Project>

@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:to="http://twobeat.enel.com/entermeter/types/1.3" targetNamespace="http://twobeat.enel.com/entermeter/types/1.3" elementFormDefault="qualified" attributeFormDefault="unqualified">
+	<xs:attribute name="requestId">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="36"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute> 
+	<xs:attribute name="company">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:pattern value="[a-zA-Z0-9_ ]{1,16}"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="installationType">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="2"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="meterSerialNumber" type="xs:string"/>
+	<xs:attribute name="technology">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:enumeration value="ST"/>
+				<xs:enumeration value="LT"/>
+				<xs:enumeration value="MM"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="adMeter">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:pattern value="[a-f0-9]{12}"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>	
+	<xs:attribute name="supplyPointId">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:pattern value="[A-Z0-9_]{1,32}"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="tariffCode">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="8"/>
+				<xs:minLength value="1"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="normalStatusWord">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:pattern value="([0-1]{32})|([0-1]{16})"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="extendedStatusWord">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:pattern value="([0-1]{16})|([0-1]{32})|([0-1]{48})"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="hwVersion">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:pattern value="[a-zA-Z0-9]{1,6}"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="swVersion">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:pattern value="[A-Z0-9]{1,2}"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="applicative2SwVersion">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:pattern value="[A-Z0-9]{1,2}"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="fixedSwVersion">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:pattern value="[A-Z0-9]{1,2}"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="modemSwVersion">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:pattern value="[A-Z0-9]{1,4}"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="executionDate" type="xs:dateTime"/>
+	<xs:attribute name="sampleFrequency">
+		<xs:simpleType>
+			<xs:restriction base="xs:int">
+                   <xs:enumeration value = "1"/>
+                   <xs:enumeration value = "2"/>
+                   <xs:enumeration value = "3"/>
+                   <xs:enumeration value = "4"/>
+                   <xs:enumeration value = "5"/>
+                   <xs:enumeration value = "6"/>
+                   <xs:enumeration value = "10"/>
+                   <xs:enumeration value = "12"/>
+                   <xs:enumeration value = "15"/>
+                   <xs:enumeration value = "20"/>
+                   <xs:enumeration value = "30"/>
+                   <xs:enumeration value = "60"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="calendarCode">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="8"/>
+				<xs:minLength value="1"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="interruptible" type="xs:boolean"/>
+	<xs:attribute name="meterReadingDay">
+		<xs:simpleType>
+			<xs:restriction base="xs:int">
+				<xs:enumeration value="1"/>
+				<xs:enumeration value="2"/>
+				<xs:enumeration value="3"/>
+				<xs:enumeration value="4"/>
+				<xs:enumeration value="5"/>
+				<xs:enumeration value="6"/>
+				<xs:enumeration value="7"/>
+				<xs:enumeration value="8"/>
+				<xs:enumeration value="9"/>
+				<xs:enumeration value="10"/>
+				<xs:enumeration value="11"/>
+				<xs:enumeration value="12"/>
+				<xs:enumeration value="13"/>
+				<xs:enumeration value="14"/>
+				<xs:enumeration value="15"/>
+				<xs:enumeration value="16"/>
+				<xs:enumeration value="17"/>
+				<xs:enumeration value="18"/>
+				<xs:enumeration value="19"/>
+				<xs:enumeration value="20"/>
+				<xs:enumeration value="21"/>
+				<xs:enumeration value="22"/>
+				<xs:enumeration value="23"/>
+				<xs:enumeration value="24"/>
+				<xs:enumeration value="25"/>
+				<xs:enumeration value="26"/>
+				<xs:enumeration value="27"/>
+				<xs:enumeration value="28"/>
+				<xs:enumeration value="29"/>
+				<xs:enumeration value="30"/>
+				<xs:enumeration value="31"/>
+				<xs:enumeration value="255"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="meterReadingMonth">
+		<xs:simpleType>
+			<xs:restriction base="xs:int">
+				<xs:enumeration value="1"/>
+				<xs:enumeration value="2"/>
+				<xs:enumeration value="3"/>
+				<xs:enumeration value="4"/>
+				<xs:enumeration value="5"/>
+				<xs:enumeration value="6"/>
+				<xs:enumeration value="7"/>
+				<xs:enumeration value="8"/>
+				<xs:enumeration value="9"/>
+				<xs:enumeration value="10"/>
+				<xs:enumeration value="11"/>
+				<xs:enumeration value="12"/>
+				<xs:enumeration value="255"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="meterReadingRecurrence">
+		<xs:simpleType>
+			<xs:restriction base="xs:int">
+				<xs:enumeration value="1"/>
+				<xs:enumeration value="2"/>
+				<xs:enumeration value="3"/>
+				<xs:enumeration value="4"/>
+				<xs:enumeration value="6"/>
+				<xs:enumeration value="12"/>
+				<xs:enumeration value="255"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="bidirectionalFlag" type="xs:boolean"/>
+	<xs:attribute name="energyBalance" type="xs:boolean"/>
+	<xs:attribute name="geographicalAreaCode">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:pattern value="[A-Z0-9]{1,16}"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:element name="installMeterRequest">
+		<xs:complexType>
+			<xs:attribute ref="to:requestId" use="required"/>
+			<xs:attribute ref="to:company" use="optional"/>
+			<xs:attribute ref="to:meterSerialNumber" use="required"/>
+			<xs:attribute ref="to:adMeter" use="required"/>
+			<xs:attribute ref="to:supplyPointId" use="required"/>
+			<xs:attribute ref="to:tariffCode" use="required"/>
+			<xs:attribute ref="to:normalStatusWord" use="optional"/>
+			<xs:attribute ref="to:extendedStatusWord" use="optional"/>
+			<xs:attribute ref="to:hwVersion" use="required"/>
+			<xs:attribute ref="to:swVersion" use="required"/>
+			<xs:attribute ref="to:applicative2SwVersion" />
+			<xs:attribute ref="to:fixedSwVersion" use="optional"/>
+			<xs:attribute ref="to:modemSwVersion" use="optional"/>
+			<xs:attribute ref="to:executionDate" use="required"/>
+			<xs:attribute ref="to:sampleFrequency" use="optional"/>
+			<xs:attribute ref="to:calendarCode" use="required"/>
+			<xs:attribute ref="to:interruptible" use="optional"/>
+			<xs:attribute ref="to:meterReadingDay" use="required"/>
+			<xs:attribute ref="to:meterReadingMonth" use="required"/>
+			<xs:attribute ref="to:meterReadingRecurrence" use="required"/>
+			<xs:attribute ref="to:bidirectionalFlag" use="optional"/>
+			<xs:attribute ref="to:energyBalance" use="optional"/>
+			<xs:attribute ref="to:geographicalAreaCode"  use="optional"/>
+			<xs:attribute ref="to:technology" use="optional"/>
+			<xs:attribute ref="to:installationType" use="optional"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="updateMeterRequest">
+		<xs:complexType>
+			<xs:attribute ref="to:requestId" use="required"/>
+			<xs:attribute ref="to:company" use="optional"/>
+			<xs:attribute ref="to:meterSerialNumber" use="required"/>
+			<xs:attribute ref="to:supplyPointId" use="required"/>
+			<xs:attribute ref="to:tariffCode" use="optional"/>
+			<xs:attribute ref="to:normalStatusWord" use="optional"/>
+			<xs:attribute ref="to:extendedStatusWord" use="optional"/>
+			<xs:attribute ref="to:hwVersion" use="optional"/>
+			<xs:attribute ref="to:swVersion" use="optional"/>
+			<xs:attribute ref="to:applicative2SwVersion" />
+			<xs:attribute ref="to:executionDate" use="required"/>
+			<xs:attribute ref="to:fixedSwVersion" use="optional"/>
+			<xs:attribute ref="to:modemSwVersion" use="optional"/>
+			<xs:attribute ref="to:sampleFrequency" use="optional"/>
+			<xs:attribute ref="to:calendarCode" use="optional"/>
+			<xs:attribute ref="to:interruptible" use="optional"/>
+			<xs:attribute ref="to:meterReadingDay" use="optional"/>
+			<xs:attribute ref="to:meterReadingMonth" use="optional"/>
+			<xs:attribute ref="to:meterReadingRecurrence" use="optional"/>
+			<xs:attribute ref="to:bidirectionalFlag" use="optional"/>
+			<xs:attribute ref="to:technology" use="optional"/>
+			<xs:attribute ref="to:installationType" use="optional"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="removeMeterRequest">
+		<xs:complexType>
+			<xs:attribute ref="to:requestId" use="required"/>
+			<xs:attribute ref="to:company" use="optional"/>
+			<xs:attribute ref="to:meterSerialNumber" use="required"/>
+			<xs:attribute ref="to:supplyPointId" use="required"/>
+			<xs:attribute ref="to:executionDate" use="required"/>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

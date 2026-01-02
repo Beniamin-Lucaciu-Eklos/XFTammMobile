@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="WriteMeterRegisters1.0" targetNamespace="http://twobeat.enel.com/WriteMeterRegisters/1.0" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:ns="http://twobeat.enel.com/writemeterregisters/types/1.0" xmlns:tns="http://twobeat.enel.com/WriteMeterRegisters/1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/">
+  <wsdl:types>
+    <xs:schema attributeFormDefault="qualified" elementFormDefault="qualified" targetNamespace="http://twobeat.enel.com/writemeterregisters/types/1.0" xmlns:ns="http://twobeat.enel.com/writemeterregisters/types/1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+		<xs:complexType name="EndDevicesType">
+			<xs:sequence>
+				<xs:element maxOccurs="1" minOccurs="1" name="mRID" type="xs:string"/>
+			</xs:sequence>
+		</xs:complexType>
+		<xs:complexType name="UsagePointType">
+			<xs:sequence>
+				<xs:element maxOccurs="1" minOccurs="1" name="mRID" type="xs:string"/>
+			</xs:sequence>
+		</xs:complexType>
+		<xs:complexType name="EndDeviceControlTypeType">
+			<xs:sequence>
+				<xs:element maxOccurs="1" minOccurs="1" name="mRID" type="xs:string"/>
+				<xs:element maxOccurs="1" minOccurs="1" name="name" type="xs:string"/>
+			</xs:sequence>
+		</xs:complexType>
+		<xs:complexType name="EndDeviceControlType"> 
+		 	<xs:sequence> 
+		 	   <xs:element maxOccurs="1" minOccurs="0" name="EndDevices" type="ns:EndDevicesType"> 
+		 	   </xs:element> 
+		 	   <xs:element maxOccurs="1" minOccurs="0" name="UsagePoint" type="ns:UsagePointType"> 
+		 	   </xs:element> 
+		 	   <xs:element maxOccurs="1" minOccurs="1" name="mRID" type="xs:string"/>
+		 	   <xs:element maxOccurs="unbounded" minOccurs="0" name="EndDeviceControlType" type="ns:EndDeviceControlTypeType"> 
+		 	   </xs:element> 
+		 	</xs:sequence> 
+		</xs:complexType> 
+		<xs:complexType name="OrganisationType"> 
+		 	<xs:sequence> 
+		 	   <xs:element maxOccurs="1" minOccurs="0" name="mRID" type="xs:string">
+		 	</xs:element> 
+		 	</xs:sequence> 
+		</xs:complexType> 
+		<xs:complexType name="UserType"> 
+		 	<xs:sequence> 
+			 	<xs:element maxOccurs="1" minOccurs="1" name="userID" type="xs:string">
+			 	</xs:element>
+		 	   <xs:element maxOccurs="1" minOccurs="1" name="Organisation" type="ns:OrganisationType">
+		 	</xs:element> 
+		 	</xs:sequence> 
+		</xs:complexType>
+		<xs:complexType name="RequestType"> 
+		 	<xs:sequence> 
+ 	   			<xs:element maxOccurs="1" minOccurs="1" name="ID" type="xs:string"> 
+ 	   			</xs:element>
+		 	</xs:sequence> 
+		</xs:complexType>
+		<xs:complexType name="PayloadRequestType"> 
+		 	<xs:sequence> 
+		 	   <xs:element maxOccurs="1" minOccurs="1" name="EndDeviceControl" type="ns:EndDeviceControlType"> 
+		 	   </xs:element> 
+		 	</xs:sequence> 
+		</xs:complexType> 
+		<xs:complexType name="HeaderRequestType"> 
+		 	<xs:sequence> 
+				<xs:element maxOccurs="1" minOccurs="1" name="Verb">
+				   <xs:simpleType>
+					 <xs:restriction base="xs:string">
+						<xs:enumeration value="get"/>
+					 </xs:restriction>
+				   </xs:simpleType>
+			   </xs:element>
+		 	   <xs:element maxOccurs="1" minOccurs="1" name="Noun"> 
+			      <xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="EndDeviceControl"/>
+					</xs:restriction>
+				  </xs:simpleType> 	   
+		 	   </xs:element> 
+		 	   <xs:element maxOccurs="1" minOccurs="0" name="Source"> 
+			      <xs:simpleType>
+					<xs:restriction base="xs:string">
+					</xs:restriction>
+				  </xs:simpleType> 	   
+		 	   </xs:element> 
+		 	   <xs:element maxOccurs="1" minOccurs="1" name="CorrelationID" type="xs:string"> 
+		 	   </xs:element> 
+		 	   <xs:element maxOccurs="1" minOccurs="1" name="MessageID" type="xs:string"> 
+		 	   </xs:element> 
+		 	   <xs:element maxOccurs="1" minOccurs="1" name="User" type="ns:UserType"> 
+		 	   </xs:element> 
+		 	</xs:sequence> 
+		</xs:complexType> 
+		<xs:element name="WriteMeterRegistersRequestData"> 
+		  <xs:complexType> 
+		 	<xs:sequence> 
+		 	  <xs:element maxOccurs="1" minOccurs="1" name="Header" type="ns:HeaderRequestType"/> 
+		 	  <xs:element maxOccurs="1" minOccurs="1" name="Request" type="ns:RequestType"/> 
+		 	  <xs:element maxOccurs="1" minOccurs="1" name="Payload" type="ns:PayloadRequestType"/> 
+		 	</xs:sequence> 
+		  </xs:complexType> 
+		</xs:element> 
+		
+		<xs:complexType name="HeaderResponseType"> 
+		 	<xs:sequence> 
+				<xs:element maxOccurs="1" minOccurs="1" name="Verb">
+				   <xs:simpleType>
+					 <xs:restriction base="xs:string">
+						<xs:enumeration value="reply"/>
+					 </xs:restriction>
+				   </xs:simpleType>
+			   </xs:element>
+		 	   <xs:element maxOccurs="1" minOccurs="1" name="Noun"> 
+			      <xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="EndDeviceControl"/>
+					</xs:restriction>
+				  </xs:simpleType> 	   
+		 	   </xs:element> 
+		 	   <xs:element maxOccurs="1" minOccurs="0" name="Source"> 
+			      <xs:simpleType>
+					<xs:restriction base="xs:string">
+					</xs:restriction>
+				  </xs:simpleType> 	   
+		 	   </xs:element> 
+		 	   <xs:element maxOccurs="1" minOccurs="1" name="CorrelationID" type="xs:string"> 
+		 	   </xs:element> 
+		 	   <xs:element maxOccurs="1" minOccurs="1" name="MessageID" type="xs:string"> 
+		 	   </xs:element> 
+		 	   <xs:element maxOccurs="1" minOccurs="1" name="User" type="ns:UserType"> 
+		 	   </xs:element> 
+		 	</xs:sequence> 
+		</xs:complexType> 
+		<xs:complexType name="ErrorType"> 
+		 	<xs:sequence> 
+ 	   			<xs:element maxOccurs="1" minOccurs="1" name="code" type="xs:string"> 
+ 	   			</xs:element>
+ 	   			<xs:element maxOccurs="1" minOccurs="1" name="reason" type="xs:string"> 
+ 	   			</xs:element>
+		 	</xs:sequence> 
+		</xs:complexType>
+		<xs:complexType name="ReplyType"> 
+		 	<xs:sequence> 
+ 	   			<xs:element maxOccurs="1" minOccurs="1" name="ID" type="xs:string"> 
+ 	   			</xs:element>
+ 	   			<xs:element maxOccurs="1" minOccurs="1" name="Result">
+				   <xs:simpleType>
+					 <xs:restriction base="xs:string">
+						<xs:enumeration value="OK"/>
+						<xs:enumeration value="FAILED"/>
+					 </xs:restriction>
+				   </xs:simpleType>
+			   </xs:element>
+			   <xs:element maxOccurs="1" minOccurs="1" name="Timestamp" type="xs:dateTime"> 
+ 	   			</xs:element>
+ 	   			<xs:element maxOccurs="1" minOccurs="0" name="Error" type="ns:ErrorType"> 
+ 	   			</xs:element>
+		 	</xs:sequence> 
+		</xs:complexType>
+		<xs:element name="WriteMeterRegistersResponseData"> 
+		  <xs:complexType> 
+		 	<xs:sequence> 
+		 	  <xs:element maxOccurs="1" minOccurs="1" name="Header" type="ns:HeaderResponseType"/> 
+		 	  <xs:element maxOccurs="1" minOccurs="1" name="Reply" type="ns:ReplyType"/> 
+		 	</xs:sequence> 
+		  </xs:complexType> 
+		</xs:element> 
+	</xs:schema>
+  </wsdl:types>
+  <wsdl:message name="WriteMeterRegistersResponseMessage">
+    <wsdl:part name="parameter" element="ns:WriteMeterRegistersResponseData">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="WriteMeterRegistersRequestMessage">
+    <wsdl:part name="parameter" element="ns:WriteMeterRegistersRequestData">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="WriteMeterRegistersPortType">
+    <wsdl:operation name="WriteMeterRegisters">
+      <wsdl:input message="tns:WriteMeterRegistersRequestMessage">
+    </wsdl:input>
+      <wsdl:output message="tns:WriteMeterRegistersResponseMessage">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="WriteMeterRegistersSOAPBinding" type="tns:WriteMeterRegistersPortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="WriteMeterRegisters">
+    <wsp:PolicyReference URI="#SymmEncr" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy"/>
+      <soap:operation soapAction="urn:WriteMeterRegisters" style="document"/>
+      <wsdl:input>
+    <wsp:PolicyReference URI="#EncrBody" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy"/>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+    <wsp:PolicyReference URI="#EncrBody" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy"/>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="WriteMeterRegistersService1.0">
+    <wsdl:port name="WriteMeterRegistersPort" binding="tns:WriteMeterRegistersSOAPBinding">
+      <soap:address location="http://hostName/AMMServicesWeb/services/WriteMeterRegistersService1.0"/>
+    </wsdl:port>
+  </wsdl:service>
+    <wsp:Policy wsu:Id="SymmEncr" xmlns:sp="http://docs.oasis-open.org/ws-sx/ws-securitypolicy/200702" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+    <sp:SymmetricBinding>
+      <wsp:Policy>
+        <sp:ProtectionToken>
+          <wsp:Policy>
+            <sp:X509Token sp:IncludeToken="http://docs.oasis-open.org/ws-sx/ws-securitypolicy/200702/IncludeToken/Never">
+              <wsp:Policy>
+                <sp:RequireDerivedKeys/>
+                <sp:RequireThumbprintReference/>
+                <sp:WssX509V3Token10/>
+              </wsp:Policy>
+            </sp:X509Token>
+          </wsp:Policy>
+        </sp:ProtectionToken>
+        <sp:AlgorithmSuite>
+          <wsp:Policy>
+            <sp:Basic128Rsa15/>
+          </wsp:Policy>
+        </sp:AlgorithmSuite>
+        <sp:IncludeTimestamp/>  
+        <sp:OnlySignEntireHeadersAndBody/>
+        </wsp:Policy>      
+    </sp:SymmetricBinding>
+    <sp:Wss11>
+      <wsp:Policy>
+        <sp:MustSupportRefKeyIdentifier/>
+        <sp:MustSupportRefThumbprint/>
+        <sp:MustSupportRefEncryptedKey/>
+      </wsp:Policy>
+    </sp:Wss11>
+  </wsp:Policy>
+    <wsp:Policy wsu:Id="EncrBody" xmlns:sp="http://docs.oasis-open.org/ws-sx/ws-securitypolicy/200702" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd">
+    <sp:SignedParts>
+        <sp:Body/>
+    </sp:SignedParts>
+    <sp:EncryptedParts>
+      <sp:Body/>
+    </sp:EncryptedParts>
+  </wsp:Policy>
+</wsdl:definitions>

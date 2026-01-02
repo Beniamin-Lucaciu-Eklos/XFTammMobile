@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<c:TrnCard xmlns="http://xamarin.com/schemas/2014/forms"
+           xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+           xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+           xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+           xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+           xmlns:helpers="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Helpers;assembly=Terranova.CrossPlatform.Mobile.Core"
+           x:Class="TammMobile.Views.Cards.Electric.SMPR.SMPRTrnWorkOrderCard" 
+           HeaderCaption="{x:Static ResClient:Resources.Devices_Enel_SMPR_WorkOrder}"
+           HeaderSymbol="{x:Static r:TrnIconFont.Build}" x:Name="card">
+
+    <c:TrnCard.ControlTemplate>
+        <ControlTemplate>
+            <Frame BackgroundColor="White"
+                   Padding="12, 10"
+                   CornerRadius="8"
+                   HasShadow="True">
+                <c:TrnExpander>
+                    <c:TrnExpander.Header>
+                        <StackLayout Orientation="Horizontal">
+                            <Button BackgroundColor="{DynamicResource CardHeaderButtonBackgroundColor}"
+                                    FontFamily="{DynamicResource IconsFontFamily}"
+                                    Text="{Binding HeaderSymbol, Source={x:Reference card}}"
+                                    TextColor="White"
+                                    WidthRequest="40"
+                                    HeightRequest="40"
+                                    CornerRadius="20"
+                                    Padding="8"
+                                    FontSize="20"
+                                    InputTransparent="True" />
+
+                            <Label Text="{Binding HeaderCaption, Source={x:Reference card}}"
+                                   VerticalOptions="Center"
+                                   FontAttributes="Bold"
+                                   FontSize="Medium"
+                                   LineBreakMode="TailTruncation"
+                                   TextColor="{DynamicResource CardHeaderCaptionTextColor}" />
+                        </StackLayout>
+                    </c:TrnExpander.Header>
+                    
+                    <StackLayout Spacing="{DynamicResource DefaultItemSpacing}"
+                                 BindingContext="{Binding BindingContext, Source={x:Reference card}}">
+                        <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_Enel_SMPR_WorkOrderDescription}" IsReadOnly="True" Text="{Binding WorkOrderDescription}" />
+                        <c:TrnEntry Header="{x:Static ResClient:Resources.General_WorkOrderExternalId}" IsReadOnly="True" Text="{Binding WorkOrderExternalId}" />
+                    </StackLayout>
+                </c:TrnExpander>
+            </Frame>
+        </ControlTemplate>
+    </c:TrnCard.ControlTemplate>    
+</c:TrnCard>
+
+    

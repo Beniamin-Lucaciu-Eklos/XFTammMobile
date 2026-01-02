@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:to="http://twobeat.enel.com/enterlvn/types/1.1" targetNamespace="http://twobeat.enel.com/enterlvn/types/1.1" elementFormDefault="qualified" attributeFormDefault="unqualified">
+	<xs:attribute name="requestListIdentifier">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="36"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="company">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:pattern value="[a-zA-Z0-9_ ]{1,16}"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="requestId">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="36"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>	
+	<xs:attribute name="itemId">
+		<xs:simpleType>
+			<xs:restriction base="xs:long"/>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="supplyPointId">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:pattern value="[A-Z0-9_]{1,32}"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="lvsCode">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:pattern value="[A-Z0-9_.\-]{1,32}"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="lvsExternalId">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:pattern value="[A-Z0-9.\-]{1,32}"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="lvsName">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="64"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="geographicalAreaCode">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:pattern value="[A-Z0-9]{1,16}"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="location">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="64"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="street">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="128"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="houseNumber">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="8"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="lvtCode">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:pattern value="([A-Z0-9\s&#x00F1;!_.|\-]{1,32})|([A-Z0-9\sñ!_.|\-]{1,32})"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="lvtTechnology">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:enumeration value="ST"/>
+				<xs:enumeration value="LT"/>
+				<xs:enumeration value="MM"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	
+	<xs:attribute name="lvtExternalId">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="32"/>
+				<xs:minLength value="1"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="feeder">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="24"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="networkConnectionPoint">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="24"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="xCoordinate">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="24"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="yCoordinate">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="24"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:element name="enterLvnRequestList">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="insertLvsRequest" minOccurs="0" maxOccurs="unbounded">
+					<xs:complexType>
+						<xs:attribute ref="to:requestId" use="required"/>
+						<xs:attribute ref="to:itemId" use="required"/>	
+						<xs:attribute ref="to:lvsExternalId" use="required"/>
+						<xs:attribute ref="to:lvsCode" use="required"/>
+						<xs:attribute ref="to:lvsName" use="required"/>
+						<xs:attribute ref="to:geographicalAreaCode" use="required"/>
+						<xs:attribute ref="to:location" use="required"/>
+						<xs:attribute ref="to:street" use="optional"/>
+						<xs:attribute ref="to:houseNumber" use="optional"/>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="updateLvsRequest" minOccurs="0" maxOccurs="unbounded">
+					<xs:complexType>
+						<xs:attribute ref="to:requestId" use="required"/>
+						<xs:attribute ref="to:itemId" use="required"/>	
+						<xs:attribute ref="to:lvsExternalId" use="required"/>
+						<xs:attribute ref="to:lvsCode" use="optional"/>
+						<xs:attribute ref="to:lvsName" use="optional"/>
+						<xs:attribute ref="to:geographicalAreaCode" use="optional"/>
+						<xs:attribute ref="to:location" use="optional"/>
+						<xs:attribute ref="to:street" use="optional"/>
+						<xs:attribute ref="to:houseNumber" use="optional"/>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="removeLvsRequest" minOccurs="0" maxOccurs="unbounded">
+					<xs:complexType>
+						<xs:attribute ref="to:requestId" use="required"/>
+						<xs:attribute ref="to:itemId" use="required"/>	
+						<xs:attribute ref="to:lvsExternalId" use="required"/>
+					</xs:complexType>
+				</xs:element>				
+				<xs:element name="insertLvtRequest" minOccurs="0" maxOccurs="unbounded">
+					<xs:complexType>
+						<xs:attribute ref="to:requestId" use="required"/>
+						<xs:attribute ref="to:itemId" use="required"/>	
+						<xs:attribute ref="to:lvtExternalId" use="required"/>
+						<xs:attribute ref="to:lvtCode" use="required"/>
+						<xs:attribute ref="to:lvsExternalId" use="required"/>
+						<xs:attribute ref="to:lvtTechnology" use="optional"/>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="removeLvtRequest" minOccurs="0" maxOccurs="unbounded">
+					<xs:complexType>
+						<xs:attribute ref="to:requestId" use="required"/>
+						<xs:attribute ref="to:itemId" use="required"/>	
+						<xs:attribute ref="to:lvtExternalId" use="required"/>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="insertSpLvtLinkRequest" minOccurs="0" maxOccurs="unbounded">
+					<xs:complexType>
+						<xs:attribute ref="to:requestId" use="required"/>
+						<xs:attribute ref="to:itemId" use="required"/>	
+						<xs:attribute ref="to:supplyPointId" use="required"/>
+						<xs:attribute ref="to:lvtExternalId" use="required"/>
+						<xs:attribute ref="to:feeder" use="optional"/>
+						<xs:attribute ref="to:networkConnectionPoint" use="optional"/>
+						<xs:attribute ref="to:xCoordinate" use="optional"/>
+						<xs:attribute ref="to:yCoordinate" use="optional"/>						
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="removeSpLvtLinkRequest" minOccurs="0" maxOccurs="unbounded">
+					<xs:complexType>
+						<xs:attribute ref="to:requestId" use="required"/>
+						<xs:attribute ref="to:itemId" use="required"/>						
+						<xs:attribute ref="to:supplyPointId" use="required"/>
+						<xs:attribute ref="to:lvtExternalId" use="required"/>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+			<xs:attribute ref="to:requestListIdentifier" use="required"/>
+			<xs:attribute ref="to:company" use="optional"/>
+		</xs:complexType>
+		<xs:unique name="rSpItemId">
+			<xs:selector xpath="to:removeSpLvtLinkRequest"/>
+			<xs:field xpath="@to:itemId"/>
+		</xs:unique>
+		<xs:unique name="rLvtItemId">
+			<xs:selector xpath="to:removeLvtRequest"/>
+			<xs:field xpath="@to:itemId"/>
+		</xs:unique>
+		<xs:unique name="rLvsItemId">
+			<xs:selector xpath="to:removeLvsRequest"/>
+			<xs:field xpath="@to:itemId"/>
+		</xs:unique>
+		<xs:unique name="iLvsItemId">
+			<xs:selector xpath="to:insertLvsRequest"/>
+			<xs:field xpath="@to:itemId"/>
+		</xs:unique>
+		<xs:unique name="iLvtItemId">
+			<xs:selector xpath="to:insertLvtRequest"/>
+			<xs:field xpath="@to:itemId"/>
+		</xs:unique>
+		<xs:unique name="iSpItemId">
+			<xs:selector xpath="to:insertSpLvtLinkRequest"/>
+			<xs:field xpath="@to:itemId"/>
+		</xs:unique>
+		<xs:unique name="uLvsItemId">
+			<xs:selector xpath="to:updateLvsRequest"/>
+			<xs:field xpath="@to:itemId"/>
+		</xs:unique>
+	</xs:element>
+</xs:schema>

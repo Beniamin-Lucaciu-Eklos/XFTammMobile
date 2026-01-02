@@ -1,0 +1,215 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using PersistentStore;
+using SACObjects.Communications.Devices;
+using Terranova.CrossPlatform.Core.Diagnostics.TUF;
+using SACObjects.Communications;
+using SACObjects.Common;
+using System.Threading;
+
+namespace SACObjects.Communications.Protocols
+{    
+    class SnamProtocol : BaseProtocol
+    {
+        public class SnamPacket : GeneralPacket
+        {
+            public SnamPacket(int iDataSize)
+                : base (iDataSize)
+            {               
+            }        
+        }
+        protected class SnamRequestIdentificationPacket : SnamPacket
+        {
+            public SnamRequestIdentificationPacket () : base(4)
+            {
+                //Pacchetto contenente la password (Da parametrizzare)
+                setByte(0x53, 0);
+                setByte(0x45, 1);
+                setByte(0x42, 2);
+                setByte(0x2E, 3);
+            }
+        }
+        protected class SnamCloseDevicePacket : SnamPacket
+        {
+            public SnamCloseDevicePacket()
+                : base(7)
+            {
+                DateTime now = DateTime.Now;
+                setByte(BCDpack((byte)now.Second), 10);
+                setByte(BCDpack((byte)now.Minute), 11);
+                setByte(BCDpack((byte)now.Hour), 12);
+                setByte(BCDpack((byte)now.Day), 13);
+                setByte(BCDpack((byte)now.DayOfWeek), 14);
+                setByte(BCDpack((byte)now.Month), 15);
+                setByte(BCDpack((byte)(now.Year % 100)), 16);                
+            }
+            protected byte BCDpack(byte valore)
+            {
+                if (valore > 99)
+                    throw new ArgumentException();
+                else
+                    return (byte)(((valore / 10) << 4) + valore % 10);
+            }
+        }
+        public class SnamIdentificationPacket : SnamPacket
+        {
+            public SnamIdentificationPacket()
+                : base(4)
+            {                
+            }
+            public string Password { get { return StringByteHelper.ByteArrayToString(getByteArray(0, 4)); } }            
+        }
+        
+        public const int AnswerTimeout = 3000;
+
+        /* Devo mantenere una copia in memoria perchè con un solo pacchetto viene fatta sia
+         * l'identificazione sia la lettura;
+         * le successive letture, prima di attendere dati dal socket, devono verificare che
+         * non sia già disponibile il pacchetto dati
+         */
+        protected SnamIdentificationPacket ReservePacket;
+        public SnamProtocol(BaseDevice socketDev)
+        {
+            _device = socketDev;            
+            protoc = Protocolli.SNAM;
+            cmod = StrategyMode.GSM_Outbound;
+        }
+        /* Inserito un controllo sulla presenza di errori in ricezione dei pacchetti per evitare l'invio
+         * della CloseDevice in fase di chiusura della sessione (la CloseDevice informa il device che tutto
+         * è andato bene quindi non credo debba essere spedita nel caso di errori riscontrati)
+         */
+        protected bool RicevutiPacchettiErrati;
+        protected override CommunicationResult Identification(IdentifyData identifData)
+        {
+            this.identifData = identifData;
+            identifData.meterId = Globals.UNKNOWN_IDENTIFIER;
+            identifData.cost = Costruttore.FIORENTINI_FLOWEB;
+
+            LoggerManager.Debug(string.Format("ID {0} - Inizio metodo", _device.sHeaderLog));
+            try
+            {
+                // Preparazione ed invio della richiesta di identificazione del dispositivo remoto
+                PackSend(new SnamRequestIdentificationPacket());
+                LoggerManager.Debug(string.Format("ID {0}: Inviato messaggio SnamRequestIdentificationPacket; in attesa della risposta", _device.sHeaderLog));
+                // attende il pacchetto di Identificazione (Senza ritardo risponde 2B 2B 2B 0D)
+                Thread.Sleep(4000);
+                SnamIdentificationPacket Packet = new SnamIdentificationPacket();
+                if (!ReceivePacket(ref Packet, AnswerTimeout))
+                    return CommunicationResult.NOK_HostNotResponding;
+                if (Packet != null)
+                {                                                            
+                    ReservePacket = Packet;
+                    LoggerManager.Debug(string.Format("Device at {0}: identificato NIS: {1}", _device.RemoteAddress, identifData.meterId));
+                    _device.sHeaderLog = identifData.meterId;
+                    return CommunicationResult.OK_OK;
+                }
+                return CommunicationResult.NOK_MalformedPacket;
+            }
+            catch (Exception ex)
+            {
+                LoggerManager.Debug(string.Format("Device at {0} Exception: {1}", _device.RemoteAddress, ex.Message), ex);
+                throw;
+            }
+            finally
+            {
+                LoggerManager.Debug(string.Format("Fine metodo"));
+            }
+        }
+        
+        /// <summary>
+        /// Termina la sessione di colloquio inviando il pacchetto CloseDevice
+        /// </summary>
+        /// <param name="waitForAnswer">Indicazione di attesa dell'abbattimento della connessione dal remoto</param>
+        public override void EndSession(bool waitForAnswer)
+        {
+            PackSend(new SnamCloseDevicePacket());
+            LoggerManager.Debug(string.Format("ID {0}: Inviato messaggio di chiusura", _device.sHeaderLog));
+            if (waitForAnswer)
+                WaitForClose(AnswerTimeout);
+            ReservePacket = null;
+            CloseCommunication();
+            LoggerManager.Debug(string.Format("ID {0}: Chiusa la sessione di comunicazione", _device.sHeaderLog));
+        }
+        
+        /// <summary>
+        /// Attesa ricezione pacchetto con timeout
+        /// </summary>
+        /// <param name="packet">Pacchetto dati atteso, viene riempito in caso di ricezione valida, null altrimenti</param>
+        /// <param name="iTimeOut">Tempo massimo di attesa in ms</param>
+        /// <returns>FALSE in caso di Timeout, TRUE altrimenti</returns>
+        public bool ReceivePacket(ref SnamIdentificationPacket packet, int iTimeOut)
+        {
+            //Se il pacchetto è presente
+            if (ReservePacket != null)
+            {
+                packet = ReservePacket;
+                ReservePacket = null;
+                LoggerManager.Debug(string.Format("ID {0} - Recuperato precedente messaggio di identificazione per lettura valori", _device.sHeaderLog));
+                return true;
+            }
+            //preparazione buffer e ricezione dati
+            int packetSize = packet.sizeOf();
+            byte[] packedData; // = new byte[packetSize];
+            int nRxBytes = _device.Receive(out packedData, packetSize, iTimeOut);
+            //Verifica che non sia scaduto il timeout o il remoto non abbia chiuso la connessione.
+            if (nRxBytes == 0)
+            {
+                LoggerManager.Warn(string.Format("ID {0} - Nessun nuovo dato ricevuto", _device.sHeaderLog));
+                return false;          // @@@@@@ -6 = scattato il TimeOut
+            }
+            // verifica se sono stati ricevuti tutti i byte attesi
+            if (nRxBytes != packetSize)
+                LoggerManager.Warn(string.Format("ID {0} - Dimensioni errate del pacchetto ricevuto", _device.sHeaderLog));
+            else
+            {
+                packet.byteArrayToStruct(packedData);   // ricostruzione pacchetto dal byte array ricevuto
+                // controllo correttezza trama
+                //if (packet.Header != 0x5A || packet.DataLength != nRxBytes - 10)   //Verifica carattere di inizio e lunghezza dati
+                //    LoggerManager.Warn(string.Format("ID {0} - Formato trama errato", _device.sHeaderLog));
+                //else if (packet.CalculateCS_D() != packet.CS_D)                        //Verifica CS dati del pacchetto
+                //    LoggerManager.Warn(string.Format("ID {0} - errore di CS (Dati)", _device.sHeaderLog));
+                //else if (packet.CalculateCS_P() != packet.CS_P)                         //Verifica CS intestazione del pacchetto
+                //    LoggerManager.Warn(string.Format("ID {0} - errore di CS (Intestazione)", _device.sHeaderLog));
+                //else
+                //{
+                IncrementMessageReceivedCounter(nRxBytes);
+                return true;    //passati tutti i controlli, pacchetto VALIDO
+                //}
+            }
+            packet = null;
+            RicevutiPacchettiErrati = true;
+            return true;    //Dati comunque ricevuti, anche se NON sono validi
+        }
+        /// <summary>
+        /// Invio pacchetto dati sul socket device
+        /// </summary>
+        /// <param name="pack">Pacchetto specifico dal protocollo</param>
+        protected void PackSend(SnamPacket pack)
+        {
+            // costruisce dal pacchetto il byte array con i dati da trasmettere
+            byte[] packedData = pack.structToByteArray();
+            if (packedData != null)         // marshalling avvenuto
+            {
+                _device.Send(packedData);
+                IncrementMessageSentCounter(packedData.Length);
+            }
+        }
+        /// <summary>
+        /// Funzione di attesa di chiusura della connesione da parte del remoto
+        /// </summary>
+        /// <param name="iTimeOut">Tempo massimo di attesa in ms</param>
+        protected void WaitForClose(int iTimeOut)
+        {
+            //Attendo che la funzione Receive ritorni
+            //non mi aspetto valori specifici
+            //dovrebbe tornare 0 per chiusura da remoto o timeout
+            byte[] dummy; // = new byte[1];
+            _device.Receive(out dummy, 1, iTimeOut);
+        }
+    }
+
+
+
+}

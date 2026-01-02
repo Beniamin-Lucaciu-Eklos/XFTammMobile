@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ResourceDictionary xmlns="http://xamarin.com/schemas/2014/forms" 
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TammMobile.Core.ResourceDictionaries.Colors">
+    <Color x:Key="DeepPurpleColor">#673AB7</Color>
+    <Color x:Key="IndigoColor">#3F51B5</Color>
+    <Color x:Key="TealColor">#7CB342</Color>
+    <Color x:Key="DeepOrangeColor">#FFB74D</Color>
+    <Color x:Key="PinkColor">#E91E63</Color>
+    <Color x:Key="DarkColor">#282828</Color>
+
+    <Color x:Key="TMHistoricalListItemLabelTimeStampTextColor">#757575</Color>
+    <Color x:Key="StatusBarButtonBackgroundColor">#7CB342</Color>
+    <Color x:Key="DialogMessageLabelTextColor">#99000000</Color>
+
+    <Color x:Key="DataReadingCardDesignBackgroundColor">#00B0FF</Color>
+
+    <Color x:Key="CommandBarDisabledColor">#FFB5B2B5</Color>
+    <Color x:Key="CommandBarButtonDisabledBackgroundColor">#FFE7E3E7</Color>
+
+    <Color x:Key="AndroidEventErrorColor">#E64A19</Color>
+    <Color x:Key="AndroidEventInfoColor">#7CB342</Color>
+    <Color x:Key="AndroidEventWarningColor">#FFB74D</Color>
+    <Color x:Key="AndroidGreyColor">#9E9E9E</Color>
+    <Color x:Key="AndroidYellowColor">#FFEE58</Color>
+    <Color x:Key="AndroidGreenColor">#00C853</Color>
+    <Color x:Key="AndroidLimeColor">#CDDC39</Color>
+    <Color x:Key="BlueAccentLightColor">#00B0FF</Color>
+    <Color x:Key="BlueNormalColor">#0866C6</Color>
+    <Color x:Key="BreadCrumbBackgroundColor">#ddd</Color>
+
+    <Color x:Key="CommandButtonSecondaryColor">#3054B0</Color>
+    <Color x:Key="CommandButtonOnSecondaryColor">#FFFFFF</Color>
+
+    <Color x:Key="TotalizerDownloadedRecordsBackgroundColor">#00BCD4</Color>
+    <Color x:Key="TraceDownloadedRecordsBackgroundColor">#2196F3</Color>
+    <Color x:Key="EventDownloadedRecordsBackgroundColor">#673AB7</Color>
+
+    <Color x:Key="FlatButtonPressedBackgroundColor">#2196F3</Color>
+
+    <Color x:Key="Terranova500">#3054B0</Color>
+    <Color x:Key="Terranova700">#1C3269</Color>
+    <Color x:Key="TerranovaAccent">#33A1EA</Color>
+
+    <Color x:Key="ReadButtonDialogInfoBackgroundColor">#1565C0</Color>
+
+</ResourceDictionary>

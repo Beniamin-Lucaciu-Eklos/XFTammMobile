@@ -1,0 +1,190 @@
+﻿<Window x:Class="Terranova.EIP.Plugin.MDM.Tests.Tool.MdmTesterWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Terranova.EIP.Plugin.MDM.Tests.Tool"
+        mc:Ignorable="d"
+        Title="Http Tester" Height="700" Width="1000">
+
+    <Window.Resources>
+        <Thickness x:Key="OnlyBottomMargin" Bottom="5"/>
+
+        <Style x:Key="TopLabelStyle" TargetType="Label">
+            <Setter Property="Height" Value="23"/>
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Margin" Value="{StaticResource OnlyBottomMargin}" />
+        </Style>
+
+        <Style x:Key="ButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="23"/>
+            <Setter Property="Margin" Value="{StaticResource OnlyBottomMargin}"/>
+        </Style>
+
+        <Style x:Key="OneLineTextBox" TargetType="TextBox">
+            <Setter Property="Height" Value="23"/>
+            <Setter Property="Margin" Value="{StaticResource OnlyBottomMargin}"/>
+        </Style>
+
+        <Style x:Key="LogTextBoxStyle" TargetType="TextBox">
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="VerticalAlignment" Value="Top"/>
+            <Setter Property="Text" Value="Ready"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+        </Style>
+
+        <Style x:Key="ControllerButtonsExpander" TargetType="Expander">
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="Margin" Value="0,0,0,3"/>
+            <Setter Property="BorderBrush" Value="Silver" />
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="0">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"/>
+            <RowDefinition />
+        </Grid.RowDefinitions>
+
+        <Image Source="pack://siteoforigin:,,,/Mdm-logo.png" Grid.Row="0" Grid.Column="0" Height="40"/>
+
+        <GroupBox Header="MDM Web Api V1" Grid.Row="1" Grid.Column="0" HorizontalAlignment="Left" Margin="10,2,0,0" VerticalAlignment="Top" Width="400" >
+            <ScrollViewer HorizontalScrollBarVisibility="Hidden"
+                          VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="10">
+                    <Button x:Name="btnExecuteManualTests" Content="Execute Manual Tests" Click="BtnExecuteManualTests_Click" Style="{StaticResource ButtonStyle}"/>
+
+                    <StackPanel Margin="10">
+                        <Label Content="Url:" Style="{StaticResource TopLabelStyle}"/>
+                        <TextBox x:Name="txtBaseAddress" Style="{StaticResource OneLineTextBox}"/>
+                        <Label Content="EIP Mode:" Style="{StaticResource TopLabelStyle}"/>
+                        <TextBox x:Name="txtEIPMode" Style="{StaticResource OneLineTextBox}"/>
+                    </StackPanel>
+
+                    <StackPanel Margin="10">
+                        <Label Content="Company Id :" Style="{StaticResource TopLabelStyle}"/>
+                        <TextBox x:Name="txtCompanyId" Style="{StaticResource OneLineTextBox}"/>
+
+                        <Label Content="Hierarchy Id :" Style="{StaticResource TopLabelStyle}"/>
+                        <TextBox x:Name="txtCompanyProfileId" Style="{StaticResource OneLineTextBox}"/>
+                    </StackPanel>
+
+
+                    <Expander Header="Device Security Keys"
+                              Style="{StaticResource ControllerButtonsExpander}"
+                              x:Name="expDeviceSecurityKeys">
+                        <StackPanel>
+                            <StackPanel Margin="0">
+                                <Label Content="Serial Number:"  Padding="0"/>
+                                <TextBox x:Name="txtSerialNumber" />
+                                <Button Margin="0,10,0,0" x:Name="btnDownloadTwoBeatMeterKeysForTAMMMobile" Content="Download Two Beat Meter Keys For TAMMMobile" Click="BtnDownloadTwoBeatMeterKeysForTAMMMobile_Click" Style="{StaticResource ButtonStyle}"/>
+                            </StackPanel>
+                            <Button Margin="0,10,0,0" x:Name="btnSecurityImportCertificatesForEnelTwoBeatSecureEntries" Content="Import Certificates For Enel Two Beat Secure Entries" Click="BtnSecurityImportCertificatesForEnelTwoBeatSecureEntries_Click" Style="{StaticResource ButtonStyle}"/>
+                            <Button Margin="0,10,0,0" x:Name="btnSecurityKeysForMDMLog" Content="Search for MDM log" Click="BtnSecurityKeysForMDMLog_Click" Style="{StaticResource ButtonStyle}"/>
+                        </StackPanel>
+                    </Expander>
+
+                    <Expander Header="Auth"
+                              Style="{StaticResource ControllerButtonsExpander}"
+                              x:Name="expAuth">
+                        <StackPanel>
+                            <Button x:Name="btnLogin" Content="Login" Click="BtnLogin_Click" Style="{StaticResource ButtonStyle}"/>
+                        </StackPanel>
+                    </Expander>
+
+                    <Expander Header="WorkOrders"
+                              Style="{StaticResource ControllerButtonsExpander}"
+                              x:Name="expWorkOrders">
+                        <StackPanel>
+                            <Button x:Name="btnGetWorkOrders" Content="Get WorkOrders" Click="BtnGetWorkOrders_Click" Style="{StaticResource ButtonStyle}"/>
+                            <Button x:Name="btnPatchWorkOrder" Content="Patch WorkOrder" Click="BtnPatchWorkOrder_Click" Style="{StaticResource ButtonStyle}"/>
+                        </StackPanel>
+                    </Expander>
+
+                    <Expander Header="Hes"
+                              Style="{StaticResource ControllerButtonsExpander}"
+                              x:Name="expHes">
+                        <StackPanel>
+                            <Button x:Name="btnUpdateTammAmrCommandsV1" Content="Update Tamm Amr CommandsV1" Click="BtnUpdateTammAmrCommandsV1_Click" Style="{StaticResource ButtonStyle}"/>
+                        </StackPanel>
+                    </Expander>
+
+                    <Expander Header="Wfm"
+                              Style="{StaticResource ControllerButtonsExpander}"
+                              x:Name="expWfm">
+                        <StackPanel>
+                            <Button x:Name="btnRequireLicense" Content="Require License" Click="BtnRequireLicense_Click" Style="{StaticResource ButtonStyle}"/>
+                            <Button x:Name="btnLoadLicense_Copy" Content="Load License" Click="BtnLoadLicense_Click" Style="{StaticResource ButtonStyle}"/>
+                            <Button x:Name="btnRevokeLicense" Content="Revoke License" Click="BtnRevokeLicense_Click" Style="{StaticResource ButtonStyle}"/>
+                            <Button x:Name="btnSearchCompanies" Content="Search Companies" Click="BtnSearchCompanies_Click" Style="{StaticResource ButtonStyle}"/>
+                            <Button x:Name="btnSearchOperators" Content="Search Operators" Click="BtnSearchOperators_Click" Style="{StaticResource ButtonStyle}"/>
+                            <Button x:Name="btnSearchSwSettings" Content="Search Settings" Click="BtnSearchSwSettings_Click" Style="{StaticResource ButtonStyle}"/>
+                            <Button x:Name="btnSearchMobileResources_Copy" Content="Search Mobile Resources" Click="BtnSearchMobileResources_Click" Style="{StaticResource ButtonStyle}"/>
+                        </StackPanel>
+                    </Expander>
+
+                    <Expander Header="UploadDownload"
+                              Style="{StaticResource ControllerButtonsExpander}"
+                              x:Name="expUploadDownload">
+                        <StackPanel>
+                            <Button x:Name="btnDownloadFile" Content="Download File" Click="BtnDownloadFile_Click" Style="{StaticResource ButtonStyle}"/>
+                        </StackPanel>
+                    </Expander>
+
+                    <Expander Header="Custom Reports"
+                              Style="{StaticResource ControllerButtonsExpander}"
+                              x:Name="expCustomReports">
+                        <StackPanel>
+                            <Button x:Name="btnLoadCustomReport" Content="Load Custom Report" Click="BtnLoadCustomReport_Click" Style="{StaticResource ButtonStyle}"/>
+                            <Button x:Name="btnEnqueueCustomReport" Content="Enqueue Custom Report" Click="BtnEnqueueCustomReport_Click" Style="{StaticResource ButtonStyle}"/>
+                        </StackPanel>
+                    </Expander>
+
+                    <Expander Header="Companies"
+                              Style="{StaticResource ControllerButtonsExpander}"
+                              x:Name="expCompanies">
+                        <StackPanel>
+                            <Button x:Name="btnGetCompany" Content="Get Company by Id" Click="BtnGetCompany_Click" Style="{StaticResource ButtonStyle}"/>
+                            <Button x:Name="btnGetCompaniesByCompanyProfile" Content="Get Companies by CompanyProfile" Click="btnGetCompaniesByCompanyProfile_Click" Style="{StaticResource ButtonStyle}"/>
+                            <Button x:Name="btnGetCompaniesNotInCompanyProfile" Content="Get Companies not in holding" Click="btnGetCompaniesNotInCompanyProfile_Click" Style="{StaticResource ButtonStyle}"/>
+                            <Button x:Name="btnCreateCompany" Content="Create company" Click="btnCreateCompany_Click" Style="{StaticResource ButtonStyle}"/>
+                            <Button x:Name="btnUpdateCompany" Content="Update company" Click="btnUpdateCompany_Click" Style="{StaticResource ButtonStyle}"/>
+                            <Button x:Name="btnEnqueueCompanyReport" Content="Enqueue Report" Click="btnEnqueueCompanyReport_Click" Style="{StaticResource ButtonStyle}"/>
+                        </StackPanel>
+                    </Expander>
+
+                    <Expander Header="CompanyProfiles"
+                              Style="{StaticResource ControllerButtonsExpander}"
+                              x:Name="expCompanyProfiles">
+                        <StackPanel>
+                            <Button x:Name="btnGetCompanyProfile" Content="Get CompanyProfile by Id" Click="BtnGetCompanyProfile_Click" Style="{StaticResource ButtonStyle}"/>
+                            <Button x:Name="btnInsertCompanyProfile" Content="Insert CompanyProfile" Click="btnInsertCompanyProfile_Click" Style="{StaticResource ButtonStyle}"/>
+                            <Button x:Name="btnUpdateCompanyProfile" Content="Update CompanyProfile" Click="btnUpdateCompanyProfile_Click" Style="{StaticResource ButtonStyle}"/>
+                            <Button x:Name="btnEnqueueCompanyProfileReport" Content="Enqueue Report" Click="btnEnqueueCompanyProfileReport_Click" Style="{StaticResource ButtonStyle}"/>
+                        </StackPanel>
+                    </Expander>
+                </StackPanel>
+            </ScrollViewer>
+        </GroupBox>
+        <Grid Grid.Column="1" Grid.RowSpan="2" Margin="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="30"/>
+                <RowDefinition />
+            </Grid.RowDefinitions>
+            <Label Content="Output:" Grid.Row="0" Grid.Column="0" Style="{StaticResource TopLabelStyle}"/>
+            <TextBox x:Name="txtLog" Grid.Row="1" Grid.Column="0" Style="{StaticResource LogTextBoxStyle}"/>
+            <Label Content="SignalR:" Grid.Row="0" Grid.Column="1"  Style="{StaticResource TopLabelStyle}"/>
+            <TextBox x:Name="txtSignalRLog" Grid.Row="1" Grid.Column="1"  Style="{StaticResource LogTextBoxStyle}"/>
+        </Grid>
+    </Grid>
+</Window>

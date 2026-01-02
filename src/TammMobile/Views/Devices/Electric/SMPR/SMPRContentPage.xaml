@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<views:TMContentPage
+    xmlns:views="clr-namespace:TammMobile.Views;assembly=TammMobile"
+    xmlns="http://xamarin.com/schemas/2014/forms"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:cc="clr-namespace:TammMobile.Views.Controls"
+    xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+    x:Class="TammMobile.Views.Devices.Electric.SMPR.SMPRContentPage"
+    Style="{DynamicResource PageStyle}">
+    <Grid >
+
+        <ContentView x:Name="pageContent" Margin="0,0,0,84">
+            <ActivityIndicator HorizontalOptions="Center" VerticalOptions="Center" IsRunning="True"/>
+        </ContentView>
+
+        <StackLayout Margin="0" Style="{StaticResource ToolbarPanelStyle}"
+                                             VerticalOptions="EndAndExpand">
+            <Button Text="{x:Static r:TrnIconFont.Close}"
+                                            IsVisible="{Binding HasWorkOrder}"
+                                            Command="{Binding CompleteWorkOrderCommand}"
+                                            Style="{DynamicResource IconBtnStyle}"
+                                            BackgroundColor="{StaticResource AndroidEventErrorColor}"
+                                            HorizontalOptions="StartAndExpand">
+                <Button.Triggers>
+                    <MultiTrigger TargetType="Button">
+                        <MultiTrigger.Conditions>
+                            <BindingCondition Binding="{Binding IsActivityPerformed}" Value="True" />
+                            <BindingCondition Binding="{Binding IsActivityPerformSuccessful}" Value="True" />
+                        </MultiTrigger.Conditions>
+
+                        <Setter Property="Text" Value="{x:Static r:TrnIconFont.Done}"/>
+                        <Setter Property="BackgroundColor" Value="{StaticResource AndroidEventInfoColor}"/>
+                    </MultiTrigger>
+
+                    <MultiTrigger TargetType="Button">
+                        <MultiTrigger.Conditions>
+                            <BindingCondition Binding="{Binding IsActivityPerformed}" Value="True" />
+                            <BindingCondition Binding="{Binding IsActivityPerformSuccessful}" Value="false" />
+                        </MultiTrigger.Conditions>
+
+                        <Setter Property="Text" Value="{x:Static r:TrnIconFont.Done}"/>
+                        <Setter Property="BackgroundColor" Value="{StaticResource AndroidEventErrorColor}"/>
+                    </MultiTrigger>
+
+                </Button.Triggers>
+            </Button>
+
+            <Button Text="{x:Static r:TrnIconFont.CompareArrows}"
+                                            Command="{Binding ProceedCommand}"
+                                            Style="{DynamicResource IconBtnStyle}"
+                                            BackgroundColor="{DynamicResource PrimaryColor}"
+                                            TextColor="White"
+                                            HorizontalOptions="EndAndExpand" />
+        </StackLayout>
+
+        <cc:StatusBar  VerticalOptions="End"  IsVisible="False"/>
+    </Grid>
+</views:TMContentPage>

@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ResourceDictionary xmlns="http://xamarin.com/schemas/2014/forms" 
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                    xmlns:localConv="clr-namespace:TammMobile.Core.ResourceDictionaries"
+                    xmlns:conv="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Converters;assembly=Terranova.CrossPlatform.Mobile.Core"
+                    x:Class="TammMobile.Core.ResourceDictionaries.Converters">
+    <localConv:TrnIconButtonFontSizeConverter x:Key="IconButtonFontSizeConverter" />
+    <localConv:TrnDateFormatConverter x:Key="DateFormatConverter" />
+    <localConv:TrnDateNoNullConverter x:Key="DateNoNullConverter" />
+    <localConv:DueDateConverter x:Key="DueDateConverter" />
+    <localConv:StatusToColorConverter x:Key="StatusToColorConverter" />
+    <localConv:StatusToBorderColorConverter x:Key="StatusToBorderColorConverter" />
+    <localConv:SelectedToTextConverter x:Key="SelectedToTextConverter" />
+    <localConv:LicenseStatusToColorConverter x:Key="LicenseStatusToColorConverter"/>
+    <localConv:ResourceKeyToColorConverter x:Key="ResourceKeyToColorConverter"/>
+    <localConv:ItemsToSendToColorConverter x:Key="ItemsToSendToColorConverter"/>
+    <localConv:ItemsToSendToTextConverter x:Key="ItemsToSendToTextConverter"/>
+</ResourceDictionary>

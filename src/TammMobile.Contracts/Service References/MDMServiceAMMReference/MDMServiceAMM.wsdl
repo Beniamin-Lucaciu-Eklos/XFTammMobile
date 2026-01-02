@@ -1,0 +1,614 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="MDMServiceAMM" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="http://server6gr.twsfi.local/TNV318709CAF10D8392/RetiMDM.DSL.MDMServiceAMM.svc?xsd=xsd4" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://server6gr.twsfi.local/TNV318709CAF10D8392/RetiMDM.DSL.MDMServiceAMM.svc?xsd=xsd0" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://server6gr.twsfi.local/TNV318709CAF10D8392/RetiMDM.DSL.MDMServiceAMM.svc?xsd=xsd1" namespace="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM.Pre_Protected" />
+      <xsd:import schemaLocation="http://server6gr.twsfi.local/TNV318709CAF10D8392/RetiMDM.DSL.MDMServiceAMM.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/RetiMDM.Common" />
+      <xsd:import schemaLocation="http://server6gr.twsfi.local/TNV318709CAF10D8392/RetiMDM.DSL.MDMServiceAMM.svc?xsd=xsd3" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import schemaLocation="http://server6gr.twsfi.local/TNV318709CAF10D8392/RetiMDM.DSL.MDMServiceAMM.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/RetiMDM.Common.AMM" />
+      <xsd:import schemaLocation="http://server6gr.twsfi.local/TNV318709CAF10D8392/RetiMDM.DSL.MDMServiceAMM.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/RetiMDM.Common.ObjectModel" />
+      <xsd:import schemaLocation="http://server6gr.twsfi.local/TNV318709CAF10D8392/RetiMDM.DSL.MDMServiceAMM.svc?xsd=xsd7" namespace="http://schemas.datacontract.org/2004/07/RetiMDM.Common.WebserviceObjects" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IMDMServiceAMM_GetAZIItems_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAZIItems" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_GetAZIItems_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAZIItemsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_GetOPEItems_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetOPEItems" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_GetOPEItems_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetOPEItemsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_GetCFGItems_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCFGItems" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_GetCFGItems_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCFGItemsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_GetFlatCFGItems_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetFlatCFGItems" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_GetFlatCFGItems_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetFlatCFGItemsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_SelfDiagnostic_InputMessage">
+    <wsdl:part name="parameters" element="tns:SelfDiagnostic" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_SelfDiagnostic_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SelfDiagnosticResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_ActivateTSMLibrary_InputMessage">
+    <wsdl:part name="parameters" element="tns:ActivateTSMLibrary" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_ActivateTSMLibrary_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ActivateTSMLibraryResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_RevokeTSMLibrary_InputMessage">
+    <wsdl:part name="parameters" element="tns:RevokeTSMLibrary" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_RevokeTSMLibrary_OutputMessage">
+    <wsdl:part name="parameters" element="tns:RevokeTSMLibraryResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_CheckTSMLibrary_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckTSMLibrary" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_CheckTSMLibrary_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckTSMLibraryResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_GetTokenDate_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetTokenDate" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_GetTokenDate_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetTokenDateResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_Login_InputMessage">
+    <wsdl:part name="parameters" element="tns:Login" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_Login_OutputMessage">
+    <wsdl:part name="parameters" element="tns:LoginResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_Logout_InputMessage">
+    <wsdl:part name="parameters" element="tns:Logout" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_Logout_OutputMessage">
+    <wsdl:part name="parameters" element="tns:LogoutResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_GetSecurityKeys_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetSecurityKeys" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_GetSecurityKeys_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetSecurityKeysResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_GetSecurityKeysNew_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetSecurityKeysNew" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_GetSecurityKeysNew_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetSecurityKeysNewResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_GetConfiguration_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetConfiguration" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_GetConfiguration_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetConfigurationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_GetElencoCollegamentiOdierni_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetElencoCollegamentiOdierni" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_GetElencoCollegamentiOdierni_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetElencoCollegamentiOdierniResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_GetElencoCollegamenti_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetElencoCollegamenti" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_GetElencoCollegamenti_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetElencoCollegamentiResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_GetATC_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetATC" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_GetATC_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetATCResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_GetSHUCAR_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetSHUCAR" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_GetSHUCAR_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetSHUCARResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_UploadCTOItems_InputMessage">
+    <wsdl:part name="parameters" element="tns:UploadCTOItems" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_UploadCTOItems_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UploadCTOItemsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_UploadLETItems_InputMessage">
+    <wsdl:part name="parameters" element="tns:UploadLETItems" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_UploadLETItems_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UploadLETItemsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_UploadEVEItems_InputMessage">
+    <wsdl:part name="parameters" element="tns:UploadEVEItems" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_UploadEVEItems_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UploadEVEItemsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_UploadCTVItems_InputMessage">
+    <wsdl:part name="parameters" element="tns:UploadCTVItems" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_UploadCTVItems_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UploadCTVItemsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_UploadCTQItems_InputMessage">
+    <wsdl:part name="parameters" element="tns:UploadCTQItems" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_UploadCTQItems_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UploadCTQItemsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_UploadIntervento_InputMessage">
+    <wsdl:part name="parameters" element="tns:UploadIntervento" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_UploadIntervento_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UploadInterventoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_SetOfflineManagementFrameCounter_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetOfflineManagementFrameCounter" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_SetOfflineManagementFrameCounter_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetOfflineManagementFrameCounterResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_BuildPreProtectedManagementCommand_InputMessage">
+    <wsdl:part name="parameters" element="tns:BuildPreProtectedManagementCommand" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_BuildPreProtectedManagementCommand_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BuildPreProtectedManagementCommandResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_GetCurrentAndroidPackageInfo_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCurrentAndroidPackageInfo" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_GetCurrentAndroidPackageInfo_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCurrentAndroidPackageInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_GetCurrentAndroidPackageHeader_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCurrentAndroidPackageHeader" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_GetCurrentAndroidPackageHeader_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCurrentAndroidPackageHeaderResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_GetCurrentAndroidPackage_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCurrentAndroidPackage" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_GetCurrentAndroidPackage_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCurrentAndroidPackageResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_GetFirmwareListAvailable_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetFirmwareListAvailable" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_GetFirmwareListAvailable_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetFirmwareListAvailableResponse" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_GetFirmware_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetFirmware" />
+  </wsdl:message>
+  <wsdl:message name="IMDMServiceAMM_GetFirmware_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetFirmwareResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IMDMServiceAMM">
+    <wsdl:operation name="GetAZIItems">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMDMServiceAMM/GetAZIItems" message="tns:IMDMServiceAMM_GetAZIItems_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMDMServiceAMM/GetAZIItemsResponse" message="tns:IMDMServiceAMM_GetAZIItems_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetOPEItems">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMDMServiceAMM/GetOPEItems" message="tns:IMDMServiceAMM_GetOPEItems_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMDMServiceAMM/GetOPEItemsResponse" message="tns:IMDMServiceAMM_GetOPEItems_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCFGItems">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMDMServiceAMM/GetCFGItems" message="tns:IMDMServiceAMM_GetCFGItems_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMDMServiceAMM/GetCFGItemsResponse" message="tns:IMDMServiceAMM_GetCFGItems_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetFlatCFGItems">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMDMServiceAMM/GetFlatCFGItems" message="tns:IMDMServiceAMM_GetFlatCFGItems_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMDMServiceAMM/GetFlatCFGItemsResponse" message="tns:IMDMServiceAMM_GetFlatCFGItems_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SelfDiagnostic">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMDMServiceAMM/SelfDiagnostic" message="tns:IMDMServiceAMM_SelfDiagnostic_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMDMServiceAMM/SelfDiagnosticResponse" message="tns:IMDMServiceAMM_SelfDiagnostic_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ActivateTSMLibrary">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMDMServiceAMM/ActivateTSMLibrary" message="tns:IMDMServiceAMM_ActivateTSMLibrary_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMDMServiceAMM/ActivateTSMLibraryResponse" message="tns:IMDMServiceAMM_ActivateTSMLibrary_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="RevokeTSMLibrary">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMDMServiceAMM/RevokeTSMLibrary" message="tns:IMDMServiceAMM_RevokeTSMLibrary_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMDMServiceAMM/RevokeTSMLibraryResponse" message="tns:IMDMServiceAMM_RevokeTSMLibrary_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckTSMLibrary">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMDMServiceAMM/CheckTSMLibrary" message="tns:IMDMServiceAMM_CheckTSMLibrary_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMDMServiceAMM/CheckTSMLibraryResponse" message="tns:IMDMServiceAMM_CheckTSMLibrary_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTokenDate">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMDMServiceAMM/GetTokenDate" message="tns:IMDMServiceAMM_GetTokenDate_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMDMServiceAMM/GetTokenDateResponse" message="tns:IMDMServiceAMM_GetTokenDate_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Login">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMDMServiceAMM/Login" message="tns:IMDMServiceAMM_Login_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMDMServiceAMM/LoginResponse" message="tns:IMDMServiceAMM_Login_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Logout">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMDMServiceAMM/Logout" message="tns:IMDMServiceAMM_Logout_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMDMServiceAMM/LogoutResponse" message="tns:IMDMServiceAMM_Logout_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSecurityKeys">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMDMServiceAMM/GetSecurityKeys" message="tns:IMDMServiceAMM_GetSecurityKeys_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMDMServiceAMM/GetSecurityKeysResponse" message="tns:IMDMServiceAMM_GetSecurityKeys_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSecurityKeysNew">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMDMServiceAMM/GetSecurityKeysNew" message="tns:IMDMServiceAMM_GetSecurityKeysNew_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMDMServiceAMM/GetSecurityKeysNewResponse" message="tns:IMDMServiceAMM_GetSecurityKeysNew_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetConfiguration">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMDMServiceAMM/GetConfiguration" message="tns:IMDMServiceAMM_GetConfiguration_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMDMServiceAMM/GetConfigurationResponse" message="tns:IMDMServiceAMM_GetConfiguration_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetElencoCollegamentiOdierni">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMDMServiceAMM/GetElencoCollegamentiOdierni" message="tns:IMDMServiceAMM_GetElencoCollegamentiOdierni_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMDMServiceAMM/GetElencoCollegamentiOdierniResponse" message="tns:IMDMServiceAMM_GetElencoCollegamentiOdierni_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetElencoCollegamenti">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMDMServiceAMM/GetElencoCollegamenti" message="tns:IMDMServiceAMM_GetElencoCollegamenti_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMDMServiceAMM/GetElencoCollegamentiResponse" message="tns:IMDMServiceAMM_GetElencoCollegamenti_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetATC">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMDMServiceAMM/GetATC" message="tns:IMDMServiceAMM_GetATC_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMDMServiceAMM/GetATCResponse" message="tns:IMDMServiceAMM_GetATC_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSHUCAR">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMDMServiceAMM/GetSHUCAR" message="tns:IMDMServiceAMM_GetSHUCAR_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMDMServiceAMM/GetSHUCARResponse" message="tns:IMDMServiceAMM_GetSHUCAR_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UploadCTOItems">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMDMServiceAMM/UploadCTOItems" message="tns:IMDMServiceAMM_UploadCTOItems_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMDMServiceAMM/UploadCTOItemsResponse" message="tns:IMDMServiceAMM_UploadCTOItems_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UploadLETItems">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMDMServiceAMM/UploadLETItems" message="tns:IMDMServiceAMM_UploadLETItems_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMDMServiceAMM/UploadLETItemsResponse" message="tns:IMDMServiceAMM_UploadLETItems_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UploadEVEItems">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMDMServiceAMM/UploadEVEItems" message="tns:IMDMServiceAMM_UploadEVEItems_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMDMServiceAMM/UploadEVEItemsResponse" message="tns:IMDMServiceAMM_UploadEVEItems_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UploadCTVItems">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMDMServiceAMM/UploadCTVItems" message="tns:IMDMServiceAMM_UploadCTVItems_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMDMServiceAMM/UploadCTVItemsResponse" message="tns:IMDMServiceAMM_UploadCTVItems_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UploadCTQItems">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMDMServiceAMM/UploadCTQItems" message="tns:IMDMServiceAMM_UploadCTQItems_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMDMServiceAMM/UploadCTQItemsResponse" message="tns:IMDMServiceAMM_UploadCTQItems_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UploadIntervento">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMDMServiceAMM/UploadIntervento" message="tns:IMDMServiceAMM_UploadIntervento_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMDMServiceAMM/UploadInterventoResponse" message="tns:IMDMServiceAMM_UploadIntervento_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetOfflineManagementFrameCounter">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMDMServiceAMM/SetOfflineManagementFrameCounter" message="tns:IMDMServiceAMM_SetOfflineManagementFrameCounter_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMDMServiceAMM/SetOfflineManagementFrameCounterResponse" message="tns:IMDMServiceAMM_SetOfflineManagementFrameCounter_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BuildPreProtectedManagementCommand">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMDMServiceAMM/BuildPreProtectedManagementCommand" message="tns:IMDMServiceAMM_BuildPreProtectedManagementCommand_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMDMServiceAMM/BuildPreProtectedManagementCommandResponse" message="tns:IMDMServiceAMM_BuildPreProtectedManagementCommand_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCurrentAndroidPackageInfo">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMDMServiceAMM/GetCurrentAndroidPackageInfo" message="tns:IMDMServiceAMM_GetCurrentAndroidPackageInfo_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMDMServiceAMM/GetCurrentAndroidPackageInfoResponse" message="tns:IMDMServiceAMM_GetCurrentAndroidPackageInfo_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCurrentAndroidPackageHeader">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMDMServiceAMM/GetCurrentAndroidPackageHeader" message="tns:IMDMServiceAMM_GetCurrentAndroidPackageHeader_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMDMServiceAMM/GetCurrentAndroidPackageHeaderResponse" message="tns:IMDMServiceAMM_GetCurrentAndroidPackageHeader_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCurrentAndroidPackage">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMDMServiceAMM/GetCurrentAndroidPackage" message="tns:IMDMServiceAMM_GetCurrentAndroidPackage_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMDMServiceAMM/GetCurrentAndroidPackageResponse" message="tns:IMDMServiceAMM_GetCurrentAndroidPackage_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetFirmwareListAvailable">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMDMServiceAMM/GetFirmwareListAvailable" message="tns:IMDMServiceAMM_GetFirmwareListAvailable_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMDMServiceAMM/GetFirmwareListAvailableResponse" message="tns:IMDMServiceAMM_GetFirmwareListAvailable_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetFirmware">
+      <wsdl:input wsaw:Action="http://tempuri.org/IMDMServiceAMM/GetFirmware" message="tns:IMDMServiceAMM_GetFirmware_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IMDMServiceAMM/GetFirmwareResponse" message="tns:IMDMServiceAMM_GetFirmware_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BasicHttpBinding_IMDMServiceAMM" type="tns:IMDMServiceAMM">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetAZIItems">
+      <soap:operation soapAction="http://tempuri.org/IMDMServiceAMM/GetAZIItems" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetOPEItems">
+      <soap:operation soapAction="http://tempuri.org/IMDMServiceAMM/GetOPEItems" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCFGItems">
+      <soap:operation soapAction="http://tempuri.org/IMDMServiceAMM/GetCFGItems" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFlatCFGItems">
+      <soap:operation soapAction="http://tempuri.org/IMDMServiceAMM/GetFlatCFGItems" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SelfDiagnostic">
+      <soap:operation soapAction="http://tempuri.org/IMDMServiceAMM/SelfDiagnostic" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActivateTSMLibrary">
+      <soap:operation soapAction="http://tempuri.org/IMDMServiceAMM/ActivateTSMLibrary" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RevokeTSMLibrary">
+      <soap:operation soapAction="http://tempuri.org/IMDMServiceAMM/RevokeTSMLibrary" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckTSMLibrary">
+      <soap:operation soapAction="http://tempuri.org/IMDMServiceAMM/CheckTSMLibrary" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTokenDate">
+      <soap:operation soapAction="http://tempuri.org/IMDMServiceAMM/GetTokenDate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Login">
+      <soap:operation soapAction="http://tempuri.org/IMDMServiceAMM/Login" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Logout">
+      <soap:operation soapAction="http://tempuri.org/IMDMServiceAMM/Logout" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSecurityKeys">
+      <soap:operation soapAction="http://tempuri.org/IMDMServiceAMM/GetSecurityKeys" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSecurityKeysNew">
+      <soap:operation soapAction="http://tempuri.org/IMDMServiceAMM/GetSecurityKeysNew" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetConfiguration">
+      <soap:operation soapAction="http://tempuri.org/IMDMServiceAMM/GetConfiguration" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetElencoCollegamentiOdierni">
+      <soap:operation soapAction="http://tempuri.org/IMDMServiceAMM/GetElencoCollegamentiOdierni" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetElencoCollegamenti">
+      <soap:operation soapAction="http://tempuri.org/IMDMServiceAMM/GetElencoCollegamenti" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetATC">
+      <soap:operation soapAction="http://tempuri.org/IMDMServiceAMM/GetATC" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSHUCAR">
+      <soap:operation soapAction="http://tempuri.org/IMDMServiceAMM/GetSHUCAR" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UploadCTOItems">
+      <soap:operation soapAction="http://tempuri.org/IMDMServiceAMM/UploadCTOItems" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UploadLETItems">
+      <soap:operation soapAction="http://tempuri.org/IMDMServiceAMM/UploadLETItems" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UploadEVEItems">
+      <soap:operation soapAction="http://tempuri.org/IMDMServiceAMM/UploadEVEItems" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UploadCTVItems">
+      <soap:operation soapAction="http://tempuri.org/IMDMServiceAMM/UploadCTVItems" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UploadCTQItems">
+      <soap:operation soapAction="http://tempuri.org/IMDMServiceAMM/UploadCTQItems" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UploadIntervento">
+      <soap:operation soapAction="http://tempuri.org/IMDMServiceAMM/UploadIntervento" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetOfflineManagementFrameCounter">
+      <soap:operation soapAction="http://tempuri.org/IMDMServiceAMM/SetOfflineManagementFrameCounter" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BuildPreProtectedManagementCommand">
+      <soap:operation soapAction="http://tempuri.org/IMDMServiceAMM/BuildPreProtectedManagementCommand" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCurrentAndroidPackageInfo">
+      <soap:operation soapAction="http://tempuri.org/IMDMServiceAMM/GetCurrentAndroidPackageInfo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCurrentAndroidPackageHeader">
+      <soap:operation soapAction="http://tempuri.org/IMDMServiceAMM/GetCurrentAndroidPackageHeader" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCurrentAndroidPackage">
+      <soap:operation soapAction="http://tempuri.org/IMDMServiceAMM/GetCurrentAndroidPackage" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFirmwareListAvailable">
+      <soap:operation soapAction="http://tempuri.org/IMDMServiceAMM/GetFirmwareListAvailable" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFirmware">
+      <soap:operation soapAction="http://tempuri.org/IMDMServiceAMM/GetFirmware" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="MDMServiceAMM">
+    <wsdl:port name="BasicHttpBinding_IMDMServiceAMM" binding="tns:BasicHttpBinding_IMDMServiceAMM">
+      <soap:address location="http://server6gr.twsfi.local/TNV318709CAF10D8392/RetiMDM.DSL.MDMServiceAMM.svc" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

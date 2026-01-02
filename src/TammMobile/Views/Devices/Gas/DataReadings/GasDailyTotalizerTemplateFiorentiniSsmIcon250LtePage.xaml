@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<views:TrnContentPage 
+    xmlns="http://xamarin.com/schemas/2014/forms"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:d="http://xamarin.com/schemas/2014/forms/design"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:views="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views;assembly=Terranova.CrossPlatform.Mobile.Core"
+    xmlns:vm="clr-namespace:TammMobile.ViewModels.Devices.Gas.DataReadings"
+    Title="{Binding Title}"
+    Style="{DynamicResource PageStyle}"
+    mc:Ignorable="d"
+    x:DataType="vm:GasDailyLoadProfileSSMIcon250LtePageViewModel"
+    x:Class="TammMobile.Views.Devices.Gas.DataReadings.GasDailyTotalizerTemplateFiorentiniSsmIcon250LtePage">
+    
+    <views:TrnContentPage.Resources>
+        <Style x:Key="CurrentDiagnosticsFlagsDescriptionLabelStyle" TargetType="Label" 
+               BasedOn="{StaticResource FormLabelStyle}">
+            <Setter Property="FontSize" Value="Medium" />
+            <Setter Property="Margin" Value="10,5,0,0" />
+            <Setter Property="VerticalOptions" Value="StartAndExpand" />
+            <Setter Property="TextColor" Value="Black"/>
+            <Setter Property="LineBreakMode" Value="WordWrap"/>
+        </Style>
+
+        <Style x:Key="DailyLoadProfileStatisticsDescriptionLabelStyle" TargetType="Label" 
+               BasedOn="{StaticResource FormLabelStyle}">
+            <Setter Property="FontSize" Value="Medium" />
+            <Setter Property="Margin" Value="10,5,0,0" />
+            <Setter Property="VerticalOptions" Value="StartAndExpand" />
+            <Setter Property="TextColor" Value="Black"/>
+            <Setter Property="LineBreakMode" Value="WordWrap"/>
+        </Style>
+    </views:TrnContentPage.Resources>
+
+    <Grid RowDefinitions="*,Auto">
+        <CollectionView ItemsSource="{Binding DailyLoadProfiles}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="vm:GasDailyLoadProfileSSMIcon250LteItemViewModel">
+                    <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto, Auto, 1"
+                          ColumnSpacing="0"
+                          Padding="0"
+                          Margin="0"
+                          BackgroundColor="White">
+                        <Label Text="{Binding Path=LocalTimeDescription}"
+                               Style="{StaticResource LocalTimeDescriptionLabelStyle}"
+                               Margin="10,5,0,0"/>
+                        
+                        <Label Text="{Binding Path=VBDescription}"
+                               Style="{StaticResource TotalVolumeDescriptionLabelStyle}"
+                               Grid.Row="1"/>
+                        
+                        <Label Text="{Binding Path=VEDescription}"
+                               Style="{StaticResource TotalVolumeUnderAlarmDescriptionLabelStyle}"
+                               Grid.Row="2"/>
+
+                        <Label Text="{Binding Path=CurrentDiagnosticsFlagsDescription}"
+                               IsVisible="{Binding IsAnyCurrentDiagnosticsEnabled}"
+                               Style="{StaticResource CurrentDiagnosticsFlagsDescriptionLabelStyle}"
+                               Grid.Row="3"/>
+
+                        <Label Text="{Binding Path=DailyLoadProfileStatisticsDescription}"
+                               IsVisible="{Binding HasDailyLoadProfileStatistics}"
+                               Style="{StaticResource DailyLoadProfileStatisticsDescriptionLabelStyle}"
+                               Grid.Row="4"/>
+
+                        <BoxView Style="{DynamicResource SeparatorStyle}"
+                                 Grid.Row="5" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Label
+            Text="{Binding StatusBarMessage}"
+            Grid.Row="1" 
+            Style="{StaticResource StatusBarLabelStyle}"/>
+    </Grid>
+</views:TrnContentPage>

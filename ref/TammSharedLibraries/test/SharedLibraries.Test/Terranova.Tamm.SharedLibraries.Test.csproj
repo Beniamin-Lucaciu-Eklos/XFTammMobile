@@ -1,0 +1,86 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	
+	<PropertyGroup>
+		<!-- ProjectGuid is a requirement for some tools -->
+		<ProjectGuid>{3C58E9AB-F778-4862-9608-3C6455F3AA49}</ProjectGuid>
+		<Description>Shared libraries used by HES/MDM/Mobile</Description>
+		<TargetFramework>net472</TargetFramework>
+		<GenerateProgramFile>false</GenerateProgramFile>
+		<OutputType>Exe</OutputType>
+		<ApplicationIcon>Tamm-Logo-Symbol.ico</ApplicationIcon>
+		<IsPackable>false</IsPackable>
+		<!-- Exclude the project from analysis -->
+		<SonarQubeExclude>true</SonarQubeExclude>
+		<Configurations>Debug;Release;Debug_Test_Features</Configurations>
+	</PropertyGroup>
+	
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug_Test_Features|AnyCPU'">
+	  <DefineConstants>$(DefineConstants);DEBUG</DefineConstants>
+	</PropertyGroup>
+	
+	<ItemGroup>
+		<PackageReference Include="Moq" Version="4.20.72" />
+		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+		<PackageReference Include="xunit" Version="2.9.2" />
+		<PackageReference Include="xunit.runner.msbuild" Version="2.9.2">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+		<PackageReference Include="xunit.runner.visualstudio" Version="2.8.2">
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+			<PrivateAssets>all</PrivateAssets>
+		</PackageReference>
+		<PackageReference Include="XunitXml.TestLogger" Version="4.1.0" />
+		<PackageReference Include="coverlet.collector" Version="6.0.2">
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+			<PrivateAssets>all</PrivateAssets>
+		</PackageReference>
+		<PackageReference Include="coverlet.msbuild" Version="6.0.2">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\..\..\CrossPlatform.Core\src\Diagnostics.OpenTelemetry\Terranova.CrossPlatform.Core.Diagnostics.OpenTelemetry.csproj" />
+		<ProjectReference Include="..\..\..\CrossPlatform.Core\src\Diagnostics\Terranova.CrossPlatform.Core.Diagnostics.csproj" />
+		<ProjectReference Include="..\..\src\Abstractions\Terranova.Tamm.Abstractions.csproj" />
+		<ProjectReference Include="..\..\src\Mappers.Erp\Terranova.Tamm.Mappers.Erp.csproj" />
+		<ProjectReference Include="..\..\src\Mappers.Hes\Terranova.Tamm.Mappers.Hes.csproj" />
+		<ProjectReference Include="..\..\src\Protocols\Terranova.Tamm.Protocols.csproj" />
+		<ProjectReference Include="..\..\..\CrossPlatform.Core\src\Abstractions\Terranova.CrossPlatform.Core.Abstractions.csproj" />
+		<ProjectReference Include="..\..\..\CrossPlatform.Core\src\Core\Terranova.CrossPlatform.Core.csproj" />
+		<ProjectReference Include="..\..\..\CrossPlatform.Core\src\Data\Terranova.CrossPlatform.Core.Data.csproj" />
+		<ProjectReference Include="..\..\..\CrossPlatform.Core\src\Data.Oracle\Terranova.CrossPlatform.Core.Data.Oracle.csproj" />
+		<ProjectReference Include="..\..\..\CrossPlatform.Core\src\Data.PostgreSQL\Terranova.CrossPlatform.Core.Data.PostgreSQL.csproj" />
+		<ProjectReference Include="..\..\..\CrossPlatform.Core\src\Data.SqlServer\Terranova.CrossPlatform.Core.Data.SqlServer.csproj" />
+		<ProjectReference Include="..\..\..\CrossPlatform.Core\src\Data.Sqlite\Terranova.CrossPlatform.Core.Data.Sqlite.csproj" />
+		<ProjectReference Include="..\..\src\Sac\PersistentStore.Shared\PersistentStore.Shared.csproj" />
+		<ProjectReference Include="..\..\src\Sac\SacObjects.Abstractions\SacObjects.Abstractions.csproj" />
+		<ProjectReference Include="..\..\src\Sac\SacObjects.Communications.Shared\SacObjects.Communications.Shared.csproj" />
+		<ProjectReference Include="..\..\src\Sac\SacObjects.Extra\SACObjects.Extra.csproj" />
+		<ProjectReference Include="..\..\src\Sac\SharedDataStore.Shared\SharedDataStore.Shared.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Compile Update="Resources\ResourceForTests.Designer.cs">
+			<DependentUpon>ResourceForTests.resx</DependentUpon>
+			<DesignTime>True</DesignTime>
+			<AutoGen>True</AutoGen>
+		</Compile>
+	</ItemGroup>
+
+	<ItemGroup>
+		<EmbeddedResource Update="Resources\ResourceForTests.resx">
+			<LastGenOutput>ResourceForTests.Designer.cs</LastGenOutput>
+			<Generator>ResXFileCodeGenerator</Generator>
+		</EmbeddedResource>
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="..\..\images\Tamm-Logo-Symbol.png">
+			<Pack>True</Pack>
+			<PackagePath></PackagePath>
+		</None>
+	</ItemGroup>
+
+</Project>

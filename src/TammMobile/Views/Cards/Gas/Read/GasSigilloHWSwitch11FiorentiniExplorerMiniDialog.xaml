@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Frame xmlns="http://xamarin.com/schemas/2014/forms"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+       xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+       xmlns:mvvm="http://terranovasoftware.eu"
+       mvvm:DialogLayout.CloseOnBackgroundTapped="true"
+       mvvm:DialogLayout.RelativeWidthRequest="0.8"
+       x:Class="TammMobile.Views.Cards.Gas.GasSigilloHWSwitch11FiorentiniExplorerMiniDialog"
+       x:Name="_page"
+       Style="{DynamicResource DialogFrameStyle}">
+
+    <Grid RowSpacing="0" RowDefinitions="Auto,Auto,Auto,Auto">
+       <TemplatedView ControlTemplate="{StaticResource DialogTitleControlTemplate}"/>
+
+        <StackLayout Margin="{DynamicResource CenterDialogContentMargin}" 
+                         Spacing="{DynamicResource DefaultLeftRightMarginSize}"
+                         Grid.Row="1">           
+
+            <ScrollView Margin="0" Padding="0"
+                        HorizontalOptions="FillAndExpand">
+                <StackLayout>
+                    <Label Style="{DynamicResource DialogMessageLabelStyle}"
+                           Text="{x:Static ResClient:Resources.ExplorerMiniResetEventiPremessa}" />
+                    
+                    <c:TrnImage Style="{DynamicResource DialogSignImageStyle}" 
+                                Source="switch_explorer_mini"
+                                Margin="{DynamicResource OnlyTopMargin}"/>
+                    
+                    <Label Style="{DynamicResource DialogMessageLabelStyle}"
+                           Margin="{DynamicResource OnlyTopMargin}"
+                           Text="{x:Static ResClient:Resources.ExplorerMiniResetEventiDescrizione}" 
+                           VerticalOptions="StartAndExpand"/>
+                </StackLayout>
+            </ScrollView>
+
+        </StackLayout>
+
+        <StackLayout Grid.Row="2"
+                     Style="{StaticResource CommandButtonsContainerStackLayoutStyle}">
+        </StackLayout>
+
+
+        <!--<Button Grid.Row="3"
+                Command="{Binding CloseCommand}" 
+                Margin="{DynamicResource EndDialogContentMargin}" 
+                Text="{x:Static ResClient:Resources.Close}"
+                Style="{DynamicResource CommandPrimaryButtonStyle}"/>-->
+    </Grid>
+</Frame>

@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Grid xmlns="http://xamarin.com/schemas/2014/forms" 
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:d="http://xamarin.com/schemas/2014/forms/design"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             x:Class="TammMobile.Views.Controls.Historical.ItemTemplates.LogbookItemTemplate">
+    <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="1"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="46"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Frame Padding="0" Grid.RowSpan="2" HeightRequest="40" WidthRequest="40" HorizontalOptions="Center" VerticalOptions="Center" BackgroundColor="Green" HasShadow="False" CornerRadius="20">
+            <Label HorizontalOptions="Center" VerticalOptions="Center" FontSize="Medium" TextColor="White" Text="I"/>
+        </Frame>
+        <Label x:Name="lblDescription" Grid.Column="1" FontSize="Medium"  TextColor="Black" />
+    <Label x:Name="lblTimeStamp" Grid.Column="1" Grid.Row="1" FontSize="Small" FontAttributes="Italic"  TextColor="{DynamicResource TMHistoricalListItemLabelTimeStampTextColor}" />
+    <BoxView Grid.Row="2" Grid.ColumnSpan="2" BackgroundColor="Gray"/>
+</Grid>

@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Frame xmlns="http://xamarin.com/schemas/2014/forms"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       x:Class="TammMobile.Views.Devices.Electric.SMPR.WorkForceActivities.SMPRWorkForceActivitiesAddMenu"
+       xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+       xmlns:mvvm="http://terranovasoftware.eu"
+       mvvm:DialogLayout.LayoutBounds="0.6, 0.9, -1, -1"
+       mvvm:DialogLayout.CloseOnBackgroundTapped="{Binding CanBeCanceled}"
+       Style="{DynamicResource DialogFrameStyle}"
+       BackgroundColor="Transparent">
+
+    <Frame.Resources>
+        <Style x:Key="ButtonEntryStyle" TargetType="Button">
+            <Setter Property="TextColor" Value="Black"/>
+            <Setter Property="BackgroundColor" Value="White"/>
+            <Setter Property="CornerRadius" Value="0"/>
+            <Setter Property="Margin" Value="{DynamicResource OnlyHorizontalMargin}"/>
+        </Style>
+
+        <Style x:Key="SeparatorStyle" TargetType="BoxView">
+            <Setter Property="HeightRequest" Value="1"/>
+            <Setter Property="BackgroundColor" Value="DarkGray"/>
+        </Style>
+    </Frame.Resources>
+
+    <Grid RowSpacing="0" BackgroundColor="DarkGray" VerticalOptions="End" HeightRequest="200" WidthRequest="260" HorizontalOptions="End">
+        <Grid  Margin="2" BackgroundColor="White" RowSpacing="0" RowDefinitions="Auto,1,Auto,1,*,1,50">
+            <Button Command="{Binding CreateAndPerformDWOActivityCommand}"
+                    Style="{StaticResource ButtonEntryStyle}"
+                    Text="{x:Static ResClient:Resources.General_EmergencyInstallation}" />
+
+            <BoxView Style="{DynamicResource SeparatorStyle}" Grid.Row="1"/>
+
+            <Button Command="{Binding CreateAndPerformDiagnosticResetCommand}" 
+                    Style="{StaticResource ButtonEntryStyle}"                     
+                    Text="{x:Static ResClient:Resources.General_DiagnosticsReset}"
+                    Grid.Row="2"/>
+
+            <BoxView Style="{DynamicResource SeparatorStyle}" Grid.Row="3"/>
+            <BoxView Style="{DynamicResource SeparatorStyle}" Grid.Row="5"/>
+            <Grid BackgroundColor="{DynamicResource PrimaryColor}" Grid.Row="6">
+                <Label VerticalOptions="Center" HorizontalOptions="Center" Text="Nuova configurazione" TextColor="White" FontAttributes="Bold" />
+            </Grid>
+            <!--<Button Command="{Binding TestCommand}" CornerRadius="0" Padding="0"   VerticalOptions="EndAndExpand" />-->
+        </Grid>
+    </Grid>
+</Frame>

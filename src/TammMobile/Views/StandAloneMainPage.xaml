@@ -1,0 +1,188 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<tmViews:TMContentPage 
+            xmlns:tmViews="clr-namespace:TammMobile.Views;assembly=TammMobile"
+            xmlns="http://xamarin.com/schemas/2014/forms"
+            xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+            xmlns:mvvm="http://terranovasoftware.eu"
+            xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+            xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+            xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+            xmlns:helpers="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Helpers;assembly=Terranova.CrossPlatform.Mobile.Core"
+            xmlns:cc="clr-namespace:TammMobile.Views.Controls"
+            xmlns:cvw="clr-namespace:TammMobile.Views.Controls"
+            xmlns:devvw="clr-namespace:TammMobile.Views.Devices"
+            xmlns:activitiesvw="clr-namespace:TammMobile.Views.Devices.Activities"
+            xmlns:beh="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Behaviors;assembly=Terranova.CrossPlatform.Mobile.Core"
+            x:Class="TammMobile.Views.StandAloneMainPage"
+            Title="{x:Static ResClient:Resources.General_Device}"
+            Style="{DynamicResource PageStyle}"
+            x:Name="_page"
+            xmlns:ios="clr-namespace:Xamarin.Forms.PlatformConfiguration.iOSSpecific;assembly=Xamarin.Forms.Core"
+            ios:Page.UseSafeArea="true"
+            NavigationPage.BackButtonTitle="">
+
+    <tmViews:TMContentPage.Resources>
+        <ResourceDictionary>
+            <Style x:Key="TabItemStyle"
+                   TargetType="c:TrnTabItem">
+                <Setter Property="BackgroundColor"
+                        Value="{DynamicResource SecondaryColor}" />
+                <Setter Property="HeaderStyle"
+                        Value="{StaticResource TabIconHeaderStyle}" />
+                <Setter Property="UnderlineSelectedBackgroundColor" Value="{DynamicResource PrimaryColor}"/>
+                <Setter Property="HeaderLabelTextColor" Value="White" />
+            </Style>
+
+            <ControlTemplate x:Key="TabItemControlTemplate">
+                <StackLayout Spacing="0" BackgroundColor="{TemplateBinding BackgroundColor}">
+                    <Label Text="{TemplateBinding Header}"
+                           Style="{StaticResource TabIconHeaderStyle}"
+                           TextColor="{TemplateBinding HeaderTextSelectedColor}"
+                           HorizontalOptions="CenterAndExpand"
+                           Margin="0, 10" />
+
+                    <BoxView BackgroundColor="{TemplateBinding UnderlineBackgroundColor}"
+                             HeightRequest="3"
+                             Opacity="0">
+                        <BoxView.Triggers>
+                            <DataTrigger TargetType="BoxView"
+                                         Binding="{TemplateBinding IsSelected}"
+                                         Value="True">
+                                <Setter Property="Opacity"
+                                        Value="1" />
+                            </DataTrigger>
+                        </BoxView.Triggers>
+                    </BoxView>
+                </StackLayout>
+            </ControlTemplate>
+
+            <DataTemplate x:Key="OperationItemTemplate">
+                <ViewCell>
+                    <StackLayout Orientation="Horizontal"
+                                 Margin="14, 0, 0, 0">
+                        <Button BackgroundColor="{DynamicResource CardHeaderButtonBackgroundColor}"
+                                FontFamily="{DynamicResource IconsFontFamily}"
+                                Text="{Binding Icon}"
+                                TextColor="White"
+                                WidthRequest="32"
+                                HeightRequest="32"
+                                CornerRadius="16"
+                                Padding="0"
+                                FontSize="{x:Static helpers:FontHelper.DefaultIconButtonFontSize}"
+                                InputTransparent="True"
+                                HorizontalOptions="Start"
+                                VerticalOptions="Center" />
+                        <Label Text="{Binding Title}"
+                               HorizontalOptions="StartAndExpand"
+                               VerticalOptions="Center"
+                               FontSize="Medium"
+                               TextColor="{DynamicResource CardHeaderCaptionTextColor}" />
+                    </StackLayout>
+                </ViewCell>
+            </DataTemplate>
+        </ResourceDictionary>
+    </tmViews:TMContentPage.Resources>
+
+    <StackLayout Spacing="0">
+        <c:TrnTab VerticalOptions="FillAndExpand">
+            <c:TrnTabItem Header="{x:Static r:TrnIconFont.PermDevice}"
+                          Style="{StaticResource TabItemStyle}"
+                          ControlTemplate="{StaticResource TabItemControlTemplate}"
+                          IsSelected="{Binding BindingContext.IsDeviceMainTabSelected, Source={x:Reference _page}, Mode=TwoWay}">
+                <StackLayout x:Name="mainContent">
+                    <activitiesvw:PendingActivityInProgressInfo IsVisible="{Binding BindingContext.HasDeviceModelConnected,Source={x:Reference _page}}"
+                                                                BindingContext="{Binding BindingContext, Source={x:Reference _page}}"/>
+                    
+                    <devvw:DeviceMainContainerView BindingContext="{Binding BindingContext, Source={x:Reference _page}}"
+                                                 IsVisible="{Binding BindingContext.HasDeviceModelConnected,Source={x:Reference _page}}"
+                                                 VerticalOptions="StartAndExpand" />
+
+                    <devvw:NoDeviceModelConnected BindingContext="{Binding BindingContext, Source={x:Reference _page}}"
+                                                  VerticalOptions="FillAndExpand"
+                                                  IsVisible="{Binding HasDeviceModelConnected, Converter={StaticResource InverseBoolConverter}}"/>
+                </StackLayout>
+            </c:TrnTabItem>
+
+            <c:TrnTabItem Header="{x:Static r:TrnIconFont.Build}"
+                          Style="{StaticResource TabItemStyle}"
+                          ControlTemplate="{StaticResource TabItemControlTemplate}"
+                          IsSelected="{Binding BindingContext.IsBuildTabSelected, Source={x:Reference _page}, Mode=TwoWay}">
+                <StackLayout>
+                    <ListView BindingContext="{Binding BindingContext, Source={x:Reference _page}}"
+                              ItemsSource="{Binding Operations}"
+                              ItemTemplate="{StaticResource OperationItemTemplate}"
+                              SeparatorVisibility="Default"
+                              SeparatorColor="Gray"
+                              BackgroundColor="White"
+                              RowHeight="60"
+                              SelectionMode="None"
+                              IsVisible="{Binding BindingContext.HasDeviceModelConnected, Source={x:Reference _page}}">
+                        <ListView.Behaviors>
+                            <mvvm:EventToCommandBehavior EventName="ItemTapped"
+                                                      Command="{Binding ShowOperationCommand}"
+                                                      EventArgsParameterPath="Item"/>
+                        </ListView.Behaviors>
+                    </ListView>
+
+                    <devvw:NoDeviceModelConnected BindingContext="{Binding BindingContext, Source={x:Reference _page}}"
+                                                  IsVisible="{Binding HasDeviceModelConnected, Converter={StaticResource InverseBoolConverter}}"/>
+                </StackLayout>
+            </c:TrnTabItem>
+
+            <c:TrnTabItem Header="{x:Static r:TrnIconFont.Archive}"
+                          Style="{StaticResource TabItemStyle}"
+                          ControlTemplate="{StaticResource TabItemControlTemplate}"
+                          IsEnabled="True"
+                          IsSelected="{Binding BindingContext.IsArchiveTabSelected, Source={x:Reference _page}, Mode=TwoWay}">
+                <StackLayout  
+                    BindingContext="{Binding BindingContext, Source={x:Reference _page}}"
+                    Spacing="{DynamicResource DefaultItemSpacing}"
+                    x:Name="ArchiveContent"
+                    Padding="12,10">
+                    <Frame
+                        IsVisible="{Binding HasDeviceModelConnected}"
+                        CornerRadius="8"
+                        Padding="12"
+                        HeightRequest="32"
+                        BackgroundColor="#EA1E63">
+                        <Grid
+                            HorizontalOptions="Start" 
+                            VerticalOptions="Center"
+                            ColumnDefinitions="40,*"
+                            ColumnSpacing="12">
+                            <Label
+                                Text="{x:Static r:TrnIconFont.Star}"  
+                                Style="{DynamicResource LabelIconStyle}"
+                                FontSize="32"
+                                TextColor="White">
+                            </Label>
+                            <Label
+                                Grid.Column="1"
+                                VerticalOptions="Center"
+                                FontSize="Small"
+                                TextColor="White"
+                                Text="{x:Static ResClient:Resources.DatiSessioneInCorso}"/>
+                        </Grid>
+                    </Frame>
+
+                    <devvw:NoDeviceModelConnected IsVisible="{Binding HasDeviceModelConnected, Converter={StaticResource InverseBoolConverter}}"/>
+                </StackLayout>
+            </c:TrnTabItem>
+        </c:TrnTab>
+
+        <StackLayout x:Name="commands" 
+                     VerticalOptions="End"
+                     Style="{StaticResource ToolbarPanelStyle}">
+            <cvw:CommandBarButtonView FontIconUnicode="{x:Static r:TrnIconFont.Search}"
+                                      Command="{Binding SelectModelCommand}"
+                                      Text="{x:Static ResClient:Resources.General_Model}"/>
+
+            <cvw:CommandBarButtonView FontIconUnicode="{x:Static r:TrnIconFont.Cached}"
+                                      Command="{Binding RefreshDeviceContentCommand}"
+                                      IsVisible="{Binding IsRefreshDeviceContentVisible}"
+                                      Text="{x:Static ResClient:Resources.Aggiorna}"/>
+        </StackLayout>
+
+        <cc:StatusBar VerticalOptions="End" IsVisible="False"/>
+    </StackLayout>
+</tmViews:TMContentPage>

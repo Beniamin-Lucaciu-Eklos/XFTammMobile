@@ -1,0 +1,132 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<tmViews:TMContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:mvvm="http://terranovasoftware.eu"
+    xmlns:tmViews="clr-namespace:TammMobile.Views;assembly=TammMobile"
+    xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+    xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+    xmlns:cvw="clr-namespace:TammMobile.Views.Controls"
+    xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+    xmlns:d="http://xamarin.com/schemas/2014/forms/design"
+    xmlns:actCore="clr-namespace:TammMobile.Core.Activities;assembly=TammMobile.Core"
+    xmlns:ios="clr-namespace:Xamarin.Forms.PlatformConfiguration.iOSSpecific;assembly=Xamarin.Forms.Core"
+    ios:Page.UseSafeArea="true"
+    NavigationPage.BackButtonTitle=""
+    Title="{Binding Title}"
+    Style="{DynamicResource PageStyle}"
+    xmlns:cc="clr-namespace:TammMobile.Views.Controls"
+    x:Class="TammMobile.Views.Devices.DeviceActivityResultPage">
+
+    <tmViews:TMContentPage.Resources>
+        <Style TargetType="ListView">
+            <Setter Property="BackgroundColor" Value="White"/>
+            <Setter Property="SeparatorColor" Value="Gray" />
+            <Setter Property="RowHeight" Value="100" />
+            <Setter Property="VerticalOptions" Value="FillAndExpand" />
+        </Style>
+
+        <Style x:Key="CircleButtonStyle" TargetType="Button">
+            <Setter Property="Text" Value="{x:Static r:TrnIconFont.Done}" />
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="FontFamily" Value="{DynamicResource IconsFontFamily}"/>
+            <Setter Property="BackgroundColor" Value="{DynamicResource AndroidEventErrorColor}"/>
+            <Setter Property="CornerRadius" Value="25"/>
+            <Setter Property="WidthRequest" Value="50"/>
+            <Setter Property="HeightRequest" Value="50"/>
+            <Setter Property="HorizontalOptions" Value="Start"/>
+            <Setter Property="Margin" Value="{DynamicResource OnlyLeftMargin}" />
+            <Setter Property="VerticalOptions" Value="Center"/>
+            <Setter Property="InputTransparent" Value="True" />
+            <Setter Property="FontSize" Value="25" />
+        </Style>
+    </tmViews:TMContentPage.Resources>
+
+    <StackLayout>
+        <ListView ItemsSource="{Binding OperationResultInfoes}"
+                  VerticalOptions="StartAndExpand">
+            <!--<d:ListView.ItemsSource>
+                <x:Array Type="{x:Type actCore:DeviceOperationResultInfo}">
+                    <actCore:DeviceOperationResultInfo Title="002500001-1"
+                                                         ActivityName="Installazione"
+                                                         Code="IT-005E00027718"
+                                                         Data="25/08/2020"
+                                                         OperationResult="Error"/>
+
+                    <actCore:DeviceOperationResultInfo Title="002500001-1"
+                                                         ActivityName="Installazione"
+                                                         Code="IT-005E00027718"
+                                                         Data="25/08/2020"
+                                                         OperationResult="Error"/>
+                </x:Array>
+            </d:ListView.ItemsSource>-->
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <ViewCell>
+                        <StackLayout Orientation="Horizontal" Padding="{DynamicResource OnlyVerticalMargin}">
+                            <Button Style="{StaticResource CircleButtonStyle}">
+                                <Button.Triggers>
+                                    <DataTrigger TargetType="Button"
+                                                     Binding="{Binding OperationResult}"
+                                                     Value="{x:Static actCore:DeviceOperationResult.Successful}">
+                                        <Setter Property="BackgroundColor" 
+                                                Value="{DynamicResource AndroidEventInfoColor}"/>
+                                    </DataTrigger>
+
+                                    <DataTrigger TargetType="Button"
+                                                 Binding="{Binding OperationResult}"
+                                                 Value="{x:Static actCore:DeviceOperationResult.Error}">
+                                        <Setter Property="BackgroundColor" 
+                                                Value="{DynamicResource AndroidEventErrorColor}"/>
+                                    </DataTrigger>
+
+                                    <DataTrigger TargetType="Button"
+                                                 Binding="{Binding OperationResult}"
+                                                 Value="{x:Static actCore:DeviceOperationResult.Canceled}">
+                                        <Setter Property="BackgroundColor"
+                                                Value="{DynamicResource AndroidEventWarningColor}"/>
+                                    </DataTrigger>
+
+                                    <DataTrigger TargetType="Button"
+                                                 Binding="{Binding OperationResult}"
+                                                 Value="{x:Static actCore:DeviceOperationResult.NotPerformed}">
+                                        <Setter Property="BackgroundColor" 
+                                                Value="White"/>
+                                        <Setter Property="BorderColor" Value="Black"/>
+                                        <Setter Property="BorderWidth" Value="2" />
+                                    </DataTrigger>
+                                </Button.Triggers>
+                            </Button>
+
+                            <StackLayout HorizontalOptions="StartAndExpand"
+                                         Margin="{DynamicResource OnlyLeftMargin}"
+                                         VerticalOptions="Center">
+                                <Label Text="{Binding Title}" Style="{DynamicResource FormLabelStyle}"/>
+                                <Label Text="{Binding ActivityName}" Style="{DynamicResource FormLabelStyle}"/>
+                                <Label Text="{Binding Code}" Style="{DynamicResource FormLabelStyle}"/>
+                                <Label Text="{Binding Data}" Style="{DynamicResource FormLabelStyle}"/>
+                            </StackLayout>
+                        </StackLayout>
+                    </ViewCell>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+
+            <ListView.Behaviors>
+                <mvvm:EventToCommandBehavior EventName="ItemTapped"
+                                              Command="{Binding NavigateToActivityExecutionCommand}"
+                                              EventArgsParameterPath="Item"/>
+            </ListView.Behaviors>
+        </ListView>
+
+        <StackLayout x:Name="commands" 
+                     Style="{StaticResource ToolbarPanelStyle}"
+                     VerticalOptions="End">
+            <cvw:CommandBarButtonView FontIconUnicode="{x:Static r:TrnIconFont.FileUpload}"
+                                      Command="{Binding UploadCommand}"/>
+
+            <cvw:CommandBarButtonView FontIconUnicode="{x:Static r:TrnIconFont.FileDownload}"
+                                      Command="{Binding DownloadCommand}"/>
+        </StackLayout>
+
+        <cc:StatusBar VerticalOptions="End" IsVisible="False"/>
+    </StackLayout>
+</tmViews:TMContentPage>

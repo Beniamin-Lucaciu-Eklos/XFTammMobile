@@ -1,0 +1,133 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<tmViews:TMContentPage
+    xmlns:tmViews="clr-namespace:TammMobile.Views;assembly=TammMobile"
+    xmlns="http://xamarin.com/schemas/2014/forms"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+    xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+    xmlns:ResForms="clr-namespace:TammMobile.Resources.Forms;assembly=TammMobile.Resources"
+    xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+    xmlns:mdmTammMobile="clr-namespace:Terranova.EIP.Plugin.MDM.Abstractions.V1.TammMobile;assembly=MDM.Integration.TammMobile.Abstractions"
+    xmlns:ios="clr-namespace:Xamarin.Forms.PlatformConfiguration.iOSSpecific;assembly=Xamarin.Forms.Core"
+    ios:Page.UseSafeArea="true"
+    NavigationPage.BackButtonTitle=""
+    x:Class="TammMobile.Views.SettingsPage"
+    Title="{x:Static ResClient:Resources.General_Settings}"
+    Style="{DynamicResource PageStyle}">
+
+    <StackLayout Spacing="0">
+        <c:TrnCardStack VerticalOptions="StartAndExpand">
+            <c:TrnCard HeaderSymbol="{x:Static r:TrnIconFont.Settings}"
+                    HeaderCaption="{x:Static ResClient:Resources.General_Settings}">
+                <StackLayout Spacing="{DynamicResource DefaultItemSpacing}">
+
+                    <c:TrnValidatedSearchBox Header="{x:Static ResClient:Resources.CommunicationDevice}"
+                                             ShowRightFontIcon="True"
+                                             EntryCommand="{Binding ShowCommDeviceSelectionDialogCommand}"
+                                             Text="{Binding SelectedCommDevice.Description}"                                          
+                                             ValidationPath="SelectedDevice" />
+                    <c:TrnValidatedEntry Header="{x:Static ResClient:Resources.General_EipMode}"
+                                         Text="{Binding EipMode}"
+                                         ValidationPath="EipMode" />
+                    <c:TrnValidatedEntry Header="{x:Static ResClient:Resources.General_WebServer}"
+                                         Text="{Binding WebServiceURL}"
+                                         ValidationPath="WebServiceURL" />
+                    <c:TrnValidatedEntry Header="{x:Static ResClient:Resources.General_AppId}"  
+                                         Text="{Binding WfmId}"
+                                         ValidationPath="WfmId" />
+                    <c:TrnSwitch Header="{x:Static ResForms:Resources.General_SettingsCheckAutomaticSync}"
+                                 IsToggled="{Binding IsDataArchiveAutomaticSync}"
+                                 IsEnabled="False"
+                                 IsVisible="False"/>
+                </StackLayout>
+            </c:TrnCard>
+
+            <c:TrnCard HeaderSymbol="{x:Static r:TrnIconFont.Security}"
+                    HeaderCaption="{x:Static ResClient:Resources.General_License}">
+                <StackLayout Spacing="{DynamicResource DefaultItemSpacing}">
+                    <c:TrnEntry Header="{x:Static ResClient:Resources.General_DeviceId}"
+                                 Text="{Binding HandHeldId}"
+                                 IsReadOnly="True" />
+
+                    <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="Auto,*" RowSpacing="0">
+                        <Label Text="{x:Static ResClient:Resources.License_State}"
+                           Style="{DynamicResource FormLabelStyle}" 
+                           Margin="{DynamicResource OnlyTopMargin}"/>
+
+                        <c:TrnBadge Grid.Row="1" Text="{x:Static ResClient:Resources.TammMobileLicenseStatus_Disabled}"
+                                Color="{Binding LicenseStatus, Converter={StaticResource LicenseStatusToColorConverter}}"
+                                TextColor="White"
+                                TextPadding="{DynamicResource OnlyHorizontalMargin}"
+                                  Margin="0,6,0,0">
+                            <c:TrnBadge.Triggers>
+                                <DataTrigger TargetType="c:TrnBadge"   
+                                         Binding="{Binding LicenseStatus}"
+                                         Value="{x:Static mdmTammMobile:TammMobileLicenseStatus.Requested}">
+
+                                    <Setter Property="Text" Value="{x:Static ResClient:Resources.TammMobileLicenseStatus_Requested}"/>
+                                </DataTrigger>
+
+                                <DataTrigger TargetType="c:TrnBadge"   
+                                         Binding="{Binding LicenseStatus}"
+                                         Value="{x:Static mdmTammMobile:TammMobileLicenseStatus.Active}">
+
+                                    <Setter Property="Text" Value="{x:Static ResClient:Resources.TammMobileLicenseStatus_Active}"/>
+                                </DataTrigger>
+
+                                <DataTrigger TargetType="c:TrnBadge"   
+                                         Binding="{Binding LicenseStatus}"
+                                         Value="{x:Static mdmTammMobile:TammMobileLicenseStatus.Expired}">
+                                     <Setter Property="TextColor" Value="Black"/>
+                                    <Setter Property="Text" Value="{x:Static ResClient:Resources.TammMobileLicenseStatus_Expired}"/>
+                                </DataTrigger>
+
+                                <DataTrigger TargetType="c:TrnBadge"   
+                                         Binding="{Binding LicenseStatus}"
+                                         Value="{x:Static mdmTammMobile:TammMobileLicenseStatus.Absent}">
+
+                                    <Setter Property="Text" Value="{x:Static ResClient:Resources.TammMobileLicenseStatus_Absent}"/>
+                                </DataTrigger>
+                            </c:TrnBadge.Triggers>
+                        </c:TrnBadge>
+                        <!--<Button Grid.RowSpan="2" Grid.Column="1" Text="{x:Static ResClient:Resources.General_Revoke}"
+                            Command="{Binding RevokeCommand}"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            IsVisible="False"
+                         VerticalOptions="End" HorizontalOptions="End">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button"
+                                         Binding="{Binding LicenseStatus}"
+                                         Value="{x:Static mdmTammMobile:TammMobileLicenseStatus.Active}">
+                                    <Setter Property="IsVisible" Value="True" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>-->
+                    </Grid>
+
+
+
+                    <c:TrnValidatedDatePicker Header="{x:Static ResClient:Resources.General_ExpirationDate}"
+                                              Date="{Binding LicenseExpiration}"
+                                              IsEditable="False"/>
+
+
+                </StackLayout>
+            </c:TrnCard>
+        </c:TrnCardStack>
+
+        <StackLayout Style="{StaticResource ToolbarPanelStyle}">
+            <Button Text="{x:Static r:TrnIconFont.ImportExport}"
+                    Command="{Binding SynchronizeCommand}"
+                    Style="{DynamicResource IconBtnStyle}"
+                    BackgroundColor="{DynamicResource PrimaryColor}"
+                    TextColor="White"
+                    HorizontalOptions="EndAndExpand" />
+
+            <!--<Button Text="{x:Static r:TrnIconFont.Archive}"
+                    Command="{Binding SaveCommand}"
+                    Style="{DynamicResource IconBtnStyle}"
+                    BackgroundColor="{StaticResource PrimaryColor}"
+                    HorizontalOptions="EndAndExpand" />-->
+        </StackLayout>
+    </StackLayout>
+</tmViews:TMContentPage>

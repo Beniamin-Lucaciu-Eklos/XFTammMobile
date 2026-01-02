@@ -1,0 +1,9 @@
+﻿<Application x:Class="TammMobile.Tools.WPF.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:TammMobile.Tools.WPF"
+             StartupUri="EdynaLoginsWindow.xaml">
+    <Application.Resources>
+         
+    </Application.Resources>
+</Application>

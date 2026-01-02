@@ -1,0 +1,170 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tm="http://twobeat.enel.com/writemeterregisters/types/1.0" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://twobeat.enel.com/writemeterregisters/types/1.0">
+	<xs:complexType name="EndDevicesType">
+		<xs:sequence>
+			<xs:element maxOccurs="1" minOccurs="1" name="mRID" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="UsagePointType">
+		<xs:sequence>
+			<xs:element maxOccurs="1" minOccurs="1" name="mRID" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="EndDeviceControlTypeType">
+		<xs:sequence>
+			<xs:element maxOccurs="1" minOccurs="1" name="mRID" type="xs:string"/>
+			<xs:element maxOccurs="1" minOccurs="1" name="name" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="EndDeviceControlType">
+		<xs:sequence>
+			<xs:element maxOccurs="1"
+						 minOccurs="0"
+						 name="EndDevices"
+						 type="tm:EndDevicesType"/>
+			<xs:element maxOccurs="1"
+						 minOccurs="0"
+						 name="UsagePoint"
+						 type="tm:UsagePointType"/>
+			<xs:element maxOccurs="1" minOccurs="1" name="mRID" type="xs:string"/>
+			<xs:element maxOccurs="unbounded"
+						 minOccurs="0"
+						 name="EndDeviceControlType"
+						 type="tm:EndDeviceControlTypeType"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="OrganisationType">
+		<xs:sequence>
+			<xs:element maxOccurs="1" minOccurs="0" name="mRID" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="UserType">
+		<xs:sequence>
+			<xs:element maxOccurs="1" minOccurs="1" name="userID" type="xs:string"/>
+			<xs:element maxOccurs="1"
+						 minOccurs="1"
+						 name="Organisation"
+						 type="tm:OrganisationType"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="RequestType">
+		<xs:sequence>
+			<xs:element maxOccurs="1" minOccurs="1" name="ID" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="PayloadRequestType">
+		<xs:sequence>
+			<xs:element maxOccurs="1"
+						 minOccurs="1"
+						 name="EndDeviceControl"
+						 type="tm:EndDeviceControlType"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="HeaderRequestType">
+		<xs:sequence>
+			<xs:element maxOccurs="1" minOccurs="1" name="Verb">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="get"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element maxOccurs="1" minOccurs="1" name="Noun">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="EndDeviceControl"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element maxOccurs="1" minOccurs="0" name="Source">
+				<xs:simpleType>
+					<xs:restriction base="xs:string"/>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element maxOccurs="1"
+						 minOccurs="1"
+						 name="CorrelationID"
+						 type="xs:string"/>
+			<xs:element maxOccurs="1" minOccurs="1" name="MessageID" type="xs:string"/>
+			<xs:element maxOccurs="1" minOccurs="1" name="User" type="tm:UserType"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:element name="WriteMeterRegistersRequestData">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element maxOccurs="1"
+							 minOccurs="1"
+							 name="Header"
+							 type="tm:HeaderRequestType"/>
+				<xs:element maxOccurs="1" minOccurs="1" name="Request" type="tm:RequestType"/>
+				<xs:element maxOccurs="1"
+							 minOccurs="1"
+							 name="Payload"
+							 type="tm:PayloadRequestType"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="HeaderResponseType">
+		<xs:sequence>
+			<xs:element maxOccurs="1" minOccurs="1" name="Verb">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="reply"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element maxOccurs="1" minOccurs="1" name="Noun">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="EndDeviceControl"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element maxOccurs="1" minOccurs="0" name="Source">
+				<xs:simpleType>
+					<xs:restriction base="xs:string"/>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element maxOccurs="1"
+						 minOccurs="1"
+						 name="CorrelationID"
+						 type="xs:string"/>
+			<xs:element maxOccurs="1" minOccurs="1" name="MessageID" type="xs:string"/>
+			<xs:element maxOccurs="1" minOccurs="1" name="User" type="tm:UserType"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ErrorType">
+		<xs:sequence>
+			<xs:element maxOccurs="1" minOccurs="1" name="code" type="xs:string"/>
+			<xs:element maxOccurs="1" minOccurs="1" name="reason" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ReplyType">
+		<xs:sequence>
+			<xs:element maxOccurs="1" minOccurs="1" name="ID" type="xs:string"/>
+			<xs:element maxOccurs="1" minOccurs="1" name="Result">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="OK"/>
+						<xs:enumeration value="FAILED"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element maxOccurs="1" minOccurs="1" name="Timestamp" type="xs:dateTime"/>
+			<xs:element maxOccurs="1" minOccurs="0" name="Error" type="tm:ErrorType"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:element name="WriteMeterRegistersResponseData">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element maxOccurs="1"
+							 minOccurs="1"
+							 name="Header"
+							 type="tm:HeaderResponseType"/>
+				<xs:element maxOccurs="1" minOccurs="1" name="Reply" type="tm:ReplyType"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>
+<!--##SCHEMAEND##-->
+

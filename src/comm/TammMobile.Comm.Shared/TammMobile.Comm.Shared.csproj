@@ -1,0 +1,24 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!-- ProjectGuid is a requirement for some tools -->
+		<ProjectGuid>{4C534E90-3F46-40ED-96DD-B4CC79404AD3}</ProjectGuid>
+		<TargetFramework>netstandard2.0</TargetFramework>
+		<Configurations>Debug;Release;Debug_Test_Features</Configurations>
+		<GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+		<Platforms>AnyCPU</Platforms>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\..\ref\TammSharedLibraries\src\Sac\SacObjects.Communications.Shared\SacObjects.Communications.Shared.csproj" />
+		<ProjectReference Include="..\..\TammMobile.Core\TammMobile.Core.csproj" />
+	</ItemGroup>
+
+	<Target Name="TrnCleanBinObj" Condition="'$(TrnCleanBinObjEnabled)' == 'true' ">
+		<Message Text="Deleting obj folder from $(MSBuildProjectName)..." Importance="high" />
+		<RemoveDir Directories="$(BaseIntermediateOutputPath)" Condition="Exists('$(BaseIntermediateOutputPath)')" ContinueOnError="WarnAndContinue" />
+		<Message Text="Deleting bin folder from $(MSBuildProjectName)..." Importance="high" />
+		<RemoveDir Directories="$(BaseOutputPath)" Condition="Exists('$(BaseOutputPath)')" ContinueOnError="WarnAndContinue" />
+	</Target>
+</Project>

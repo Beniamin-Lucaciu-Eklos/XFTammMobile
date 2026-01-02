@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<StackLayout xmlns="http://xamarin.com/schemas/2014/forms" 
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Spacing="{DynamicResource DefaultItemSpacing}"
+             xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+             xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+             BindingContext="{Binding LoadProfileSettings}"
+             x:Class="TammMobile.Views.Cards.Electric.GME.GMELoadProfileSettingsISKRAMT880Write">
+
+    <StackLayout.Resources>
+        <Style x:Key="LoadProfileSettingsObjectsPickerStyle" TargetType="c:TrnValidatedPicker">
+            <Setter Property="ItemsSource" Value="{Binding LoadProfileSettingsObjects}"/>
+            <Setter Property="SelectedItem" Value="{Binding SelectedLoadProfileSettingsObjects}"/>
+            <Setter Property="ValidationPath" Value="SelectedLoadProfileSettingsObjects"/>
+            <Setter Property="IsVisible" Value="{Binding IsVisible}"/>
+        </Style>
+    </StackLayout.Resources>
+
+    <Button Command="{Binding SetDefaultCommand}"
+            Text="{x:Static ResClient:Resources.Devices_GME_GeneralSetDefault}"
+            Style="{StaticResource PrimaryButtonStyle}"
+            BackgroundColor="{DynamicResource SecondaryColor}"/>
+
+    <c:TrnValidatedPicker Header="{x:Static ResClient:Resources.Devices_GME_LoggerPeriod}"
+                          ItemsSource="{Binding LoggerPeriods}"
+                          SelectedItem="{Binding SelectedLoggerPeriod}"
+                          ValidationPath="SelectedLoggerPeriod"/>
+
+    <c:TrnValidatedPicker Header="{x:Static ResClient:Resources.Devices_GME_LoadProfileObjectCount}"
+                          ItemsSource="{Binding LoadProfileObjectCounts}"
+                          SelectedItem="{Binding SelectedLoadProfileObjectCount}"
+                          ValidationPath="SelectedLoadProfileObjectCount"/>
+
+    <Label Text="{x:Static ResClient:Resources.Devices_GME_LoadProfileObjects}"
+           Style="{DynamicResource FormLabelStyle}"/>
+
+    <c:TrnValidatedPicker BindingContext="{Binding SelectedLoadProfileSettingsObjects1}"
+                          Style="{StaticResource LoadProfileSettingsObjectsPickerStyle}"
+                          Header="{x:Static ResClient:Resources.Devices_GME_LoadProfileSettingsObjects1}"/>
+
+    <c:TrnValidatedPicker BindingContext="{Binding SelectedLoadProfileSettingsObjects2}"
+                          Style="{StaticResource LoadProfileSettingsObjectsPickerStyle}"
+                          Header="{x:Static ResClient:Resources.Devices_GME_LoadProfileSettingsObjects2}"/>
+
+    <c:TrnValidatedPicker BindingContext="{Binding SelectedLoadProfileSettingsObjects3}"
+                          Style="{StaticResource LoadProfileSettingsObjectsPickerStyle}"
+                          Header="{x:Static ResClient:Resources.Devices_GME_LoadProfileSettingsObjects3}"/>
+
+    <c:TrnValidatedPicker BindingContext="{Binding SelectedLoadProfileSettingsObjects4}"
+                          Style="{StaticResource LoadProfileSettingsObjectsPickerStyle}"
+                          Header="{x:Static ResClient:Resources.Devices_GME_LoadProfileSettingsObjects4}"/>
+
+    <c:TrnValidatedPicker BindingContext="{Binding SelectedLoadProfileSettingsObjects5}"
+                          Style="{StaticResource LoadProfileSettingsObjectsPickerStyle}"
+                          Header="{x:Static ResClient:Resources.Devices_GME_LoadProfileSettingsObjects5}"/>
+
+    <c:TrnValidatedPicker BindingContext="{Binding SelectedLoadProfileSettingsObjects6}"
+                          Style="{StaticResource LoadProfileSettingsObjectsPickerStyle}"
+                          Header="{x:Static ResClient:Resources.Devices_GME_LoadProfileSettingsObjects6}"/>
+
+    <c:TrnValidatedPicker BindingContext="{Binding SelectedLoadProfileSettingsObjects7}"
+                          Style="{StaticResource LoadProfileSettingsObjectsPickerStyle}"
+                          Header="{x:Static ResClient:Resources.Devices_GME_LoadProfileSettingsObjects7}"/>
+
+    <c:TrnValidatedPicker BindingContext="{Binding SelectedLoadProfileSettingsObjects8}"
+                          Style="{StaticResource LoadProfileSettingsObjectsPickerStyle}"
+                          Header="{x:Static ResClient:Resources.Devices_GME_LoadProfileSettingsObjects8}"/>
+</StackLayout>

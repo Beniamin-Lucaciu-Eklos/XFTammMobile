@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:to="http://twobeat.enel.com/entervvro/types/1.2" targetNamespace="http://twobeat.enel.com/entervvro/types/1.2" elementFormDefault="qualified" attributeFormDefault="unqualified">
+	<xs:attribute name="requestListIdentifier" type="xs:string"/>
+	<xs:attribute name="requestId" type="xs:string"/>
+	<xs:attribute name="meterSerialNumber" type="xs:string"/>	
+	<xs:attribute name="company">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:pattern value="[a-zA-Z0-9_ ]{1,16}"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="supplyPointId">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:pattern value="[A-Z0-9_]{1,32}"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="period">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:length value="1"/>
+				<xs:enumeration value="1"/>
+				<xs:enumeration value="2"/>
+				<xs:enumeration value="3"/>
+				<xs:enumeration value="4"/>
+				<xs:enumeration value="R"/>
+				<xs:enumeration value="Y"/>
+				<xs:enumeration value="C"/>
+				<xs:enumeration value="E"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:element name="enterVvroRequestList">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="enterVvroRequest" maxOccurs="unbounded">
+					<xs:complexType>
+						<xs:attribute ref="to:requestId" use="required"/>
+						<xs:attribute ref="to:meterSerialNumber" use="required"/>
+						<xs:attribute ref="to:supplyPointId" use="required"/>
+						<xs:attribute ref="to:period" use="required"/>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+			<xs:attribute ref="to:requestListIdentifier" use="required"/>
+			<xs:attribute ref="to:company" use="optional"/>
+		</xs:complexType>
+		<xs:unique name="iVvroItemId">
+			<xs:selector xpath="to:enterVvroRequest"/>
+			<xs:field xpath="@to:requestId"/>
+		</xs:unique>
+	</xs:element>
+</xs:schema>

@@ -1,0 +1,608 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns="http://xmlns.enel.it/schema/2Beat/Elettrico/2009/01/01/WorkOrderActivityExecutionRequest.xsd"
+           targetNamespace="http://xmlns.enel.it/schema/2Beat/Elettrico/2009/01/01/WorkOrderActivityExecutionRequest.xsd"
+           elementFormDefault="qualified" version="1.2">
+
+    <xs:element name="WorkOrderActivityExecutionRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="Header" type="Header"/>
+                <xs:element name="Payload" type="Payload"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:complexType name="Header">
+        <xs:sequence>
+            <xs:element name="MessageID" type="MessageID"/>
+            <xs:element name="Source" type="Source"/>
+            <xs:element name="CorrelationID" type="CorrelationID" minOccurs="0"/>
+            <xs:element name="Target" type="Target"/>
+            <xs:element name="Verb" type="Verb"/>
+            <xs:element name="Noun" type="Noun"/>
+            <xs:element name="Revision" type="Revision"/>
+            <xs:element name="Timestamp" type="xs:dateTime"/>
+            <xs:element name="User" type="User" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="Payload">
+        <xs:sequence>
+            <xs:element name="WorkOrderActivityRequest" type="WorkOrderActivityRequest" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="User">
+        <xs:sequence>
+            <xs:element name="Organization" type="Organization"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="WorkOrderActivityRequest">
+        <xs:sequence>
+            <xs:element name="RequestId" type="RequestId"/>
+            <xs:element name="ActivityId" type="ActivityId"/>
+            <xs:element name="ActivityType" type="ActivityType"/>
+            <xs:element name="ActivitySubtype" type="ActivitySubtype" minOccurs="0"/>
+            <xs:element name="ActivityGroup" type="ActivityGroup" minOccurs="0"/>
+            <xs:element name="Meter" type="Meter"/>
+            <xs:element name="SupplyContract" type="SupplyContract" minOccurs="0"/>
+            <xs:element name="Billing" type="Billing" minOccurs="0"/>
+            <xs:element name="CurrentSupply" type="CurrentSupply" minOccurs="0"/>
+            <xs:element name="RequestedSupply" type="RequestedSupply" minOccurs="0"/>
+            <xs:element name="Modulation" type="Modulation"/>
+            <xs:element name="Schedule" type="Schedule"/>
+            <xs:element name="MeterConfiguration" type="MeterConfiguration" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="Meter">
+        <xs:sequence>
+            <xs:element name="SerialNumber" type="SerialNumber"/>
+            <xs:element name="PodId" type="PodId"/>
+            <xs:element name="AlternativePodId" type="AlternativePodId" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="SupplyContract">
+        <xs:sequence>
+            <xs:element name="RetailerContractStartDate" type="xs:dateTime" minOccurs="0"/>
+            <xs:element name="RetailerEnergyName" type="RetailerEnergyName" minOccurs="0"/>
+            <xs:element name="RetailerTelephoneNumber" type="RetailerTelephoneNumber" minOccurs="0"/>
+            <xs:element name="RetailerCustomerCode" type="RetailerCustomerCode" minOccurs="0"/>
+            <xs:element name="Pegi" type="Pegi" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="Billing">
+        <xs:sequence>
+            <xs:element name="InitialDate" type="xs:dateTime"/>
+            <xs:element name="Periodicity" type="Periodicity"/>
+            <xs:element name="SampleFrequency" type="SampleFrequency" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="CurrentSupply">
+        <xs:sequence>
+            <xs:element name="BidirectionalSupply" type="xs:boolean"/>
+            <xs:element name="ActiveSupply" type="xs:boolean"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="RequestedSupply">
+        <xs:sequence>
+            <xs:element name="SupplyEnd" type="xs:dateTime" minOccurs="0"/>
+            <xs:element name="SupplyStart" type="xs:dateTime" minOccurs="0"/>
+            <xs:element name="BidirectionalSupply" type="xs:boolean"/>
+            <xs:element name="BoundedSupply" type="xs:boolean"/>
+            <xs:element name="ActiveSupply" type="xs:boolean"/>
+            <xs:element name="MaximumProducedPower" type="MaximumProducedPower" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="Modulation">
+        <xs:sequence>
+            <xs:element name="ReductionFactor" type="ReductionFactor"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="Schedule">
+        <xs:sequence>
+            <xs:element name="Start" type="xs:dateTime"/>
+            <xs:element name="End" type="xs:dateTime"/>
+            <xs:element name="MaxAttempts" type="MaxAttempts" minOccurs="0"/>
+            <xs:element name="EnableNotCommissionedMeterRetry" type="xs:boolean" minOccurs="0"/>
+            <xs:element name="EnableErrorBaseRetry" type="xs:boolean" minOccurs="0"/>
+            <xs:element name="DisableVerificationCheck" type="xs:boolean" minOccurs="0"/>
+            <xs:element name="ScheduleRanges" type="ScheduleRanges" minOccurs="0"/>
+            <xs:element name="SLA" type="SLA" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="ScheduleRanges">
+        <xs:sequence>
+            <xs:element name="ScheduleRange" type="ScheduleRange" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="ScheduleRange">
+        <xs:sequence>
+            <xs:element name="Start" type="xs:dateTime"/>
+            <xs:element name="End" type="xs:dateTime"/>
+            <xs:element name="Priority" type="Priority" minOccurs="0" default="2"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="SLA">
+        <xs:sequence>
+            <xs:element name="ReferenceDate" type="xs:dateTime"/>
+            <xs:element name="Code" type="SlaCode"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="MeterConfiguration">
+        <xs:sequence>
+            <xs:element name="Display" type="Display" minOccurs="0"/>
+            <xs:element name="MeasureProfile" type="MeasureProfile" minOccurs="0"/>
+            <xs:element name="TechnicalConfiguration" type="TechnicalConfiguration" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="Display">
+        <xs:sequence>
+            <xs:element name="Code" type="DisplayCode" minOccurs="0"/>
+            <xs:element name="Language" type="DisplayLanguage" minOccurs="0" />
+            <xs:element name="DisplayMessage" type="DisplayMessage" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:simpleType name="DisplayCode">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="16"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="DisplayLanguage">
+        <xs:restriction base="xs:string">
+            <xs:maxLength value="5"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:complexType name="MeasureProfile">
+        <xs:sequence>
+            <xs:element name="TOUProfile" type="TOUProfile" minOccurs="0"/>
+            <xs:element name="Holidays" type="Holidays" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="TOUProfile">
+        <xs:sequence>
+            <xs:element name="Code" type="TouProfileCode" minOccurs="0"/>
+            <xs:element name="TOU" type="TOU" minOccurs="0"/>
+            <xs:element name="Power" type="Power"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="TOU">
+        <xs:sequence>
+            <xs:element name="Code" type="TOUCode" minOccurs="0"/>
+            <xs:element name="AnnualTOU" type="AnnualTOU" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="WeeklyTOU" type="WeeklyTOU" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="AnnualTOU">
+        <xs:sequence>
+            <xs:element name="EndDay" type="AnnualTOUEndDay"/>
+            <xs:element name="EndMonth" type="AnnualTOUEndMonth"/>
+            <xs:element name="WeeklyTOUId" type="WeeklyTOUId"/>
+            <xs:element name="Code" type="AnnualCode" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="WeeklyTOU">
+        <xs:sequence>
+            <xs:element name="Monday" type="DailyTOU"/>
+            <xs:element name="Tuesday" type="DailyTOU"/>
+            <xs:element name="Wednesday" type="DailyTOU"/>
+            <xs:element name="Thursday" type="DailyTOU"/>
+            <xs:element name="Friday" type="DailyTOU"/>
+            <xs:element name="Saturday" type="DailyTOU"/>
+            <xs:element name="Sunday" type="DailyTOU"/>
+            <xs:element name="Holiday" type="DailyTOU"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="DailyTOU">
+        <xs:sequence>
+            <xs:element name="Tier" type="DayTier" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="DayTier">
+        <xs:sequence>
+            <xs:element name="Hour" type="DayHour"/>
+            <xs:element name="Minutes" type="DayMinutes"/>
+            <xs:element name="IdTOU" type="IdTOU"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="Holidays">
+        <xs:sequence>
+            <xs:element name="CalendarCode" type="HolidayCalendarCode"/>
+            <xs:element name="Holiday" type="Holiday" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="Holiday">
+        <xs:sequence>
+            <xs:element name="Code" type="HolidayCode" minOccurs="0"/>
+            <xs:element name="CalendarDate" type="HolidayCalendarDate" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="HolidayCalendarDate">
+        <xs:sequence>
+            <xs:element name="Day" type="HolidayCalendarDay"/>
+            <xs:element name="Month" type="HolidayCalendarMonth"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="Power">
+        <xs:sequence>
+            <xs:element name="FixedPower" type="FixedPower" minOccurs="0"/>
+            <xs:element name="VariablePower" type="VariablePower" minOccurs="0" maxOccurs="3"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="FixedPower">
+        <xs:sequence>
+            <xs:element name="Band" type="PowerStructure"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="VariablePower">
+        <xs:sequence>
+            <xs:element name="Band1" type="PowerStructure"/>
+            <xs:element name="Band2" type="PowerStructure"/>
+            <xs:element name="Band3" type="PowerStructure"/>
+            <xs:element name="Band4" type="PowerStructure"/>
+            <xs:element name="Band5" type="PowerStructure" minOccurs="0"/>
+            <xs:element name="Band6" type="PowerStructure" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="PowerStructure">
+        <xs:sequence>
+            <xs:element name="PowerContractual" type="xs:float"/>
+            <xs:element name="PowerAvailable" type="xs:float"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="TechnicalConfiguration">
+        <xs:sequence>
+            <xs:element name="Tsen" type="Tsen" minOccurs="0"/>
+            <xs:element name="PowerOverVoltageProtectionEnabled" type="xs:boolean" minOccurs="0"/>
+            <xs:element name="RatioTransformerConfiguration" type="RatioTransformerConfiguration" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="RatioTransformerConfiguration">
+        <xs:sequence>
+            <xs:element name="Primary" type="RatioTransformerConfigurationPrimary"/>
+            <xs:element name="Secondary" type="RatioTransformerConfigurationSecondary"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="DisplayMessage">
+        <xs:sequence>
+            <xs:element name="Key" type="DisplayMessageKey"/>
+            <xs:element name="Value" type="DisplayMessageValue"/>
+            <xs:element name="Enabled" type="xs:boolean"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:simpleType name="MessageID">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="50"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="Source">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="20"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="CorrelationID">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="50"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="Target">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="20"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="Verb">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="Create"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="Noun">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="WorkOrderActivityRequest"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="Revision">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="20"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="Organization">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="16"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="RequestId">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="50"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="ActivityId">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="50"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="ActivityType">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="10"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="ActivitySubtype">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="10"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="ActivityGroup">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="10"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="SerialNumber">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="18"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="PodId">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="32"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="AlternativePodId">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="50"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="RetailerEnergyName">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="16"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="RetailerTelephoneNumber">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="16"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="RetailerCustomerCode">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="16"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="Pegi">
+        <xs:restriction base="xs:int">
+            <xs:totalDigits value="3"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="Periodicity">
+        <xs:restriction base="xs:integer">
+            <xs:totalDigits value="2"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="SampleFrequency">
+        <xs:restriction base="xs:integer">
+            <xs:totalDigits value="2"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="MaximumProducedPower">
+        <xs:restriction base="xs:integer">
+            <xs:totalDigits value="12"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="ReductionFactor">
+        <xs:restriction base="xs:integer">
+            <xs:totalDigits value="3"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="MaxAttempts">
+        <xs:restriction base="xs:int">
+            <xs:totalDigits value="10"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="ErrRie">
+        <xs:restriction base="xs:int"/>
+    </xs:simpleType>
+
+    <xs:simpleType name="Priority">
+        <xs:restriction base="xs:int">
+            <xs:totalDigits value="1"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="SlaCode">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="16"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="DisplayMessageKey">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="32"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="DisplayMessageValue">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="32"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="TouProfileCode">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="20"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="TOUCode">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="20"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="AnnualTOUEndDay">
+        <xs:restriction base="xs:integer">
+            <xs:totalDigits value="2"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="AnnualTOUEndMonth">
+        <xs:restriction base="xs:integer">
+            <xs:totalDigits value="2"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="WeeklyTOUId">
+        <xs:restriction base="xs:integer">
+            <xs:totalDigits value="1"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="AnnualCode">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="20"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="DayHour">
+        <xs:restriction base="xs:int">
+            <xs:minInclusive value="0"/>
+            <xs:maxInclusive value="24"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="DayMinutes">
+        <xs:restriction base="xs:int">
+            <xs:totalDigits value="2"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="IdTOU">
+        <xs:restriction base="xs:int">
+            <xs:minInclusive value="1"/>
+            <xs:maxInclusive value="6"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="HolidayCalendarCode">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="0"/>
+            <xs:maxLength value="256"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="HolidayCode">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="0"/>
+            <xs:maxLength value="256"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="HolidayCalendarDay">
+        <xs:restriction base="xs:integer">
+            <xs:totalDigits value="2"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="HolidayCalendarMonth">
+        <xs:restriction base="xs:integer">
+            <xs:totalDigits value="2"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="Tsen">
+        <xs:restriction base="xs:integer">
+            <xs:totalDigits value="3"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="RatioTransformerConfigurationPrimary">
+        <xs:restriction base="xs:integer">
+            <xs:totalDigits value="5"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="RatioTransformerConfigurationSecondary">
+        <xs:restriction base="xs:integer">
+            <xs:totalDigits value="5"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+</xs:schema>

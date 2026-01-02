@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!-- ProjectGuid is a requirement for some tools -->
+		<ProjectGuid>{EB6F3536-3704-4500-B62D-77455EC7DAA4}</ProjectGuid>
+		<Description>Shared libraries used by HES/MDM/Mobile</Description>
+		<TargetFramework>netstandard2.0</TargetFramework>
+		<RootNamespace>ICube.XmlPdu</RootNamespace>
+		<Configurations>Debug;Release;Debug_Test_Features</Configurations>
+		<ApplicationIcon>Tamm-Logo-Symbol.ico</ApplicationIcon>
+		<Version>1.6.10.0</Version>
+		<!-- <PackageId>Tamm.Abstractions</PackageId>
+		<PackageIcon>Tamm-Logo-Symbol.png</PackageIcon>
+		<PackageIconUrl>http://nuget.twsfi.local/images/Tamm-Logo-Symbol.png</PackageIconUrl> -->
+	</PropertyGroup>
+</Project>

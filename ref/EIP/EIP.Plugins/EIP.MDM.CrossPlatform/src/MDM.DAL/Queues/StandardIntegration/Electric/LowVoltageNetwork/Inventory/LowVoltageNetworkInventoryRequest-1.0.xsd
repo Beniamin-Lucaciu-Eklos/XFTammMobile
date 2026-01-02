@@ -1,0 +1,168 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tm="http://tamm.terranovasoftware.eu/lowvoltagenetwork/inventory/requests/1.0" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://tamm.terranovasoftware.eu/lowvoltagenetwork/inventory/requests/1.0">
+  <xs:element name="LowVoltageNetworkInventoryRequest">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="AddSubstation" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="SubstationExternalId" type="tm:FreeTextType" />
+              <xs:element name="SubstationCode" type="tm:FreeTextType" />
+              <xs:element name="SubstationDescription" type="tm:FreeTextType" />
+              <xs:element name="GeographicalAreaCode" type="tm:GeographicalAreaCodeType" />
+              <xs:element name="Location" type="tm:FreeTextType" />
+              <xs:element name="Street" type="tm:FreeTextType" minOccurs="0" />
+              <xs:element name="HouseNumber" type="tm:FreeTextType" minOccurs="0" />
+              <xs:element name="NormativeArea" type="tm:FreeTextType" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="UpdateSubstation" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="SubstationExternalId" type="tm:FreeTextType" />
+              <xs:element name="SubstationCode" type="tm:FreeTextType" minOccurs="0" />
+              <xs:element name="SubstationDescription" type="tm:FreeTextType" minOccurs="0" />
+              <xs:element name="GeographicalAreaCode" type="tm:GeographicalAreaCodeType" minOccurs="0" />
+              <xs:element name="Location" type="tm:FreeTextType" minOccurs="0" />
+              <xs:element name="Street" type="tm:FreeTextType" minOccurs="0" />
+              <xs:element name="HouseNumber" type="tm:FreeTextType" minOccurs="0" />
+              <xs:element name="NormativeArea" type="tm:FreeTextType" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="RemoveSubstation" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="SubstationExternalId" type="tm:FreeTextType" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="AddTransformerToSubstation" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="TransformerExternalId" type="tm:FreeTextType" />
+              <xs:element name="TransformerCode" type="tm:FreeTextType" />
+              <xs:element name="TransformerTechnology" type="tm:TransformerTechnologyType" minOccurs="0" />
+              <xs:element name="SubstationExternalId" type="tm:FreeTextType" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="RemoveTransformer" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="TransformerExternalId" type="tm:FreeTextType" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="AddSupplyPointToTransformer" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="SupplyPointCode" type="tm:SupplyPointCodeType" />
+              <xs:element name="Feeder" type="tm:FreeTextType" minOccurs="0"/>
+              <xs:element name="NetworkConnectionPoint" type="tm:FreeTextType" minOccurs="0"/>
+              <xs:element name="XCoordinate" type="tm:FreeTextType" minOccurs="0"/>
+              <xs:element name="YCoordinate" type="tm:FreeTextType" minOccurs="0"/>
+              <xs:element name="TransformerExternalId" type="tm:FreeTextType" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="RemoveSupplyPointFromTransformer" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="SupplyPointCode" type="tm:SupplyPointCodeType" />
+              <xs:element name="TransformerExternalId" type="tm:FreeTextType" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="AddLineToTransformer" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="LineExternalId" type="tm:FreeTextType" />
+              <xs:element name="LineCode" type="tm:FreeTextType" minOccurs="0" />
+              <xs:element name="TransformerExternalId" type="tm:FreeTextType" />
+              <xs:element name="TransformerCode" type="tm:FreeTextType" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="RemoveLineFromTransformer" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="LineExternalId" type="tm:FreeTextType" />
+              <xs:element name="LineCode" type="tm:FreeTextType" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute ref="tm:RequestId" use="required" />
+      <xs:attribute ref="tm:RequestTimestamp" use="optional" />
+      <xs:attribute ref="tm:Action" use="required" />
+      <xs:attribute ref="tm:CompanyCode" use="optional" />
+    </xs:complexType>
+  </xs:element>
+
+  <xs:simpleType name="FreeTextType">
+    <xs:restriction base="xs:string">
+      <xs:whiteSpace value="preserve"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="GeographicalAreaCodeType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Z0-9]{1,16}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TransformerTechnologyType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="ST"/>
+      <xs:enumeration value="LT"/>
+      <xs:enumeration value="MM"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="SupplyPointCodeType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Z0-9_]{1,32}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="SupplyPointGroupType">
+    <xs:restriction base="xs:string"/>
+  </xs:simpleType>
+
+  <xs:attribute name="RequestId" type="tm:IdType" />
+
+  <xs:attribute name="RequestTimestamp" type="xs:dateTime" />
+
+  <xs:simpleType name="IdType">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="36"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:attribute name="Action" >
+    <xs:simpleType>
+      <xs:restriction base="xs:string">
+        <xs:enumeration value="AddSubstation"/>
+        <xs:enumeration value="UpdateSubstation"/>
+        <xs:enumeration value="RemoveSubstation"/>
+        <xs:enumeration value="AddTransformerToSubstation"/>
+        <xs:enumeration value="RemoveTransformer"/>
+        <xs:enumeration value="AddSupplyPointToTransformer"/>
+        <xs:enumeration value="RemoveSupplyPointFromTransformer"/>
+        <xs:enumeration value="AddLineToTransformer"/>
+        <xs:enumeration value="RemoveLineFromTransformer"/>
+      </xs:restriction>
+    </xs:simpleType>
+  </xs:attribute>
+
+  <xs:attribute name="CompanyCode" type="tm:CompanyCodeType" />
+
+  <xs:simpleType name="CompanyCodeType">
+    <xs:restriction base = "xs:string">
+      <xs:length value = "4"/>
+    </xs:restriction>
+  </xs:simpleType>
+  
+</xs:schema>

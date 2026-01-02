@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<tm:LowVoltageNetworkInventoryRequest
+	tm:RequestId="9b1caeec-0a17-4568-ad2a-21fbb5001c50"
+	tm:RequestTimestamp="2023-01-01T12:00:00"
+	tm:Action="AddSupplyPointToTransformer"
+	tm:CompanyCode="0001"
+	xmlns:tm="http://tamm.terranovasoftware.eu/lowvoltagenetwork/inventory/requests/1.0"
+  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://tamm.terranovasoftware.eu/lowvoltagenetwork/inventory/requests/1.0 LowVoltageNetworkInventoryRequest-1.0.xsd">
+  <tm:AddSupplyPointToTransformer>
+    <tm:SupplyPointCode>IT005E00000001</tm:SupplyPointCode>
+    <tm:Feeder>Feeder</tm:Feeder>
+    <tm:NetworkConnectionPoint>112</tm:NetworkConnectionPoint>
+    <tm:XCoordinate>9.47564</tm:XCoordinate>
+    <tm:YCoordinate>46.13739</tm:YCoordinate>
+    <tm:TransformerExternalId>1232132131</tm:TransformerExternalId>
+  </tm:AddSupplyPointToTransformer>
+</tm:LowVoltageNetworkInventoryRequest>

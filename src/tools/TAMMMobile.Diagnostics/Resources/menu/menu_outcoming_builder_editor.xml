@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<!--For all properties see: https://aka.ms/android-menu-resource-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+	<item android:id="@+id/action_sample_tariffReprogramming"
+		  android:showAsAction="ifRoom"
+		  android:title="Fill TariffReprogramming"/>
+
+	<item android:id="@+id/action_sample_accountTransfer"
+		  android:showAsAction="ifRoom"
+		  android:title="Fill AccountTransfer"/>
+
+	<item android:id="@+id/action_sample_contractDataVariations"
+		  android:showAsAction="ifRoom"
+		  android:title="Fill ContractDataVariations"/>
+
+	<item android:id="@+id/action_sample_dataReading"
+		  android:showAsAction="ifRoom"
+		  android:title="Fill DataReading"/>
+
+	<item android:id="@+id/action_sample_deviceReprogramming"
+		  android:showAsAction="ifRoom"
+		  android:title="Fill DeviceReprogramming"/>
+
+	<item android:id="@+id/action_sample_diagnosticsReset"
+		  android:showAsAction="ifRoom"
+		  android:title="Fill DiagnosticsReset"/>
+
+	<item android:id="@+id/action_sample_emergencySubstitution"
+		  android:showAsAction="ifRoom"
+		  android:title="Fill EmergencySubstitution"/>
+
+	<item android:id="@+id/action_sample_installation"
+		  android:showAsAction="ifRoom"
+		  android:title="Fill Installation"/>
+
+	<item android:id="@+id/action_sample_removal"
+		  android:showAsAction="ifRoom"
+		  android:title="Fill Removal"/>
+
+	<item android:id="@+id/action_sample_shifting"
+		  android:showAsAction="ifRoom"
+		  android:title="Fill Shifting"/>
+
+	<item android:id="@+id/action_sample_substitution"
+		  android:showAsAction="ifRoom"
+		  android:title="Fill Substitution"/>
+
+	<item android:id="@+id/action_sample_substitutionWithoutReprogramming"
+		  android:showAsAction="ifRoom"
+		  android:title="Fill SubstitutionWithoutReprogramming"/>
+
+	<item android:id="@+id/action_sample_supplyActivation"
+        android:showAsAction="ifRoom"
+        android:title="Fill SupplyActivation"/>
+
+	<item android:id="@+id/action_sample_supplyActivationPostArrearage"
+		  android:showAsAction="ifRoom"
+		  android:title="Fill SupplyActivationPostArrearage"/>
+
+	<item android:id="@+id/action_sample_supplyDisconnection"
+		  android:showAsAction="ifRoom"
+		  android:title="Fill SupplyDisconnection"/>
+
+	<item android:id="@+id/action_sample_supplyDisconnectionForArrearage"
+		  android:showAsAction="ifRoom"
+		  android:title="Fill SupplyDisconnectionForArrearage"/>
+
+	<item android:id="@+id/action_sample_supplyReductionForArrearage"
+		  android:showAsAction="ifRoom"
+		  android:title="Fill SupplyReductionForArrearage"/>
+</menu>

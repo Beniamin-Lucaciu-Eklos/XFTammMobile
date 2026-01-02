@@ -1,0 +1,1175 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!-- ProjectGuid is a requirement for some tools -->
+		<ProjectGuid>{3B5B16F5-A68C-4E4D-B1E8-DDAFA1950892}</ProjectGuid>
+		<TargetFramework>netstandard2.0</TargetFramework>
+		<Configurations>Debug;Release;Debug_Test_Features</Configurations>
+		<GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+		<Platforms>AnyCPU</Platforms>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Compile Remove="ViewModels\Devices\Gas\**" />
+		<Compile Remove="Views\Devices\Gas\**" />
+		<EmbeddedResource Remove="ViewModels\Devices\Gas\**" />
+		<EmbeddedResource Remove="Views\Devices\Gas\**" />
+		<None Remove="ViewModels\Devices\Gas\**" />
+		<None Remove="Views\Devices\Gas\**" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Compile Include="ViewModels\Devices\Gas\Communication\GasSacCommunicationTestForItronCorusDialogViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\GasBatteryChangeForCtrPageViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\DataReadings\GasTotalizerReadingPageViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\GasBatteryRemainingForItronCorusPageViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\Communication\GasMonitoringCommunicationDataViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\DataReadings\GasDailyLoadProfileSSMIcon250LtePageViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\DataReadings\GasDailyLoadProfileSSMIcon250LteItemViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\DataReadings\GasHourlyTracePageViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\GasCommunicationPriorityBandsSetupViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\GasFirmwareUpdateForCtrPageViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\GasHistoricalDataPageViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\DataReadings\GasDailyLoadProfilePageViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\GasCommunicationManagementForMeterPageViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\GasDeviceSecurityKeysAssociationViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\GasFirmwareUpdateForMeterPageViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\GasBatteryChangeForMeterPageViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\GasClientItemViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\GasDiagnosticsResetForMeterPageViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\GasClockSynchronizationPageViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\GasAlarmMaskConfigurationForMeterPageViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\GasAdvancedSettingsForMeterPageViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\Communication\GasHostAddressViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\Communication\GasSacCommunicationTestFiorentiniSsmIcon250LteDialogViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\Communication\GasSacCommunicationTestWithCommunicationParametersDialogViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\Firmware\GasFirmwareFromArchivePickerDialogViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\Firmware\GasFirmwareOriginChooserDialogViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\GasShowSigilloHWSwitchProgFastModusDialogViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\GasSigilloHWSwitchProgDedImpFcDialogViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\GasSigilloHWEcorDialogViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\GasSigilloHWSwitch11FiorentiniExplorerPlusDialogViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\GasSigilloHWSwitchProgFiorentiniExplorerPlusForVmDialogViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\GasSigilloHWSwitch11FiorentiniExplorerMiniDialogViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\GasSigilloHWSwitchProgFiorentiniExplorerMiniForVmDialogViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\GasSigilloHWSwitchProgItronCorusDialogViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\GasSigilloHWSwitchServizioCPLEcor3DialogViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\GasSigilloHWSwitchProgMetrixMX3000DialogViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\GasSigilloHWSwitchProgTecnosystemPitagoraDialogViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\GasValveStateManagementPerformerViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\GasVolumesAlignmentForMeterPageViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\GasValveConfigurationForMeterPageViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\GasNewInstallationForMeterPageViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\GasPressureThresholdsSettingsViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\GasValveLeakageTestForMeterPageViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\GasTotalizersReadingsPageViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\Gateway\DataReadings\GatewayEnrollingDetectedListPageViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\Gateway\GatewayDeviceMainContentViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\Gateway\GatewayHistoricalDataPageViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\WakeUp\GasUnitsPushSchedulerStrategiesViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\WakeUp\GasWakeUpsViewModel.cs" />
+		<Compile Include="ViewModels\Devices\Gas\WakeUp\PushSchedulerExecutionTimeViewModel.cs" />
+		<Compile Include="Views\Devices\Gas\Communication\GasSacCommunicationTestForItronCorusDialog.xaml.cs">
+			<SubType>Code</SubType>
+			<DependentUpon>GasSacCommunicationTestForItronCorusDialog.xaml</DependentUpon>
+		</Compile>
+		<Compile Include="Views\Devices\Gas\Communication\GasMonitoringCommunicationDataView.xaml.cs">
+			<SubType>Code</SubType>
+			<DependentUpon>GasMonitoringCommunicationDataView.xaml</DependentUpon>
+		</Compile>
+		<Compile Include="Views\Devices\Gas\DataReadings\GasTotalizerReadingPage.xaml.cs">
+			<SubType>Code</SubType>
+			<DependentUpon>GasTotalizerReadingPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Include="Views\Devices\Gas\DataReadings\GasDailyTotalizerTemplateFiorentiniSsmIcon250LtePage.xaml.cs">
+			<SubType>Code</SubType>
+			<DependentUpon>GasDailyTotalizerTemplateFiorentiniSsmIcon250LtePage.xaml</DependentUpon>
+		</Compile>
+		<Compile Include="Views\Devices\Gas\DataReadings\GasHourlyTracePage.xaml.cs">
+			<SubType>Code</SubType>
+			<DependentUpon>GasHourlyTracePage.xaml</DependentUpon>
+		</Compile>
+		<Compile Include="Views\Devices\Gas\DataReadings\GasDailyLoadProfilePage.xaml.cs">
+			<DependentUpon>GasDailyLoadProfilePage.xaml</DependentUpon>
+			<SubType>Code</SubType>
+		</Compile>
+		<Compile Include="Views\Devices\Gas\GasAdvancedSettingsForMeterPage.xaml.cs">
+			<DependentUpon>GasAdvancedSettingsForMeterPage.xaml</DependentUpon>
+			<SubType>Code</SubType>
+		</Compile>
+		<Compile Include="Views\Devices\Gas\GasAlarmMaskConfigurationForMeterPage.xaml.cs">
+			<DependentUpon>GasAlarmMaskConfigurationForMeterPage.xaml</DependentUpon>
+			<SubType>Code</SubType>
+		</Compile>
+		<Compile Include="Views\Devices\Gas\GasBatteryChangeForCtrMeterPage.xaml.cs">
+			<SubType>Code</SubType>
+			<DependentUpon>GasBatteryChangeForCtrMeterPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Include="Views\Devices\Gas\GasBatteryChangeForMeterPage.xaml.cs">
+			<DependentUpon>GasBatteryChangeForMeterPage.xaml</DependentUpon>
+			<SubType>Code</SubType>
+		</Compile>
+		<Compile Include="Views\Devices\Gas\GasClockSynchronizationPage.xaml.cs">
+			<DependentUpon>GasClockSynchronizationPage.xaml</DependentUpon>
+			<SubType>Code</SubType>
+		</Compile>
+		<Compile Include="Views\Devices\Gas\GasCommunicationManagementForMeterPage.xaml.cs">
+			<DependentUpon>GasCommunicationManagementForMeterPage.xaml</DependentUpon>
+			<SubType>Code</SubType>
+		</Compile>
+		<Compile Include="Views\Devices\Gas\Communication\GasSacCommunicationTestFiorentiniSsmIcon250LteDialog.xaml.cs">
+			<DependentUpon>GasSacCommunicationTestFiorentiniSsmIcon250LteDialog.xaml</DependentUpon>
+			<SubType>Code</SubType>
+		</Compile>
+		<Compile Include="Views\Devices\Gas\Communication\GasSacCommunicationTestWithCommunicationParametersDialog.xaml.cs">
+			<DependentUpon>GasSacCommunicationTestWithCommunicationParametersDialog.xaml</DependentUpon>
+			<SubType>Code</SubType>
+		</Compile>
+		<Compile Include="Views\Devices\Gas\GasFirmwareUpdateForCtrPage.xaml.cs">
+		  <DependentUpon>GasFirmwareUpdateForCtrPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Include="Views\Devices\Gas\GasTotalizersReadingsPage.xaml.cs">
+			<SubType>Code</SubType>
+			<DependentUpon>GasTotalizersReadingsPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Include="Views\Devices\Gas\GasDataReadingsPage.xaml.cs">
+			<DependentUpon>GasDataReadingsPage.xaml</DependentUpon>
+			<SubType>Code</SubType>
+		</Compile>
+		<Compile Include="Views\Devices\Gas\GasDeviceMainContentView.xaml.cs">
+			<DependentUpon>GasDeviceMainContentView.xaml</DependentUpon>
+			<SubType>Code</SubType>
+		</Compile>
+		<Compile Include="Views\Devices\Gas\GasDiagnosticsResetForMeterPage.xaml.cs">
+			<DependentUpon>GasDiagnosticsResetForMeterPage.xaml</DependentUpon>
+			<SubType>Code</SubType>
+		</Compile>
+		<Compile Include="Views\Devices\Gas\GasFirmwareUpdateForMeterPage.xaml.cs">
+			<DependentUpon>GasFirmwareUpdateForMeterPage.xaml</DependentUpon>
+			<SubType>Code</SubType>
+		</Compile>
+		<Compile Include="Views\Devices\Gas\Firmware\GasFirmwareFromArchivePickerDialog.xaml.cs">
+			<DependentUpon>GasFirmwareFromArchivePickerDialog.xaml</DependentUpon>
+			<SubType>Code</SubType>
+		</Compile>
+		<Compile Include="Views\Devices\Gas\Firmware\GasFirmwareOriginChooserDialog.xaml.cs">
+			<DependentUpon>GasFirmwareOriginChooserDialog.xaml</DependentUpon>
+			<SubType>Code</SubType>
+		</Compile>
+		<Compile Include="Views\Devices\Gas\GasNewInstallationForMeterPage.xaml.cs">
+			<DependentUpon>GasNewInstallationForMeterPage.xaml</DependentUpon>
+			<SubType>Code</SubType>
+		</Compile>
+		<Compile Include="Views\Devices\Gas\GasVolumesAlignmentForMeterPage.xaml.cs">
+			<SubType>Code</SubType>
+			<DependentUpon>GasVolumesAlignmentForMeterPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Include="Views\Devices\Gas\GasValveLeakageTestForMeterPage.xaml.cs">
+			<SubType>Code</SubType>
+			<DependentUpon>GasValveLeakageTestForMeterPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Include="Views\Devices\Gas\GasValveConfigurationForMeterPage.xaml.cs">
+			<DependentUpon>GasValveConfigurationForMeterPage.xaml</DependentUpon>
+			<SubType>Code</SubType>
+		</Compile>
+		<Compile Include="Views\Devices\Gas\Gateway\GatewayDataReadingsPage.xaml.cs">
+			<DependentUpon>Views\Devices\Gas\Gateway\GatewayDataReadingsPage.xaml</DependentUpon>
+			<SubType>Code</SubType>
+		</Compile>
+		<Compile Include="Views\Devices\Gas\Gateway\GatewayDeviceMainContentView.xaml.cs">
+			<DependentUpon>Views\Devices\Gas\Gateway\GatewayDeviceMainContentView.xaml</DependentUpon>
+			<SubType>Code</SubType>
+		</Compile>
+		<Compile Include="Views\Devices\Gas\Gateway\GatewayEnrollingDetectedListPage.xaml.cs">
+			<DependentUpon>Views\Devices\Gas\Gateway\GatewayEnrollingDetectedListPage.xaml</DependentUpon>
+			<SubType>Code</SubType>
+		</Compile>
+		<Compile Include="Views\Devices\Gas\WakeUp\GasPushSchedulerExecutionTimeView.xaml.cs">
+			<DependentUpon>GasPushSchedulerExecutionTimeView.xaml</DependentUpon>
+			<SubType>Code</SubType>
+		</Compile>
+		<Compile Include="Views\Devices\Gas\WakeUp\GasUnitsPushSchedulerStrategiesView.xaml.cs">
+			<DependentUpon>GasUnitsPushSchedulerStrategiesView.xaml</DependentUpon>
+			<SubType>Code</SubType>
+		</Compile>
+	</ItemGroup>
+
+	<ItemGroup>
+		<EmbeddedResource Include="Views\Devices\Gas\Communication\GasSacCommunicationTestForItronCorusDialog.xaml">
+			<SubType>Designer</SubType>
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Include="Views\Devices\Gas\Communication\GasMonitoringCommunicationDataView.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Include="Views\Devices\Gas\DataReadings\GasTotalizerReadingPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Include="Views\Devices\Gas\DataReadings\GasDailyTotalizerTemplateFiorentiniSsmIcon250LtePage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Include="Views\Devices\Gas\DataReadings\GasHourlyTracePage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Include="Views\Devices\Gas\DataReadings\GasDailyLoadProfilePage.xaml" />
+		<EmbeddedResource Include="Views\Devices\Gas\GasAdvancedSettingsForMeterPage.xaml" />
+		<EmbeddedResource Include="Views\Devices\Gas\GasAlarmMaskConfigurationForMeterPage.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Include="Views\Devices\Gas\GasBatteryChangeForCtrMeterPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Include="Views\Devices\Gas\GasBatteryChangeForMeterPage.xaml" />
+		<EmbeddedResource Include="Views\Devices\Gas\GasClockSynchronizationPage.xaml" />
+		<EmbeddedResource Include="Views\Devices\Gas\GasCommunicationManagementForMeterPage.xaml" />
+		<EmbeddedResource Include="Views\Devices\Gas\Communication\GasSacCommunicationTestFiorentiniSsmIcon250LteDialog.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Include="Views\Devices\Gas\Communication\GasSacCommunicationTestWithCommunicationParametersDialog.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Include="Views\Devices\Gas\GasFirmwareUpdateForCtrPage.xaml">
+		  <Generator>MSBuild:Compile</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Include="Views\Devices\Gas\GasTotalizersReadingsPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Include="Views\Devices\Gas\GasDataReadingsPage.xaml" />
+		<EmbeddedResource Include="Views\Devices\Gas\GasDeviceMainContentView.xaml" />
+		<EmbeddedResource Include="Views\Devices\Gas\GasDiagnosticsResetForMeterPage.xaml" />
+		<EmbeddedResource Include="Views\Devices\Gas\GasFirmwareUpdateForMeterPage.xaml" />
+		<EmbeddedResource Include="Views\Devices\Gas\Firmware\GasFirmwareFromArchivePickerDialog.xaml" />
+		<EmbeddedResource Include="Views\Devices\Gas\Firmware\GasFirmwareOriginChooserDialog.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Include="Views\Devices\Gas\GasNewInstallationForMeterPage.xaml" />
+		<EmbeddedResource Include="Views\Devices\Gas\GasVolumesAlignmentForMeterPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Include="Views\Devices\Gas\GasValveLeakageTestForMeterPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Include="Views\Devices\Gas\GasValveConfigurationForMeterPage.xaml" />
+		<EmbeddedResource Include="Views\Devices\Gas\WakeUp\GasPushSchedulerExecutionTimeView.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Include="Views\Devices\Gas\WakeUp\GasUnitsPushSchedulerStrategiesView.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Include="Views\Devices\Gas\Gateway\GatewayDataReadingsPage.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Include="Views\Devices\Gas\Gateway\GatewayDeviceMainContentView.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Include="Views\Devices\Gas\Gateway\GatewayEnrollingDetectedListPage.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+	</ItemGroup>
+
+	<ItemGroup Condition="'$(Configuration)'=='Debug_Test_Features'">
+		<PackageReference Include="Bogus" Version="35.6.1" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Xamarin.Essentials" Version="1.8.1" />
+		<PackageReference Include="Xamarin.Forms" Version="5.0.0.2662" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Page Include="Views\Devices\Gas\Gateway\GatewayDataReadingsPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </Page>
+	  <Page Include="Views\Devices\Gas\Gateway\GatewayDeviceMainContentView.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </Page>
+	  <Page Include="Views\Devices\Gas\Gateway\GatewayEnrollingDetectedListPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </Page>
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\ref\CrossPlatform.Mobile\src\MVVM.Core\Terranova.CrossPlatform.Mobile.MVVM.Core.csproj" />
+		<ProjectReference Include="..\..\ref\CrossPlatform.Mobile\src\MVVM.Forms\Terranova.CrossPlatform.Mobile.MVVM.Forms.csproj" />
+		<ProjectReference Include="..\..\ref\CrossPlatform.Mobile\src\MVVM.Popups.Forms\Terranova.CrossPlatform.Mobile.MVVM.Popups.Forms.csproj" />
+		<ProjectReference Include="..\..\ref\EIP\EIP.Plugins\EIP.MDM.CrossPlatform\src\Integration\MDM.Integration.Common.Abstractions\MDM.Integration.Common.Abstractions.csproj" />
+		<ProjectReference Include="..\..\ref\EIP\EIP.Plugins\EIP.MDM.CrossPlatform\src\Integration\MDM.Integration.TammMobile.Abstractions\MDM.Integration.TammMobile.Abstractions.csproj" />
+		<ProjectReference Include="..\..\ref\TammSharedLibraries\src\Protocols\Terranova.Tamm.Protocols.csproj" />
+		<ProjectReference Include="..\..\ref\CrossPlatform.Core\src\Abstractions\Terranova.CrossPlatform.Core.Abstractions.csproj" />
+		<ProjectReference Include="..\..\ref\CrossPlatform.Mobile\src\Core\Terranova.CrossPlatform.Mobile.Core.csproj" />
+		<ProjectReference Include="..\..\ref\TammSharedLibraries\src\Sac\SharedDataStore.Shared\SharedDataStore.Shared.csproj" />
+		<ProjectReference Include="..\comm\TammMobile.Comm.Shared\TammMobile.Comm.Shared.csproj" />
+		<ProjectReference Include="..\comm\TammMobile.Comm\TammMobile.Comm.csproj" />
+		<ProjectReference Include="..\TammMobile.Resources\TammMobile.Resources.csproj" />
+	</ItemGroup>
+	<ItemGroup>
+		<EmbeddedResource Update="Views\AppVersionPage.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Cards\Gas\Read\GasReadButtonDialogInfo.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Cards\Gas\Write\GasBatteryChangeForAemEusCard.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Cards\Gas\Write\GasBatteryChangeForElgasPicoelcorCard.xaml">
+			<SubType>Designer</SubType>
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Cards\Gas\Write\GasBatteryChangeForElgasPicoelcorContentView.xaml">
+			<SubType>Designer</SubType>
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Cards\Gas\Write\GasBatteryChangeForAemEusContentView.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Cards\Gas\Write\GasBatteryChangeForSiconiaNBIoTCard.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Cards\Gas\Write\GasBatteryChangeForSiconiaNBIoTContentView.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Cards\Gas\Write\GasWarningBatteryChangeNoOperationNeededCard.xaml">
+			<SubType>Designer</SubType>
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Cards\Gas\Read\GasFlowrateThresholdCard.xaml">
+			<SubType>Designer</SubType>
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Cards\Gas\Read\GasPressureThresholdsCard.xaml">
+			<SubType>Designer</SubType>
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Cards\Gas\Write\GasWarningStatusNONMDependentSequenceCard.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Cards\Gas\Write\GasCommunicationPriorityBandsSetupCard.xaml">
+			<SubType>Designer</SubType>
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Cards\Gas\Write\GasPhysicalRFChannelInformationPlanCard.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Cards\Water\Read\DisplayDataVisualizationCard.xaml">
+			<SubType>Designer</SubType>
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Cards\Water\Read\WaterRadioModuleInfoCard.xaml">
+			<SubType>Designer</SubType>
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Cards\Water\Write\WaterNightConsumptionSetupCard.xaml">
+			<SubType>Designer</SubType>
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Cards\Water\Write\WaterGprsCard.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Cards\Water\Write\WaterSimCard.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Devices\Electric\GME\GMEUIMessageReadCard.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Cards\Electric\GME\GMEShowDownloadDataCard.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Cards\Electric\SMPR\SMPRTrnTariffConfigurationsCard.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Cards\Gas\Write\GasAlarmsSettingsCard.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Cards\Electric\GME\GMELoadProfileSettingsIskraMT880Write.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Cards\Electric\GME\GMELoggerSettingsCard.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Cards\Electric\GME\GMELoggerSettingsCewePrometerWrite.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Cards\Electric\GME\GMELoggerSettingsSingleChannelCewePrometerWrite.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Cards\Electric\GME\Write\GMEDataReadingCard.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Cards\Gas\Write\GasPushScheduler1Card.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Cards\Gas\Write\GasPushScheduler2Card.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Cards\Gas\Write\GasPushScheduler3Card.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Cards\Gas\Write\GasPushScheduler4Card.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Cards\Gas\Write\GasPushSchedulerOnOpenAndCloseValveCard.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\ClockSynchronizationPage.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\DebugAppConfigurationPage.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Devices\DebugTSMLPage.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\ConfirmDeviceModelKindDialog.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Devices\Controls\StatusBar.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Devices\DeviceOperationsOutcomePage.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Devices\Electric\SMPR\SMPRSupplyReductionForArrearageView.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Devices\Electric\SMPR\SMPRSupplyDisconnectionView.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Devices\Electric\SMPR\SMPRSupplyDisconnectionForArrearageView.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Devices\Electric\SMPR\SMPRSupplyActivationPostArrearageView.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Devices\Electric\SMPR\SMPRReprogrammingView.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Devices\Electric\SMPR\SMPRPreviousPeriodReadingsView.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Devices\Electric\SMPR\SMPREmergencySubstitutionView.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Devices\Electric\SMPR\SMPRDiagnosticResetView.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Devices\Electric\SMPR\SMPRDataReadingsView.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Devices\Electric\SMPR\SMPRCurrentPeriodReadingsView.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Devices\Electric\SMPR\SMPRContractDataVariationsView.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Devices\Electric\SMPR\SMPRSupplyActivationView.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Devices\DataArchive\DataArchiveGroupedByModelAndSerialNumberAndKindPage.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Devices\NoDeviceModelConnected.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\Devices\Electric\SMPR\WorkForceActivities\SMPRWorkForceActivitiesAddMenu.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\HomePage.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\LoadingPage.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\WarningEnsureOpticalPortIsReadyFrame.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\StandAloneMainPage.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\DeviceConnectorDialog.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\AppMasterDetailPage.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+		<EmbeddedResource Update="Views\CommDeviceSelectionDialog.xaml">
+			<Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+		</EmbeddedResource>
+	</ItemGroup>
+	<ItemGroup>
+		<Compile Update="Views\Cards\Electric\GME\Write\GMEDataReadingCard.xaml.cs">
+			<DependentUpon>GMEDataReadingCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Electric\GME\GMELoadProfileSettingsIskraMT880Write.xaml.cs">
+			<DependentUpon>GMELoadProfileSettingsIskraMT880Write.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Electric\GME\GMELoggerSettingsCard.xaml.cs">
+			<DependentUpon>GMELoggerSettingsCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Electric\GME\GMELoggerSettingsSingleChannelCewePrometerWrite.xaml.cs">
+			<DependentUpon>GMELoggerSettingsSingleChannelCewePrometerWrite.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Electric\GME\Read\GMEReadGeneralInformationsCard.xaml.cs">
+			<DependentUpon>GMEReadGeneralInformationsCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Electric\GME\Read\GMECurrentSessionDownloadedDataCardViewFrame.xaml.cs">
+			<DependentUpon>GMECurrentSessionDownloadedDataCardViewFrame.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Electric\GME\Read\GMECommunicationCard.xaml.cs">
+			<DependentUpon>GMECommunicationCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Electric\GME\Read\GMETotalizersCard.xaml.cs">
+			<DependentUpon>GMETotalizersCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Electric\GME\Read\GMEClockCard.xaml.cs">
+			<DependentUpon>GMEClockCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Electric\GME\Read\GMEFirmwareForMeterCard.xaml.cs">
+			<DependentUpon>GMEFirmwareForMeterCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Electric\GME\Read\GMEMeasuresCard.xaml.cs">
+			<DependentUpon>GMEMeasuresCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Electric\GME\Read\GMEStatusCard.xaml.cs">
+			<DependentUpon>GMEStatusCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\GasBatteryRemainingForItronCorusPage.xaml.cs">
+			<DependentUpon>GasBatteryRemainingForItronCorusPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Read\GasSigilloHWSwitchProgDedImpFcDialog.xaml.cs">
+		  <DependentUpon>GasSigilloHWSwitchProgDedImpFcDialog.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Read\GasShowSigilloHWSwitchProgFastModusDialog.xaml.cs">
+		  <DependentUpon>GasShowSigilloHWSwitchProgFastModusDialog.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Read\GasSigilloHWEcorDialog.xaml.cs">
+		  <DependentUpon>GasSigilloHWEcorDialog.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Read\GasSigilloHWSwitchProgItronCorusDialog.xaml.cs">
+			<DependentUpon>GasSigilloHWSwitchProgItronCorusDialog.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Read\GasSigilloHWSwitchServizioCPLEcor3Dialog.xaml.cs">
+		  <DependentUpon>GasSigilloHWSwitchServizioCPLEcor3Dialog.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Read\GasSigilloHWSwitchProgMetrixMX3000Dialog.xaml.cs">
+		  <DependentUpon>GasSigilloHWSwitchProgMetrixMX3000Dialog.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\WarningStatusMetrixMX3000Frame.xaml.cs">
+		  <DependentUpon>WarningStatusMetrixMX3000Frame.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasBatteryChangeForAemEusContentView.xaml.cs">
+			<DependentUpon>GasBatteryChangeForAemEusContentView.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasAlarmsSettingsCard.xaml.cs">
+			<DependentUpon>GasAlarmsSettingsCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasBatteryChangeForCtr.xaml.cs">
+		  <DependentUpon>GasBatteryChangeForCtr.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasBatteryChangeForMeterItaliaEcor4Card.xaml.cs">
+		  <DependentUpon>GasBatteryChangeForMeterItaliaEcor4Card.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasBatteryChangeForMeterItaliaEcor4ContentView.xaml.cs">
+		  <DependentUpon>GasBatteryChangeForMeterItaliaEcor4ContentView.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasBatteryChangeForItronGallusRf1SvgCard.xaml.cs">
+			<DependentUpon>GasBatteryChangeForItronGallusRf1SvgCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasBatteryChangeForItronGallusRf1SvgContentView.xaml.cs">
+			<DependentUpon>GasBatteryChangeForItronGallusRf1SvgContentView.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Read\GasSigilloHWSwitchProgTecnosystemPitagoraDialog.xaml.cs">
+			<DependentUpon>GasSigilloHWSwitchProgTecnosystemPitagoraDialog.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Read\GasSigilloHWSwitchProgFiorentiniExplorerPlusForVmDialog.xaml.cs">
+			<DependentUpon>GasSigilloHWSwitchProgFiorentiniExplorerPlusForVmDialog.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Read\GasSigilloHWSwitch11FiorentiniExplorerPlusDialog.xaml.cs">
+			<DependentUpon>GasSigilloHWSwitch11FiorentiniExplorerPlusDialog.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Read\GasSigilloHWSwitchProgItronCorusDialog.xaml.cs">
+			<DependentUpon>GasSigilloHWSwitchProgItronCorusDialog.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Read\GasSigilloHWSwitchProgFiorentiniExplorerMiniForVmDialog.xaml.cs">
+			<DependentUpon>GasSigilloHWSwitchProgFiorentiniExplorerMiniForVmDialog.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Read\GasSigilloHWSwitch11FiorentiniExplorerMiniDialog.xaml.cs">
+			<DependentUpon>GasSigilloHWSwitch11FiorentiniExplorerMiniDialog.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Read\GasSigilloHWSwitchProgItronCorusDialog.xaml.cs">
+			<DependentUpon>GasSigilloHWSwitchProgItronCorusDialog.xaml</DependentUpon>
+		</Compile>
+
+		<Compile Update="Views\Cards\Gas\Write\GasBatteryChangeForElgasPicoelcorCard.xaml.cs">
+			<SubType>Code</SubType>
+			<DependentUpon>GasBatteryChangeForElgasPicoelcorCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasBatteryChangeForElgasPicoelcorContentView.xaml.cs">
+			<SubType>Code</SubType>
+			<DependentUpon>GasBatteryChangeForElgasPicoelcorContentView.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasBatteryChangeForFiorentiniExplorerPlusCard.xaml.cs">
+			<DependentUpon>GasBatteryChangeForFiorentiniExplorerPlusCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasBatteryChangeForFiorentiniExplorerPlusContentView.xaml.cs">
+			<DependentUpon>GasBatteryChangeForFiorentiniExplorerPlusContentView.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasBatteryChangeForFiorentiniExplorerMiniCard.xaml.cs">
+			<DependentUpon>GasBatteryChangeForFiorentiniExplorerMiniCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasBatteryChangeForFiorentiniExplorerMiniContentView.xaml.cs">
+			<DependentUpon>GasBatteryChangeForFiorentiniExplorerMiniContentView.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasBatteryChangeForFastModusCard.xaml.cs">
+		  <DependentUpon>GasBatteryChangeForFastModusCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasBatteryChangeForFastModusContentView.xaml.cs">
+		  <DependentUpon>GasBatteryChangeForFastModusContentView.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasMetrologicalLogbookResetForCplEcor3ContentView.xaml.cs">
+		  <DependentUpon>GasMetrologicalLogbookResetForCplEcor3ContentView.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasMetrologicalLogbookResetForCplEcor3Card.xaml.cs">
+		  <DependentUpon>GasMetrologicalLogbookResetForCplEcor3Card.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasLeakageTestSettingsCard.xaml.cs">
+			<DependentUpon>GasLeakageTestSettingsCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasValveSettingsCard.xaml.cs">
+			<DependentUpon>GasValveSettingsCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasVolumesAlignmentCard.xaml.cs">
+			<DependentUpon>GasVolumesAlignmentCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasWarningBatteryChangeNoOperationNeededCard.xaml.cs">
+			<SubType>Code</SubType>
+			<DependentUpon>GasWarningBatteryChangeNoOperationNeededCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Read\GasFlowrateThresholdCard.xaml.cs">
+			<SubType>Code</SubType>
+			<DependentUpon>GasFlowrateThresholdCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Read\GasFirmwareForMeterCard.xaml.cs">
+			<DependentUpon>GasFirmwareForMeterCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Read\GasDataReadingDownloadedInfoCard.xaml.cs">
+			<DependentUpon>GasDataReadingDownloadedInfoCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Read\GasCurrentSessionDownloadedDataCardViewFrame.xaml.cs">
+			<DependentUpon>GasCurrentSessionDownloadedDataCardViewFrame.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Read\GasCommunicationCard.xaml.cs">
+			<DependentUpon>GasCommunicationCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Read\GasReadClockCard.xaml.cs">
+			<DependentUpon>GasReadClockCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Read\GasTotalizersCard.xaml.cs">
+			<DependentUpon>GasTotalizersCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Read\GasBatteriesCard.xaml.cs">
+			<DependentUpon>GasBatteriesCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Read\GasPressureThresholdsCard.xaml.cs">
+			<SubType>Code</SubType>
+			<DependentUpon>GasPressureThresholdsCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Read\GasProverPulseCard.xaml.cs">
+			<DependentUpon>GasProverPulseCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Read\GasGeneralInformationsCard.xaml.cs">
+			<DependentUpon>GasGeneralInformationsCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Read\GasNetworkStatusCard.xaml.cs">
+			<DependentUpon>GasNetworkStatusCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Read\GasMeasuresCard.xaml.cs">
+			<DependentUpon>GasMeasuresCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Electric\GME\GMEShowDownloadDataCard.xaml.cs">
+			<DependentUpon>GMEShowDownloadDataCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Read\GasStatusCard.xaml.cs">
+			<DependentUpon>GasStatusCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Read\GasSupplyCard.xaml.cs">
+			<DependentUpon>GasSupplyCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Read\GasValveCard.xaml.cs">
+			<DependentUpon>GasValveCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasWarningStatusNCNMDependentSequenceCard.xaml.cs">
+			<DependentUpon>GasWarningStatusNCNMDependentSequenceCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasWarningStatusNoNMDependentSequenceCard.xaml.cs">
+			<DependentUpon>GasWarningStatusNONMDependentSequenceCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasBatteryChangeForItronGallusCellCard.xaml.cs">
+			<DependentUpon>GasBatteryChangeForItronGallusCellCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasBatteryChangeForItronCorusCard.xaml.cs">
+			<DependentUpon>GasBatteryChangeForItronCorusCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasBatteryChangeForItronGallusCellContentView.xaml.cs">
+			<DependentUpon>GasBatteryChangeForItronGallusCellContentView.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasCommunicationPriorityBandsSetupCard.xaml.cs">
+			<SubType>Code</SubType>
+			<DependentUpon>GasCommunicationPriorityBandsSetupCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasDeviceSecurityKeysAssociationCard.xaml.cs">
+			<DependentUpon>GasDeviceSecurityKeysAssociationCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasVolumesAlignmentCard.xaml.cs">
+			<DependentUpon>GasVolumesAlignmentCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasProverPulseCard.xaml.cs">
+			<DependentUpon>GasProverPulseCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasDiagnosticsResetCard.xaml.cs">
+			<DependentUpon>GasDiagnosticsResetCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasDataReadingDownloadCard.xaml.cs">
+			<DependentUpon>GasDataReadingDownloadCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasCommunicationWithGatewayCard.xaml.cs">
+			<DependentUpon>GasCommunicationWithGatewayCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasCommunicationCard.xaml.cs">
+			<DependentUpon>GasCommunicationCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasClockCard.xaml.cs">
+			<DependentUpon>GasClockCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasBatteryChangeDLMSUniTSCard.xaml.cs">
+			<DependentUpon>GasBatteryChangeDLMSUniTSCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasAlarmsSettingsCard.xaml.cs">
+			<DependentUpon>GasAlarmsSettingsCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasAdvancedSettingsStatusCard.xaml.cs">
+			<DependentUpon>GasAdvancedSettingsStatusCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasPressureThresholdsSettingsCard.xaml.cs">
+			<DependentUpon>GasPressureThresholdsSettingsCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasGeneralInformationsCard.xaml.cs">
+			<DependentUpon>GasGeneralInformationsCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasGprsCard.xaml.cs">
+			<DependentUpon>GasGprsCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasLeakageTestSettingsCard.xaml.cs">
+			<DependentUpon>GasLeakageTestSettingsCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasPhysicalChannelInformationPlanCard.xaml.cs">
+			<DependentUpon>GasPhysicalChannelInformationPlanCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasPushScheduler4Card.xaml.cs">
+			<DependentUpon>GasPushScheduler4Card.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasSimCard.xaml.cs">
+			<DependentUpon>GasSimCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasUpdateFirmwareCard.xaml.cs">
+			<DependentUpon>GasUpdateFirmwareCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Read\GasBatteryRemainingForItronCorusView.xaml.cs">
+			<DependentUpon>GasBatteryRemainingForItronCorusView.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasValidatedFileNameView.xaml.cs">
+			<DependentUpon>GasValidatedFileNameView.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasValveSettingsCard.xaml.cs">
+			<DependentUpon>GasValveSettingsCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasWakeUpCard.xaml.cs">
+			<DependentUpon>GasWakeUpCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasPhysicalRFChannelInformationPlanCard.xaml.cs">
+			<DependentUpon>GasPhysicalRFChannelInformationPlanCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Water\Read\WaterRadioModuleInfoCard.xaml.cs">
+			<SubType>Code</SubType>
+			<DependentUpon>WaterRadioModuleInfoCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Water\Read\WaterReverseInstallationDiagnosticCard.xaml.cs">
+			<DependentUpon>WaterReverseInstallationDiagnosticCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Water\Read\WaterZeroConsumptionDiagnosticCard.xaml.cs">
+			<DependentUpon>WaterZeroConsumptionDiagnosticCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Water\Read\WaterReadClockCard.xaml.cs">
+			<DependentUpon>WaterReadClockCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Water\Read\WaterBackflowDiagnosticCard.xaml.cs">
+			<DependentUpon>WaterBackflowDiagnosticCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Water\Read\WaterBatteryDiagnosticCard.xaml.cs">
+			<DependentUpon>WaterBatteryDiagnosticCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Water\Read\WaterFreezingDiagnosticCard.xaml.cs">
+			<DependentUpon>WaterFreezingDiagnosticCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Water\Read\DisplayDataVisualizationCard.xaml.cs">
+			<SubType>Code</SubType>
+			<DependentUpon>DisplayDataVisualizationCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Water\Read\WaterDeviceDiagnosticCard.xaml.cs">
+			<DependentUpon>WaterDeviceDiagnosticCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Water\Read\WaterValveCard.xaml.cs">
+			<DependentUpon>WaterValveCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Water\Read\WaterTamperingDiagnosticCard.xaml.cs">
+			<DependentUpon>WaterTamperingDiagnosticCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Water\Read\WaterOverflowDiagnosticCard.xaml.cs">
+			<DependentUpon>WaterOverflowDiagnosticCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Water\Read\WaterBurstDiagnosticCard.xaml.cs">
+			<DependentUpon>WaterBurstDiagnosticCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Water\Read\WaterLeakageDiagnosticCard.xaml.cs">
+			<DependentUpon>WaterLeakageDiagnosticCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Water\Read\WaterMeasuresCard.xaml.cs">
+			<DependentUpon>WaterMeasuresCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Water\Read\WaterFirmwareCard.xaml.cs">
+			<DependentUpon>WaterFirmwareCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Water\Write\WaterWMBusCommunicationSetupCard.xaml.cs">
+			<DependentUpon>WaterWMBusCommunicationSetupCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Water\Write\WaterLoraCommunicationSetupCard.xaml.cs">
+			<DependentUpon>WaterLoraCommunicationSetupCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Water\Write\WaterNBIoTSetupCard.xaml.cs">
+			<DependentUpon>WaterNBIoTSetupCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Water\Write\WaterCommunicationCard.xaml.cs">
+			<DependentUpon>WaterCommunicationCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Water\Write\WaterGeneralInformationsCard.xaml.cs">
+			<DependentUpon>WaterGeneralInformationsCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Water\Write\WaterDiagnosticsResetCard.xaml.cs">
+			<DependentUpon>WaterDiagnosticsResetCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Water\Write\WaterConsumptionSetupCard.xaml.cs">
+			<DependentUpon>WaterConsumptionSetupCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Water\Write\WaterNightConsumptionSetupCard.xaml.cs">
+			<SubType>Code</SubType>
+			<DependentUpon>WaterNightConsumptionSetupCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Water\Write\WaterValveConfigurationCard.xaml.cs">
+			<DependentUpon>WaterValveConfigurationCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Controls\Historical\ItemTemplates\DataArchiveItemTemplate.xaml.cs">
+			<DependentUpon>%(Filename)</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Controls\Historical\ItemTemplates\LogbookItemTemplate.xaml.cs">
+			<DependentUpon>%(Filename)</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Controls\Historical\ItemTemplates\TotalizerItemTemplate.xaml.cs">
+			<DependentUpon>%(Filename)</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Controls\Historical\TMHistoricalList.xaml.cs">
+			<DependentUpon>TMHistoricalList.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Devices\Activities\PendingActivityInProgressInfo.xaml.cs">
+			<DependentUpon>PendingActivityInProgressInfo.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Devices\DataArchive\DataArchiveGroupedByModelAndSerialNumberPage.xaml.cs">
+			<DependentUpon>DataArchiveGroupedByModelAndSerialNumberPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Devices\DataArchive\DataArchiveModelAndSerialNumberAndKindPage.xaml.cs">
+			<DependentUpon>DataArchiveModelAndSerialNumberAndKindPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Devices\DataArchive\DataArchiveGroupedByModelAndSerialNumberAndKindPage.xaml.cs">
+			<DependentUpon>DataArchiveGroupedByModelAndSerialNumberAndKindPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Devices\Electric\GME\GMEDeviceCommunicationTestResultDialog.xaml.cs">
+			<DependentUpon>GMEDeviceCommunicationTestResultDialog.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Devices\Electric\GME\GMEUIMessageReadCard.xaml.cs">
+			<DependentUpon>GMEUIMessageReadCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\TrnConfigurationParametersCard.xaml.cs">
+			<DependentUpon>%(Filename)</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Electric\SMPR\SMPRTrnDeviceCard.xaml.cs">
+			<DependentUpon>SMPRTrnDeviceCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Electric\SMPR\SMPRTrnReadingsCard.xaml.cs">
+			<DependentUpon>SMPRTrnReadingsCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Electric\SMPR\SMPRTrnTariffConfigurationsCard.xaml.cs">
+			<DependentUpon>SMPRTrnTariffConfigurationsCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Electric\SMPR\SMPRTrnWorkOrderCard.xaml.cs">
+			<DependentUpon>SMPRTrnWorkOrderCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Electric\GME\Write\GMEWriteGeneralInformationsCard.xaml.cs">
+			<DependentUpon>GMEWriteGeneralInformationsCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Electric\GME\GMEGprsCard.xaml.cs">
+			<DependentUpon>GMEGprsCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Electric\GME\GMESimCard.xaml.cs">
+			<DependentUpon>GMESimCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Electric\GME\GMELoggerSettingsCewePrometerWrite.xaml.cs">
+			<DependentUpon>GMELoggerSettingsCewePrometerWrite.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasPushScheduler1Card.xaml.cs">
+			<DependentUpon>GasPushScheduler1Card.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasPushScheduler2Card.xaml.cs">
+			<DependentUpon>GasPushScheduler2Card.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasPushScheduler3Card.xaml.cs">
+			<DependentUpon>GasPushScheduler3Card.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasPushSchedulerOnOpenAndCloseValveCard.xaml.cs">
+			<DependentUpon>GasPushSchedulerOnOpenAndCloseValveCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasPushSchedulerOnOrphanStateCard.xaml.cs">
+			<DependentUpon>GasPushSchedulerOnOrphanStateCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Gas\Write\GasPushSchedulerOnClosedValveCard.xaml.cs">
+			<DependentUpon>GasPushSchedulerOnClosedValveCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\ConfirmDeviceModelKindDialog.xaml.cs">
+			<DependentUpon>ConfirmDeviceModelKindDialog.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Cards\Electric\SMPR\SMPRTrnConfigurationParametersCard.xaml.cs">
+			<DependentUpon>SMPRTrnConfigurationParametersCard.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Devices\Electric\SMPR\SMPRReprogrammingView.xaml.cs">
+			<DependentUpon>SMPRReprogrammingView.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Devices\Electric\SMPR\SMPRPreviousPeriodReadingsView.xaml.cs">
+			<DependentUpon>SMPRPreviousPeriodReadingsView.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Devices\Electric\SMPR\SMPREmergencySubstitutionView.xaml.cs">
+			<DependentUpon>SMPREmergencySubstitutionView.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Devices\Electric\SMPR\SMPRDiagnosticResetView.xaml.cs">
+			<DependentUpon>SMPRDiagnosticResetView.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Devices\Electric\SMPR\SMPRDataReadingsView.xaml.cs">
+			<DependentUpon>SMPRDataReadingsView.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Devices\Electric\SMPR\SMPRCurrentPeriodReadingsView.xaml.cs">
+			<DependentUpon>SMPRCurrentPeriodReadingsView.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Devices\Electric\SMPR\SMPRContractDataVariationsView.xaml.cs">
+			<DependentUpon>SMPRContractDataVariationsView.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Devices\Electric\SMPR\SMPRSupplyActivationPostArrearageView.xaml.cs">
+			<DependentUpon>SMPRSupplyActivationPostArrearageView.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Devices\Electric\SMPR\SMPRSupplyActivationView.xaml.cs">
+			<DependentUpon>SMPRSupplyActivationView.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Devices\Electric\SMPR\SMPRSupplyDisconnectionForArrearageView.xaml.cs">
+			<DependentUpon>SMPRSupplyDisconnectionForArrearageView.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Devices\Electric\SMPR\SMPRSupplyDisconnectionView.xaml.cs">
+			<DependentUpon>SMPRSupplyDisconnectionView.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Devices\Electric\SMPR\SMPRSupplyReductionForArrearageView.xaml.cs">
+			<DependentUpon>SMPRSupplyReductionForArrearageView.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Devices\Electric\SMPR\SMPRTariffReprogrammingView.xaml.cs">
+			<DependentUpon>SMPRTariffReprogrammingView.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Devices\Electric\GME\GMEDataReadingPage.xaml.cs">
+			<DependentUpon>GMEDataReadingPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Devices\Electric\SMPR\WorkForceActivities\SMPRWorkForceActivitiesAddMenu.xaml.cs">
+			<DependentUpon>SMPRWorkForceActivitiesAddMenu.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Devices\Electric\SMPR\WorkForceActivities\SMPRWorkForceActivitiesPage.xaml.cs">
+			<DependentUpon>SMPRWorkForceActivitiesPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Devices\MultiService\Historical\Events\MultiServiceEventsPage.xaml.cs">
+			<DependentUpon>MultiServiceEventsPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Devices\MultiService\Historical\Events\MultiServiceEventsPage.xaml.cs">
+			<DependentUpon>MultiServiceEventsPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Devices\Water\Configurator\Communication\WaterSacCommunicationTestWithCommunicationParametersDialog.xaml.cs">
+			<DependentUpon>WaterSacCommunicationTestWithCommunicationParametersDialog.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Devices\Water\Configurator\WaterCommunicationManagementPage.xaml.cs">
+			<DependentUpon>WaterCommunicationManagementPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Devices\Water\Configurator\WaterDiagnosticsResetPage.xaml.cs">
+			<DependentUpon>WaterDiagnosticsResetPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Devices\Water\Configurator\WaterNewInstallationPage.xaml.cs">
+			<DependentUpon>WaterNewInstallationPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Devices\Water\Configurator\WaterValveConfigurationPage.xaml.cs">
+			<DependentUpon>WaterValveConfigurationPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\DeviceConnectorDialog.xaml.cs">
+			<DependentUpon>DeviceConnectorDialog.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Devices\Electric\SMPR\SMPRActivityWarningDialog.xaml.cs">
+			<DependentUpon>SMPRActivityWarningDialog.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Devices\DeviceMainContainerView.xaml.cs">
+			<DependentUpon>DeviceMainContainerView.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Devices\DeviceOperationsOutcomePage.xaml.cs">
+			<DependentUpon>DeviceOperationsOutcomePage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Devices\Electric\SMPR\SMPRDisplayReprogrammingView.xaml.cs">
+			<DependentUpon>SMPRDisplayReprogrammingView.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Devices\Electric\SMPR\SMPRLanguageReprogrammingView.xaml.cs">
+			<DependentUpon>SMPRLanguageReprogrammingView.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Devices\Electric\SMPR\SMPRSimulationDialog.xaml.cs">
+			<DependentUpon>SMPRSimulationDialog.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Devices\Electric\SMPR\WorkForceActivities\SMPRWorkForceActivityNoteDialog.xaml.cs">
+			<DependentUpon>SMPRWorkForceActivityNoteDialog.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\AppMasterDetailPage.xaml.cs">
+			<DependentUpon>AppMasterDetailPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Devices\Electric\GME\GMEDiagnosticView.xaml.cs">
+			<DependentUpon>GMEDiagnosticView.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Devices\Electric\GME\GMECommunicationManagementPage.xaml.cs">
+			<DependentUpon>GMECommunicationManagementPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Devices\Electric\GME\GMEInstallationPage.xaml.cs">
+			<DependentUpon>GMEInstallationPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Devices\Electric\GME\GMEMDMCommunicationTestDialog.xaml.cs">
+			<DependentUpon>GMEMDMCommunicationTestDialog.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Devices\Electric\GME\GMEEnergyBillingPeriodTotalizerPage.xaml.cs">
+			<DependentUpon>GMEEnergyBillingPeriodTotalizerPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\Devices\Electric\GME\GMEEnergyTracePage.xaml.cs">
+			<DependentUpon>GMEEnergyTracePage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\CommDeviceSelectionDialog.xaml.cs">
+			<DependentUpon>CommDeviceSelectionDialog.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\WarningEnsureOpticalPortIsReadyFrame.xaml.cs">
+			<DependentUpon>EnsureOpticalPortReadyFrame.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\WarningEnsureOpticalPortIsReadyFrame.xaml.cs">
+			<DependentUpon>WarningEnsureOpticalPortIsReadyFrame.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\StandAloneMainPage.xaml.cs">
+			<DependentUpon>StandAloneMainPage.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\CommDeviceSelectionDialog.xaml.cs">
+			<DependentUpon>CommDeviceSelectionDialog.xaml</DependentUpon>
+		</Compile>
+	</ItemGroup>
+	<ItemGroup>
+		<None Update="App.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="ResourceDictionaries\AppStyles.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="Views\Cards\TrnConfigurationParametersCard.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="Views\Cards\TrnDeviceCard.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="Views\Cards\TrnReadingsInputCard.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="Views\Cards\TrnReadingsOutputView.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="Views\Cards\TrnWorkOrderCard.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="Views\ConfirmDeviceModelPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="Views\DebugPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="Views\Devices\AdvancedSettingsForMeterPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="Views\Devices\BatteryChangeForMeterPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="Views\Devices\CommunicationManagementForMeterPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="Views\Devices\DataReadingsMainForMeterPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="Views\Devices\DebugTSMLPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="Views\Devices\DeviceActivityResultPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="Views\Devices\DeviceMainForMeterPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="Views\Devices\DiagnosticsResetForMeterPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="Views\Devices\FirmwareUpdateForMeterPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="Views\Devices\NewInstallationForMeterPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="Views\Devices\ValveConfigurationForMeterPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="Views\HomePage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="Views\ImportConfigurationCard.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="Views\LoginPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="Views\MainPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="Views\DeviceConnectorPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="Views\SettingsPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="Views\SMPRMainPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+		<None Update="Views\StartPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</None>
+	</ItemGroup>
+
+	<Target Name="TrnCleanBinObj" Condition="'$(TrnCleanBinObjEnabled)' == 'true' ">
+		<Message Text="Deleting obj folder from $(MSBuildProjectName)..." Importance="high" />
+		<RemoveDir Directories="$(BaseIntermediateOutputPath)" Condition="Exists('$(BaseIntermediateOutputPath)')" ContinueOnError="WarnAndContinue" />
+		<Message Text="Deleting bin folder from $(MSBuildProjectName)..." Importance="high" />
+		<RemoveDir Directories="$(BaseOutputPath)" Condition="Exists('$(BaseOutputPath)')" ContinueOnError="WarnAndContinue" />
+	</Target>
+</Project>

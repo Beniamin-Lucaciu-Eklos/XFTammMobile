@@ -1,0 +1,23 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!-- ProjectGuid is a requirement for some tools -->
+		<ProjectGuid>{B12D511A-51EF-4C16-83AB-3EC6090A9B83}</ProjectGuid>
+		<TargetFramework>netstandard2.0</TargetFramework>
+		<Description>SacObjects Extra</Description>
+		<ApplicationIcon>Tamm-Logo-Symbol.ico</ApplicationIcon>
+		<PackageIcon>Tamm-Logo-Symbol.png</PackageIcon>
+		<PackageIconUrl>http://nuget.twsfi.local/images/Tamm-Logo-Symbol.png</PackageIconUrl>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<None Include="..\..\..\images\Tamm-Logo-Symbol.png">
+			<Pack>True</Pack>
+			<PackagePath></PackagePath>
+		</None>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\PersistentStore.Shared\PersistentStore.Shared.csproj" />
+	</ItemGroup>
+</Project>

@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<views:TrnContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+                         xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                         xmlns:d="http://xamarin.com/schemas/2014/forms/design"
+                         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                         xmlns:views="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views;assembly=Terranova.CrossPlatform.Mobile.Core"
+                         Title="{Binding Title}"
+                         Style="{DynamicResource PageStyle}"
+                         mc:Ignorable="d"
+                         x:Class="TammMobile.Views.Devices.Electric.GME.GMEEnergyBillingPeriodTotalizerPage">
+
+    <views:TrnContentPage.Resources>
+        <Style x:Key="DescriptionLabelStyle" TargetType="Label" BasedOn="{StaticResource FormLabelStyle}">
+            <Setter Property="Margin" Value="0,0,0,3" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="Text" Value="{Binding Path=Description}" />
+            <Setter Property="VerticalOptions" Value="Start" />
+            <Setter Property="TextColor" Value="Black"/>
+        </Style>
+
+        <Style x:Key="LocalTimeDescriptionLabelStyle" TargetType="Label" BasedOn="{StaticResource FormLabelStyle}">
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="Text" Value="{Binding Path=LocalTimeDescription}" />
+            <Setter Property="TextColor" Value="Black"/>
+            <Setter Property="LineBreakMode" Value="NoWrap"/>
+        </Style>
+        
+        <Thickness x:Key="LeftRightDownMargin"
+                   Left="{StaticResource DefaultMarginSize}" 
+                   Top="0" 
+                   Right="{StaticResource DefaultMarginSize}" 
+                   Bottom="{StaticResource DefaultMarginSize}" />
+
+        <Style x:Key="StatusBarLabelStyle" TargetType="Label" BasedOn="{StaticResource FormLabelStyle}">
+            <Setter Property="VerticalOptions" Value="End"/>
+            <Setter Property="Text" Value="{Binding StatusBarMessage}"/>
+            <Setter Property="BackgroundColor" Value="{DynamicResource SecondaryColor}"/>
+            <Setter Property="Padding" Value="25,15"/>
+            <Setter Property="TextColor" Value="White"/>
+        </Style>
+    </views:TrnContentPage.Resources>
+    <Grid RowDefinitions="*,Auto">
+        <CollectionView ItemsSource="{Binding Traces}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <StackLayout Spacing="0" BackgroundColor="White">
+                        <Label Style="{StaticResource DescriptionLabelStyle}"
+                               Margin="{StaticResource DefaultMarginSize}">
+                        </Label>
+
+                        <Label Style="{StaticResource LocalTimeDescriptionLabelStyle}"
+                               Margin="{StaticResource LeftRightDownMargin}" />
+                        <BoxView Style="{DynamicResource SeparatorStyle}"/>
+                    </StackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Label Grid.Row="1"
+               Style="{StaticResource StatusBarLabelStyle}"/>
+
+    </Grid>
+</views:TrnContentPage>

@@ -1,0 +1,16 @@
+C:\TAMM\Parametri configurazione code TwoBeat\V-RETI\Certificati V-Reti test con token>certutil -p r0b3rT0m1ch3L5 -dump TwoBeatWScert.p12
+================ Certificato 0 ================
+================ Inizio nidificazione livello 1 ================
+Elemento 0:
+Numero di serie: 441b101c
+Autorità emittente: CN=., OU=Twobeat team, O=Enel, L=Milan, S=Italy, C=IT
+ NotBefore: 17/03/2020 11:20
+ NotAfter: 15/03/2030 11:20
+Soggetto: CN=., OU=Twobeat team, O=Enel, L=Milan, S=Italy, C=IT
+La firma elettronica corrisponde alla chiave pubblica
+Certificato radice: soggetto corrispondente all'autorità emittente
+Hash certificato (sha1): f5f9822d74868f2e6738ec17e7c7c680b6dd41d2
+----------------  Fine nidificazione livello 1  ----------------
+  Provider = Microsoft Enhanced Cryptographic Provider v1.0
+Test crittografia superato
+CertUtil: - Esecuzione comando dump riuscita.

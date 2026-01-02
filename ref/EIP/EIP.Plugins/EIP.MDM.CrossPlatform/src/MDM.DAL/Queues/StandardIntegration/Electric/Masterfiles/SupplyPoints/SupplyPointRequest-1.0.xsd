@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tm="http://tamm.terranovasoftware.eu/masterfiles/supplypoints/requests/1.0" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://tamm.terranovasoftware.eu/masterfiles/supplypoints/requests/1.0">
+  <xs:element name="SupplyPointRequest">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Create" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="SupplyPointCode" type="tm:SupplyPointCodeType" />
+              <xs:element name="SupplyPointRole" type="tm:SupplyPointRoleType" />
+              <xs:element name="LineExternalId" type="tm:FreeTextType" minOccurs="0" />
+              <xs:element name="SupplyPointGroup" type="tm:SupplyPointGroupType" minOccurs="0" />
+              <xs:element name="PositionAddress" type="tm:FreeTextType" minOccurs="0" />
+              <xs:element name="PositionMunicipality" type="tm:FreeTextType" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Update" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="SupplyPointCode" type="tm:SupplyPointCodeType" />
+              <xs:element name="SupplyPointRole" type="tm:SupplyPointRoleType" />
+              <xs:element name="LineExternalId" type="tm:FreeTextType" minOccurs="0" />
+              <xs:element name="SupplyPointGroup" type="tm:SupplyPointGroupType" minOccurs="0" />
+              <xs:element name="PositionAddress" type="tm:FreeTextType" minOccurs="0" />
+              <xs:element name="PositionMunicipality" type="tm:FreeTextType" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Delete" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="SupplyPointCode" type="tm:SupplyPointCodeType" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute ref="tm:RequestId" use="required" />
+      <xs:attribute ref="tm:RequestTimestamp" use="optional" />
+      <xs:attribute ref="tm:Action" use="required" />
+      <xs:attribute ref="tm:CompanyCode" use="optional" />
+    </xs:complexType>
+  </xs:element>
+
+  <xs:simpleType name="SupplyPointCodeType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Z0-9_]{1,32}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="SupplyPointGroupType">
+    <xs:restriction base="xs:string"/>
+  </xs:simpleType>
+
+  <xs:simpleType name="SupplyPointRoleType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="VirtualOutput"/>
+      <xs:enumeration value="Exchange"/>
+      <xs:enumeration value="Output"/>
+      <xs:enumeration value="ProductionPhotovoltaic"/>
+      <xs:enumeration value="InputInterconnection"/>
+      <xs:enumeration value="CabinMeasure"/>
+      <xs:enumeration value="OutputInterconnection"/>
+      <xs:enumeration value="CabinMeasureInput"/>
+      <xs:enumeration value="Production"/>
+      <xs:enumeration value="ChargingStation"/>
+      <xs:enumeration value="SDAAbsorption"/>
+      <xs:enumeration value="SDARelease"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="FreeTextType">
+    <xs:restriction base="xs:string">
+      <xs:whiteSpace value="preserve"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:attribute name="RequestId" type="tm:IdType" />
+
+  <xs:attribute name="RequestTimestamp" type="xs:dateTime" />
+
+  <xs:simpleType name="IdType">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="36"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:attribute name="Action" >
+    <xs:simpleType>
+      <xs:restriction base="xs:string">
+        <xs:enumeration value="Create"/>
+        <xs:enumeration value="Update"/>
+        <xs:enumeration value="Delete"/>
+      </xs:restriction>
+    </xs:simpleType>
+  </xs:attribute>
+
+  <xs:attribute name="CompanyCode" type="tm:CompanyCodeType" />
+
+  <xs:simpleType name="CompanyCodeType">
+    <xs:restriction base = "xs:string">
+      <xs:length value = "4"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+</xs:schema>

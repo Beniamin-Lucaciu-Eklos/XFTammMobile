@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<!-- ProjectGuid is a requirement for some tools -->
+		<ProjectGuid>{49235E0A-4AF3-4C75-A6EB-88BE37CAE09F}</ProjectGuid>
+		<Description>Sample Data for Tests</Description>
+		<Authors>Terranova USI 5 - USI 6</Authors>
+		<Company>Terranova S.r.l.</Company>
+		<TargetFramework>net472</TargetFramework>
+		<RootNamespace>EIP.Plugin.MDM.Tests.SampleData</RootNamespace>
+		<Product>Terranova.EIP.MDM.Tests.SampleData</Product>
+		<ApplicationIcon>Mdm-logo-symbol.ico</ApplicationIcon>
+		<PackageIcon>Mdm-logo-symbol.png</PackageIcon>
+		<PackageIconUrl>http://nuget.twsfi.local/images/Mdm-logo-symbol.png</PackageIconUrl>
+		<Configurations>Debug;Release;Debug_Test_Features</Configurations>
+		<!-- Exclude the project from analysis -->
+		<SonarQubeExclude>true</SonarQubeExclude>
+	</PropertyGroup>
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug_Test_Features|AnyCPU'">
+	  <DefineConstants>$(DefineConstants);DEBUG</DefineConstants>
+	</PropertyGroup>
+	
+	<ItemGroup>
+		<ProjectReference Include="..\..\src\Integration\MDM.Integration.Common.Abstractions\MDM.Integration.Common.Abstractions.csproj" />
+		<ProjectReference Include="..\..\src\Integration\MDM.Integration.Erp.Abstractions\MDM.Integration.Erp.Abstractions.csproj" />
+		<ProjectReference Include="..\..\src\Integration\MDM.Integration.TammMobile.Abstractions\MDM.Integration.TammMobile.Abstractions.csproj" />
+		<ProjectReference Include="..\..\src\MDM.Abstractions\MDM.Abstractions.csproj" />
+		<ProjectReference Include="..\..\..\..\..\CrossPlatform.Core\src\Abstractions\Terranova.CrossPlatform.Core.Abstractions.csproj" />
+	</ItemGroup>
+
+</Project>

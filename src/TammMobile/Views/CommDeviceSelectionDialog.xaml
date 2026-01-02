@@ -1,0 +1,89 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Frame xmlns="http://xamarin.com/schemas/2014/forms"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:mvvm="http://terranovasoftware.eu"
+       mvvm:DialogLayout.CloseOnBackgroundTapped="{Binding DialogCanBeCanceled}"
+       mvvm:DialogLayout.LayoutBounds="0.5, 0.5, -1, -1"
+       mvvm:DialogLayout.RelativeWidthRequest="0.9"
+       mvvm:DialogLayout.RelativeHeightRequest="0.4"
+       xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+       xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+       Style="{DynamicResource DialogFrameStyle}"
+       x:Class="TammMobile.Views.CommDeviceSelectionDialog"
+       x:Name="_self">
+    <Frame.Resources>
+        <Style x:Key="HeaderDialogLabelStyle" TargetType="Label">
+            <Setter Property="TextColor" Value="Black"/>
+            <Setter Property="HorizontalOptions" Value="StartAndExpand" />
+            <Setter Property="FontAttributes" Value="Bold"/>
+        </Style>
+        
+        <Style x:Key="SearchingActivityIndicatorStyle" TargetType="ActivityIndicator">
+            <Setter Property="IsVisible" Value="True"/>
+            <Setter Property="IsRunning" Value="True"/>
+            <Setter Property="Color" Value="{DynamicResource AccentColor}"/>
+            <Setter Property="HorizontalOptions" Value="Start" />
+            <Setter Property="WidthRequest" Value="20" />
+            <Setter Property="HeightRequest" Value="20" />
+        </Style>
+
+        <Style x:Key="CommDeviceDescriptionLabelStyle" TargetType="Label">
+            <Setter Property="LineBreakMode" Value="WordWrap"/>
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="TextColor" Value="Black"/>
+            <Setter Property="Text" Value="{Binding}"/>
+            <Setter Property="Padding" Value="15" />
+        </Style>
+    </Frame.Resources>
+
+    <Grid RowSpacing="0" RowDefinitions="Auto,*,Auto,Auto">
+       <TemplatedView ControlTemplate="{StaticResource DialogTitleControlTemplate}"/>
+
+        <StackLayout Margin="{DynamicResource CenterDialogContentMargin}" 
+                     Spacing="{DynamicResource DefaultLeftRightMarginSize}"
+                     Grid.Row="1">
+                <ActivityIndicator Style="{StaticResource SearchingActivityIndicatorStyle}"/>
+
+            <ScrollView HorizontalScrollBarVisibility="Never" VerticalOptions="FillAndExpand" Margin="0, 30">
+                <FlexLayout Direction="Column"
+                            AlignContent="SpaceEvenly"
+                            BindableLayout.ItemsSource="{Binding Devices}"
+                            x:Name="listContainer">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                            <Grid RowSpacing="0" RowDefinitions="*, Auto" Margin="0">
+                                <Label Style="{StaticResource CommDeviceDescriptionLabelStyle}"/>
+                                <BoxView Style="{DynamicResource SeparatorStyle}"
+                                     x:Name="separatorBoxView" 
+                                     Grid.Row="1"/>
+
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding Source={x:Reference _self}, Path=BindingContext.SelectCommDeviceCommand}" 
+                                                          CommandParameter="{Binding}"/>
+                                </Grid.GestureRecognizers>
+                            </Grid>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+
+                    <BindableLayout.EmptyView>
+                        <!--Display view when ItemsSource is Empty -->
+                        <StackLayout Spacing="0" Margin="0"
+                                 VerticalOptions="Center">
+                            <Button Text="{x:Static r:TrnIconFont.HelpOutline}" 
+                                Style="{StaticResource HelpIconButtonStyle}"/>
+
+                            <Label Text="{x:Static ResClient:Resources.CommDeviceSelectionDialog_NoDeviceFound}"
+                               Style="{StaticResource NoDeviceFoundLabelStyle}"/>
+                        </StackLayout>
+                    </BindableLayout.EmptyView>
+                </FlexLayout>
+            </ScrollView>
+        </StackLayout>
+
+        <Button Command="{Binding DialogCancelCommand}"
+                Text="{x:Static ResClient:Resources.General_Cancel}"
+                Margin="{DynamicResource EndDialogContentMargin}" 
+                Style="{DynamicResource CommandPrimaryButtonStyle}"
+                Grid.Row="2"/>
+    </Grid>
+</Frame>    

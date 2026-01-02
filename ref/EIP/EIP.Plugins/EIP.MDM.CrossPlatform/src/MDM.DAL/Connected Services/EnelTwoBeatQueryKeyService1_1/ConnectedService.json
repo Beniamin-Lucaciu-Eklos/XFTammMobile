@@ -1,0 +1,17 @@
+{
+  "ExtendedData": {
+    "inputs": [
+      "../../Service References/EnelTwoBeatQueryKeyService1.1/QueryMeterKeyService1.1.wsdl"
+    ],
+    "collectionTypes": [
+      "System.Array",
+      "System.Collections.Generic.Dictionary`2"
+    ],
+    "namespaceMappings": [
+      "*, EnelTwoBeatQueryKeyService1_1"
+    ],
+    "sync": true,
+    "targetFramework": "net46",
+    "typeReuseMode": "None"
+  }
+}

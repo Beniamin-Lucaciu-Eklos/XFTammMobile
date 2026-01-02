@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10" xmlns:mp="http://schemas.microsoft.com/appx/2014/phone/manifest" xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10" IgnorableNamespaces="uap mp">
+  <Identity Name="ad309982-d295-4df3-bdb2-bd19e3c84a27" Publisher="CN=Terranova" Version="4.2.7.0" />
+  <mp:PhoneIdentity PhoneProductId="ad309982-d295-4df3-bdb2-bd19e3c84a27" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
+  <Properties>
+    <DisplayName>TAMM Mobile</DisplayName>
+    <PublisherDisplayName>Terranova</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Universal" MinVersion="10.0.0.0" MaxVersionTested="10.0.0.0" />
+  </Dependencies>
+  <Resources>
+    <Resource Language="x-generate" />
+  </Resources>
+  <Applications>
+    <Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="TammMobile.UWP.App">
+      <uap:VisualElements DisplayName="TAMM Mobile" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\TAMMLogo.png" Description="TammMobile.UWP" BackgroundColor="transparent">
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" Square71x71Logo="Assets\SmallTile.png" Square310x310Logo="Assets\LargeTile.png">
+        </uap:DefaultTile>
+        <uap:SplashScreen Image="Assets\SplashScreen.png" BackgroundColor="#ffffff" />
+      </uap:VisualElements>
+    </Application>
+  </Applications>
+  <Capabilities>
+    <Capability Name="internetClient" />
+    <Capability Name="privateNetworkClientServer" />
+		<DeviceCapability Name="bluetooth"/>
+		<DeviceCapability Name="serialcommunication">
+			<Device Id="any">
+				<Function Type="name:serialPort" />
+			</Device>
+		</DeviceCapability>
+  </Capabilities>
+</Package>

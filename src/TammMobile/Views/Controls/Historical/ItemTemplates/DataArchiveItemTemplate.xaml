@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Grid xmlns="http://xamarin.com/schemas/2014/forms" 
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:d="http://xamarin.com/schemas/2014/forms/design"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+       xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+             mc:Ignorable="d" 
+             x:Class="TammMobile.Views.Controls.Historical.ItemTemplates.DataArchiveItemTemplate" Padding="0,6">
+    <Frame CornerRadius="8" HasShadow="True" BorderColor="DarkGray" Padding="0">
+        <Grid ColumnSpacing="12" RowSpacing="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="52"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="46"/>
+                <ColumnDefinition Width="46"/>
+            </Grid.ColumnDefinitions>
+            <Frame Padding="0" Grid.RowSpan="2" HeightRequest="40" WidthRequest="40" HorizontalOptions="Center" VerticalOptions="Center" BackgroundColor="YellowGreen" HasShadow="False" CornerRadius="20">
+                <Label  x:Name="lblTag" HorizontalOptions="Center" VerticalOptions="Center" FontSize="Medium" TextColor="White" Text="I"/>
+            </Frame>
+            <Label x:Name="lblDescription" Grid.Column="1" FontSize="Medium"  TextColor="Black" />
+            <Label x:Name="lblTimeStamp" Grid.Column="1" Grid.Row="1" FontSize="Small" FontAttributes="Italic"  TextColor="{DynamicResource TMHistoricalListItemLabelTimeStampTextColor}" />
+            <c:TrnImage Grid.RowSpan="3" Grid.Column="2" HeightRequest="28" WidthRequest="28" VerticalOptions="Center" Source="ic_action_search">
+                <c:TrnImage.GestureRecognizers>
+                    <TapGestureRecognizer x:Name="detailsGesture" CommandParameter="{Binding .}"/>
+                </c:TrnImage.GestureRecognizers>
+            </c:TrnImage>
+            <c:TrnImage Grid.RowSpan="3" Grid.Column="3" HeightRequest="28" WidthRequest="28" VerticalOptions="Center" HorizontalOptions="Center" Source="ic_action_discard">
+                <c:TrnImage.GestureRecognizers>
+                    <TapGestureRecognizer x:Name="deleteGesture" CommandParameter="{Binding .}"/>
+                </c:TrnImage.GestureRecognizers>
+            </c:TrnImage>
+        </Grid>
+    </Frame>
+</Grid>

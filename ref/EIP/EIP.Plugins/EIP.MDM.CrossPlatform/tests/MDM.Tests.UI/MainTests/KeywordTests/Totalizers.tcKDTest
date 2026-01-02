@@ -1,0 +1,519 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Root signature="{B9D9273E-7266-43E0-BF02-97F168593604}" version="14.0">
+	<TestData Description="" Key="{023F4F22-58D3-459D-8233-DCAF1DCD3C86}" Type="{79147B28-EE20-4294-B773-1D3787FBF37B}">
+		<Data>
+			<Extenders>
+				<NodeBitmaps>
+					<Bitmap Name="Aliases.browser.pageTammMeasurementsTotalizers" Data="61717A697000000001000000360400007801CD935F48935118C67FD96CB0749F5337BD089C905484906456E49FADD852A88DA68ED9160A6B9222B9968D2E2208528A6241D308648A34C8CA30096D4917FD61AE1422B0282846E6B28B4A4244BB89F599DBD5747457EFCBF3BEE770F83DE71C3867EFC112097FA244AC9B4565C4B406B5381223B6BE3C59AE51FECF148AAE222FEE8AA9F3AF4FA9D4F859BBCD8744FB9054438875A620D2EA20A915FDA834BEA43ECAAA41910B90E67887E264844CD714196D11642D33A4B57E426A1F27D71258D54352114070865176CC92E3FC48FABEFB6CD075915FDB8BBC7D16C5E5EF480F3F59914F290F906E7B45E6851F088E0FAC374DC281D764EDEAA3667B3986238DE4DC5E4476364C4AD5488287DCF818C59988A819D8FA88C21D6DB88CBBC9370F6335DAB8A28172CF0079A3BF101A9E26F08ABA31723BE790DB5E22940D91ADBF8755ABE356A39A1E7B01D70F65616F3D4AE9FB28AAE660022F5842E479C57B777C65D3A52FD4DE5960A3E901D3FD7A26AF9531704C4DCB090795133F119AC612F8A557B8E4A1F67C4375FA3305AE6964FA17584C76E69F99B97BAA10E70D1F7B6E4EADC8C6F9EC8B0B28DA1791D484D8B2D34BBDD9CADC78337E7729D5C36F283E3F9194AFACF7B2DFDE0DBAB73C1FED263ADF4378E438BD4D4534B83DABB2F1FDE3BFC95D67A1CF6D60F09C01BF4B9B948B33FFA2FF0680E9AFF9" />
+					<Bitmap Name="NameMapping.Sys" Data="61717A69700000000100000036040000780185924F48146118C69F99B52C249028D43AD8A5744F2B1623E829458D96652DD402A1C4455B1A495745F2B010ACE8BA199B89126845522CB597BAEC4121580541F4A294120609752850A1C29BE3F4BDEFEC37EE46D60CEFCC377F7EEFFB3CCF4CA547CB026F9A38168BCA4D9582336225B6D473EBC23A9A38788F5ECF414D7D098E07AE00B7DC38AC5FE0EB8389FD27A11627B4470F80C9244E263EA070E11772A7BF42BD1FFBC7448B8FFB2AA0D75EE477893FF2769DF953CB2694E436EA5A9BEC1E9BAD6E7C696B443C1CC08CDE8C8F37BC58AF2A45F0FC599C883CE3F96AFC3D0AE6B6403CE677A0F577D9BCD15E0DE3DE4D184FFBAD12EB0D6F0586AB9C38147ACC3D94A905D6CEF397F6707AE495CD9362A3B7C1E6CDB09FF5C434178A6FB7B007C953068AE0290FBA27D332EE78608EF7C18C4561463BF1B3A301AB654EF6491ED4B104F22612CC49561968B6F94FC23B79209E7D083DE461F0AA97BDD2BB79833E5EABD37D38F77A184A87D7E6D9431A4F1E123E37027E3F7F7BF5EE35286FBAE0588D20FBC7133E534F753164F7B8ACBFC35034CC459CABF1395C95DD5C8E5E0FF0A21DEA6C1059DFC6B907F5A3921914050D50558FEC22BF670FB8B406A53CC93C69C5581B48BBE3F343E669F69F7C59C440DD84D507F5DF3378D22B3D1CDD7DC97D2813399FCE723E6938A61BAC412D9ACAC880E65206E4833CA5F3A49B58D291CEF37F2032AC99DCCFCBB5389AA15FCE27D6CE20E5217DC6FFD6C4CA0C0A7D2B19FAFEC6FE06255F9486" />
+					<Bitmap Name="NameMapping.Sys.browser" Data="61717A69700000000100000036040000780185927B48945918C6A71A2A369CA470BBD065D22873ACA6669BC974C6B171CA74C6DD194D6D20191DE8BA81C556FF7411BA1AC9D7050A22B1E8B2E1161374A1D8C9A930580233EA0F37DA1A9BA0B2C5BE28B05DB7FCEDFB8D59FF08BDF09EF79CEF3DCF739EF39C6FA1D7AAD725C22A63BA64F2E71CA433CA4CE273BF6F31F098A12F0BFA863745D724C5596578C66AC97549CFF10C6B089B8694050746E974C37486640D171A1DA722B50B7FC67BBC737A28B2FC8767563725D3DE523DA6939F922E46870E1AA949FB121AB6FCBB6B6DCB52DF503CF7234BACBDB8B3C06587BC3CC87581C30DCEFC4FF8ADEF299E79A76DA8FE2B876FC4F96849E687042E3FBB0F635F0CD94530FF47B0F961DE52B02E87ACB5E0ADFA80C3D514D6044C189CE55C96F62E719E7696BD00E684A0B2FC167BDCF5D4B914FCBE4758E49B6523FCB05BF80E816F5B0F29A9B94E87E170637E8E68147D0BBC90B90E36571FE56A5E05370B03B4B843DCB6D6501D6AC5B21772F6F732EF9CDCEDD4272C550D8DB6F44854D36AF3C1DC8070D4C58938AA68F357F138B0828EA51BF82B7F3BB76CF5CCF84DFA8DB0F04C2FF6482FD93B9AA38559FF26EE6796BB65AC8419E7BAB951BA8B97159B7857B995EEF2BD74151EA0DD7690CCDBE2C375283C2B3AEE8937879AA3B31DAD6D1A366D2B4C10FEB4AB60BA09A1F0332EED8EF08FEF386AC109FEF03461BD2F9EB6C0E2082C92B9B5B1396ACC0D87335609B61E269E01E305A992695760F9A9BF692FBD4E47D1652AA32AF63FC5A7BB826D850299CF3E120E8F9C1E0C4EDD20F85A48118ED10D907EBA872B81163A1DD77895F33BF78A6FB0FE649C050FE56DDB05FF48F08F615C6930A8BDE1F89F63B1EFF7C1D87DAA6A3A06D34BEA942D93AA955FBDE763A77FB9CF96131D3864BFF3A9781713FC13E1B9138BE90DC989FF503FCE6C1EA5A8EA70473038A5425126066A6B35DE248BD3395FCE740AC6FDA22F5D71F1789BA2184C66B3B6A73FF493CDE621294663FFBABFE63C50D582D7E2799768EE14CD657D9AFBFBDFAA9357D4D47854F0BC155F762ACAB7F60FD437ED5114D783586CA0DEFFA2D9E52A" />
+					<Bitmap Name="NameMapping.Sys.browser.pageTammMeasurementsTotalizers" Data="61717A697000000001000000360400007801CD935F48935118C67FD96CB0749F5337BD089C905484906456E49FADD852A88DA68ED9160A6B9222B9968D2E2208528A6241D308648A34C8CA30096D4917FD61AE1422B0282846E6B28B4A4244BB89F599DBD5747457EFCBF3BEE770F83DE71C3867EFC112097FA244AC9B4565C4B406B5381223B6BE3C59AE51FECF148AAE222FEE8AA9F3AF4FA9D4F859BBCD8744FB9054438875A620D2EA20A915FDA834BEA43ECAAA41910B90E67887E264844CD714196D11642D33A4B57E426A1F27D71258D54352114070865176CC92E3FC48FABEFB6CD075915FDB8BBC7D16C5E5EF480F3F59914F290F906E7B45E6851F088E0FAC374DC281D764EDEAA3667B3986238DE4DC5E4476364C4AD5488287DCF818C59988A819D8FA88C21D6DB88CBBC9370F6335DAB8A28172CF0079A3BF101A9E26F08ABA31723BE790DB5E22940D91ADBF8755ABE356A39A1E7B01D70F65616F3D4AE9FB28AAE660022F5842E479C57B777C65D3A52FD4DE5960A3E901D3FD7A26AF9531704C4DCB090795133F119AC612F8A557B8E4A1F67C4375FA3305AE6964FA17584C76E69F99B97BAA10E70D1F7B6E4EADC8C6F9EC8B0B28DA1791D484D8B2D34BBDD9CADC78337E7729D5C36F283E3F9194AFACF7B2DFDE0DBAB73C1FED263ADF4378E438BD4D4534B83DABB2F1FDE3BFC95D67A1CF6D60F09C01BF4B9B948B33FFA2FF0680E9AFF9" />
+				</NodeBitmaps>
+			</Extenders>
+		</Data>
+		<Children>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammMeasurementsTotalizers.textboxSupplyPointCode;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on SupplyPoint textbox" DescriptionEdited="True" Action="SetText">
+							<CommonData WaitTimeout="250" />
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="SupplyPointCode" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammMeasurementsTotalizers.textboxSupplyPointCode;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammMeasurementsTotalizers.textboxDeviceSerialNumber;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Enters text in the text box." Action="SetText">
+							<CommonData WaitTimeout="250" />
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="DeviceSerialNumber" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammMeasurementsTotalizers.textboxDeviceSerialNumber;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammMeasurementsTotalizers.MultiselectPhysicalQuantity;" />
+				</Data>
+				<Children>
+					<Operation Type="{206B0810-0B42-45AB-90F5-9F8DF0D669D2}">
+						<Data Description="Runs a script routine." TestName="fillTableFromArrayParameter" Unit="HelperScripts">
+							<CommonData WaitTimeout="250" />
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="stringArray" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="PhysicalQuantity" />
+								<Parameter Name="tableVariable" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{83D6F80C-4323-4034-92E3-FD2A65D2E6FC}" VariableType="4" VariableName="VarPhysicalQuantity" />
+								<Parameter Name="tableColumnName" DefVarType="12" DefValueType="0" DefValueValue="0" VarType="8" ValueType="6" ValueValue="selectedIndex" />
+								<Parameter Name="separator" DefVarType="12" DefValueType="0" DefValueValue="0" VarType="8" ValueType="6" ValueValue="," />
+							</Parameters>
+						</Data>
+					</Operation>
+					<Operation Type="{94838C49-976F-4128-8B05-4E7C3E9C579D}">
+						<Data VariableType="4" VariableName="VarPhysicalQuantity">
+							<Records FromBegin="True" ToEnd="True" StartRecord="1" StopIndex="1" />
+						</Data>
+						<Children>
+							<Operation Type="{206B0810-0B42-45AB-90F5-9F8DF0D669D2}">
+								<Data Description="Runs a script routine." TestName="selectValueKendoDropdownlistByObjectSpy" Unit="HelperScripts">
+									<CommonData WaitTimeout="250" />
+									<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+										<Parameter Name="dropDownList" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{FC0DF733-E97F-46DD-8307-EA4DFF891298}" Expression="Aliases.browser.pageTammMeasurementsTotalizers.MultiselectPhysicalQuantity" />
+										<Parameter Name="selectedIndex" DefVarType="12" DefValueType="0" DefValueValue="0" VarType="12" ValueType="0" ValueValue="0" />
+										<Parameter Name="textValue" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{874735FC-322E-4380-A0DD-AB0206EE8AA0}" VariableType="4" VariableName="VarPhysicalQuantity" ColumnName="selectedIndex" />
+									</Parameters>
+								</Data>
+							</Operation>
+						</Children>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammMeasurementsTotalizers.DateInputFromValue;" />
+				</Data>
+				<Children>
+					<Operation Type="{206B0810-0B42-45AB-90F5-9F8DF0D669D2}">
+						<Data Description="Runs a script routine." TestName="setKendoDateRangeInput" Unit="HelperScripts">
+							<CommonData WaitTimeout="250" />
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="inputElement" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{FC0DF733-E97F-46DD-8307-EA4DFF891298}" Expression="Aliases.browser.pageTammMeasurementsTotalizers.DateInputFromValue" />
+								<Parameter Name="dateValueAsKeysSequence" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="FromValue" />
+							</Parameters>
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammMeasurementsTotalizers.DateInputToValue;" />
+				</Data>
+				<Children>
+					<Operation Type="{206B0810-0B42-45AB-90F5-9F8DF0D669D2}">
+						<Data Description="Runs a script routine." TestName="setKendoDateRangeInput" Unit="HelperScripts">
+							<CommonData WaitTimeout="250" />
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="inputElement" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{FC0DF733-E97F-46DD-8307-EA4DFF891298}" Expression="Aliases.browser.pageTammMeasurementsTotalizers.DateInputToValue" />
+								<Parameter Name="dateValueAsKeysSequence" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="ToValue" />
+							</Parameters>
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+				<Data Description="Clicks on Data tab to remove the calendar still opened to be continued with the next controls automatically" DescriptionEdited="True" Action="Click">
+					<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+						<Parameter Name="ClientX" DefVarType="3" DefValueType="1" DefValueValue="-1" VarType="3" ValueType="1" ValueValue="-1" />
+						<Parameter Name="ClientY" DefVarType="3" DefValueType="1" DefValueValue="-1" VarType="3" ValueType="1" ValueValue="-1" />
+						<Parameter Name="Shift" DefVarType="12" DefValueType="1" DefValueValue="0" VarType="3" ValueType="1" ValueValue="0">
+							<Values IsEnum="True">
+								<Value Type="1" Value="0" Text="skNoShift" />
+								<Value Type="1" Value="8192" Text="skShift" />
+								<Value Type="1" Value="32768" Text="skAlt" />
+								<Value Type="1" Value="16384" Text="skCtrl" />
+							</Values>
+						</Parameter>
+					</Parameters>
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammMeasurementsTotalizers.TabDataClick;" />
+				</Data>
+			</Operation>
+			<Operation Type="{6A1B4CEE-4FB8-46E2-BFBD-403C84342301}">
+				<Data Description="Delays the test execution for the specified time period.">
+					<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+						<Parameter Name="ms" DefVarType="3" VarType="3" ValueType="1" ValueValue="500" />
+						<Parameter Name="Str" DefVarType="8" DefValueType="6" DefValueValue="" VarType="8" ValueType="6" ValueValue="" />
+					</Parameters>
+				</Data>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammMeasurementsTotalizers.MultiselectReadingType;" />
+				</Data>
+				<Children>
+					<Operation Type="{206B0810-0B42-45AB-90F5-9F8DF0D669D2}">
+						<Data Description="Runs a script routine." TestName="fillTableFromArrayParameter" Unit="HelperScripts">
+							<CommonData WaitTimeout="250" />
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="stringArray" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="ReadingType" />
+								<Parameter Name="tableVariable" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{83D6F80C-4323-4034-92E3-FD2A65D2E6FC}" VariableType="4" VariableName="VarReadingType" />
+								<Parameter Name="tableColumnName" DefVarType="12" DefValueType="0" DefValueValue="0" VarType="8" ValueType="6" ValueValue="selectedIndex" />
+								<Parameter Name="separator" DefVarType="12" DefValueType="0" DefValueValue="0" VarType="8" ValueType="6" ValueValue="," />
+							</Parameters>
+						</Data>
+					</Operation>
+					<Operation Type="{94838C49-976F-4128-8B05-4E7C3E9C579D}">
+						<Data VariableType="4" VariableName="VarReadingType">
+							<Records FromBegin="True" ToEnd="True" StartRecord="1" StopIndex="1" />
+						</Data>
+						<Children>
+							<Operation Type="{206B0810-0B42-45AB-90F5-9F8DF0D669D2}">
+								<Data Description="Runs a script routine." TestName="selectValueKendoDropdownlistByObjectSpy" Unit="HelperScripts">
+									<CommonData WaitTimeout="250" />
+									<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+										<Parameter Name="dropDownList" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{FC0DF733-E97F-46DD-8307-EA4DFF891298}" Expression="Aliases.browser.pageTammMeasurementsTotalizers.MultiselectReadingType" />
+										<Parameter Name="selectedIndex" DefVarType="12" DefValueType="0" DefValueValue="0" VarType="12" ValueType="0" ValueValue="0" />
+										<Parameter Name="textValue" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{874735FC-322E-4380-A0DD-AB0206EE8AA0}" VariableType="4" VariableName="VarReadingType" ColumnName="selectedIndex" />
+									</Parameters>
+								</Data>
+							</Operation>
+						</Children>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammMeasurementsTotalizers.MultiselectOrigin;" />
+				</Data>
+				<Children>
+					<Operation Type="{206B0810-0B42-45AB-90F5-9F8DF0D669D2}">
+						<Data Description="Runs a script routine." TestName="fillTableFromArrayParameter" Unit="HelperScripts">
+							<CommonData WaitTimeout="250" />
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="stringArray" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="Origin" />
+								<Parameter Name="tableVariable" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{83D6F80C-4323-4034-92E3-FD2A65D2E6FC}" VariableType="4" VariableName="VarOrigin" />
+								<Parameter Name="tableColumnName" DefVarType="12" DefValueType="0" DefValueValue="0" VarType="8" ValueType="6" ValueValue="selectedIndex" />
+								<Parameter Name="separator" DefVarType="12" DefValueType="0" DefValueValue="0" VarType="8" ValueType="6" ValueValue="," />
+							</Parameters>
+						</Data>
+					</Operation>
+					<Operation Type="{94838C49-976F-4128-8B05-4E7C3E9C579D}">
+						<Data VariableType="4" VariableName="VarOrigin">
+							<Records FromBegin="True" ToEnd="True" StartRecord="1" StopIndex="1" />
+						</Data>
+						<Children>
+							<Operation Type="{206B0810-0B42-45AB-90F5-9F8DF0D669D2}">
+								<Data Description="Runs a script routine." TestName="selectValueKendoDropdownlistByObjectSpy" Unit="HelperScripts">
+									<CommonData WaitTimeout="250" />
+									<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+										<Parameter Name="dropDownList" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{FC0DF733-E97F-46DD-8307-EA4DFF891298}" Expression="Aliases.browser.pageTammMeasurementsTotalizers.MultiselectOrigin" />
+										<Parameter Name="selectedIndex" DefVarType="12" DefValueType="0" DefValueValue="0" VarType="12" ValueType="0" ValueValue="0" />
+										<Parameter Name="textValue" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{874735FC-322E-4380-A0DD-AB0206EE8AA0}" VariableType="4" VariableName="VarOrigin" ColumnName="selectedIndex" />
+									</Parameters>
+								</Data>
+							</Operation>
+						</Children>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammMeasurementsTotalizers.MultiselectSource;" />
+				</Data>
+				<Children>
+					<Operation Type="{206B0810-0B42-45AB-90F5-9F8DF0D669D2}">
+						<Data Description="Runs a script routine." TestName="fillTableFromArrayParameter" Unit="HelperScripts">
+							<CommonData WaitTimeout="250" />
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="stringArray" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="Source" />
+								<Parameter Name="tableVariable" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{83D6F80C-4323-4034-92E3-FD2A65D2E6FC}" VariableType="4" VariableName="VarSource" />
+								<Parameter Name="tableColumnName" DefVarType="12" DefValueType="0" DefValueValue="0" VarType="8" ValueType="6" ValueValue="selectedIndex" />
+								<Parameter Name="separator" DefVarType="12" DefValueType="0" DefValueValue="0" VarType="8" ValueType="6" ValueValue="," />
+							</Parameters>
+						</Data>
+					</Operation>
+					<Operation Type="{94838C49-976F-4128-8B05-4E7C3E9C579D}">
+						<Data VariableType="4" VariableName="VarSource">
+							<Records FromBegin="True" ToEnd="True" StartRecord="1" StopIndex="1" />
+						</Data>
+						<Children>
+							<Operation Type="{206B0810-0B42-45AB-90F5-9F8DF0D669D2}">
+								<Data Description="Runs a script routine." TestName="selectValueKendoDropdownlistByObjectSpy" Unit="HelperScripts">
+									<CommonData WaitTimeout="250" />
+									<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+										<Parameter Name="dropDownList" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{FC0DF733-E97F-46DD-8307-EA4DFF891298}" Expression="Aliases.browser.pageTammMeasurementsTotalizers.MultiselectSource" />
+										<Parameter Name="selectedIndex" DefVarType="12" DefValueType="0" DefValueValue="0" VarType="12" ValueType="0" ValueValue="0" />
+										<Parameter Name="textValue" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{874735FC-322E-4380-A0DD-AB0206EE8AA0}" VariableType="4" VariableName="VarSource" ColumnName="selectedIndex" />
+									</Parameters>
+								</Data>
+							</Operation>
+						</Children>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+				<Data Description="Simulates a left-button single click in a window or control as specified (relative position, shift keys)." Action="Click">
+					<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+						<Parameter Name="ClientX" DefVarType="3" DefValueType="1" DefValueValue="-1" VarType="3" ValueType="1" ValueValue="-1" />
+						<Parameter Name="ClientY" DefVarType="3" DefValueType="1" DefValueValue="-1" VarType="3" ValueType="1" ValueValue="-1" />
+						<Parameter Name="Shift" DefVarType="12" DefValueType="1" DefValueValue="0" VarType="3" ValueType="1" ValueValue="0">
+							<Values IsEnum="True">
+								<Value Type="1" Value="0" Text="skNoShift" />
+								<Value Type="1" Value="8192" Text="skShift" />
+								<Value Type="1" Value="32768" Text="skAlt" />
+								<Value Type="1" Value="16384" Text="skCtrl" />
+							</Values>
+						</Parameter>
+					</Parameters>
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammMeasurementsTotalizers.IconAdvancedFilters;" />
+				</Data>
+			</Operation>
+			<Operation Type="{6A1B4CEE-4FB8-46E2-BFBD-403C84342301}">
+				<Data Description="Delays the test execution for the specified time period.">
+					<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+						<Parameter Name="ms" DefVarType="3" VarType="3" ValueType="1" ValueValue="5000" />
+						<Parameter Name="Str" DefVarType="8" DefValueType="6" DefValueValue="" VarType="8" ValueType="6" ValueValue="Time to see the result on the grid from the main filters research" />
+					</Parameters>
+				</Data>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammMeasurementsTotalizers.textboxDeviceBrand;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Enters text in the text box." Action="SetText">
+							<CommonData WaitTimeout="250" />
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="DeviceBrand" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammMeasurementsTotalizers.textboxDeviceBrand;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammMeasurementsTotalizers.textboxDeviceModel;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Enters text in the text box." Action="SetText">
+							<CommonData WaitTimeout="250" />
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="DeviceModel" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammMeasurementsTotalizers.textboxDeviceModel;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammMeasurementsTotalizers.MultiselectDeviceHesProtocol;" />
+				</Data>
+				<Children>
+					<Operation Type="{206B0810-0B42-45AB-90F5-9F8DF0D669D2}">
+						<Data Description="Runs a script routine." TestName="fillTableFromArrayParameter" Unit="HelperScripts">
+							<CommonData WaitTimeout="250" />
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="stringArray" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="DeviceHesProtocol" />
+								<Parameter Name="tableVariable" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{83D6F80C-4323-4034-92E3-FD2A65D2E6FC}" VariableType="4" VariableName="VarDeviceHesProtocol" />
+								<Parameter Name="tableColumnName" DefVarType="12" DefValueType="0" DefValueValue="0" VarType="8" ValueType="6" ValueValue="selectedIndex" />
+								<Parameter Name="separator" DefVarType="12" DefValueType="0" DefValueValue="0" VarType="8" ValueType="6" ValueValue="," />
+							</Parameters>
+						</Data>
+					</Operation>
+					<Operation Type="{94838C49-976F-4128-8B05-4E7C3E9C579D}">
+						<Data VariableType="4" VariableName="VarDeviceHesProtocol">
+							<Records FromBegin="True" ToEnd="True" StartRecord="1" StopIndex="1" />
+						</Data>
+						<Children>
+							<Operation Type="{206B0810-0B42-45AB-90F5-9F8DF0D669D2}">
+								<Data Description="Runs a script routine." TestName="selectValueKendoDropdownlistByObjectSpy" Unit="HelperScripts">
+									<CommonData WaitTimeout="250" />
+									<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+										<Parameter Name="dropDownList" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{FC0DF733-E97F-46DD-8307-EA4DFF891298}" Expression="Aliases.browser.pageTammMeasurementsTotalizers.MultiselectDeviceHesProtocol" />
+										<Parameter Name="selectedIndex" DefVarType="12" DefValueType="0" DefValueValue="0" VarType="12" ValueType="0" ValueValue="0" />
+										<Parameter Name="textValue" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{874735FC-322E-4380-A0DD-AB0206EE8AA0}" VariableType="4" VariableName="VarDeviceHesProtocol" ColumnName="selectedIndex" />
+									</Parameters>
+								</Data>
+							</Operation>
+						</Children>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammMeasurementsTotalizers.AutocompleteSupplypointCustomer;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Clicks on Supplypoint customer autocomplete" DescriptionEdited="True" Action="Click">
+							<CommonData WaitTimeout="250" />
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="ClientX" DefVarType="3" DefValueType="1" DefValueValue="-1" VarType="3" ValueType="1" ValueValue="-1" />
+								<Parameter Name="ClientY" DefVarType="3" DefValueType="1" DefValueValue="-1" VarType="3" ValueType="1" ValueValue="-1" />
+								<Parameter Name="Shift" DefVarType="12" DefValueType="1" DefValueValue="0" VarType="3" ValueType="1" ValueValue="0">
+									<Values IsEnum="True">
+										<Value Type="1" Value="0" Text="skNoShift" />
+										<Value Type="1" Value="8192" Text="skShift" />
+										<Value Type="1" Value="32768" Text="skAlt" />
+										<Value Type="1" Value="16384" Text="skCtrl" />
+									</Values>
+								</Parameter>
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammMeasurementsTotalizers.AutocompleteSupplypointCustomer;" />
+						</Data>
+					</Operation>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Supplypoint customer autocomplete" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="SupplyPointCustomer" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammMeasurementsTotalizers.AutocompleteSupplypointCustomer;" />
+						</Data>
+					</Operation>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Press on Enter key for Supplypoint customer autocomplete" DescriptionEdited="True" Action="Keys">
+							<CommonData WaitTimeout="250" />
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Keys" DefVarType="8" VarType="8" ValueType="6" ValueValue="[Enter]" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammMeasurementsTotalizers.AutocompleteSupplypointCustomer;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+				<Data Description="Simulates a left-button single click in a window or control as specified (relative position, shift keys)." Action="Click">
+					<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+						<Parameter Name="ClientX" DefVarType="3" DefValueType="1" DefValueValue="-1" VarType="3" ValueType="1" ValueValue="-1" />
+						<Parameter Name="ClientY" DefVarType="3" DefValueType="1" DefValueValue="-1" VarType="3" ValueType="1" ValueValue="-1" />
+						<Parameter Name="Shift" DefVarType="12" DefValueType="1" DefValueValue="0" VarType="3" ValueType="1" ValueValue="0">
+							<Values IsEnum="True">
+								<Value Type="1" Value="0" Text="skNoShift" />
+								<Value Type="1" Value="8192" Text="skShift" />
+								<Value Type="1" Value="32768" Text="skAlt" />
+								<Value Type="1" Value="16384" Text="skCtrl" />
+							</Values>
+						</Parameter>
+					</Parameters>
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammMeasurementsTotalizers.buttonSaveAdvanced;" />
+				</Data>
+			</Operation>
+			<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+				<Data Description="Simulates a left-button single click in a window or control as specified (relative position, shift keys)." Action="Click">
+					<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+						<Parameter Name="ClientX" DefVarType="3" DefValueType="1" DefValueValue="-1" VarType="3" ValueType="1" ValueValue="-1" />
+						<Parameter Name="ClientY" DefVarType="3" DefValueType="1" DefValueValue="-1" VarType="3" ValueType="1" ValueValue="-1" />
+						<Parameter Name="Shift" DefVarType="12" DefValueType="1" DefValueValue="0" VarType="3" ValueType="1" ValueValue="0">
+							<Values IsEnum="True">
+								<Value Type="1" Value="0" Text="skNoShift" />
+								<Value Type="1" Value="8192" Text="skShift" />
+								<Value Type="1" Value="32768" Text="skAlt" />
+								<Value Type="1" Value="16384" Text="skCtrl" />
+							</Values>
+						</Parameter>
+					</Parameters>
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammMeasurementsTotalizers.buttonSearchMainFilters;" />
+				</Data>
+			</Operation>
+			<Operation Type="{6A1B4CEE-4FB8-46E2-BFBD-403C84342301}">
+				<Data Description="Delays the test execution for the specified time period.">
+					<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+						<Parameter Name="ms" DefVarType="3" VarType="3" ValueType="1" ValueValue="5000" />
+						<Parameter Name="Str" DefVarType="8" DefValueType="6" DefValueValue="" VarType="8" ValueType="6" ValueValue="Time to see the result on the grid from the main filters research" />
+					</Parameters>
+				</Data>
+			</Operation>
+			<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+				<Data Description="Simulates a left-button single click in a window or control as specified (relative position, shift keys)." Action="Click">
+					<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+						<Parameter Name="ClientX" DefVarType="3" DefValueType="1" DefValueValue="-1" VarType="3" ValueType="1" ValueValue="-1" />
+						<Parameter Name="ClientY" DefVarType="3" DefValueType="1" DefValueValue="-1" VarType="3" ValueType="1" ValueValue="-1" />
+						<Parameter Name="Shift" DefVarType="12" DefValueType="1" DefValueValue="0" VarType="3" ValueType="1" ValueValue="0">
+							<Values IsEnum="True">
+								<Value Type="1" Value="0" Text="skNoShift" />
+								<Value Type="1" Value="8192" Text="skShift" />
+								<Value Type="1" Value="32768" Text="skAlt" />
+								<Value Type="1" Value="16384" Text="skCtrl" />
+							</Values>
+						</Parameter>
+					</Parameters>
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammMeasurementsTotalizers.IconMenu;" />
+				</Data>
+			</Operation>
+			<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+				<Data Description="Simulates a left-button single click in a window or control as specified (relative position, shift keys)." Action="Click">
+					<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+						<Parameter Name="ClientX" DefVarType="3" DefValueType="1" DefValueValue="-1" VarType="3" ValueType="1" ValueValue="-1" />
+						<Parameter Name="ClientY" DefVarType="3" DefValueType="1" DefValueValue="-1" VarType="3" ValueType="1" ValueValue="-1" />
+						<Parameter Name="Shift" DefVarType="12" DefValueType="1" DefValueValue="0" VarType="3" ValueType="1" ValueValue="0">
+							<Values IsEnum="True">
+								<Value Type="1" Value="0" Text="skNoShift" />
+								<Value Type="1" Value="8192" Text="skShift" />
+								<Value Type="1" Value="32768" Text="skAlt" />
+								<Value Type="1" Value="16384" Text="skCtrl" />
+							</Values>
+						</Parameter>
+					</Parameters>
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammMeasurementsTotalizers.IconArrowUp2;" />
+				</Data>
+			</Operation>
+			<Operation Type="{6A1B4CEE-4FB8-46E2-BFBD-403C84342301}">
+				<Data Description="Delays the test execution for the specified time period.">
+					<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+						<Parameter Name="ms" DefVarType="3" VarType="3" ValueType="1" ValueValue="500" />
+						<Parameter Name="Str" DefVarType="8" DefValueType="6" DefValueValue="" VarType="8" ValueType="6" ValueValue="" />
+					</Parameters>
+				</Data>
+			</Operation>
+		</Children>
+	</TestData>
+	<Variables Version="4" Key="{27FA1499-2691-470C-BB54-7757C24BF070}">
+		<Items>
+			<Variable Name="VarPhysicalQuantity" Type="Table" Local="False">
+				<DefValue RowCount="0" ColumnCount="0">
+					<Columns />
+				</DefValue>
+			</Variable>
+			<Variable Name="VarReadingType" Type="Table" Local="False">
+				<DefValue RowCount="0" ColumnCount="0">
+					<Columns />
+				</DefValue>
+			</Variable>
+			<Variable Name="VarOrigin" Type="Table" Local="False">
+				<DefValue RowCount="0" ColumnCount="0">
+					<Columns />
+				</DefValue>
+			</Variable>
+			<Variable Name="VarSource" Type="Table" Local="False">
+				<DefValue RowCount="0" ColumnCount="0">
+					<Columns />
+				</DefValue>
+			</Variable>
+			<Variable Name="VarDeviceHesProtocol" Type="Table" Local="False">
+				<DefValue RowCount="0" ColumnCount="0">
+					<Columns />
+				</DefValue>
+			</Variable>
+		</Items>
+	</Variables>
+	<Parameters Key="{6D956452-0DC4-47A4-94C6-51152AD63633}">
+		<Parameter0 Name="SupplyPointCode" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="IT250T99990002" Description="Sets a value on Supply point code textbox" />
+		<Parameter1 Name="DeviceSerialNumber" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="19B4E5LA800001973" Description="Sets a value on Device serial number textbox" />
+		<Parameter2 Name="PhysicalQuantity" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="PeakPower_Active_Wit" Description="Selects one or more items on Physical quantity multiselect(values: Tot_EnActive_Wit,Tot_EnActive_Exc,Tot_IndReactiveEn_Wit,Tot_CapReactiveEn_Wit,Tot_IndReactiveEn_Exc,Tot_CapReactiveEn_Exc,&#13;&#10;PeakPower_Active_Wit,PeakPower_Average_Active_Wit,PeakPower_Active_Exc,PeakPower_Average_Active_Exc,PeakPower_IndReactive_Wit,PeakPower_IndReactive_Exc, PeakPower_CapReactive_Wit,&#13;&#10;PeakPower_CapReactive_Exc, ActiveEn_Wit)" />
+		<Parameter3 Name="FromValue" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="0[P300]1[P300]0[P300]5[P300]2[P300]0[P300]2[P300]1" Description="Sets a date on From value date input" />
+		<Parameter4 Name="ToValue" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="3[P300]1[P300]0[P300]7[P300]2[P300]0[P300]2[P300]1" Description="Sets a date on To value date input" />
+		<Parameter5 Name="ReadingType" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="Instantaneous" Description="Selects one or more items on Reading Type multiselect (values: Daily - Instantaneous - BillingPeriod)" />
+		<Parameter6 Name="Origin" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="AccountTransfer" Description="Selects one or more items on Origin multiselect (values: DeviceReprogramming,Removal,SupplyActivation,SupplyReduction, SupplyActivationPostArrearage, SupplyDisconnection,DataReading,Installation,Spontaneous,AccountTransfer)" />
+		<Parameter7 Name="Source" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="Hes" Description="Selects one or more items on Source multiselect (values: Hes,Mobile,Import)" />
+		<Parameter8 Name="DeviceBrand" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="" Description="Sets a value on Brand textbox" />
+		<Parameter9 Name="DeviceModel" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="" Description="Sets a value on Model textbox" />
+		<Parameter10 Name="DeviceHesProtocol" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="" Description="Selects one or more items on Device Hes Protocol multiselect" />
+		<Parameter11 Name="SupplyPointCustomer" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="G4F14B1 Q4V14" Description="Sets a value on Supplypoint customer autocomplete" />
+	</Parameters>
+</Root>

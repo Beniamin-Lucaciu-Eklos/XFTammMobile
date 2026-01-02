@@ -1,0 +1,2005 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <include
+        android:id="@+id/toolbar"
+        layout="@layout/toolbar" />
+
+    <Button
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:layout_margin="14dp"
+        android:layout_gravity="right"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentRight="true"
+        android:background="@drawable/button_circle_forward"
+        android:id="@+id/btnSendIntentToTamm" />
+
+    <ScrollView
+        android:id="@+id/scrollViewContent"
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        android:layout_below="@id/toolbar"
+        android:padding="@dimen/abc_control_padding_material">
+        <LinearLayout
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="10dp"
+            android:orientation="vertical">
+            <Switch
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp"
+                android:text="SkipActivityOutcomeConfirmationFromUser"
+                android:id="@+id/swSkipActivityOutcomeConfirmationFromUser" />
+
+            <Switch
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp"
+                android:text="ENABLE_DEVICE_SECURITY_KEYS_DOWNLOAD"
+                android:id="@+id/swEnableDeviceSecurityKeysDownload" />
+
+            <TextView
+                android:text="WFM_CODE"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView1" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextWFM_CODE" />
+            <TextView
+                android:text="USERNAME"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView2" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextUSERNAME" />
+            <TextView
+                android:text="PASSWORD"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView3" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextPASSWORD" />
+
+            <TextView
+                android:text="ExternalCompanyId"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView32" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextExternalCompanyId" />
+
+            <TextView
+                android:text="Activity CODE"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textViewActivityCode" />
+
+            <Spinner
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/spinnerActivityCodes" />
+
+            <TextView
+                android:text="ExternalId"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView4" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextExternalId" />
+
+            <Button
+                android:text="Pick File"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp"
+                android:id="@+id/btnPickFile" />
+
+            <TextView
+                android:text="WORK_ORDER(as json)"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textViewWORK_ORDER" />
+
+            <EditText
+                android:minHeight="100dip"
+                android:layout_gravity="top"
+                android:inputType="textMultiLine"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/editTextWorkOrderJson" />
+
+            <TextView
+                android:text="DEVICE SERIAL_NUMBER"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView5" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextDeviceSerialNumber" />
+
+            <TextView
+                android:text="DEVICE HES_PROTOCOL_CODE"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView6" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextHesProtocolCode" />
+
+            <TextView
+                android:text="RemovedDeviceInfo SERIAL_NUMBER"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView7" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextRemovedDeviceInfoSerialNumber" />
+
+            <TextView
+                android:text="CurrentReadings TIMESTAMP"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView8" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="yyyyMMddHHmmss"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextCurrentReadingsTIMESTAMP" />
+
+            <TextView
+                android:text="CurrentReadings ACTIVE_ENERGY_T1"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView9" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextCurrentReadingsActiveEnergyT1" />
+
+            <TextView
+                android:text="CurrentReadings REACTIVE_ENERGY_T1"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView10" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextCurrentReadingsReactiveEnergyT1" />
+
+            <TextView
+                android:text="CurrentReadings ACTIVE_PEAK_POWER_T1"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView11" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextCurrentReadingsActivePeakPowerT1" />
+
+            <TextView
+                android:text="CurrentReadings ACTIVE_PEAK_POWER_T1_TIMESTAMP"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView12" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="yyyyMMddHHmmss"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextCurrentReadingsActivePeakPowerT1Timestamp" />
+
+            <TextView
+                android:text="CurrentReadings ACTIVE_ENERGY_T2"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView13" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextCurrentReadingsActiveEnergyT2" />
+
+            <TextView
+                android:text="CurrentReadings REACTIVE_ENERGY_T2"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView14" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextCurrentReadingsReactiveEnergyT2" />
+
+            <TextView
+                android:text="CurrentReadings ACTIVE_PEAK_POWER_T2"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView15" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextCurrentReadingsActivePeakPowerT2" />
+
+            <TextView
+                android:text="CurrentReadings ACTIVE_PEAK_POWER_T2_TIMESTAMP"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView16" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="yyyyMMddHHmmss"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextCurrentReadingsActivePeakPowerT2Timestamp" />
+
+            <TextView
+                android:text="CurrentReadings ACTIVE_ENERGY_T3"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView17" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextCurrentReadingsActiveEnergyT3" />
+
+            <TextView
+                android:text="CurrentReadings REACTIVE_ENERGY_T3"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView18" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextCurrentReadingsReactiveEnergyT3" />
+
+            <TextView
+                android:text="CurrentReadings ACTIVE_PEAK_POWER_T3"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView19" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextCurrentReadingsActivePeakPowerT3" />
+
+            <TextView
+                android:text="CurrentReadings ACTIVE_PEAK_POWER_T3_TIMESTAMP"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView20" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="yyyyMMddHHmmss"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextCurrentReadingsActivePeakPowerT3Timestamp" />
+
+            <TextView
+                android:text="CurrentReadings ACTIVE_ENERGY_T4"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView21" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextCurrentReadingsActiveEnergyT4" />
+
+            <TextView
+                android:text="CurrentReadings REACTIVE_ENERGY_T4"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView22" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextCurrentReadingsReactiveEnergyT4" />
+
+            <TextView
+                android:text="CurrentReadings ACTIVE_PEAK_POWER_T4"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView23" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextCurrentReadingsActivePeakPowerT4" />
+
+            <TextView
+                android:text="CurrentReadings ACTIVE_PEAK_POWER_T4_TIMESTAMP"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView24" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="yyyyMMddHHmmss"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextCurrentReadingsActivePeakPowerT4Timestamp" />
+
+            <TextView
+                android:text="CurrentReadings ACTIVE_ENERGY_T5"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView25" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/editTextCurrentReadingsActiveEnergyT5" />
+
+            <TextView
+                android:text="CurrentReadings REACTIVE_ENERGY_T5"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView26" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextCurrentReadingsReactiveEnergyT5" />
+
+            <TextView
+                android:text="CurrentReadings ACTIVE_PEAK_POWER_T5"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView27" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextCurrentReadingsActivePeakPowerT5" />
+
+            <TextView
+                android:text="CurrentReadings ACTIVE_PEAK_POWER_T5_TIMESTAMP"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView28" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="yyyyMMddHHmmss"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextCurrentReadingsActivePeakPowerT5Timestamp" />
+
+            <TextView
+                android:text="CurrentReadings ACTIVE_ENERGY_T6"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView29" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextCurrentReadingsActiveEnergyT6" />
+
+            <TextView
+                android:text="CurrentReadings REACTIVE_ENERGY_T6"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView30" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextCurrentReadingsReactiveEnergyT6" />
+
+            <TextView
+                android:text="CurrentReadings ACTIVE_PEAK_POWER_T6"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView31" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextCurrentReadingsActivePeakPowerT6" />
+
+            <TextView
+                android:text="CurrentReadings ACTIVE_PEAK_POWER_T6_TIMESTAMP"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView33" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="yyyyMMddHHmmss"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextCurrentReadingsActivePeakPowerT6Timestamp" />
+
+            <TextView
+                android:text="CurrentReadings ACTIVE_ENERGY_Output_T1"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView34" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextCurrentReadingsActiveEnergyOutputT1" />
+
+            <TextView
+                android:text="CurrentReadings REACTIVE_ENERGY_Output_T1"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView35" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextCurrentReadingsReactiveEnergyOutputT1" />
+
+            <TextView
+                android:text="CurrentReadings ACTIVE_PEAK_POWER_Output_T1"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView36" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextCurrentReadingsActivePeakPowerOutputT1" />
+
+            <TextView
+                android:text="CurrentReadings ACTIVE_PEAK_POWER_Output_T1_TIMESTAMP"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView37" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="yyyyMMddHHmmss"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextCurrentReadingsActivePeakPowerOutputT1Timestamp" />
+
+            <TextView
+                android:text="CurrentReadings ACTIVE_ENERGY_Output_T2"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView38" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextCurrentReadingsActiveEnergyOutputT2" />
+
+            <TextView
+                android:text="CurrentReadings REACTIVE_ENERGY_Output_T2"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView39" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextCurrentReadingsReactiveEnergyOutputT2" />
+
+            <TextView
+                android:text="CurrentReadings ACTIVE_PEAK_POWER_Output_T2"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView40" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextCurrentReadingsActivePeakPowerOutputT2" />
+
+            <TextView
+                android:text="CurrentReadings ACTIVE_PEAK_POWER_Output_T2_TIMESTAMP"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView41" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="yyyyMMddHHmmss"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextCurrentReadingsActivePeakPowerOutputT2Timestamp" />
+
+            <TextView
+                android:text="CurrentReadings ACTIVE_ENERGY_Output_T3"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView42" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextCurrentReadingsActiveEnergyOutputT3" />
+
+            <TextView
+                android:text="CurrentReadings REACTIVE_ENERGY_Output_T3"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView43" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextCurrentReadingsReactiveEnergyOutputT3" />
+
+            <TextView
+                android:text="CurrentReadings ACTIVE_PEAK_POWER_Output_T3"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView44" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextCurrentReadingsActivePeakPowerOutputT3" />
+
+            <TextView
+                android:text="CurrentReadings ACTIVE_PEAK_POWER_Output_T3_TIMESTAMP"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView45" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="yyyyMMddHHmmss"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextCurrentReadingsActivePeakPowerOutputT3Timestamp" />
+
+            <TextView
+                android:text="CurrentReadings ACTIVE_ENERGY_Output_T4"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView46" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextCurrentReadingsActiveEnergyOutputT4" />
+
+            <TextView
+                android:text="CurrentReadings REACTIVE_ENERGY_Output_T4"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView47" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextCurrentReadingsReactiveEnergyOutputT4" />
+
+            <TextView
+                android:text="CurrentReadings ACTIVE_PEAK_POWER_Output_T4"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView48" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextCurrentReadingsActivePeakPowerOutputT4" />
+
+            <TextView
+                android:text="CurrentReadings ACTIVE_PEAK_POWER_Output_T4_TIMESTAMP"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView49" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="yyyyMMddHHmmss"
+                android:id="@+id/editTextCurrentReadingsActivePeakPowerOutputT4Timestamp" />
+
+            <TextView
+                android:text="CurrentReadings ACTIVE_ENERGY_Output_T5"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView50" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextCurrentReadingsActiveEnergyOutputT5" />
+
+            <TextView
+                android:text="CurrentReadings REACTIVE_ENERGY_Output_T5"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView51" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextCurrentReadingsReactiveEnergyOutputT5" />
+
+            <TextView
+                android:text="CurrentReadings ACTIVE_PEAK_POWER_Output_T5"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView52" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextCurrentReadingsActivePeakPowerOutputT5" />
+
+            <TextView
+                android:text="CurrentReadings ACTIVE_PEAK_POWER_Output_T5_TIMESTAMP"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView53" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="yyyyMMddHHmmss"
+                android:id="@+id/editTextCurrentReadingsActivePeakPowerOutputT5Timestamp" />
+
+            <TextView
+                android:text="CurrentReadings ACTIVE_ENERGY_Output_T6"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView54" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextCurrentReadingsActiveEnergyOutputT6" />
+
+            <TextView
+                android:text="CurrentReadings REACTIVE_ENERGY_Output_T6"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView55" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextCurrentReadingsReactiveEnergyOutputT6" />
+
+            <TextView
+                android:text="CurrentReadings ACTIVE_PEAK_POWER_Output_T6"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView56" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextCurrentReadingsActivePeakPowerOutputT6" />
+
+            <TextView
+                android:text="CurrentReadings ACTIVE_PEAK_POWER_Output_T6_TIMESTAMP"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView57" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="yyyyMMddHHmmss"
+                android:id="@+id/editTextCurrentReadingsActivePeakPowerOutputT6Timestamp" />
+
+            <TextView
+                android:text="CurrentReadings ActiveEnergy"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView58" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextCurrentReadingsActiveEnergy" />
+
+            <TextView
+                android:text="CurrentReadings ReactiveEnergy"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView59" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextCurrentReadingsReactiveEnergy" />
+
+            <TextView
+                android:text="CurrentReadings ActivePeakPower"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView60" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextCurrentReadingsActivePeakPower" />
+
+            <TextView
+                android:text="CurrentReadings ActivePeakPowerTimestamp"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView61" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="yyyyMMddHHmmss"
+                android:id="@+id/editTextCurrentReadingsActivePeakPowerTimestamp" />
+
+            <TextView
+                android:text="CurrentReadings ActiveEnergy Output"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView62" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextCurrentReadingsActiveEnergyOutput" />
+
+            <TextView
+                android:text="CurrentReadings ReactiveEnergy Output"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView63" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextCurrentReadingsReactiveEnergyOutput" />
+
+            <TextView
+                android:text="CurrentReadings ActivePeakPower Output"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView64" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextCurrentReadingsActivePeakPowerOutput" />
+
+            <TextView
+                android:text="CurrentReadings ActivePeakPowerOutputTimestamp"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView65" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="yyyyMMddHHmmss"
+                android:id="@+id/editTextCurrentReadingsActivePeakPowerOutputTimestamp" />
+
+            <TextView
+                android:text="CurrentReadings MeasuredVolumesT1"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView66" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextCurrentReadingsMeasuredVolumesT1" />
+
+            <TextView
+                android:text="CurrentReadings ConvertedVolumesT1"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView67" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextCurrentReadingsConvertedVolumesT1" />
+
+            <TextView
+                android:text="CurrentReadings MeasuredVolumes"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView68" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextCurrentReadingsMeasuredVolumes" />
+
+            <TextView
+                android:text="CurrentReadings ConvertedVolumes"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView69" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextCurrentReadingsConvertedVolumes" />
+
+            <TextView
+                android:text="BillingReadings TIMESTAMP"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView70" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="yyyyMMddHHmmss"
+                android:id="@+id/editTextBillingReadingsTIMESTAMP" />
+
+            <TextView
+                android:text="BillingReadings ACTIVE_ENERGY_T1"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView71" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextBillingReadingsActiveEnergyT1" />
+
+            <TextView
+                android:text="BillingReadings REACTIVE_ENERGY_T1"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView72" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextBillingReadingsReactiveEnergyT1" />
+
+            <TextView
+                android:text="BillingReadings ACTIVE_PEAK_POWER_T1"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView73" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextBillingReadingsActivePeakPowerT1" />
+
+            <TextView
+                android:text="BillingReadings ACTIVE_PEAK_POWER_T1_TIMESTAMP"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView74" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="yyyyMMddHHmmss"
+                android:id="@+id/editTextBillingReadingsActivePeakPowerT1Timestamp" />
+
+            <TextView
+                android:text="BillingReadings ACTIVE_ENERGY_T2"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView75" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextBillingReadingsActiveEnergyT2" />
+
+            <TextView
+                android:text="BillingReadings REACTIVE_ENERGY_T2"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView76" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextBillingReadingsReactiveEnergyT2" />
+
+            <TextView
+                android:text="BillingReadings ACTIVE_PEAK_POWER_T2"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView77" />
+            <EditText
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextBillingReadingsActivePeakPowerT2" />
+
+            <TextView
+                android:text="BillingReadings ACTIVE_PEAK_POWER_T2_TIMESTAMP"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView78" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="yyyyMMddHHmmss"
+                android:id="@+id/editTextBillingReadingsActivePeakPowerT2Timestamp" />
+
+            <TextView
+                android:text="BillingReadings ACTIVE_ENERGY_T3"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView79" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextBillingReadingsActiveEnergyT3" />
+
+            <TextView
+                android:text="BillingReadings REACTIVE_ENERGY_T3"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView80" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextBillingReadingsReactiveEnergyT3" />
+
+            <TextView
+                android:text="BillingReadings ACTIVE_PEAK_POWER_T3"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView81" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextBillingReadingsActivePeakPowerT3" />
+
+            <TextView
+                android:text="BillingReadings ACTIVE_PEAK_POWER_T3_TIMESTAMP"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView82" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="yyyyMMddHHmmss"
+                android:id="@+id/editTextBillingReadingsActivePeakPowerT3Timestamp" />
+
+            <TextView
+                android:text="BillingReadings ACTIVE_ENERGY_T4"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView83" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextBillingReadingsActiveEnergyT4" />
+
+            <TextView
+                android:text="BillingReadings REACTIVE_ENERGY_T4"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView84" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextBillingReadingsReactiveEnergyT4" />
+
+            <TextView
+                android:text="BillingReadings ACTIVE_PEAK_POWER_T4"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView85" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextBillingReadingsActivePeakPowerT4" />
+
+            <TextView
+                android:text="BillingReadings ACTIVE_PEAK_POWER_T4_TIMESTAMP"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView86" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="yyyyMMddHHmmss"
+                android:id="@+id/editTextBillingReadingsActivePeakPowerT4Timestamp" />
+
+            <TextView
+                android:text="BillingReadings ACTIVE_ENERGY_T5"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView87" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextBillingReadingsActiveEnergyT5" />
+
+            <TextView
+                android:text="BillingReadings REACTIVE_ENERGY_T5"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView88" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextBillingReadingsReactiveEnergyT5" />
+
+            <TextView
+                android:text="BillingReadings ACTIVE_PEAK_POWER_T5"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView89" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextBillingReadingsActivePeakPowerT5" />
+
+            <TextView
+                android:text="BillingReadings ACTIVE_PEAK_POWER_T5_TIMESTAMP"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView90" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="yyyyMMddHHmmss"
+                android:id="@+id/editTextBillingReadingsActivePeakPowerT5Timestamp" />
+
+            <TextView
+                android:text="BillingReadings ACTIVE_ENERGY_T6"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView91" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextBillingReadingsActiveEnergyT6" />
+
+            <TextView
+                android:text="BillingReadings REACTIVE_ENERGY_T6"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView92" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextBillingReadingsReactiveEnergyT6" />
+
+            <TextView
+                android:text="BillingReadings ACTIVE_PEAK_POWER_T6"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView93" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextBillingReadingsActivePeakPowerT6" />
+
+            <TextView
+                android:text="BillingReadings ACTIVE_PEAK_POWER_T6_TIMESTAMP"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView94" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="yyyyMMddHHmmss"
+                android:id="@+id/editTextBillingReadingsActivePeakPowerT6Timestamp" />
+
+            <TextView
+                android:text="BillingReadings ACTIVE_ENERGY_Output_T1"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView95" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextBillingReadingsActiveEnergyOutputT1" />
+
+            <TextView
+                android:text="BillingReadings REACTIVE_ENERGY_Output_T1"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView96" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextBillingReadingsReactiveEnergyOutputT1" />
+
+            <TextView
+                android:text="BillingReadings ACTIVE_PEAK_POWER_Output_T1"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView97" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextBillingReadingsActivePeakPowerOutputT1" />
+
+            <TextView
+                android:text="BillingReadings ACTIVE_PEAK_POWER_Output_T1_TIMESTAMP"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView98" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="yyyyMMddHHmmss"
+                android:id="@+id/editTextBillingReadingsActivePeakPowerOutputT1Timestamp" />
+
+            <TextView
+                android:text="BillingReadings ACTIVE_ENERGY_Output_T2"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView99" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextBillingReadingsActiveEnergyOutputT2" />
+
+            <TextView
+                android:text="BillingReadings REACTIVE_ENERGY_Output_T2"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView100" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextBillingReadingsReactiveEnergyOutputT2" />
+
+            <TextView
+                android:text="BillingReadings ACTIVE_PEAK_POWER_Output_T2"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView101" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextBillingReadingsActivePeakPowerOutputT2" />
+
+            <TextView
+                android:text="BillingReadings ACTIVE_PEAK_POWER_Output_T2_TIMESTAMP"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView102" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="yyyyMMddHHmmss"
+                android:id="@+id/editTextBillingReadingsActivePeakPowerOutputT2Timestamp" />
+
+            <TextView
+                android:text="BillingReadings ACTIVE_ENERGY_Output_T3"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView103" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextBillingReadingsActiveEnergyOutputT3" />
+
+            <TextView
+                android:text="BillingReadings REACTIVE_ENERGY_Output_T3"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView104" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextBillingReadingsReactiveEnergyOutputT3" />
+
+            <TextView
+                android:text="BillingReadings ACTIVE_PEAK_POWER_Output_T3"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView105" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextBillingReadingsActivePeakPowerOutputT3" />
+
+            <TextView
+                android:text="BillingReadings ACTIVE_PEAK_POWER_Output_T3_TIMESTAMP"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView106" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="yyyyMMddHHmmss"
+                android:id="@+id/editTextBillingReadingsActivePeakPowerOutputT3Timestamp" />
+
+            <TextView
+                android:text="BillingReadings ACTIVE_ENERGY_Output_T4"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView107" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextBillingReadingsActiveEnergyOutputT4" />
+
+            <TextView
+                android:text="BillingReadings REACTIVE_ENERGY_Output_T4"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView108" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextBillingReadingsReactiveEnergyOutputT4" />
+
+            <TextView
+                android:text="BillingReadings ACTIVE_PEAK_POWER_Output_T4"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView109" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextBillingReadingsActivePeakPowerOutputT4" />
+
+            <TextView
+                android:text="BillingReadings ACTIVE_PEAK_POWER_Output_T4_TIMESTAMP"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView110" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="yyyyMMddHHmmss"
+                android:id="@+id/editTextBillingReadingsActivePeakPowerOutputT4Timestamp" />
+
+            <TextView
+                android:text="BillingReadings ACTIVE_ENERGY_Output_T5"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView111" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:id="@+id/editTextBillingReadingsActiveEnergyOutputT5" />
+
+            <TextView
+                android:text="BillingReadings REACTIVE_ENERGY_Output_T5"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/textView112" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextBillingReadingsReactiveEnergyOutputT5" />
+
+            <TextView
+                android:text="BillingReadings ACTIVE_PEAK_POWER_Output_T5"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView113" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextBillingReadingsActivePeakPowerOutputT5" />
+
+            <TextView
+                android:text="BillingReadings ACTIVE_PEAK_POWER_Output_T5_TIMESTAMP"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView114" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="yyyyMMddHHmmss"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextBillingReadingsActivePeakPowerOutputT5Timestamp" />
+
+            <TextView
+                android:text="BillingReadings ACTIVE_ENERGY_Output_T6"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView115" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextBillingReadingsActiveEnergyOutputT6" />
+
+            <TextView
+                android:text="BillingReadings REACTIVE_ENERGY_Output_T6"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView116" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextBillingReadingsReactiveEnergyOutputT6" />
+
+            <TextView
+                android:text="BillingReadings ACTIVE_PEAK_POWER_Output_T6"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView117" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextBillingReadingsActivePeakPowerOutputT6" />
+
+            <TextView
+                android:text="BillingReadings ACTIVE_PEAK_POWER_Output_T6_TIMESTAMP"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView118" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="yyyyMMddHHmmss"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextBillingReadingsActivePeakPowerOutputT6Timestamp" />
+
+            <TextView
+                android:text="BillingReadings ActiveEnergy"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView119" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextBillingReadingsActiveEnergy" />
+
+            <TextView
+                android:text="BillingReadings ReactiveEnergy"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView120" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextBillingReadingsReactiveEnergy" />
+
+            <TextView
+                android:text="BillingReadings ActivePeakPower"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView121" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextBillingReadingsActivePeakPower" />
+
+            <TextView
+                android:text="BillingReadings ActivePeakPowerTimestamp"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView122" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="yyyyMMddHHmmss"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextBillingReadingsActivePeakPowerTimestamp" />
+
+            <TextView
+                android:text="BillingReadings ActiveEnergy Output"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView123" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextBillingReadingsActiveEnergyOutput" />
+
+            <TextView
+                android:text="BillingReadings ReactiveEnergy Output"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView124" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextBillingReadingsReactiveEnergyOutput" />
+
+            <TextView
+                android:text="BillingReadings ActivePeakPower Output"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView125" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextBillingReadingsActivePeakPowerOutput" />
+
+            <TextView
+                android:text="BillingReadings ActivePeakPowerOutputTimestamp"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView126" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="yyyyMMddHHmmss"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextBillingReadingsActivePeakPowerOutputTimestamp" />
+
+            <TextView
+                android:text="BillingReadings MeasuredVolumesT1"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView127" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextBillingReadingsMeasuredVolumesT1" />
+
+            <TextView
+                android:text="BillingReadings ConvertedVolumesT1"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView128" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextBillingReadingsConvertedVolumesT1" />
+
+            <TextView
+                android:text="BillingReadings MeasuredVolumes"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView129" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextBillingReadingsMeasuredVolumes" />
+
+            <TextView
+                android:text="BillingReadings ConvertedVolumes"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView130" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextBillingReadingsConvertedVolumes" />
+
+            <TextView
+                android:text="AllowancePower"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView131" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberSigned"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editTextAllowancePower" />
+
+            <TextView
+                android:text="ENGAGED_POWER_T1"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textENGAGED_POWER_T1" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberSigned"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editText_ENGAGED_POWER_T1" />
+
+            <TextView
+                android:text="ENGAGED_POWER_T2"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textENGAGED_POWER_T2" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberSigned"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editText_ENGAGED_POWER_T2" />
+
+            <TextView
+                android:text="ENGAGED_POWER_T3"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textENGAGED_POWER_T3" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberSigned"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editText_ENGAGED_POWER_T3" />
+
+
+            <TextView
+                android:text="ENGAGED_POWER_T4"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textENGAGED_POWER_T4" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberSigned"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editText_ENGAGED_POWER_T4" />
+
+            <TextView
+                android:text="ENGAGED_POWER_T5"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textENGAGED_POWER_T5" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberSigned"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editText_ENGAGED_POWER_T5" />
+
+            <TextView
+                android:text="ENGAGED_POWER_T6"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textENGAGED_POWER_T6" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberSigned"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editText_ENGAGED_POWER_T6" />
+
+            <TextView
+                android:text="AVAILABLE_POWER_T1"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textAVAILABLE_POWER_T1" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberSigned"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editText_AVAILABLE_POWER_T1" />
+
+            <TextView
+                android:text="AVAILABLE_POWER_T2"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textAVAILABLE_POWER_T2" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberSigned"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editText_AVAILABLE_POWER_T2" />
+
+            <TextView
+                android:text="AVAILABLE_POWER_T3"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textAVAILABLE_POWER_T3" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberSigned"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editText_AVAILABLE_POWER_T3" />
+
+            <TextView
+                android:text="AVAILABLE_POWER_T4"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textAVAILABLE_POWER_T4" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberSigned"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editText_AVAILABLE_POWER_T4" />
+
+            <TextView
+                android:text="AVAILABLE_POWER_T5"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textAVAILABLE_POWER_T5" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberSigned"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editText_AVAILABLE_POWER_T5" />
+
+            <TextView
+                android:text="AVAILABLE_POWER_T6"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textAVAILABLE_POWER_T6" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberSigned"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editText_AVAILABLE_POWER_T6" />
+
+            <TextView
+                android:text="SupplyPointCode"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView132" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/editTextSupplyPointCode"
+                android:layout_marginBottom="20dp"/>
+
+            <TextView
+                android:text="APPLICATION_INFO HandHeldId"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textViewHandleId" />
+
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/editTextApplicationInfoHandleId"
+                android:layout_marginBottom="20dp"/>
+
+            <TextView
+                android:text="APPLICATION_INFO DEVICE_ID"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textViewDeviceId" />
+
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/editTextApplicationInfoDeviceId"
+                android:layout_marginBottom="20dp"/>
+
+            <TextView
+                android:text="TammMobileBroadcast Outcome Result:"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:id="@+id/textView1132" />
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textMultiLine"
+                android:minHeight="100dp"
+                android:layout_marginBottom="20dp"
+                android:id="@+id/editammMobileBroadcast_outcome_result" />
+
+        </LinearLayout>
+    </ScrollView>
+</RelativeLayout>

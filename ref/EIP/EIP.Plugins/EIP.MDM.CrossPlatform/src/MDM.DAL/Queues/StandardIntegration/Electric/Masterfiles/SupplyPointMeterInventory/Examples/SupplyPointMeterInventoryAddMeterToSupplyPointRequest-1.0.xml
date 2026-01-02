@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tm:SupplyPointMeterInventoryRequest
+	tm:RequestId="9b1caeec-0a17-4568-ad2a-21fbb5001c50"
+	tm:RequestTimestamp="2023-01-01T12:00:00"
+	tm:Action="AddMeterToSupplyPoint"
+	tm:CompanyCode="0001"
+	xmlns:tm="http://tamm.terranovasoftware.eu/masterfiles/supplypointmeterinventory/requests/1.0"
+  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://tamm.terranovasoftware.eu/masterfiles/supplypointmeterinventory/requests/1.0 SupplyPointMeterInventoryRequest-1.0.xsd">
+  <tm:AddMeterToSupplyPoint>
+    <tm:SupplyPointCode>IT005E00000001</tm:SupplyPointCode>
+    <tm:MeterSerialNumber>14T9M5C0000000001</tm:MeterSerialNumber>
+    <tm:InstallationDate>2023-01-01</tm:InstallationDate>
+  </tm:AddMeterToSupplyPoint>
+</tm:SupplyPointMeterInventoryRequest>

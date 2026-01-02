@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Root signature="{B9D9273E-7266-43E0-BF02-97F168593604}" version="14.0">
+	<TestData Description="" Key="{ED1C8BDB-AE52-498F-8852-308E9AA1001A}" Type="{79147B28-EE20-4294-B773-1D3787FBF37B}">
+		<Data>
+			<Extenders>
+				<NodeBitmaps />
+			</Extenders>
+		</Data>
+		<Children>
+			<Operation Type="{206B0810-0B42-45AB-90F5-9F8DF0D669D2}">
+				<Data Description="Click on Telemanagement &gt; Processes" DescriptionEdited="True" TestName="navigateToPath" Unit="HelperLeftMenuNavigation">
+					<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+						<Parameter Name="relativePathSelectorsCommaSeparator" DefVarType="12" DefValueType="0" DefValueValue="0" VarType="8" ValueType="6" ValueValue="//li/span[@id=&apos;GlV0TF0RIQoiOikkNQ&apos;];a[href$=&apos;telemanagement/processes&apos;]" />
+					</Parameters>
+				</Data>
+			</Operation>
+			<Operation Type="{6A1B4CEE-4FB8-46E2-BFBD-403C84342301}">
+				<Data Description="Delays the test execution for the specified time period.">
+					<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+						<Parameter Name="ms" DefVarType="3" VarType="3" ValueType="1" ValueValue="2000" />
+						<Parameter Name="Str" DefVarType="8" DefValueType="6" DefValueValue="" VarType="8" ValueType="6" ValueValue="" />
+					</Parameters>
+				</Data>
+			</Operation>
+			<Operation Type="{206B0810-0B42-45AB-90F5-9F8DF0D669D2}">
+				<Data Description="Click on Telemanagement &gt; Commands" DescriptionEdited="True" TestName="navigateToPath" Unit="HelperLeftMenuNavigation">
+					<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+						<Parameter Name="relativePathSelectorsCommaSeparator" DefVarType="12" DefValueType="0" DefValueValue="0" VarType="8" ValueType="6" ValueValue="//li/span[@id=&apos;GlV0TF0RIQoiOikkNQ&apos;];a[href$=&apos;telemanagement/commands&apos;]" />
+					</Parameters>
+				</Data>
+			</Operation>
+			<Operation Type="{6A1B4CEE-4FB8-46E2-BFBD-403C84342301}">
+				<Data Description="Delays the test execution for the specified time period.">
+					<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+						<Parameter Name="ms" DefVarType="3" VarType="3" ValueType="1" ValueValue="2000" />
+						<Parameter Name="Str" DefVarType="8" DefValueType="6" DefValueValue="" VarType="8" ValueType="6" ValueValue="" />
+					</Parameters>
+				</Data>
+			</Operation>
+			<Operation Type="{206B0810-0B42-45AB-90F5-9F8DF0D669D2}">
+				<Data Description="Click on Configuration &gt; Users &gt; Profiles" DescriptionEdited="True" TestName="navigateToPath" Unit="HelperLeftMenuNavigation">
+					<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+						<Parameter Name="relativePathSelectorsCommaSeparator" DefVarType="12" DefValueType="0" DefValueValue="0" VarType="8" ValueType="6" ValueValue="//li/span[@id=&apos;GlV0Nl0RIQoiOikkNQ&apos;];//li/span[@id=&apos;GlV0Nl8RIQoiOikkNQ&apos;];a[href$=&apos;conf/users/profiles&apos;]" />
+					</Parameters>
+				</Data>
+			</Operation>
+			<Operation Type="{6A1B4CEE-4FB8-46E2-BFBD-403C84342301}">
+				<Data Description="Delays the test execution for the specified time period.">
+					<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+						<Parameter Name="ms" DefVarType="3" VarType="3" ValueType="1" ValueValue="2000" />
+						<Parameter Name="Str" DefVarType="8" DefValueType="6" DefValueValue="" VarType="8" ValueType="6" ValueValue="" />
+					</Parameters>
+				</Data>
+			</Operation>
+			<Operation Type="{206B0810-0B42-45AB-90F5-9F8DF0D669D2}">
+				<Data Description="Click on Configuration &gt; Users &gt; Accounts" DescriptionEdited="True" TestName="navigateToPath" Unit="HelperLeftMenuNavigation">
+					<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+						<Parameter Name="relativePathSelectorsCommaSeparator" DefVarType="12" DefValueType="0" DefValueValue="0" VarType="8" ValueType="6" ValueValue="//li/span[@id=&apos;GlV0Nl0RIQoiOikkNQ&apos;];//li/span[@id=&apos;GlV0Nl8RIQoiOikkNQ&apos;];a[href$=&apos;conf/users/accounts&apos;]" />
+					</Parameters>
+				</Data>
+			</Operation>
+		</Children>
+	</TestData>
+	<Parameters Key="{EBB5342A-5277-462A-98C8-671CE4D22328}">
+		<Parameter0 Name="MenuPath" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="telemanagement/processes" Description="" />
+	</Parameters>
+</Root>

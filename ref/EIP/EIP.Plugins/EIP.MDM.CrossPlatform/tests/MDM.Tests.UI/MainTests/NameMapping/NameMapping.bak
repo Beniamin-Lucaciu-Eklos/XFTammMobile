@@ -1,0 +1,1608 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Root Signature="{5DCBAC3B-D39C-497C-9BE8-744CBADD37AA}" NameMappingVersion="7" SaveImages="0">
+	<Storages Current="0">
+		<Child Name="Default Configuration" />
+	</Storages>
+	<Nodes Name="NameMapping" Key="{BE401E45-B2D6-4FBA-931A-C2117D5C51AD}">
+		<Children>
+			<Child Name="Sys" Key="{4081D337-375A-43BB-AE5C-9570738AA73E}">
+				<Properties>
+					<Property Name="Name">
+						<Value Value="Sys" />
+					</Property>
+				</Properties>
+				<Children>
+					<Child Name="browser" Key="{63ECECB1-0E9A-4A4F-936C-38BFB53245B4}">
+						<TypeInfo Item0="{1C9F54AE-A4EA-40E7-AEDB-9D8462DE5102}" />
+						<Properties>
+							<Property Name="ObjectType">
+								<Value Value="Browser" />
+							</Property>
+							<Property Name="FullName">
+								<Value Value="Sys.Browser(&quot;firefox&quot;)" />
+							</Property>
+						</Properties>
+						<Children>
+							<Child Name="pageTamm" Key="{D2E8C493-D78D-45C1-86F8-54E640DEB46B}">
+								<Image FileName="1386404846" Left="8" Top="138" Right="1928" Bottom="1048" />
+								<TypeInfo Item0="{48FB2F19-5E9A-45E0-AE84-1BA3D34E17C2}" />
+								<Properties>
+									<Property Name="ObjectType">
+										<Value Value="Page" />
+									</Property>
+									<Property Name="URL">
+										<Value Value="http://twswebtest.terranovasoftware.eu/tamm3/" />
+									</Property>
+								</Properties>
+								<Children>
+									<Child Name="btnLogin" Key="{51F60A1A-4A9F-4131-BEBC-28149B8A7682}" ExtendedFind="True">
+										<Image FileName="-763241758" Left="545" Top="648" Right="940" Bottom="682" />
+										<TypeInfo Item0="{DEA6494F-1F48-4E5B-914A-E7C3CAD3FEB3}" />
+										<Properties>
+											<Property Name="ObjectType">
+												<Value Value="Link" />
+											</Property>
+											<Property Name="idStr">
+												<Value Value="*cLoginAccess_btnLogin" />
+											</Property>
+										</Properties>
+									</Child>
+									<Child Name="textnodeLblform" Key="{73907895-B6B9-4DF2-BF2E-BFD6F2BBCE5A}" ExtendedFind="True">
+										<Image FileName="-1659855593" Left="751" Top="499" Right="948" Bottom="522" />
+										<TypeInfo Item0="{186CDE2F-744C-4961-B0F8-654D62871A3D}" />
+										<Properties>
+											<Property Name="ObjectType">
+												<Value Value="TextNode" />
+											</Property>
+											<Property Name="idStr">
+												<Value Value="*cLoginAccess_lblForm" />
+											</Property>
+										</Properties>
+									</Child>
+									<Child Name="passwordboxTxtpassword" Key="{8DA36860-1509-4C1D-A6DC-3A526AA2BE0C}" ExtendedFind="True">
+										<Image FileName="-1790481674" Left="545" Top="604" Right="940" Bottom="638" />
+										<TypeInfo Item0="{B15CF99A-8F63-4D79-8DCC-842EE51A4A79}" />
+										<Properties>
+											<Property Name="ObjectType">
+												<Value Value="PasswordBox" />
+											</Property>
+											<Property Name="idStr">
+												<Value Value="*cLoginAccess_txtPassword" />
+											</Property>
+										</Properties>
+									</Child>
+									<Child Name="textboxTxtuser" Key="{EC171F08-45A1-4F46-9A66-F4AF3F984C4D}" ExtendedFind="True">
+										<Image FileName="1404104261" Left="553" Top="568" Right="948" Bottom="602" />
+										<TypeInfo Item0="{B15CF99A-8F63-4D79-8DCC-842EE51A4A79}" />
+										<Properties>
+											<Property Name="ObjectType">
+												<Value Value="Textbox" />
+											</Property>
+											<Property Name="idStr">
+												<Value Value="*cLoginAccess_txtUser" />
+											</Property>
+										</Properties>
+									</Child>
+								</Children>
+							</Child>
+							<Child Name="pageTammWelcome" Key="{14850EF0-171A-43C4-A7C4-4D161D142A53}">
+								<Image FileName="1578045826" Left="8" Top="138" Right="1928" Bottom="1048" />
+								<TypeInfo Item0="{48FB2F19-5E9A-45E0-AE84-1BA3D34E17C2}" />
+								<Properties>
+									<Property Name="ObjectType">
+										<Value Value="Page" />
+									</Property>
+									<Property Name="URL">
+										<Value Value="http://twswebtest.terranovasoftware.eu/tamm3/welcome" />
+									</Property>
+								</Properties>
+								<Children>
+									<Child Name="dropdownCompanySelection" Key="{2D4F872A-84AF-4F13-89E7-344299899A8F}">
+										<Image FileName="-309605906" Left="408" Top="326" Right="841" Bottom="359" />
+										<TypeInfo Item0="{186CDE2F-744C-4961-B0F8-654D62871A3D}" />
+										<Selectors>
+											<Selector>
+												<Value Value="//kendo-dropdownlist[@name=&apos;holdSelect&apos;]" />
+											</Selector>
+										</Selectors>
+									</Child>
+									<Child Name="buttonContinua" Key="{79D2F786-055E-46DA-9BBA-68E65A481FA7}">
+										<Image FileName="322114118" Left="1119" Top="400" Right="1201" Bottom="435" />
+										<TypeInfo Item0="{17C6C1A7-EF7E-4271-A6B0-4159D88F1216}" />
+										<Selectors>
+											<Selector>
+												<Value Value="//button[text()=&apos;Continua&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="//button[@class=&apos;btn btn-primary&apos;]" />
+											</Selector>
+										</Selectors>
+									</Child>
+									<Child Name="linkProcessi" Key="{8CCE571A-D27F-4C7B-96E7-EC5E6BBD90EA}">
+										<Image FileName="784957126" Left="8" Top="341" Right="228" Bottom="386" />
+										<TypeInfo Item0="{9761B935-427B-4749-81A9-5CECA9D4893F}" />
+										<Selectors>
+											<Selector>
+												<Value Value="a[href=&apos;/tamm3/mdm/telemanagement/processes&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="//a[contains(., &apos;Processi&apos;)]" />
+											</Selector>
+											<Selector>
+												<Value Value="[href=&apos;/tamm3/mdm/telemanagement/processes&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="//a[contains(@href, &apos;/tamm3/mdm/telemanagement/processes&apos;)]" />
+											</Selector>
+											<Selector>
+												<Value Value="//li[3]/div/a" />
+											</Selector>
+										</Selectors>
+									</Child>
+									<Child Name="textnode4" Key="{E795FC8E-4F37-4B3F-91CB-95C9BD9C6C7B}">
+										<Image FileName="59022748" Left="8" Top="519" Right="211" Bottom="564" />
+										<TypeInfo Item0="{186CDE2F-744C-4961-B0F8-654D62871A3D}" />
+										<Selectors>
+											<Selector>
+												<Value Value="//span[contains(text(), &apos;Telegestione&apos;)]" />
+											</Selector>
+											<Selector>
+												<Value Value=".ng-star-inserted:nth-child(7) &gt; .nav-link" />
+											</Selector>
+											<Selector>
+												<Value Value="//li[7]/span" />
+											</Selector>
+										</Selectors>
+									</Child>
+									<Child Name="bottomContinuePanel" Key="{B0661E50-43DF-4A26-B008-DD3E7C0D56B7}">
+										<Image FileName="-1953858550" Left="391" Top="376" Right="889" Bottom="444" />
+										<TypeInfo Item0="{550FD3FE-E456-4776-9FB5-BB4C1C4A37F7}" />
+										<Selectors>
+											<Selector>
+												<Value Value="[aria-hidden=&apos;false&apos;] .modal-footer" />
+											</Selector>
+											<Selector>
+												<Value Value="(//div[contains(.,&apos;Continua&apos;)])[5]" />
+											</Selector>
+											<Selector>
+												<Value Value="//div/div[3]" />
+											</Selector>
+										</Selectors>
+									</Child>
+									<Child Name="textnodeDEMOReti" Key="{180C4AF6-BC91-43D1-8178-E70A37717523}" ExtendedFind="True">
+										<TypeInfo Item0="{186CDE2F-744C-4961-B0F8-654D62871A3D}" />
+										<Properties>
+											<Property Name="ObjectType">
+												<Value Value="TextNode" />
+											</Property>
+											<Property Name="ObjectIdentifier">
+												<Value Value="7" Type="0" />
+											</Property>
+										</Properties>
+									</Child>
+								</Children>
+							</Child>
+							<Child Name="pageTammProcesses" Key="{AD870176-077D-47D0-A33C-19E29EFA9579}">
+								<Image FileName="-429492104" Left="8" Top="138" Right="1928" Bottom="1048" />
+								<TypeInfo Item0="{48FB2F19-5E9A-45E0-AE84-1BA3D34E17C2}" />
+								<Properties>
+									<Property Name="ObjectType">
+										<Value Value="Page" />
+									</Property>
+									<Property Name="URL">
+										<Value Value="http://twswebtest.terranovasoftware.eu/tamm3/mdm/telemanagement/processes" />
+									</Property>
+								</Properties>
+								<Children>
+									<Child Name="textnodeNuovo" Key="{9B1EFAD6-A36D-40E3-B78F-A8B7E45EEAC3}">
+										<Image FileName="-1646498244" Left="1609" Top="344" Right="1767" Bottom="386" />
+										<TypeInfo Item0="{186CDE2F-744C-4961-B0F8-654D62871A3D}" />
+										<Selectors>
+											<Selector>
+												<Value Value="//li[text()=&apos;Nuovo&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value=".dropdown-item:nth-child(1)" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[@id=&apos;grid-filters&apos;]/div[6]/div/li" />
+											</Selector>
+											<Selector>
+												<Value Value="//div/li" />
+											</Selector>
+										</Selectors>
+									</Child>
+									<Child Name="textnodeProcType" Key="{1067B137-FD6C-4EEB-AE89-B7EEDC4CED0D}">
+										<Image FileName="1202987258" Left="701" Top="387" Right="1038" Bottom="420" />
+										<TypeInfo Item0="{186CDE2F-744C-4961-B0F8-654D62871A3D}" />
+										<Selectors>
+											<Selector>
+												<Value Value="//kendo-dropdownlist[@name=&apos;procType&apos;]" />
+											</Selector>
+										</Selectors>
+									</Child>
+									<Child Name="textnodeAllineamentoHES1" Key="{193A21E3-2BFF-4D2F-ADA0-E1C718BA34E8}" ExtendedFind="True">
+										<TypeInfo Item0="{186CDE2F-744C-4961-B0F8-654D62871A3D}" />
+										<Properties>
+											<Property Name="ObjectType">
+												<Value Value="TextNode" />
+											</Property>
+											<Property Name="contentText">
+												<Value Value="Allineamento HES" />
+											</Property>
+										</Properties>
+									</Child>
+									<Child Name="textBoxDataEsecuzione" Key="{F5F41E24-549F-4560-BFCC-A949AEA3F2E8}">
+										<Image FileName="1832484090" Left="1809" Top="493" Right="1838" Bottom="524" />
+										<TypeInfo Item0="{186CDE2F-744C-4961-B0F8-654D62871A3D}" />
+										<Selectors>
+											<Selector>
+												<Value Value="//kendo-datepicker[@name=&apos;cnt25&apos;]//input" />
+											</Selector>
+										</Selectors>
+									</Child>
+									<Child Name="dropdownTipoCommand" Key="{C92084D7-3A25-4E42-BE6C-D26487F2E20F}">
+										<Image FileName="-1733194320" Left="300" Top="749" Right="642" Bottom="782" />
+										<TypeInfo Item0="{186CDE2F-744C-4961-B0F8-654D62871A3D}" />
+										<Selectors>
+											<Selector>
+												<Value Value="//mdm-hes-update-electric/div[@class=&apos;row&apos;][1]//kendo-dropdownlist" />
+											</Selector>
+										</Selectors>
+									</Child>
+									<Child Name="dropdownTipoCommandSelectItemHesCreation" Key="{D44E468C-146A-4E69-88AE-4223C365B1CD}" ExtendedFind="True">
+										<TypeInfo Item0="{186CDE2F-744C-4961-B0F8-654D62871A3D}" />
+										<Properties>
+											<Property Name="ObjectType">
+												<Value Value="TextNode" />
+											</Property>
+											<Property Name="contentText">
+												<Value Value="Creazione anagrafica in Hes" />
+											</Property>
+										</Properties>
+									</Child>
+									<Child Name="textboxIdDeviceCnt16" Key="{D2626DE2-29F7-4D8B-80CE-24D5C1D820A9}" ExtendedFind="True">
+										<Image FileName="-430813953" Left="299" Top="349" Right="505" Bottom="384" />
+										<TypeInfo Item0="{B15CF99A-8F63-4D79-8DCC-842EE51A4A79}" />
+										<Properties>
+											<Property Name="ObjectType">
+												<Value Value="Textbox" />
+											</Property>
+											<Property Name="ObjectIdentifier">
+												<Value Value="cnt16" />
+											</Property>
+										</Properties>
+									</Child>
+									<Child Name="textboxHwVersionCnt30" Key="{4380D52A-B032-4277-B7B6-F26C1E7E83DF}" ExtendedFind="True">
+										<Image FileName="1699532891" Left="1360" Top="816" Right="1566" Bottom="851" />
+										<TypeInfo Item0="{B15CF99A-8F63-4D79-8DCC-842EE51A4A79}" />
+										<Properties>
+											<Property Name="ObjectType">
+												<Value Value="Textbox" />
+											</Property>
+											<Property Name="ObjectIdentifier">
+												<Value Value="cnt30" />
+											</Property>
+										</Properties>
+									</Child>
+									<Child Name="textboxSwVersionCnt31" Key="{DBD2D412-616C-4936-9B2A-68F8DA37C0B9}" ExtendedFind="True">
+										<Image FileName="1072378887" Left="1635" Top="696" Right="1841" Bottom="731" />
+										<TypeInfo Item0="{B15CF99A-8F63-4D79-8DCC-842EE51A4A79}" />
+										<Properties>
+											<Property Name="ObjectType">
+												<Value Value="Textbox" />
+											</Property>
+											<Property Name="ObjectIdentifier">
+												<Value Value="cnt31" />
+											</Property>
+										</Properties>
+									</Child>
+									<Child Name="textboxMetrologicalSwVersionCnt32" Key="{88885B67-43E9-4F87-960F-31E8B7276473}" ExtendedFind="True">
+										<Image FileName="-1462495166" Left="300" Top="771" Right="506" Bottom="806" />
+										<TypeInfo Item0="{B15CF99A-8F63-4D79-8DCC-842EE51A4A79}" />
+										<Properties>
+											<Property Name="ObjectType">
+												<Value Value="Textbox" />
+											</Property>
+											<Property Name="ObjectIdentifier">
+												<Value Value="cnt32" />
+											</Property>
+										</Properties>
+									</Child>
+									<Child Name="textboxCalendarCodeCnt34" Key="{E73AABFA-EF94-400D-B177-61DD1C272254}" ExtendedFind="True">
+										<Image FileName="598015973" Left="826" Top="763" Right="1032" Bottom="798" />
+										<TypeInfo Item0="{B15CF99A-8F63-4D79-8DCC-842EE51A4A79}" />
+										<Properties>
+											<Property Name="ObjectType">
+												<Value Value="Textbox" />
+											</Property>
+											<Property Name="ObjectIdentifier">
+												<Value Value="cnt34" />
+											</Property>
+										</Properties>
+									</Child>
+									<Child Name="numberinputReadingDayCnt20" Key="{A5023377-F786-4183-B3E6-0B4937737A3F}" ExtendedFind="True">
+										<Image FileName="-1563038859" Left="1367" Top="424" Right="1604" Bottom="459" />
+										<TypeInfo Item0="{B15CF99A-8F63-4D79-8DCC-842EE51A4A79}" />
+										<Properties>
+											<Property Name="ObjectIdentifier">
+												<Value Value="cnt20" />
+											</Property>
+											<Property Name="type">
+												<Value Value="number" />
+											</Property>
+										</Properties>
+									</Child>
+									<Child Name="numberinputMonthReadingCnt21" Key="{2FC57C29-6FD4-4442-8BFA-F2F1448E9F06}" ExtendedFind="True">
+										<Image FileName="984870098" Left="1635" Top="771" Right="1841" Bottom="806" />
+										<TypeInfo Item0="{B15CF99A-8F63-4D79-8DCC-842EE51A4A79}" />
+										<Properties>
+											<Property Name="type">
+												<Value Value="number" />
+											</Property>
+											<Property Name="ObjectIdentifier">
+												<Value Value="cnt21" />
+											</Property>
+											<Property Name="Name">
+												<Value Value="NumberInput(&quot;cnt21&quot;)" />
+											</Property>
+										</Properties>
+									</Child>
+									<Child Name="numberinputReadingRecurrenceCnt22" Key="{5E28AE37-2F5D-4908-A9CD-D75FABE47D05}" ExtendedFind="True">
+										<Image FileName="2044819026" Left="299" Top="499" Right="505" Bottom="534" />
+										<TypeInfo Item0="{B15CF99A-8F63-4D79-8DCC-842EE51A4A79}" />
+										<Properties>
+											<Property Name="ObjectIdentifier">
+												<Value Value="cnt22" />
+											</Property>
+											<Property Name="type">
+												<Value Value="number" />
+											</Property>
+										</Properties>
+									</Child>
+									<Child Name="buttonProcced" Key="{83696BA7-EC80-4EC5-92BB-B15CE128A910}">
+										<Image FileName="-369201764" Left="1723" Top="651" Right="1813" Bottom="686" />
+										<TypeInfo Item0="{17C6C1A7-EF7E-4271-A6B0-4159D88F1216}" />
+										<Selectors>
+											<Selector>
+												<Value Value="//mdm-process-create-detail//form//div[@class=&apos;detail-footer ng-star-inserted&apos;]/button[1]" />
+											</Selector>
+										</Selectors>
+									</Child>
+									<Child Name="textboxSerialNumber" Key="{0BF2CB02-FCFB-4DE1-B766-6E8D8DD3D24C}">
+										<Image FileName="1126769834" Left="300" Top="435" Right="537" Bottom="470" />
+										<TypeInfo Item0="{B15CF99A-8F63-4D79-8DCC-842EE51A4A79}" />
+										<Selectors>
+											<Selector>
+												<Value Value="//mdm-spid-general-filter/div[2]/input" />
+											</Selector>
+										</Selectors>
+									</Child>
+									<Child Name="RecordGridForSelectionPdm" Key="{6BBF3B97-86B7-4265-AFA8-3FED9F95FB50}">
+										<Image FileName="362407312" Left="717" Top="422" Right="971" Bottom="452" />
+										<TypeInfo Item0="{20BE87C6-11BB-49CE-965D-12DB5A8361BC}" />
+										<Selectors>
+											<Selector>
+												<Value Value="#k-grid1-r1c1" />
+											</Selector>
+											<Selector>
+												<Value Value="//td[text()=&apos;Regolare&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="//td[@id=&apos;k-grid1-r1c1&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[@id=&apos;mainContainer&apos;]/div/div/mdm-processes/core-repository-details/mdm-process-create-detail/core-container-detail/div/core-content-detail/div/div/div[2]/form/div/div[2]/div[2]/kendo-grid/div/kendo-grid-list/div[2]/div/table/tbody/tr/td" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[2]/div[2]/kendo-grid/div/kendo-grid-list/div[2]/div/table/tbody/tr/td" />
+											</Selector>
+										</Selectors>
+									</Child>
+									<Child Name="buttonSalva" Key="{2479A011-6B9C-42F9-B6D7-EFDADC6D1C3A}">
+										<Image FileName="-1531559456" Left="1724" Top="998" Right="1814" Bottom="1033" />
+										<TypeInfo Item0="{17C6C1A7-EF7E-4271-A6B0-4159D88F1216}" />
+										<Selectors>
+											<Selector>
+												<Value Value="[type=&apos;submit&apos;]:nth-child(2)" />
+											</Selector>
+											<Selector>
+												<Value Value="(//button[contains(.,&apos;Salva&apos;)])[2]" />
+											</Selector>
+											<Selector>
+												<Value Value="(//button[@type=&apos;submit&apos;])[4]" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[@id=&apos;mainContainer&apos;]/div/div/mdm-processes/core-repository-details/mdm-process-create-detail/core-container-detail/div/core-content-detail/div/div/div[2]/form/div[2]/button[2]" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[2]/button[2]" />
+											</Selector>
+										</Selectors>
+									</Child>
+									<Child Name="buttonAzioni" Key="{38EDA81F-CEA7-40C6-A811-08BDA2C9B892}">
+										<Image FileName="-2095185277" Left="959" Top="293" Right="999" Bottom="328" />
+										<TypeInfo Item0="{17C6C1A7-EF7E-4271-A6B0-4159D88F1216}" />
+										<Selectors>
+											<Selector>
+												<Value Value="[title=&apos;Azioni&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="(//button[@type=&apos;button&apos;])[16]" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[@id=&apos;grid-filters&apos;]/div[6]/button" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[2]/div[6]/button" />
+											</Selector>
+										</Selectors>
+									</Child>
+									<Child Name="textboxDataScaden" Key="{1A266AE4-EB12-4F33-AB6E-0DF702888B8A}">
+										<Image FileName="1553032457" Left="1011" Top="381" Right="1155" Bottom="414" />
+										<TypeInfo Item0="{B15CF99A-8F63-4D79-8DCC-842EE51A4A79}" />
+										<Selectors>
+											<Selector>
+												<Value Value="//kendo-datepicker[@name=&apos;dueDate&apos;]//input" />
+											</Selector>
+										</Selectors>
+									</Child>
+									<Child Name="searchBarProcType" Key="{90AA24D0-A37D-4600-9D41-31910CD3D9AE}">
+										<Image FileName="1573009260" Left="23" Top="6" Right="143" Bottom="39" />
+										<TypeInfo Item0="{B15CF99A-8F63-4D79-8DCC-842EE51A4A79}" />
+										<Selectors>
+											<Selector>
+												<Value Value="//form[@id=&apos;formGlobalSearch&apos;]/core-filter-search/mdm-telemanagement-processes-filter//kendo-multiselect//kendo-searchbar//input" />
+											</Selector>
+											<Selector>
+												<Value Value="//kendo-searchbar/input" Enabled="False" />
+											</Selector>
+										</Selectors>
+									</Child>
+									<Child Name="buttonSearchResults" Key="{42B65291-0D88-4329-B970-1EA12CD756F4}">
+										<Image FileName="-1419925486" Left="22" Top="413" Right="216" Bottom="450" />
+										<TypeInfo Item0="{17C6C1A7-EF7E-4271-A6B0-4159D88F1216}" />
+										<Selectors>
+											<Selector>
+												<Value Value="button[form=&apos;formGlobalSearch&apos;]" />
+											</Selector>
+										</Selectors>
+									</Child>
+									<Child Name="panel" Key="{5B63316A-9A44-4B9F-93B8-ABA16DBD4121}">
+										<Image FileName="1762597533" Left="674" Top="255" Right="1057" Bottom="341" />
+										<TypeInfo Item0="{550FD3FE-E456-4776-9FB5-BB4C1C4A37F7}" />
+										<Selectors>
+											<Selector>
+												<Value Value="a:nth-child(2) &gt; .arrowPanel" />
+											</Selector>
+											<Selector>
+												<Value Value="(//div[contains(.,&apos;Step&apos;)])[12]" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[@id=&apos;mainContainer&apos;]/div/div/mdm-processes/core-repository-details/mdm-process-detail/core-container-detail/div/core-content-detail/div/div/div[2]/form/div/div/a[2]/div" />
+											</Selector>
+											<Selector>
+												<Value Value="//a[2]/div" />
+											</Selector>
+										</Selectors>
+									</Child>
+									<Child Name="panelMdmCommand" Key="{E5BBF3E9-4E5E-4078-B7D4-D7BF678CDDD5}">
+										<Image FileName="322043043" Left="279" Top="222" Right="1928" Bottom="520" />
+										<TypeInfo Item0="{550FD3FE-E456-4776-9FB5-BB4C1C4A37F7}" />
+										<Selectors>
+											<Selector>
+												<Value Value="mdm-command" />
+											</Selector>
+										</Selectors>
+									</Child>
+									<Child Name="buttonAnnullaProcesso" Key="{16EBBB1A-2F57-4A54-BABE-B8C630B54D9C}">
+										<Image FileName="2111786327" Left="1792" Top="998" Right="1908" Bottom="1033" />
+										<TypeInfo Item0="{17C6C1A7-EF7E-4271-A6B0-4159D88F1216}" />
+										<Selectors>
+											<Selector>
+												<Value Value="//button[text()=&apos;Annulla processo&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value=".detail-footer &gt; [type=&apos;button&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="(//button[@type=&apos;button&apos;])[42]" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[@id=&apos;mainContainer&apos;]/div/div/mdm-processes/core-repository-details/mdm-process-detail/core-container-detail/div/core-content-detail/div/div/div[2]/form/div[2]/button" />
+											</Selector>
+											<Selector>
+												<Value Value="//form/div[2]/button" />
+											</Selector>
+										</Selectors>
+									</Child>
+									<Child Name="panelMaincontainer" Key="{78D384BA-4CCA-4023-89D4-8C2ACA94B2FA}" ExtendedFind="True">
+										<Image FileName="611852909" Left="229" Top="177" Right="1929" Bottom="726" />
+										<TypeInfo Item0="{550FD3FE-E456-4776-9FB5-BB4C1C4A37F7}" />
+										<Properties>
+											<Property Name="ObjectType">
+												<Value Value="Panel" />
+											</Property>
+											<Property Name="idStr">
+												<Value Value="mainContainer" />
+											</Property>
+										</Properties>
+										<Children>
+											<Child Name="panel" Key="{1463F0D5-57D2-4B8A-ADDC-6F7A0106B0E4}">
+												<Image FileName="611852909" Left="259" Top="177" Right="1899" Bottom="726" />
+												<TypeInfo Item0="{550FD3FE-E456-4776-9FB5-BB4C1C4A37F7}" />
+												<Properties>
+													<Property Name="ObjectType">
+														<Value Value="Panel" />
+													</Property>
+												</Properties>
+											</Child>
+										</Children>
+									</Child>
+									<Child Name="form" Key="{4C407ACE-5A5D-42A7-A4DC-D51495E857F7}">
+										<Image FileName="1934883911" Left="280" Top="222" Right="1929" Bottom="724" />
+										<TypeInfo Item0="{550FD3FE-E456-4776-9FB5-BB4C1C4A37F7}" />
+										<Selectors>
+											<Selector>
+												<Value Value="//form[contains(., &apos;Step&apos;)]" />
+											</Selector>
+											<Selector>
+												<Value Value=".card-body &gt; .h-100" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[@id=&apos;mainContainer&apos;]/div/div/mdm-processes/core-repository-details/mdm-process-create-detail/core-container-detail/div/core-content-detail/div/div/div[2]/form" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[2]/form" />
+											</Selector>
+										</Selectors>
+									</Child>
+									<Child Name="textboxWorkForceExecutionTimestamp" Key="{EB27E3C9-BE6E-46AE-870D-5B26A23C3DF3}">
+										<Image FileName="-964334514" Left="703" Top="631" Right="1009" Bottom="664" />
+										<TypeInfo Item0="{B15CF99A-8F63-4D79-8DCC-842EE51A4A79}" />
+										<Selectors>
+											<Selector>
+												<Value Value="//kendo-datepicker[@name=&apos;workForceExecutionTimestamp&apos;]//input" />
+											</Selector>
+										</Selectors>
+									</Child>
+									<Child Name="textboxCnt26" Key="{3516FDFC-669D-4BC3-B5BB-D26E081AD884}">
+										<Image FileName="1708925192" Left="1101" Top="524" Right="1472" Bottom="559" />
+										<TypeInfo Item0="{B15CF99A-8F63-4D79-8DCC-842EE51A4A79}" />
+										<Selectors>
+											<Selector>
+												<Value Value="*[name=&apos;cnt26&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="input[aria-describedby=&apos;tooltip-32&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="[name=&apos;cnt26&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="//input[@name=&apos;cnt26&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[@id=&apos;mainContainer&apos;]/div/div/mdm-processes/core-repository-details/mdm-process-create-detail/core-container-detail/div/core-content-detail/div/div/div[2]/form/div/div[3]/div/div[2]/div[2]/mdm-command/mdm-hes-update-electric/mdm-removal-device-hes-electric-v1/div/div[4]/div/div/input" />
+											</Selector>
+											<Selector>
+												<Value Value="//div/div[4]/div/div/input" />
+											</Selector>
+										</Selectors>
+									</Child>
+									<Child Name="numberinputCnt3" Key="{046AECA4-B505-4C27-B2BB-872E168EFA1F}">
+										<Image FileName="-1036397263" Left="833" Top="418" Right="1039" Bottom="453" />
+										<TypeInfo Item0="{B15CF99A-8F63-4D79-8DCC-842EE51A4A79}" />
+										<Selectors>
+											<Selector>
+												<Value Value="*[name=&apos;cnt3&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="input[aria-describedby=&apos;tooltip-33&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="[name=&apos;cnt3&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="(//input[@type=&apos;number&apos;])[3]" />
+											</Selector>
+											<Selector>
+												<Value Value="//input[@name=&apos;cnt3&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[@id=&apos;mainContainer&apos;]/div/div/mdm-processes/core-repository-details/mdm-process-create-detail/core-container-detail/div/core-content-detail/div/div/div[2]/form/div/div[3]/div/div[2]/div[2]/mdm-command/mdm-supply-activation-electric-v1/div/div[4]/div/div/input" />
+											</Selector>
+											<Selector>
+												<Value Value="//div/div[4]/div/div/input" />
+											</Selector>
+										</Selectors>
+									</Child>
+									<Child Name="numberinputCnt4" Key="{4C9BFECD-040E-46BF-943F-A2E8526D51D0}">
+										<Image FileName="-878093544" Left="1100" Top="418" Right="1306" Bottom="453" />
+										<TypeInfo Item0="{B15CF99A-8F63-4D79-8DCC-842EE51A4A79}" />
+										<Selectors>
+											<Selector>
+												<Value Value="*[name=&apos;cnt4&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="input[aria-describedby=&apos;tooltip-34&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="[name=&apos;cnt4&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="(//input[@type=&apos;number&apos;])[4]" />
+											</Selector>
+											<Selector>
+												<Value Value="//input[@name=&apos;cnt4&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[@id=&apos;mainContainer&apos;]/div/div/mdm-processes/core-repository-details/mdm-process-create-detail/core-container-detail/div/core-content-detail/div/div/div[2]/form/div/div[3]/div/div[2]/div[2]/mdm-command/mdm-supply-activation-electric-v1/div/div[5]/div/div/input" />
+											</Selector>
+											<Selector>
+												<Value Value="//div/div[5]/div/div/input" />
+											</Selector>
+										</Selectors>
+									</Child>
+									<Child Name="numberinputCnt5" Key="{B5E3E30D-003C-4967-BCE5-E3A910C2CF03}">
+										<Image FileName="-534982284" Left="1367" Top="418" Right="1573" Bottom="453" />
+										<TypeInfo Item0="{B15CF99A-8F63-4D79-8DCC-842EE51A4A79}" />
+										<Selectors>
+											<Selector>
+												<Value Value="*[name=&apos;cnt5&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="input[aria-describedby=&apos;tooltip-35&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="[name=&apos;cnt5&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="(//input[@type=&apos;number&apos;])[5]" />
+											</Selector>
+											<Selector>
+												<Value Value="//input[@name=&apos;cnt5&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[@id=&apos;mainContainer&apos;]/div/div/mdm-processes/core-repository-details/mdm-process-create-detail/core-container-detail/div/core-content-detail/div/div/div[2]/form/div/div[3]/div/div[2]/div[2]/mdm-command/mdm-supply-activation-electric-v1/div/div[6]/div/div/input" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[6]/div/div/input" />
+											</Selector>
+										</Selectors>
+									</Child>
+									<Child Name="numberinputCnt6" Key="{E6448973-5945-4FDB-A090-87DA26240705}">
+										<Image FileName="1155866968" Left="1634" Top="418" Right="1840" Bottom="453" />
+										<TypeInfo Item0="{B15CF99A-8F63-4D79-8DCC-842EE51A4A79}" />
+										<Selectors>
+											<Selector>
+												<Value Value="*[name=&apos;cnt6&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="input[aria-describedby=&apos;tooltip-36&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="[name=&apos;cnt6&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="(//input[@type=&apos;number&apos;])[6]" />
+											</Selector>
+											<Selector>
+												<Value Value="//input[@name=&apos;cnt6&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[@id=&apos;mainContainer&apos;]/div/div/mdm-processes/core-repository-details/mdm-process-create-detail/core-container-detail/div/core-content-detail/div/div/div[2]/form/div/div[3]/div/div[2]/div[2]/mdm-command/mdm-supply-activation-electric-v1/div/div[7]/div/div/input" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[7]/div/div/input" />
+											</Selector>
+										</Selectors>
+									</Child>
+									<Child Name="numberinputCnt7" Key="{DB539AFD-43A8-44AA-89A3-76DB6404D84A}">
+										<Image FileName="-1814577572" Left="300" Top="493" Right="506" Bottom="528" />
+										<TypeInfo Item0="{B15CF99A-8F63-4D79-8DCC-842EE51A4A79}" />
+										<Selectors>
+											<Selector>
+												<Value Value="*[name=&apos;cnt7&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="input[aria-describedby=&apos;tooltip-37&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="[name=&apos;cnt7&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="(//input[@type=&apos;number&apos;])[7]" />
+											</Selector>
+											<Selector>
+												<Value Value="//input[@name=&apos;cnt7&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[@id=&apos;mainContainer&apos;]/div/div/mdm-processes/core-repository-details/mdm-process-create-detail/core-container-detail/div/core-content-detail/div/div/div[2]/form/div/div[3]/div/div[2]/div[2]/mdm-command/mdm-supply-activation-electric-v1/div/div[8]/div/div/input" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[8]/div/div/input" />
+											</Selector>
+										</Selectors>
+									</Child>
+									<Child Name="numberinputCnt8" Key="{CB5E6F7A-73C3-4C8A-B4B6-7DD47EE8A0D1}">
+										<Image FileName="-296510633" Left="567" Top="493" Right="773" Bottom="528" />
+										<TypeInfo Item0="{B15CF99A-8F63-4D79-8DCC-842EE51A4A79}" />
+										<Selectors>
+											<Selector>
+												<Value Value="*[name=&apos;cnt8&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="input[aria-describedby=&apos;tooltip-38&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="[name=&apos;cnt8&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="(//input[@type=&apos;number&apos;])[8]" />
+											</Selector>
+											<Selector>
+												<Value Value="//input[@name=&apos;cnt8&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[@id=&apos;mainContainer&apos;]/div/div/mdm-processes/core-repository-details/mdm-process-create-detail/core-container-detail/div/core-content-detail/div/div/div[2]/form/div/div[3]/div/div[2]/div[2]/mdm-command/mdm-supply-activation-electric-v1/div/div[9]/div/div/input" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[9]/div/div/input" />
+											</Selector>
+										</Selectors>
+									</Child>
+									<Child Name="numberinputCnt9" Key="{67E56BB8-A937-436F-B086-1E6A8684E260}">
+										<Image FileName="-1579399757" Left="834" Top="507" Right="1040" Bottom="542" />
+										<TypeInfo Item0="{B15CF99A-8F63-4D79-8DCC-842EE51A4A79}" />
+										<Selectors>
+											<Selector>
+												<Value Value="*[name=&apos;cnt9&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="input[aria-describedby=&apos;tooltip-39&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="[name=&apos;cnt9&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="(//input[@type=&apos;number&apos;])[9]" />
+											</Selector>
+											<Selector>
+												<Value Value="//input[@name=&apos;cnt9&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[@id=&apos;mainContainer&apos;]/div/div/mdm-processes/core-repository-details/mdm-process-create-detail/core-container-detail/div/core-content-detail/div/div/div[2]/form/div/div[3]/div/div[2]/div[2]/mdm-command/mdm-supply-activation-electric-v1/div/div[10]/div/div/input" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[10]/div/div/input" />
+											</Selector>
+										</Selectors>
+									</Child>
+									<Child Name="numberinputCnt10" Key="{5292FBEF-2C54-497C-9659-DF1E6E4F10F0}">
+										<Image FileName="1474314536" Left="1101" Top="507" Right="1307" Bottom="542" />
+										<TypeInfo Item0="{B15CF99A-8F63-4D79-8DCC-842EE51A4A79}" />
+										<Selectors>
+											<Selector>
+												<Value Value="*[name=&apos;cnt10&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="input[aria-describedby=&apos;tooltip-40&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="[name=&apos;cnt10&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="(//input[@type=&apos;number&apos;])[10]" />
+											</Selector>
+											<Selector>
+												<Value Value="//input[@name=&apos;cnt10&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[@id=&apos;mainContainer&apos;]/div/div/mdm-processes/core-repository-details/mdm-process-create-detail/core-container-detail/div/core-content-detail/div/div/div[2]/form/div/div[3]/div/div[2]/div[2]/mdm-command/mdm-supply-activation-electric-v1/div/div[11]/div/div/input" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[11]/div/div/input" />
+											</Selector>
+										</Selectors>
+									</Child>
+									<Child Name="numberinputCnt11" Key="{A45B4374-07BA-4CF1-97AB-F7B6CA66EE24}">
+										<Image FileName="1036664942" Left="1368" Top="507" Right="1574" Bottom="542" />
+										<TypeInfo Item0="{B15CF99A-8F63-4D79-8DCC-842EE51A4A79}" />
+										<Selectors>
+											<Selector>
+												<Value Value="*[name=&apos;cnt11&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="input[aria-describedby=&apos;tooltip-41&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="[name=&apos;cnt11&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="(//input[@type=&apos;number&apos;])[11]" />
+											</Selector>
+											<Selector>
+												<Value Value="//input[@name=&apos;cnt11&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[@id=&apos;mainContainer&apos;]/div/div/mdm-processes/core-repository-details/mdm-process-create-detail/core-container-detail/div/core-content-detail/div/div/div[2]/form/div/div[3]/div/div[2]/div[2]/mdm-command/mdm-supply-activation-electric-v1/div/div[12]/div/div/input" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[12]/div/div/input" />
+											</Selector>
+										</Selectors>
+									</Child>
+									<Child Name="numberinputCnt12" Key="{6FF6CF5C-39A6-455E-AA93-08E1E05BF8B6}">
+										<Image FileName="-862177793" Left="1635" Top="507" Right="1841" Bottom="542" />
+										<TypeInfo Item0="{B15CF99A-8F63-4D79-8DCC-842EE51A4A79}" />
+										<Selectors>
+											<Selector>
+												<Value Value="*[name=&apos;cnt12&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="input[aria-describedby=&apos;tooltip-42&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="[name=&apos;cnt12&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="(//input[@type=&apos;number&apos;])[12]" />
+											</Selector>
+											<Selector>
+												<Value Value="//input[@name=&apos;cnt12&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[@id=&apos;mainContainer&apos;]/div/div/mdm-processes/core-repository-details/mdm-process-create-detail/core-container-detail/div/core-content-detail/div/div/div[2]/form/div/div[3]/div/div[2]/div[2]/mdm-command/mdm-supply-activation-electric-v1/div/div[13]/div/div/input" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[13]/div/div/input" />
+											</Selector>
+										</Selectors>
+									</Child>
+									<Child Name="numberinputCnt13" Key="{FEEF1EF6-DE53-4CF3-94E3-0B70338A4270}">
+										<Image FileName="-542087109" Left="300" Top="354" Right="506" Bottom="389" />
+										<TypeInfo Item0="{B15CF99A-8F63-4D79-8DCC-842EE51A4A79}" />
+										<Selectors>
+											<Selector>
+												<Value Value="*[name=&apos;cnt13&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="input[aria-describedby=&apos;tooltip-43&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="[name=&apos;cnt13&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="(//input[@type=&apos;number&apos;])[13]" />
+											</Selector>
+											<Selector>
+												<Value Value="//input[@name=&apos;cnt13&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[@id=&apos;mainContainer&apos;]/div/div/mdm-processes/core-repository-details/mdm-process-create-detail/core-container-detail/div/core-content-detail/div/div/div[2]/form/div/div[3]/div/div[2]/div[2]/mdm-command/mdm-supply-activation-electric-v1/div/div[14]/div/div/input" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[14]/div/div/input" />
+											</Selector>
+										</Selectors>
+									</Child>
+									<Child Name="numberinputCnt14" Key="{5E071B7A-CB50-4160-B248-F8D4EE7DEEDD}">
+										<Image FileName="-1463612937" Left="567" Top="354" Right="773" Bottom="389" />
+										<TypeInfo Item0="{B15CF99A-8F63-4D79-8DCC-842EE51A4A79}" />
+										<Selectors>
+											<Selector>
+												<Value Value="*[name=&apos;cnt14&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="input[aria-describedby=&apos;tooltip-44&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="[name=&apos;cnt14&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="(//input[@type=&apos;number&apos;])[14]" />
+											</Selector>
+											<Selector>
+												<Value Value="//input[@name=&apos;cnt14&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[@id=&apos;mainContainer&apos;]/div/div/mdm-processes/core-repository-details/mdm-process-create-detail/core-container-detail/div/core-content-detail/div/div/div[2]/form/div/div[3]/div/div[2]/div[2]/mdm-command/mdm-supply-activation-electric-v1/div/div[15]/div/div/input" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[15]/div/div/input" />
+											</Selector>
+										</Selectors>
+									</Child>
+									<Child Name="textboxTariffCodeCnt17" Key="{87A31811-E2D9-418E-A85D-E229D3A179F8}" ExtendedFind="True">
+										<Image FileName="-913915666" Left="558" Top="341" Right="764" Bottom="376" />
+										<TypeInfo Item0="{B15CF99A-8F63-4D79-8DCC-842EE51A4A79}" />
+										<Properties>
+											<Property Name="ObjectType">
+												<Value Value="Textbox" />
+											</Property>
+											<Property Name="ObjectIdentifier">
+												<Value Value="cnt17" />
+											</Property>
+											<Property Name="Name">
+												<Value Value="Textbox(&quot;cnt17&quot;)" />
+											</Property>
+										</Properties>
+									</Child>
+									<Child Name="numberinputCnt31" Key="{68B61FB7-A3EB-430A-AE49-488AC4E9436B}">
+										<Image FileName="625147466" Left="824" Top="506" Right="1025" Bottom="541" />
+										<TypeInfo Item0="{B15CF99A-8F63-4D79-8DCC-842EE51A4A79}" />
+										<Selectors>
+											<Selector>
+												<Value Value="*[name=&apos;cnt31&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="input[aria-describedby=&apos;tooltip-514&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="[name=&apos;cnt31&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="(//input[@type=&apos;number&apos;])[21]" />
+											</Selector>
+											<Selector>
+												<Value Value="//input[@name=&apos;cnt31&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[@id=&apos;mainContainer&apos;]/div/div/mdm-processes/core-repository-details/mdm-process-create-detail/core-container-detail/div/core-content-detail/div/div/div[2]/form/div/div[3]/div/div[2]/div[2]/mdm-command/mdm-supply-activation-electric-v1/div/div[26]/div[3]/div/div/input" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[26]/div[3]/div/div/input" />
+											</Selector>
+										</Selectors>
+									</Child>
+									<Child Name="textboxCnt33" Key="{D24D521F-EFAA-483E-8461-42B62CC1CDBD}">
+										<Image FileName="-727801919" Left="824" Top="354" Right="1025" Bottom="389" />
+										<TypeInfo Item0="{B15CF99A-8F63-4D79-8DCC-842EE51A4A79}" />
+										<Selectors>
+											<Selector>
+												<Value Value="*[name=&apos;cnt33&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="input[aria-describedby=&apos;tooltip-516&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="[name=&apos;cnt33&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="(//input[@type=&apos;text&apos;])[8]" />
+											</Selector>
+											<Selector>
+												<Value Value="//input[@name=&apos;cnt33&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[@id=&apos;mainContainer&apos;]/div/div/mdm-processes/core-repository-details/mdm-process-create-detail/core-container-detail/div/core-content-detail/div/div/div[2]/form/div/div[3]/div/div[2]/div[2]/mdm-command/mdm-supply-activation-electric-v1/div/div[26]/div[9]/div/div/input" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[26]/div[9]/div/div/input" />
+											</Selector>
+										</Selectors>
+									</Child>
+									<Child Name="numberinputCnt44" Key="{B6DAD4E6-4EB8-4449-BCB0-E74C2AADEA6A}">
+										<Image FileName="-2007798022" Left="1101" Top="412" Right="1338" Bottom="447" />
+										<TypeInfo Item0="{B15CF99A-8F63-4D79-8DCC-842EE51A4A79}" />
+										<Selectors>
+											<Selector>
+												<Value Value="*[name=&apos;cnt44&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="input[aria-describedby=&apos;tooltip-51&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="[name=&apos;cnt44&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="(//input[@type=&apos;number&apos;])[20]" />
+											</Selector>
+											<Selector>
+												<Value Value="//input[@name=&apos;cnt44&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[@id=&apos;mainContainer&apos;]/div/div/mdm-processes/core-repository-details/mdm-process-create-detail/core-container-detail/div/core-content-detail/div/div/div[2]/form/div/div[3]/div/div[2]/div[2]/mdm-command/mdm-contract-datavariations-electric-v1/div/div[24]/div/div/input" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[24]/div/div/input" />
+											</Selector>
+										</Selectors>
+									</Child>
+									<Child Name="textboxCnt24" Key="{134EA850-5F68-4906-8B29-30FEB2E55F2B}">
+										<Image FileName="-72220301" Left="1368" Top="412" Right="1605" Bottom="447" />
+										<TypeInfo Item0="{B15CF99A-8F63-4D79-8DCC-842EE51A4A79}" />
+										<Selectors>
+											<Selector>
+												<Value Value="*[name=&apos;cnt24&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="input[aria-describedby=&apos;tooltip-52&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="[name=&apos;cnt24&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="(//input[@type=&apos;text&apos;])[6]" />
+											</Selector>
+											<Selector>
+												<Value Value="//input[@name=&apos;cnt24&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[@id=&apos;mainContainer&apos;]/div/div/mdm-processes/core-repository-details/mdm-process-create-detail/core-container-detail/div/core-content-detail/div/div/div[2]/form/div/div[3]/div/div[2]/div[2]/mdm-command/mdm-contract-datavariations-electric-v1/div/div[25]/div/div/input" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[25]/div/div/input" />
+											</Selector>
+										</Selectors>
+									</Child>
+									<Child Name="numberinputCnt32" Key="{4052FA5D-10C3-4E3D-A7F7-316749F95CC1}">
+										<Image FileName="-1502860694" Left="1086" Top="274" Right="1318" Bottom="309" />
+										<TypeInfo Item0="{B15CF99A-8F63-4D79-8DCC-842EE51A4A79}" />
+										<Selectors>
+											<Selector>
+												<Value Value="*[name=&apos;cnt32&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="input[aria-describedby=&apos;tooltip-55&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="[name=&apos;cnt32&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="(//input[@type=&apos;number&apos;])[22]" />
+											</Selector>
+											<Selector>
+												<Value Value="//input[@name=&apos;cnt32&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[@id=&apos;mainContainer&apos;]/div/div/mdm-processes/core-repository-details/mdm-process-create-detail/core-container-detail/div/core-content-detail/div/div/div[2]/form/div/div[3]/div/div[2]/div[2]/mdm-command/mdm-contract-datavariations-electric-v1/div/div[26]/div[4]/div/div/input" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[26]/div[4]/div/div/input" />
+											</Selector>
+										</Selectors>
+									</Child>
+									<Child Name="textboxCnt242" Key="{FE18FBF4-427E-41D5-A13A-C54E0F76196C}">
+										<Image FileName="853512429" Left="834" Top="718" Right="1071" Bottom="753" />
+										<TypeInfo Item0="{B15CF99A-8F63-4D79-8DCC-842EE51A4A79}" />
+										<Selectors>
+											<Selector>
+												<Value Value="*[name=&apos;cnt24&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="input[aria-describedby=&apos;tooltip-74&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="[name=&apos;cnt24&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="(//input[@type=&apos;text&apos;])[6]" />
+											</Selector>
+											<Selector>
+												<Value Value="//input[@name=&apos;cnt24&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[@id=&apos;mainContainer&apos;]/div/div/mdm-processes/core-repository-details/mdm-process-create-detail/core-container-detail/div/core-content-detail/div/div/div[2]/form/div/div[3]/div/div[2]/div[2]/mdm-command/mdm-device-reprogramming-type-electric/mdm-device-reprogramming-electric-v1/div/div[22]/div/div/input" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[22]/div/div/input" />
+											</Selector>
+										</Selectors>
+									</Child>
+									<Child Name="textboxCnt243" Key="{C44EE960-37C1-4600-BB0D-83CC1FC19151}">
+										<Image FileName="-132472016" Left="1101" Top="262" Right="1338" Bottom="297" />
+										<TypeInfo Item0="{B15CF99A-8F63-4D79-8DCC-842EE51A4A79}" />
+										<Selectors>
+											<Selector>
+												<Value Value="*[name=&apos;cnt24&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="input[aria-describedby=&apos;tooltip-50&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="[name=&apos;cnt24&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="(//input[@type=&apos;text&apos;])[6]" />
+											</Selector>
+											<Selector>
+												<Value Value="//input[@name=&apos;cnt24&apos;]" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[@id=&apos;mainContainer&apos;]/div/div/mdm-processes/core-repository-details/mdm-process-create-detail/core-container-detail/div/core-content-detail/div/div/div[2]/form/div/div[3]/div/div[2]/div[2]/mdm-command/mdm-device-reprogramming-type-electric/mdm-device-language-reprogramming-electric-v1/div/div[23]/div/div/input" />
+											</Selector>
+											<Selector>
+												<Value Value="//div[23]/div/div/input" />
+											</Selector>
+										</Selectors>
+									</Child>
+								</Children>
+							</Child>
+						</Children>
+					</Child>
+					<Child Name="browser2" Key="{83587EB9-FE1F-4EDA-8639-6C60AAD262D8}">
+						<Properties>
+							<Property Name="ObjectType">
+								<Value Value="Browser" />
+							</Property>
+						</Properties>
+						<Children>
+							<Child Name="pageTamm" Key="{F6BAFEF8-5D99-426D-A02A-574C567C1902}">
+								<Image FileName="-207334289" Left="0" Top="74" Right="1920" Bottom="1040" />
+								<Properties>
+									<Property Name="ObjectType">
+										<Value Value="Page" />
+									</Property>
+									<Property Name="URL">
+										<Value Value="http://twswebtest.terranovasoftware.eu/tamm3/welcome" />
+									</Property>
+								</Properties>
+								<Children>
+									<Child Name="textnode" Key="{EBEE747F-8FC1-4258-A4FD-C29084F69827}" ExtendedFind="True">
+										<Image FileName="-207334289" Left="0" Top="455" Right="220" Bottom="500" />
+										<TypeInfo Item0="{903AB6DB-5941-452C-BA10-7450E6F7ECC7}" />
+										<Properties>
+											<Property Name="ObjectType">
+												<Value Value="TextNode" />
+											</Property>
+											<Property Name="contentText">
+												<Value Value="Telegestione" />
+											</Property>
+										</Properties>
+									</Child>
+									<Child Name="panel" Key="{36A6FB99-6F24-43B3-ACDE-035769825B8D}" ExtendedFind="True">
+										<Image FileName="-1481351969" Left="13" Top="379" Right="188" Bottom="400" />
+										<TypeInfo Item0="{903AB6DB-5941-452C-BA10-7450E6F7ECC7}" />
+										<Properties>
+											<Property Name="ObjectType">
+												<Value Value="Panel" />
+											</Property>
+											<Property Name="contentText">
+												<Value Value="Comandi" />
+											</Property>
+											<Property Name="ObjectIdentifier">
+												<Value Value="0" Type="0" />
+											</Property>
+										</Properties>
+									</Child>
+								</Children>
+							</Child>
+							<Child Name="pageTamm2" Key="{47034F8D-289E-4681-8BB6-75AFC032F6BF}">
+								<Image FileName="-207334289" Left="0" Top="74" Right="1920" Bottom="1040" />
+								<Properties>
+									<Property Name="ObjectType">
+										<Value Value="Page" />
+									</Property>
+									<Property Name="URL">
+										<Value Value="http://twswebtest.terranovasoftware.eu/tamm3/mdm/telemanagement/commands" />
+									</Property>
+								</Properties>
+								<Children>
+									<Child Name="button" Key="{DCD9889B-9CCA-47D3-BD8F-19CDEC61B18C}" ExtendedFind="True">
+										<Image FileName="559532054" Left="1605" Top="236" Right="1645" Bottom="271" />
+										<TypeInfo Item0="{DB337CC4-99ED-4C02-825C-3E7BE60E3716}" />
+										<Properties>
+											<Property Name="ObjectType">
+												<Value Value="Button" />
+											</Property>
+											<Property Name="title">
+												<Value Value="Azioni" />
+											</Property>
+										</Properties>
+									</Child>
+									<Child Name="textnode" Key="{2658B09D-ED01-4382-9777-9203AE259D5D}" ExtendedFind="True">
+										<Image FileName="-33136561" Left="1601" Top="280" Right="1759" Bottom="322" />
+										<TypeInfo Item0="{903AB6DB-5941-452C-BA10-7450E6F7ECC7}" />
+										<Properties>
+											<Property Name="ObjectType">
+												<Value Value="TextNode" />
+											</Property>
+											<Property Name="contentText">
+												<Value Value="Nuovo" />
+											</Property>
+										</Properties>
+									</Child>
+									<Child Name="form" Key="{CEE730C2-7656-4838-B0DB-CBB22C1750B4}" ExtendedFind="True">
+										<Image FileName="1551039098" Left="271" Top="214" Right="1920" Bottom="1038" />
+										<Properties>
+											<Property Name="ObjectType">
+												<Value Value="Form" />
+											</Property>
+											<Property Name="length">
+												<Value Value="8" Type="0" />
+											</Property>
+										</Properties>
+										<Children>
+											<Child Name="textnode" Key="{3230D109-F1EF-4E7F-9FFB-B53DF8623AF5}" ExtendedFind="True">
+												<Image FileName="-1096271739" Left="292" Top="551" Right="634" Bottom="584" />
+												<TypeInfo Item0="{903AB6DB-5941-452C-BA10-7450E6F7ECC7}" />
+												<Properties>
+													<Property Name="ObjectType">
+														<Value Value="TextNode" />
+													</Property>
+													<Property Name="title">
+														<Value Value="" />
+													</Property>
+												</Properties>
+											</Child>
+											<Child Name="panel" Key="{3361F555-977B-44E2-B9ED-9C1BD893BD42}" ExtendedFind="True">
+												<Image FileName="-1573276409" Left="681" Top="526" Right="1086" Bottom="601" />
+												<Properties>
+													<Property Name="ObjectType">
+														<Value Value="Panel" />
+													</Property>
+													<Property Name="contentText">
+														<Value Value="49006400200064006900730070006F00730069007400690076006F000A002100" Type="7" />
+													</Property>
+												</Properties>
+												<Children>
+													<Child Name="textboxTargetexternalid" Key="{78EA4697-02F8-416A-9EB0-7C9696F260D6}" ExtendedFind="True">
+														<Image FileName="-1573276409" Left="696" Top="550" Right="1040" Bottom="585" />
+														<TypeInfo Item0="{9EFDEE13-A572-49AF-96CE-25D01968F768}" />
+														<Properties>
+															<Property Name="ObjectType">
+																<Value Value="Textbox" />
+															</Property>
+															<Property Name="ObjectIdentifier">
+																<Value Value="targetExternalId" />
+															</Property>
+														</Properties>
+													</Child>
+												</Children>
+											</Child>
+											<Child Name="panel2" Key="{69EA6051-EBDC-4736-BCA3-49E7D772395E}" ExtendedFind="True">
+												<Image FileName="315242487" Left="1086" Top="526" Right="1490" Bottom="601" />
+												<Properties>
+													<Property Name="ObjectType">
+														<Value Value="Panel" />
+													</Property>
+													<Property Name="contentText">
+														<Value Value="500044004D000A002100" Type="7" />
+													</Property>
+												</Properties>
+												<Children>
+													<Child Name="textboxSupplypointcode" Key="{20848A8C-203A-455F-8809-A5AEE997A88E}" ExtendedFind="True">
+														<Image FileName="315242487" Left="1101" Top="550" Right="1444" Bottom="585" />
+														<TypeInfo Item0="{9EFDEE13-A572-49AF-96CE-25D01968F768}" />
+														<Properties>
+															<Property Name="ObjectType">
+																<Value Value="Textbox" />
+															</Property>
+															<Property Name="ObjectIdentifier">
+																<Value Value="supplyPointCode" />
+															</Property>
+														</Properties>
+													</Child>
+												</Children>
+											</Child>
+											<Child Name="panel3" Key="{45CA94FD-1328-4EF8-916C-7F68ED7EFDF7}" ExtendedFind="True">
+												<Image FileName="-529665500" Left="276" Top="601" Right="681" Bottom="676" />
+												<Properties>
+													<Property Name="ObjectType">
+														<Value Value="Panel" />
+													</Property>
+													<Property Name="contentText">
+														<Value Value="44006100740061002000730063006100640065006E007A0061000A002100" Type="7" />
+													</Property>
+												</Properties>
+												<Children>
+													<Child Name="textnode" Key="{3EB521EF-C7E3-42EC-8F2B-14E4B8FF4FD0}" ExtendedFind="True">
+														<Image FileName="-529665500" Left="604" Top="627" Right="633" Bottom="658" />
+														<TypeInfo Item0="{903AB6DB-5941-452C-BA10-7450E6F7ECC7}" />
+														<Properties>
+															<Property Name="ObjectType">
+																<Value Value="TextNode" />
+															</Property>
+														</Properties>
+													</Child>
+												</Children>
+											</Child>
+											<Child Name="panel4" Key="{5D44CBAD-9409-4AD3-AC75-78EAA46C0D5A}" ExtendedFind="True">
+												<Image FileName="1988941645" Left="291" Top="721" Right="1880" Bottom="888" />
+												<Properties>
+													<Property Name="ObjectType">
+														<Value Value="Panel" />
+													</Property>
+													<Property Name="contentText">
+														<Value Value="50006100720061006D0065007400720069000A0050006500720069006F0064006F000A002100" Type="7" />
+													</Property>
+												</Properties>
+												<Children>
+													<Child Name="textnode" Key="{8BC3F6A9-431A-43CF-AF57-39FAF30A950E}" ExtendedFind="True">
+														<Image FileName="1988941645" Left="292" Top="817" Right="634" Bottom="850" />
+														<TypeInfo Item0="{903AB6DB-5941-452C-BA10-7450E6F7ECC7}" />
+														<Properties>
+															<Property Name="ObjectType">
+																<Value Value="TextNode" />
+															</Property>
+														</Properties>
+													</Child>
+												</Children>
+											</Child>
+											<Child Name="buttonSalva" Key="{13DC1099-490D-4D9B-833B-D0A14DC74F02}" ExtendedFind="True">
+												<Image FileName="1715877402" Left="1715" Top="990" Right="1805" Bottom="1025" />
+												<TypeInfo Item0="{DB337CC4-99ED-4C02-825C-3E7BE60E3716}" />
+												<Properties>
+													<Property Name="ObjectType">
+														<Value Value="Button" />
+													</Property>
+													<Property Name="contentText">
+														<Value Value="Salva" />
+													</Property>
+												</Properties>
+											</Child>
+										</Children>
+									</Child>
+									<Child Name="textnode2" Key="{4CC167ED-200B-4F6E-8193-F9B858B0A723}" ExtendedFind="True">
+										<Image FileName="-917145701" Left="293" Top="759" Right="616" Bottom="787" />
+										<TypeInfo Item0="{903AB6DB-5941-452C-BA10-7450E6F7ECC7}" />
+										<Properties>
+											<Property Name="ObjectType">
+												<Value Value="TextNode" />
+											</Property>
+											<Property Name="contentText">
+												<Value Value="Lettura interruzioni" />
+											</Property>
+										</Properties>
+									</Child>
+									<Child Name="textnode3" Key="{6052C661-1E02-4712-8460-01550207B07E}" ExtendedFind="True">
+										<Image FileName="687065156" Left="379" Top="545" Right="425" Bottom="590" />
+										<TypeInfo Item0="{903AB6DB-5941-452C-BA10-7450E6F7ECC7}" />
+										<Properties>
+											<Property Name="ObjectType">
+												<Value Value="TextNode" />
+											</Property>
+											<Property Name="contentText">
+												<Value Value="31" />
+											</Property>
+										</Properties>
+									</Child>
+									<Child Name="textnode4" Key="{1BB993D0-F73E-4E91-B6EB-4429DBD148C1}" ExtendedFind="True">
+										<Image FileName="-797422192" Left="293" Top="852" Right="633" Bottom="880" />
+										<TypeInfo Item0="{903AB6DB-5941-452C-BA10-7450E6F7ECC7}" />
+										<Properties>
+											<Property Name="ObjectType">
+												<Value Value="TextNode" />
+											</Property>
+											<Property Name="contentText">
+												<Value Value="Corrente" />
+											</Property>
+										</Properties>
+									</Child>
+									<Child Name="button2" Key="{9F125D20-437F-456E-A5B5-49B820A5BAF6}" ExtendedFind="True">
+										<Image FileName="1952190494" Left="1870" Top="169" Right="1920" Bottom="214" />
+										<TypeInfo Item0="{75144BAD-9472-40F0-88F1-D3651151EF32}" />
+										<Properties>
+											<Property Name="ObjectType">
+												<Value Value="Button" />
+											</Property>
+											<Property Name="title">
+												<Value Value="Chiudi tutto" />
+											</Property>
+										</Properties>
+									</Child>
+									<Child Name="panel" Key="{D1D1CFD6-7F07-4ABD-BF77-DD9152C8ECF0}" ExtendedFind="True">
+										<Image FileName="1868199069" Left="13" Top="494" Right="207" Bottom="553" />
+										<Properties>
+											<Property Name="ObjectType">
+												<Value Value="Panel" />
+											</Property>
+											<Property Name="contentText">
+												<Value Value="Tipo Comando" />
+											</Property>
+										</Properties>
+										<Children>
+											<Child Name="panel" Key="{29D74519-45BF-45F2-B2BD-165DC5C33C0C}" ExtendedFind="True">
+												<Image FileName="1868199069" Left="13" Top="518" Right="207" Bottom="553" />
+												<TypeInfo Item0="{903AB6DB-5941-452C-BA10-7450E6F7ECC7}" />
+												<Properties>
+													<Property Name="ObjectType">
+														<Value Value="Panel" />
+													</Property>
+												</Properties>
+											</Child>
+										</Children>
+									</Child>
+									<Child Name="panel2" Key="{FA388BA8-536E-4D37-87CA-B99609EAB385}" ExtendedFind="True">
+										<Image FileName="-1824263361" Left="14" Top="556" Right="206" Bottom="756" />
+										<TypeInfo Item0="{903AB6DB-5941-452C-BA10-7450E6F7ECC7}" />
+										<Properties>
+											<Property Name="ObjectType">
+												<Value Value="Panel" />
+											</Property>
+											<Property Name="contentText">
+												<Value Value="49006E0073006500720069006D0065006E0074006F00200063006100620069006E00610020004800650073000A0041006700670069006F0072006E0061006D0065006E0074006F00200063006100620069006E00610020004800650073000A00520069006D006F007A0069006F006E006500200063006100620069006E00610020004800650073000A0049006E0073006500720069006D0065006E0074006F002000740072006100730066006F0072006D00610074006F007200650020004800650073000A00520069006D006F007A0069006F006E0065002000740072006100730066006F0072006D00610074006F007200650020004800650073000A0049006E0073006500720069006D0065006E0074006F0020006C0069006E006B002000500064004D002D0074007200610066006F0020004800650073000A00520069006D006F007A0069006F006E00650020006C0069006E006B002000500064004D002D0074007200610066006F0020004800450053000A004C00650074007400750072006100200069006E00740065007200720075007A0069006F006E006900" Type="7" />
+											</Property>
+											<Property Name="ObjectIdentifier">
+												<Value Value="0" Type="0" />
+											</Property>
+										</Properties>
+										<Children>
+											<Child Name="textnode" Key="{E5AAEA2C-0373-48B8-9349-305D58C62B97}" ExtendedFind="True">
+												<Image FileName="1544993626" Left="14" Top="728" Right="189" Bottom="756" />
+												<TypeInfo Item0="{903AB6DB-5941-452C-BA10-7450E6F7ECC7}" />
+												<Properties>
+													<Property Name="ObjectType">
+														<Value Value="TextNode" />
+													</Property>
+													<Property Name="contentText">
+														<Value Value="Lettura interruzioni" />
+													</Property>
+												</Properties>
+											</Child>
+										</Children>
+									</Child>
+									<Child Name="buttonCerca" Key="{C0AE6354-3D4F-4DA0-AA11-EA1DE0FF4DA7}" ExtendedFind="True">
+										<Image FileName="-1128929477" Left="13" Top="938" Right="207" Bottom="975" />
+										<TypeInfo Item0="{75144BAD-9472-40F0-88F1-D3651151EF32}" />
+										<Properties>
+											<Property Name="ObjectType">
+												<Value Value="Button" />
+											</Property>
+											<Property Name="contentText">
+												<Value Value="Cerca" />
+											</Property>
+										</Properties>
+									</Child>
+									<Child Name="cellKGrid3R1c0" Key="{E36D97DB-9507-4799-815B-2063FD8B9297}" ExtendedFind="True">
+										<Image FileName="1562526732" Left="272" Top="321" Right="561" Bottom="351" />
+										<TypeInfo Item0="{6974DEC9-58C0-48C4-8063-543674623EF7}" />
+										<Properties>
+											<Property Name="ObjectType">
+												<Value Value="Cell" />
+											</Property>
+											<Property Name="idStr">
+												<Value Value="k-grid3-r1c0" />
+											</Property>
+										</Properties>
+									</Child>
+									<Child Name="form2" Key="{D3CE0D5B-8A07-4ACD-A0D0-91786E8346CF}" ExtendedFind="True">
+										<Image FileName="-944692300" Left="271" Top="214" Right="1920" Bottom="1038" />
+										<Properties>
+											<Property Name="ObjectType">
+												<Value Value="Form" />
+											</Property>
+											<Property Name="length">
+												<Value Value="34" Type="0" />
+											</Property>
+										</Properties>
+										<Children>
+											<Child Name="panel" Key="{CC5AE4E4-C7F8-4D97-B0A5-EC08CA09743D}" ExtendedFind="True">
+												<Image FileName="-944692300" Left="271" Top="214" Right="1920" Bottom="978" />
+												<TypeInfo Item0="{903AB6DB-5941-452C-BA10-7450E6F7ECC7}" />
+												<Properties>
+													<Property Name="ObjectType">
+														<Value Value="Panel" />
+													</Property>
+													<Property Name="ObjectIdentifier">
+														<Value Value="0" Type="0" />
+													</Property>
+												</Properties>
+												<Children>
+													<Child Name="panel" Key="{F52BA5EC-A8C2-44E5-987A-203768FA45FD}" ExtendedFind="True">
+														<Image FileName="-209706278" Left="800" Top="246" Right="1318" Bottom="332" />
+														<TypeInfo Item0="{903AB6DB-5941-452C-BA10-7450E6F7ECC7}" />
+														<Properties>
+															<Property Name="ObjectType">
+																<Value Value="Panel" />
+															</Property>
+															<Property Name="contentText">
+																<Value Value="5300740065007000200032000A00450073006500630075007A0069006F006E006500" Type="7" />
+															</Property>
+														</Properties>
+													</Child>
+												</Children>
+											</Child>
+										</Children>
+									</Child>
+								</Children>
+							</Child>
+						</Children>
+					</Child>
+				</Children>
+			</Child>
+		</Children>
+	</Nodes>
+	<LogicalNodes Name="Aliases" Owner="{BE401E45-B2D6-4FBA-931A-C2117D5C51AD}">
+		<Child Name="browser" Owner="{63ECECB1-0E9A-4A4F-936C-38BFB53245B4}">
+			<Child Name="pageTamm" Owner="{D2E8C493-D78D-45C1-86F8-54E640DEB46B}">
+				<Child Name="textboxTxtuser" Owner="{EC171F08-45A1-4F46-9A66-F4AF3F984C4D}" />
+				<Child Name="passwordboxTxtpassword" Owner="{8DA36860-1509-4C1D-A6DC-3A526AA2BE0C}" />
+				<Child Name="btnLogin" Owner="{51F60A1A-4A9F-4131-BEBC-28149B8A7682}" />
+				<Child Name="textnodeLblform" Owner="{73907895-B6B9-4DF2-BF2E-BFD6F2BBCE5A}" />
+			</Child>
+			<Child Name="pageTammWelcome" Owner="{14850EF0-171A-43C4-A7C4-4D161D142A53}">
+				<Child Name="dropdownCompanySelection" Owner="{2D4F872A-84AF-4F13-89E7-344299899A8F}" />
+				<Child Name="textnodeDEMOReti" Owner="{180C4AF6-BC91-43D1-8178-E70A37717523}" />
+				<Child Name="buttonContinua" Owner="{79D2F786-055E-46DA-9BBA-68E65A481FA7}" />
+				<Child Name="textnodeTelegestione" Owner="{E795FC8E-4F37-4B3F-91CB-95C9BD9C6C7B}" />
+				<Child Name="panelProcessi" Owner="{8CCE571A-D27F-4C7B-96E7-EC5E6BBD90EA}" />
+				<Child Name="bottomContinuePanel" Owner="{B0661E50-43DF-4A26-B008-DD3E7C0D56B7}" />
+			</Child>
+			<Child Name="pageTammProcesses" Owner="{AD870176-077D-47D0-A33C-19E29EFA9579}">
+				<Child Name="textnodeNuovo" Owner="{9B1EFAD6-A36D-40E3-B78F-A8B7E45EEAC3}" />
+				<Child Name="textnodeProcType" Owner="{1067B137-FD6C-4EEB-AE89-B7EEDC4CED0D}" />
+				<Child Name="textnodeAllineamentoHES" Owner="{193A21E3-2BFF-4D2F-ADA0-E1C718BA34E8}" />
+				<Child Name="textBoxDataEsecuzione" Owner="{F5F41E24-549F-4560-BFCC-A949AEA3F2E8}" />
+				<Child Name="dropdownTipoCommandSelectItemHesCreation" Owner="{D44E468C-146A-4E69-88AE-4223C365B1CD}" />
+				<Child Name="dropdownTipoCommand" Owner="{C92084D7-3A25-4E42-BE6C-D26487F2E20F}" />
+				<Child Name="textboxIdDeviceCnt16" Owner="{D2626DE2-29F7-4D8B-80CE-24D5C1D820A9}" />
+				<Child Name="textboxHwVersionCnt30" Owner="{4380D52A-B032-4277-B7B6-F26C1E7E83DF}" />
+				<Child Name="textboxSwVersionCnt31" Owner="{DBD2D412-616C-4936-9B2A-68F8DA37C0B9}" />
+				<Child Name="textboxMetrologicalSwVersionCnt32" Owner="{88885B67-43E9-4F87-960F-31E8B7276473}" />
+				<Child Name="textboxCalendarCodeCnt34" Owner="{E73AABFA-EF94-400D-B177-61DD1C272254}" />
+				<Child Name="numberinputReadingDayCnt20" Owner="{A5023377-F786-4183-B3E6-0B4937737A3F}" />
+				<Child Name="numberinputMonthReadingCnt21" Owner="{2FC57C29-6FD4-4442-8BFA-F2F1448E9F06}" />
+				<Child Name="numberinputReadingRecurrenceCnt22" Owner="{5E28AE37-2F5D-4908-A9CD-D75FABE47D05}" />
+				<Child Name="buttonProcced" Owner="{83696BA7-EC80-4EC5-92BB-B15CE128A910}" />
+				<Child Name="textboxSerialNumber" Owner="{0BF2CB02-FCFB-4DE1-B766-6E8D8DD3D24C}" />
+				<Child Name="RecordGridForSelectionPdm" Owner="{6BBF3B97-86B7-4265-AFA8-3FED9F95FB50}" />
+				<Child Name="buttonAzioni" Owner="{38EDA81F-CEA7-40C6-A811-08BDA2C9B892}" />
+				<Child Name="textboxDataScaden" Owner="{1A266AE4-EB12-4F33-AB6E-0DF702888B8A}" />
+				<Child Name="searchBarProcType" Owner="{90AA24D0-A37D-4600-9D41-31910CD3D9AE}" />
+				<Child Name="buttonSearchResults" Owner="{42B65291-0D88-4329-B970-1EA12CD756F4}" />
+				<Child Name="panelMdmCommand" Owner="{E5BBF3E9-4E5E-4078-B7D4-D7BF678CDDD5}" />
+				<Child Name="buttonAnnullaProcesso" Owner="{16EBBB1A-2F57-4A54-BABE-B8C630B54D9C}" />
+				<Child Name="panel" Owner="{5B63316A-9A44-4B9F-93B8-ABA16DBD4121}" />
+				<Child Name="form" Owner="{4C407ACE-5A5D-42A7-A4DC-D51495E857F7}" />
+				<Child Name="textboxWorkForceExecutionTimestamp" Owner="{EB27E3C9-BE6E-46AE-870D-5B26A23C3DF3}" />
+				<Child Name="textboxCnt26" Owner="{3516FDFC-669D-4BC3-B5BB-D26E081AD884}" />
+				<Child Name="numberinputCnt4" Owner="{4C9BFECD-040E-46BF-943F-A2E8526D51D0}" />
+				<Child Name="numberinputCnt3" Owner="{046AECA4-B505-4C27-B2BB-872E168EFA1F}" />
+				<Child Name="numberinputCnt5" Owner="{B5E3E30D-003C-4967-BCE5-E3A910C2CF03}" />
+				<Child Name="numberinputCnt6" Owner="{E6448973-5945-4FDB-A090-87DA26240705}" />
+				<Child Name="numberinputCnt7" Owner="{DB539AFD-43A8-44AA-89A3-76DB6404D84A}" />
+				<Child Name="numberinputCnt8" Owner="{CB5E6F7A-73C3-4C8A-B4B6-7DD47EE8A0D1}" />
+				<Child Name="numberinputCnt9" Owner="{67E56BB8-A937-436F-B086-1E6A8684E260}" />
+				<Child Name="numberinputCnt10" Owner="{5292FBEF-2C54-497C-9659-DF1E6E4F10F0}" />
+				<Child Name="numberinputCnt11" Owner="{A45B4374-07BA-4CF1-97AB-F7B6CA66EE24}" />
+				<Child Name="numberinputCnt12" Owner="{6FF6CF5C-39A6-455E-AA93-08E1E05BF8B6}" />
+				<Child Name="numberinputCnt13" Owner="{FEEF1EF6-DE53-4CF3-94E3-0B70338A4270}" />
+				<Child Name="numberinputCnt14" Owner="{5E071B7A-CB50-4160-B248-F8D4EE7DEEDD}" />
+				<Child Name="textboxTariffCodeCnt17" Owner="{87A31811-E2D9-418E-A85D-E229D3A179F8}" />
+				<Child Name="numberinputCnt31" Owner="{68B61FB7-A3EB-430A-AE49-488AC4E9436B}" />
+				<Child Name="textboxCnt33" Owner="{D24D521F-EFAA-483E-8461-42B62CC1CDBD}" />
+				<Child Name="numberinputCnt44" Owner="{B6DAD4E6-4EB8-4449-BCB0-E74C2AADEA6A}" />
+				<Child Name="textboxCnt24" Owner="{134EA850-5F68-4906-8B29-30FEB2E55F2B}" />
+				<Child Name="textboxCnt242" Owner="{FE18FBF4-427E-41D5-A13A-C54E0F76196C}" />
+				<Child Name="numberinputCnt32" Owner="{4052FA5D-10C3-4E3D-A7F7-316749F95CC1}" />
+				<Child Name="textboxCnt243" Owner="{C44EE960-37C1-4600-BB0D-83CC1FC19151}" />
+			</Child>
+		</Child>
+		<Child Name="browser2" Owner="{83587EB9-FE1F-4EDA-8639-6C60AAD262D8}">
+			<Child Name="pageTamm" Owner="{F6BAFEF8-5D99-426D-A02A-574C567C1902}">
+				<Child Name="textnode" Owner="{EBEE747F-8FC1-4258-A4FD-C29084F69827}" />
+				<Child Name="panel" Owner="{36A6FB99-6F24-43B3-ACDE-035769825B8D}" />
+			</Child>
+			<Child Name="pageTamm2" Owner="{47034F8D-289E-4681-8BB6-75AFC032F6BF}">
+				<Child Name="button" Owner="{DCD9889B-9CCA-47D3-BD8F-19CDEC61B18C}" />
+				<Child Name="textnode" Owner="{2658B09D-ED01-4382-9777-9203AE259D5D}" />
+				<Child Name="form" Owner="{CEE730C2-7656-4838-B0DB-CBB22C1750B4}">
+					<Child Name="textnode" Owner="{3230D109-F1EF-4E7F-9FFB-B53DF8623AF5}" />
+					<Child Name="textboxTargetexternalid" Owner="{78EA4697-02F8-416A-9EB0-7C9696F260D6}" />
+					<Child Name="textboxSupplypointcode" Owner="{20848A8C-203A-455F-8809-A5AEE997A88E}" />
+					<Child Name="textnode2" Owner="{3EB521EF-C7E3-42EC-8F2B-14E4B8FF4FD0}" />
+					<Child Name="textnode3" Owner="{8BC3F6A9-431A-43CF-AF57-39FAF30A950E}" />
+					<Child Name="buttonSalva" Owner="{13DC1099-490D-4D9B-833B-D0A14DC74F02}" />
+				</Child>
+				<Child Name="textnode2" Owner="{4CC167ED-200B-4F6E-8193-F9B858B0A723}" />
+				<Child Name="textnode3" Owner="{6052C661-1E02-4712-8460-01550207B07E}" />
+				<Child Name="textnode4" Owner="{1BB993D0-F73E-4E91-B6EB-4429DBD148C1}" />
+				<Child Name="button2" Owner="{9F125D20-437F-456E-A5B5-49B820A5BAF6}" />
+				<Child Name="panel" Owner="{29D74519-45BF-45F2-B2BD-165DC5C33C0C}" />
+				<Child Name="panel2" Owner="{FA388BA8-536E-4D37-87CA-B99609EAB385}">
+					<Child Name="textnode" Owner="{E5AAEA2C-0373-48B8-9349-305D58C62B97}" />
+				</Child>
+				<Child Name="buttonCerca" Owner="{C0AE6354-3D4F-4DA0-AA11-EA1DE0FF4DA7}" />
+				<Child Name="cellKGrid3R1c0" Owner="{E36D97DB-9507-4799-815B-2063FD8B9297}" />
+				<Child Name="form2" Owner="{D3CE0D5B-8A07-4ACD-A0D0-91786E8346CF}">
+					<Child Name="panel" Owner="{CC5AE4E4-C7F8-4D97-B0A5-EC08CA09743D}">
+						<Child Name="panel" Owner="{F52BA5EC-A8C2-44E5-987A-203768FA45FD}" />
+					</Child>
+				</Child>
+			</Child>
+		</Child>
+	</LogicalNodes>
+</Root>

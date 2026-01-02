@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns="http://xmlns.enel.it/schema/2Beat/Elettrico/2009/01/01/WorkOrderActivityCancellationRequest.xsd"
+           targetNamespace="http://xmlns.enel.it/schema/2Beat/Elettrico/2009/01/01/WorkOrderActivityCancellationRequest.xsd"
+           elementFormDefault="qualified" version="1.3">
+
+    <xs:element name="WorkOrderActivityCancellationRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="Header" type="Header"/>
+                <xs:element name="Payload" type="Payload"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:complexType name="Header">
+        <xs:sequence>
+            <xs:element name="MessageID" type="MessageID"/>
+            <xs:element name="Source" type="Source"/>
+            <xs:element name="CorrelationID" type="CorrelationID" minOccurs="0"/>
+            <xs:element name="Target" type="Target"/>
+            <xs:element name="Verb" type="Verb"/>
+            <xs:element name="Noun" type="Noun"/>
+            <xs:element name="Revision" type="Revision"/>
+            <xs:element name="Timestamp" type="xs:dateTime"/>
+            <xs:element name="User" type="User" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="Payload">
+        <xs:sequence>
+            <xs:element name="WorkOrderActivityCancellationRequest" type="WorkOrderActivityCancellationRequest"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="User">
+        <xs:sequence>
+            <xs:element name="Organization" type="Organization"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="WorkOrderActivityCancellationRequest">
+        <xs:sequence>
+            <xs:element name="RequestId" type="RequestId"/>
+            <xs:element name="WorkOrder" type="WorkOrder"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="WorkOrder">
+        <xs:sequence>
+            <xs:element name="ActivityId" type="ActivityId"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:simpleType name="MessageID">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="50"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="Source">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="20"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="CorrelationID">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="50"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="Target">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="20"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="Verb">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="Create"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="Noun">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="WorkOrderActivityCancellationRequest"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="Revision">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="20"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="Organization">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="16"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="RequestId">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="50"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="ActivityId">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="50"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+</xs:schema>

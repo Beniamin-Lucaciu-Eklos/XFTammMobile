@@ -1,0 +1,90 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Frame xmlns="http://xamarin.com/schemas/2014/forms"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:mvvm="http://terranovasoftware.eu"
+       mvvm:DialogLayout.CloseOnBackgroundTapped="{Binding DialogCanBeCanceled}"
+       x:Class="TammMobile.Views.Devices.Electric.GME.GMEDeviceCommunicationTestResultDialog"
+       xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+       xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"     
+       mvvm:DialogLayout.RelativeWidthRequest="0.9"
+       mvvm:DialogLayout.RelativeHeightRequest="0.8"
+       Style="{DynamicResource DialogFrameStyle}">
+    <Frame.Resources>
+        <Style x:Key="CircleButtonStyle" TargetType="Button">
+            <Setter Property="BackgroundColor" 
+                    Value="{DynamicResource ValidationStatusErrorColor}"/>
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="FontFamily" Value="{DynamicResource IconsFontFamily}"/>
+            <Setter Property="CornerRadius" Value="25"/>
+            <Setter Property="WidthRequest" Value="50"/>
+            <Setter Property="HeightRequest" Value="50"/>
+            <Setter Property="HorizontalOptions" Value="Center"/>
+            <Setter Property="VerticalOptions" Value="Center"/>
+            <Setter Property="InputTransparent" Value="True" />
+            <Setter Property="FontSize" Value="25" />
+        </Style>
+
+        <Style x:Key="ResultTitleLabelStyle" TargetType="Label" BasedOn="{StaticResource FormLabelStyle}">
+            <Setter Property="Margin" Value="0,0,0,3" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="Text" Value="{x:Static ResClient:Resources.CommunicationTest}" />
+            <Setter Property="VerticalOptions" Value="Start" />
+            <Setter Property="TextColor" Value="Black"/>
+        </Style>
+
+        <Style x:Key="ResultDescriptionLabelStyle" TargetType="Label" BasedOn="{StaticResource FormLabelStyle}">
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="Text" Value="{Binding Path=ResultDescription}" />
+            <Setter Property="VerticalOptions" Value="End" />
+        </Style>
+    </Frame.Resources>
+
+    <Grid RowDefinitions="Auto,*,Auto" Margin="0" Padding="0">
+        <TemplatedView ControlTemplate="{StaticResource DialogTitleControlTemplate}"/>
+
+        <StackLayout Margin="{DynamicResource CenterDialogContentMargin}" 
+                     Spacing="{DynamicResource DefaultLeftRightMarginSize}"
+                     Grid.Row="1">
+            <Grid ColumnSpacing="0"
+                  Margin="0"
+                  Padding="0,5,5,5"
+                  BackgroundColor="White">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+                <Button Style="{StaticResource CircleButtonStyle}">
+                    <Button.Triggers>
+                        <DataTrigger TargetType="Button"
+                                     Binding="{Binding IsCompleted}"
+                                     Value="True">
+                            <Setter Property="BackgroundColor" Value="{DynamicResource ValidationStatusOkColor}"/>
+                        </DataTrigger>
+                    </Button.Triggers>
+                </Button>
+
+                <StackLayout Grid.Column="1" Margin="10,0,0,0" VerticalOptions="Center">
+                    <Label Style="{StaticResource ResultTitleLabelStyle}" />
+                    <Label Style="{StaticResource ResultDescriptionLabelStyle}" />
+                </StackLayout>               
+            </Grid>
+
+            <c:TrnValidatedEntry IsEditable="False"
+                                 Header="{x:Static ResClient:Resources.CommunicationTestOutcomeDetails}"
+                                 Text="{Binding OutcomeDetails}"
+                                 IsVisible="{Binding IsCompleted, Converter={StaticResource InverseBoolConverter}}"/>
+
+            <BoxView Style="{DynamicResource SeparatorStyle}" />
+
+            <Button Command="{Binding DialogCancelCommand}" 
+                    Text="{x:Static ResClient:Resources.General_OK}"
+                    Style="{DynamicResource CommandPrimaryButtonStyle}"
+                    Margin="{DynamicResource EndDialogContentMargin}"
+                    HorizontalOptions="CenterAndExpand"
+                    VerticalOptions="StartAndExpand"/>
+        </StackLayout>
+    </Grid>
+</Frame>

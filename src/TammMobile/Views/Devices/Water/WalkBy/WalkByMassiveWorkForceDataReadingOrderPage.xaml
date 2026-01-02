@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<tmViews:TMContentPage 
+            xmlns:tmViews="clr-namespace:TammMobile.Views;assembly=TammMobile"
+            xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+             xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+             xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+             xmlns:local="clr-namespace:TammMobile.ViewModels.Devices.Water.WalkBy.MassiveWorkForceActivities"
+             xmlns:wbm="clr-namespace:TammMobile.ViewModels.Devices.Water.WalkBy"
+             Title="{x:Static ResClient:Resources.WalkByPageTitle}"
+             x:DataType="local:WalkByMassiveWorkForceDataReadingOrderPageViewModel"
+             Padding="12"
+              x:Class="TammMobile.Views.Devices.Water.WalkBy.WalkByMassiveWorkForceDataReadingOrderPage">
+
+    <StackLayout Spacing="24">
+        <Label HeightRequest="50"  VerticalTextAlignment="Center" HorizontalTextAlignment="Center"
+                   BackgroundColor="{Binding StatusColor}" TextColor="White" FontAttributes="Bold" Text="{Binding StatusLabel}"/>
+
+        <Grid ColumnDefinitions="*,*">
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding NavigateToWalkByWorkForceActivityListPageCommand}"/>
+            </Grid.GestureRecognizers>
+            <Label VerticalOptions="Center" 
+                       Text="{Binding ImportedKeysLabel}"
+                       HorizontalOptions="FillAndExpand"/>
+            <ProgressBar Grid.Column="1"
+                         Progress="{Binding PercentageCompletion}"
+                         ScaleY="7"
+                         HeightRequest="50"/>
+            <Label Grid.Column="1"
+                   InputTransparent="True"
+                   VerticalOptions="Center"
+                   HorizontalOptions="Center"
+                   TextColor="Black"
+                   FontSize="Small"
+                   FontAttributes="Bold"
+                   Text="{Binding PercentageCompletion,StringFormat='{0}%'}"/>
+        </Grid>
+
+
+        <CollectionView ItemsSource="{Binding Items}" 
+                            VerticalOptions="FillAndExpand"
+                            ItemsUpdatingScrollMode="KeepScrollOffset">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="wbm:OmsViewModel">
+                    <Grid RowDefinitions="Auto,Auto,Auto,Auto,1"
+                          Margin="0,8"
+                          ColumnDefinitions="Auto,*,Auto">
+                        <Label Text="{x:Static ResClient:Resources.General_Matricola}"
+                               FontSize="Small" />
+                        <Label Text="{Binding OmsData.Ldn}"
+                               Grid.Column="1"
+                               FontSize="Small"/>
+
+                        <Label
+                            Grid.Row="1"
+                            Text="{x:Static ResClient:Resources.General_ReceivedTimestampHeader}"
+                            FontSize="Small"/>
+                        <Label Grid.Row="1"
+                               Text="{Binding Wmbd.ReceivedTimestamp}"
+                               Grid.Column="1"
+                               FontSize="Small"/>
+
+                        <Label Grid.Row="2"
+                               Text="{x:Static ResClient:Resources.General_TimestampHeader}"
+                               FontSize="Small"/>
+                        <Label Grid.Row="2"
+                               Text="{Binding TimestampAsString}"
+                               Grid.Column="1"
+                               FontSize="Small"/>
+
+                        <Label Grid.Row="3"
+                               Text="{x:Static ResClient:Resources.General_TotalizerHeader}"
+                               FontSize="Small"/>
+                        <Label Grid.Row="3"
+                               Text="{Binding TotalizerAsString}"
+                               Grid.Column="1"
+                               FontSize="Small"/>
+
+                        <BoxView Grid.ColumnSpan="3"
+                                 BackgroundColor="Black"
+                                 Grid.Row="4"/>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <StackLayout Orientation="Horizontal"
+                     HorizontalOptions="Center">
+            <Button HeightRequest="50" 
+                    Command="{Binding StartStopReceivingCommand}" 
+                    Text="{Binding ReceivingActionName}" 
+                    Style="{DynamicResource CommandButtonStyle}"/>
+
+            <Button HeightRequest="50" 
+                    Command="{Binding StartStopRecordingSessionCommand}" 
+                    Text="{Binding RecordingSessionActionName}"
+                    IsEnabled="{Binding CanStartRecordingSession}"
+                    Style="{DynamicResource CommandPrimaryButtonStyle}"/>
+        </StackLayout>
+    </StackLayout>
+</tmViews:TMContentPage>

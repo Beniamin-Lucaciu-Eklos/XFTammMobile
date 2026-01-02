@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tm:SupplyPointRequest
+	tm:RequestId="9b1caeec-0a17-4568-ad2a-21fbb5001c50"
+	tm:RequestTimestamp="2023-01-01T12:00:00"
+	tm:Action="Create"
+	tm:CompanyCode="0001"
+	xmlns:tm="http://tamm.terranovasoftware.eu/masterfiles/supplypoints/requests/1.0"
+  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://tamm.terranovasoftware.eu/masterfiles/supplypoints/requests/1.0 SupplyPointRequest-1.0.xsd">
+  <tm:Create>
+    <tm:SupplyPointCode>IT005E00000001</tm:SupplyPointCode>
+    <tm:SupplyPointRole>Output</tm:SupplyPointRole>
+    <tm:LineExternalId>2312321132</tm:LineExternalId>
+    <tm:SupplyPointGroup>000001</tm:SupplyPointGroup>
+    <tm:PositionAddress>Via Siria 96</tm:PositionAddress>
+    <tm:PositionMunicipality>Grosseto</tm:PositionMunicipality>
+  </tm:Create>
+</tm:SupplyPointRequest>

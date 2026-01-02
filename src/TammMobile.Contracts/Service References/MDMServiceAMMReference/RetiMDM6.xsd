@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/RetiMDM.Common.WebserviceObjects" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/RetiMDM.Common.WebserviceObjects" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://server6gr.twsfi.local/TNV318709CAF10D8392/RetiMDM.DSL.MDMServiceAMM.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/RetiMDM.Common" />
+  <xs:complexType name="ArrayOfMDMCollegamento">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="MDMCollegamento" nillable="true" type="tns:MDMCollegamento" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfMDMCollegamento" nillable="true" type="tns:ArrayOfMDMCollegamento" />
+  <xs:complexType name="MDMCollegamento">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AvanzamentoDownload" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Azienda" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="BatteriaCorrettore" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="BatteriaDataLogger" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="BatteriaModem" nillable="true" type="xs:double" />
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/RetiMDM.Common" minOccurs="0" name="BookMark" nillable="true" type="q1:BookMarks" />
+      <xs:element minOccurs="0" name="CAP" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Citta" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ClockDisplacement" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="CodUser" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Costruttore" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Data" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DescrizionePdr" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DiagnosticFlags" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DiagnosticFlagsStr" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Durata" nillable="true" type="xs:int" />
+      <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/RetiMDM.Common" minOccurs="0" name="Gravita" type="q2:GravitaRDB" />
+      <xs:element minOccurs="0" name="IDNEX" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IDRDB" type="xs:int" />
+      <xs:element minOccurs="0" name="Indirizzo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MCI" nillable="true" type="xs:string" />
+      <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/RetiMDM.Common" minOccurs="0" name="ModoComunicazione" nillable="true" type="q3:CommunicationMode" />
+      <xs:element minOccurs="0" name="Provincia" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RUO" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RxBytes" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="RxPackets" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="Segnale" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="Sorgente" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Stato" nillable="true" type="xs:string" />
+      <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/RetiMDM.Common" minOccurs="0" name="StatoEnum" type="q4:StatoRDB" />
+      <xs:element minOccurs="0" name="StatoValue" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TxBytes" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="TxPackets" nillable="true" type="xs:double" />
+      <xs:element minOccurs="0" name="VersioneFirmware" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MDMCollegamento" nillable="true" type="tns:MDMCollegamento" />
+  <xs:complexType name="ArrayOfMDMFirmware">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="MDMFirmware" nillable="true" type="tns:MDMFirmware" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfMDMFirmware" nillable="true" type="tns:ArrayOfMDMFirmware" />
+  <xs:complexType name="MDMFirmware">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CIA" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="COST" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DAT" nillable="true" type="xs:base64Binary" />
+      <xs:element minOccurs="0" name="DFR" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DataInserimento" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="FID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="FileName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="KOP" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="VF" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MDMFirmware" nillable="true" type="tns:MDMFirmware" />
+</xs:schema>

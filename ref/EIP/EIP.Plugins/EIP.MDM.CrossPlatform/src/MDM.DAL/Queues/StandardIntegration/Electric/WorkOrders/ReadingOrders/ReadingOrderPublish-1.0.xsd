@@ -1,0 +1,141 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tm="http://tamm.terranovasoftware.eu/workorders/readingorders/publishes/1.0" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://tamm.terranovasoftware.eu/workorders/readingorders/publishes/1.0">
+  <xs:element name="ReadingOrderPublish">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="RequestId" type="tm:IdType" />
+        <xs:element name="Outcome" type="tm:OutcomeType" />
+        <xs:element name="ReadingOrderInfo">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="SupplyPointCode" type="tm:SupplyPointCodeType" />
+              <xs:element name="MeterSerialNumber" type="tm:MeterSerialNumberType" />
+              <xs:element name="ReadingPeriod" type="tm:ReadingPeriodType" />
+              <xs:element name="ExternalId" type="tm:FreeTextType" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Execution" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ExecutionMode" type="tm:ExecutionModeType" />
+              <xs:element name="ExecutionTimestamp" type="xs:dateTime" />
+              <xs:element name="Readings" minOccurs="0">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="Reading" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="Timestamp" type="xs:dateTime" />
+                          <xs:element name="PhysicalQuantity" type="tm:PhysicalQuantityType" />
+                          <xs:element name="Values" type="xs:string" />
+                          <xs:element name="Validity" type="tm:ValidityType" />
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="ErrorCode" type="tm:ErrorCodeType" minOccurs="0" />
+        <xs:element name="ErrorMessage" type="xs:string" minOccurs="0" />
+      </xs:sequence>
+      <xs:attribute ref="tm:MessageId" use="required" />
+      <xs:attribute ref="tm:MessageTimestamp" use="required" />
+      <xs:attribute ref="tm:CompanyCode" use="optional" />
+    </xs:complexType>
+  </xs:element>
+
+  <xs:simpleType name="IdType">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="36"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="OutcomeType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Success"/>
+      <xs:enumeration value="Failed"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ErrorCodeType">
+    <xs:restriction base = "xs:string">
+      <xs:length value = "4"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ReadingPeriodType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="LastBillingPeriod"/>
+      <xs:enumeration value="PreviousBillingPeriod"/>
+      <xs:enumeration value="Current"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ExecutionModeType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Remote"/>
+      <xs:enumeration value="WorkForce"/>
+      <xs:enumeration value="Auto"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="FreeTextType">
+    <xs:restriction base="xs:string">
+      <xs:whiteSpace value="preserve"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="SupplyPointCodeType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Z0-9_]{1,32}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="MeterSerialNumberType">
+    <xs:restriction base="xs:string"/>
+  </xs:simpleType>
+
+  <xs:simpleType name="PhysicalQuantityType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="ImportedActiveEnergy"/>
+      <xs:enumeration value="ExportedActiveEnergy"/>
+      <xs:enumeration value="ImportedReactiveInductiveEnergy"/>
+      <xs:enumeration value="ExportedReactiveInductiveEnergy"/>
+      <xs:enumeration value="ImportedReactiveCapacitiveEnergy"/>
+      <xs:enumeration value="ExportedReactiveCapacitiveEnergy"/>
+      <xs:enumeration value="ImportedActivePeakPower"/>
+      <xs:enumeration value="ExportedActivePeakPower"/>
+      <xs:enumeration value="ImportedReactiveInductivePeakPower"/>
+      <xs:enumeration value="ExportedReactiveInductivePeakPower"/>
+      <xs:enumeration value="ImportedReactiveCapacitivePeakPower"/>
+      <xs:enumeration value="ExportedReactiveCapacitivePeakPower"/>
+      <xs:enumeration value="ImportedActivePeakPowerAverage"/>
+      <xs:enumeration value="ExportedActivePeakPowerAverage"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ValidityType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Valid"/>
+      <xs:enumeration value="Partial"/>
+      <xs:enumeration value="Invalid"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:attribute name="MessageId" type="tm:IdType" />
+
+  <xs:attribute name="MessageTimestamp" type="xs:dateTime" />
+
+  <xs:attribute name="CompanyCode" type="tm:CompanyCodeType" />
+
+  <xs:simpleType name="CompanyCodeType">
+    <xs:restriction base = "xs:string">
+      <xs:length value = "4"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+</xs:schema>

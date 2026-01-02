@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tm:UnplannedOrderResponse
+	tm:MessageId="f63118e0-b3e0-4ace-84e1-45b726ea3973"
+	tm:MessageTimestamp="2023-01-01T12:00:00"
+	tm:CompanyCode="0001"
+	xmlns:tm="http://tamm.terranovasoftware.eu/workorders/unplannedorders/responses/1.0"
+	xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://tamm.terranovasoftware.eu/workorders/unplannedorders/responses/1.0 UnplannedOrderResponse-1.0.xsd">
+  <tm:RequestId>9b1caeec-0a17-4568-ad2a-21fbb5001c50</tm:RequestId>
+  <tm:Outcome>Success</tm:Outcome>
+</tm:UnplannedOrderResponse>

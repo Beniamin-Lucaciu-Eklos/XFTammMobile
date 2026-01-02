@@ -1,0 +1,448 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AttemptFromTo" xml:space="preserve">
+    <value>Tentativo {0} di {1}</value>
+  </data>
+  <data name="PPCommunicationStatus_CallInProgress" xml:space="preserve">
+    <value>Chiamata in corso</value>
+  </data>
+  <data name="PPCommunicationStatus_CallSuccessful" xml:space="preserve">
+    <value>Chiamata conclusa con esito positivo</value>
+  </data>
+  <data name="PPCommunicationStatus_CallUnsuccessful" xml:space="preserve">
+    <value>Chiamata conclusa con esito negativo</value>
+  </data>
+  <data name="PPCommunicationStatus_ConfigurationError" xml:space="preserve">
+    <value>Configurazione errata</value>
+  </data>
+  <data name="PPCommunicationStatus_ErrorCommunicationModuleConfiguration" xml:space="preserve">
+    <value>Errore modulo di comunicazione</value>
+  </data>
+  <data name="PPCommunicationStatus_ErrorOfAccessCommunicationModule" xml:space="preserve">
+    <value>Errore di accesso al modulo di comunicazione</value>
+  </data>
+  <data name="PPCommunicationStatus_InsufficientField" xml:space="preserve">
+    <value>Campo insufficiente</value>
+  </data>
+  <data name="PPCommunicationStatus_NoNetworkConnection" xml:space="preserve">
+    <value>Nessuna connessione alla rete</value>
+  </data>
+  <data name="PPCommunicationStatus_SIMNotPresent" xml:space="preserve">
+    <value>SIM non presente</value>
+  </data>
+  <data name="PPCommunicationStatus_NoConnectionWithClient" xml:space="preserve">
+    <value>Nessuna connessione al client</value>
+  </data>
+  <data name="PPCommunicationStatus_Undefined" xml:space="preserve">
+    <value>Attesa</value>
+  </data>
+  <data name="PPCommunicationStatus_WrongCCID" xml:space="preserve">
+    <value>CCID errato</value>
+  </data>
+  <data name="PPCommunicationStatus_WrongSIMPIN" xml:space="preserve">
+    <value>PIN SIM errato</value>
+  </data>
+  <data name="GsmStatus_CallInProgress" xml:space="preserve">
+    <value>Chiamata in corso</value>
+  </data>
+  <data name="GsmStatus_CallSuccessful" xml:space="preserve">
+    <value>Chiamata conclusa con esito positivo</value>
+  </data>
+  <data name="GsmStatus_CallUnsuccessful" xml:space="preserve">
+    <value>Chiamata conclusa con esito negativo</value>
+  </data>
+  <data name="GsmStatus_ConfigurationError" xml:space="preserve">
+    <value>Configurazione errata</value>
+  </data>
+  <data name="GsmStatus_ErrorCommunicationModuleConfiguration" xml:space="preserve">
+    <value>Errore modulo di comunicazione</value>
+  </data>
+  <data name="GsmStatus_ErrorOfAccessCommunicationModule" xml:space="preserve">
+    <value>Errore di accesso al modulo di comunicazione</value>
+  </data>
+  <data name="GsmStatus_InsufficientField" xml:space="preserve">
+    <value>Campo insufficiente</value>
+  </data>
+  <data name="GsmStatus_NoNetworkConnection" xml:space="preserve">
+    <value>Nessuna connessione alla rete</value>
+  </data>
+  <data name="GsmStatus_SIMNotPresent" xml:space="preserve">
+    <value>SIM non presente</value>
+  </data>
+  <data name="GsmStatus_NoConnectionWithClient" xml:space="preserve">
+    <value>Nessuna connessione al client</value>
+  </data>
+  <data name="GsmStatus_Undefined" xml:space="preserve">
+    <value>Attesa</value>
+  </data>
+  <data name="GsmStatus_WrongCCID" xml:space="preserve">
+    <value>CCID errato</value>
+  </data>
+  <data name="GsmStatus_WrongSIMPIN" xml:space="preserve">
+    <value>PIN SIM errato</value>
+  </data>
+  <data name="PM1RFModeActive" xml:space="preserve">
+    <value>Attivo</value>
+  </data>
+  <data name="PM1RFModeInactive" xml:space="preserve">
+    <value>Non attivo</value>
+  </data>
+  <data name="PM1IsOrfano" xml:space="preserve">
+    <value>Attivo</value>
+  </data>
+  <data name="PM1IsNotOrfano" xml:space="preserve">
+    <value>Non attivo</value>
+  </data>
+  <data name="PM1IsAffiliated" xml:space="preserve">
+    <value>Affiliato</value>
+  </data>
+  <data name="PM1IsNotAffiliated" xml:space="preserve">
+    <value>Non affiliato</value>
+  </data>
+  <data name="ValveOutputStateOpened" xml:space="preserve">
+    <value>Aperta</value>
+  </data>
+  <data name="ValveOutputStateClosed" xml:space="preserve">
+    <value>Chiusa</value>
+  </data>
+  <data name="ReadingFailed" xml:space="preserve">
+    <value>{0:yyyyMMdd hh:mm:ss} Lettura fallita per {1}: {2}</value>
+  </data>
+  <data name="SignalGreater51" xml:space="preserve">
+    <value>–51 o maggiore</value>
+  </data>
+  <data name="SignalLess113" xml:space="preserve">
+    <value>–113 o minore</value>
+  </data>
+  <data name="UnexpectedErrorExecuting" xml:space="preserve">
+    <value>Errore imprevisto durante l'esecuzione: {0} - {1}</value>
+  </data>
+  <data name="UnknownSignalQuality" xml:space="preserve">
+    <value>Assente</value>
+  </data>
+  <data name="NoDeviceDetected" xml:space="preserve">
+    <value>Nessun dispositivo rilevato</value>
+  </data>
+  <data name="NoDeviceDetectedOrWrongBaudRate" xml:space="preserve">
+    <value>Connessione non riuscita. Riprovare modificando il baudrate</value>
+  </data>
+  <data name="ErrorAssociationKindForCurrentSettingsOperation" xml:space="preserve">
+    <value>Attenzione! Impossibile eseguire la scrittura. Necessaria chiave di Management.</value>
+  </data>
+  <data name="ErrorForBatteryChangeNotInMaintenanceStatus" xml:space="preserve">
+    <value>ATTENZIONE. Per eseguire l'attività è necessario che il meter sia in stato di "Manutenzione".</value>
+  </data>
+  <data name="DeviceAuthenticationFailed" xml:space="preserve">
+    <value>Autenticazione con il dispositivo fallita, verificare la validità delle chiavi</value>
+  </data>
+  <data name="ValveConfigurationPGVFlags_CannotBeClosedOnSpecialDays" xml:space="preserve">
+    <value>La valvola non può essere chiusa nei giorni speciali</value>
+  </data>
+  <data name="ValveConfigurationPGVFlags_MandatoryTestOnLossInOpening" xml:space="preserve">
+    <value>E' obbligatorio effettuare il test di perdita in apertura</value>
+  </data>
+  <data name="ValveConfigurationPGVFlags_MustBeClosedWhenTamperingAttemptsAboveThreshold" xml:space="preserve">
+    <value>La valvola deve essere chiusa per tentativi di effrazione sopra soglia</value>
+  </data>
+  <data name="ValveConfigurationPGVFlags_MustBeClosedWhenCommAbsenceForAConfigurableTime" xml:space="preserve">
+    <value>La valvola deve essere chiusa in assenza di comunicazione per un tempo configurabile</value>
+  </data>
+  <data name="ValveConfigurationPGVFlags_MustBeClosedWhenCriticalBatteryLevel" xml:space="preserve">
+    <value>La valvola deve essere chiusa quando la carica residua della batteria è al di sotto del livello critico</value>
+  </data>
+  <data name="ValveConfigurationPGVFlags_MustBeClosedWhenMeasuringSystemFault" xml:space="preserve">
+    <value>La valvola deve essere chiusa per guasto al sistema di misura del GdM</value>
+  </data>
+  <data name="ValveConfigurationPGVFlags_MustBeClosedWhenTooLongBatteryChange" xml:space="preserve">
+    <value>La valvola deve essere chiusa quando il cambio della batteria dura troppo a lungo</value>
+  </data>
+  <data name="ValveConfigurationPGVFlags_MustBeClosedWhenUnauthorizedBatteryChange" xml:space="preserve">
+    <value>La valvola deve essere chiusa quando il cambio della batteria non è autorizzato</value>
+  </data>
+  <data name="ValveConfigurationPGVFlags_PINNeededForOpening" xml:space="preserve">
+    <value>Password (PIN) necessaria per la procedura di apertura della valvola</value>
+  </data>
+  <data name="ValveConfigurationPGVFlags_Reserved1" xml:space="preserve">
+    <value>Riservato</value>
+  </data>
+  <data name="ValveConfigurationPGVFlags_Reserved2" xml:space="preserve">
+    <value>Riservato</value>
+  </data>
+  <data name="ValveConfigurationPGVFlags_Reserved3" xml:space="preserve">
+    <value>Riservato</value>
+  </data>
+  <data name="ValveConfigurationPGVFlags_Reserved4" xml:space="preserve">
+    <value>Riservato</value>
+  </data>
+  <data name="ValveConfigurationPGVFlags_Reserved5" xml:space="preserve">
+    <value>Riservato</value>
+  </data>
+  <data name="ValveConfigurationPGVFlags_Reserved6" xml:space="preserve">
+    <value>Riservato</value>
+  </data>
+  <data name="ValveConfigurationPGVFlags_Reserved7" xml:space="preserve">
+    <value>Riservato</value>
+  </data>
+  <data name="DLMSValveClosureCauseFlags_ValveClosedDueToFewTamperingAttempts" xml:space="preserve">
+    <value>La valvola è chiusa dopo alcuni tentativi di effrazione</value>
+  </data>
+  <data name="DLMSValveClosureCauseFlags_ValveClosedDueToUnauthorizedBatteryChange" xml:space="preserve">
+    <value>La valvola è chiusa perché la batteria è stata rimossa senza autorizzazione</value>
+  </data>
+  <data name="DLMSValveClosureCauseFlags_ValveClosedDueToMeasuringSystemFault" xml:space="preserve">
+    <value>La valvola è chiusa per guasto al sistema di misura</value>
+  </data>
+  <data name="DLMSValveClosureCauseFlags_ValveClosedDueToRemoteOrLocalCommand" xml:space="preserve">
+    <value>La valvola è chiusa a causa di un comando remoto o locale</value>
+  </data>
+  <data name="DLMSValveClosureCauseFlags_ValveClosedDueToCommunicationAbsenceForFewDays" xml:space="preserve">
+    <value>La valvola è chiusa per mancata comunicazione dopo alcuni giorni</value>
+  </data>
+  <data name="DLMSValveClosureCauseFlags_ValveClosedDueToBatteryChangeTimeExceededMaximumLimit" xml:space="preserve">
+    <value>La valvola è chiusa perché il tempo per la sostituzione della batteria ha ecceduto la soglia massima definita</value>
+  </data>
+  <data name="DLMSValveClosureCauseFlags_ValveClosedDueToBatteryLevelBelowDefinedValue" xml:space="preserve">
+    <value>La valvola è chiusa per carica della batteria al di sotto di un valore definito</value>
+  </data>
+  <data name="DLMSValveConfigurationPGVForFiorentiniSSMIcon250LTEFlags_MustBeClosedWhenCommAbsenceForAConfigurableTime" xml:space="preserve">
+    <value>Chiudi valvola per assenza di comunicazione sopra soglia</value>
+  </data>
+  <data name="DLMSValveConfigurationPGVForFiorentiniSSMIcon250LTEFlags_MustBeClosedWhenTamperingAttemptsAboveThreshold" xml:space="preserve">
+    <value>Chiudi valvola per tentativi di effrazione sopra soglia</value>
+  </data>
+  <data name="DLMSValveConfigurationPGVForFiorentiniSSMIcon250LTEFlags_MustBeClosedWhenCriticalBatteryLevel" xml:space="preserve">
+    <value>Chiudi valvola quando la batteria scende al di sotto del livello critico</value>
+  </data>
+  <data name="DLMSValveConfigurationPGVForFiorentiniSSMIcon250LTEFlags_MustBeCloseWhenPowerRestoredAfterInterruption" xml:space="preserve">
+    <value>Chiudi valvola quando l'alimentazione viene ripristinata dopo un'interruzione</value>
+  </data>
+  <data name="DLMSValveConfigurationPGVForFiorentiniSSMIcon250LTEFlags_MustBeClosedWhenMeasuringSystemFault" xml:space="preserve">
+    <value>Chiudi valvola in caso di guasto al sistema di misura del GDM</value>
+  </data>
+  <data name="DLMSValveConfigurationPGVForFiorentiniSSMIcon250LTEFlags_MustBeClosedWhenEnableLeakageTestAndFail" xml:space="preserve">
+    <value>Chiudi valvola se il test di tenuta dopop l'apertura della valvola fallisce</value>
+  </data>
+  <data name="DLMSValveConfigurationPGVForFiorentiniSSMIcon250LTEFlags_MustBeClosedWhenFlowRemainAboveThresholdAtLeastOneMinute" xml:space="preserve">
+    <value>Chiudi la valvola se la portata rimane sopra la soglia per almeno un minuto</value>
+  </data>
+  <data name="DLMSValveConfigurationPGVForFiorentiniSSMIcon250LTEFlags_MustBeClosedWhenPressureIsOutOfRange" xml:space="preserve">
+    <value>Chiudi la valola se la pressione del tubo è fuori dal range configurato</value>
+  </data>
+  <data name="DLMSValveConfigurationPGVForFiorentiniSSMIcon250LTEFlags_MustBeClosedWhenGasTemperatureIsOutOfRange" xml:space="preserve">
+    <value>Chiudi la valvola se la temperatura del gas è fuori dal range di temperatura</value>
+  </data>
+  <data name="DLMSValveConfigurationPGVForFiorentiniSSMIcon250LTEFlags_MustBeClosedWhenAmbientTemperatureIsOutOfRange" xml:space="preserve">
+    <value>Chiudi la valvola se la temperatura ambientale è fuori dal range</value>
+  </data>
+  <data name="DLMSValveConfigurationPGVForFiorentiniSSMIcon250LTEFlags_MustBeClosedWhenAirDetectedIntoGasPipe" xml:space="preserve">
+    <value>Chiudi la valvola se si individua la presenza di aria nel tubo</value>
+  </data>
+  <data name="DLMSValveConfigurationPGVForFiorentiniSSMIcon250LTEFlags_MustBeClosedWhenEarthquakeIsDetected" xml:space="preserve">
+    <value>Chiudi la valvola se viene rilevato un terremoto</value>
+  </data>
+  <data name="ValveControlStateValue_Connected" xml:space="preserve">
+    <value>Connesso</value>
+  </data>
+  <data name="ValveControlStateValue_Disconnected" xml:space="preserve">
+    <value>Disconnesso</value>
+  </data>
+  <data name="ValveControlStateValue_ReadyForReconnection" xml:space="preserve">
+    <value>Pronto per la riconnessione</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="UserName" xml:space="preserve">
+    <value>Utente</value>
+  </data>
+  <data name="ModbusFIOCommandNotAcknowledged" xml:space="preserve">
+    <value>Autorizzazione negata</value>
+  </data>
+  <data name="ModbusFIOUnknownCommand" xml:space="preserve">
+    <value>Comando non implementato</value>
+  </data>
+  <data name="PM1PowerLevelNoRSSI" xml:space="preserve">
+    <value>Nessun RSSI</value>
+  </data>
+  <data name="PM1PowerLevelRSSIEqualOrBelowMinus128dBm" xml:space="preserve">
+    <value>&lt;=-128</value>
+  </data>
+  <data name="PM1PowerLevelRSSIAboveMinus6dBm" xml:space="preserve">
+    <value>&gt;-6</value>
+  </data>
+  <data name="PM1PowerLevelMaximum" xml:space="preserve">
+    <value>Massimo</value>
+  </data>
+  <data name="PM1PowerLevelMinimum" xml:space="preserve">
+    <value>Minimo</value>
+  </data>
+  <data name="StartCommunication" xml:space="preserve">
+    <value>Inizio comunicazione...</value>
+  </data>
+  <data name="OperationTimeout" xml:space="preserve">
+    <value>Timeout dell'operazione</value>
+  </data>
+  <data name="DownloadingDeviceSecurityKeys" xml:space="preserve">
+    <value>Download chiavi in corso...</value>
+  </data>
+  <data name="UnableToFindCOMPortMask" xml:space="preserve">
+    <value>Impossibile trovare il dispositivo di comunicazione {0}.</value>
+  </data>
+  <data name="UnableToCommunicateThroughCOMPortMask" xml:space="preserve">
+    <value>Impossibile comunicare attraverso la porta {0}.</value>
+  </data>
+  <data name="UnableToCommunicateThroughBluetoothCOMPortMask" xml:space="preserve">
+    <value>Impossibile comunicare attraverso la porta {0}.
+Assicurarsi che la connessione Bluetooth sia attiva.</value>
+  </data>
+  <data name="UnableToWriteDeviceWhenItWasNotCorrectlyRead" xml:space="preserve">
+    <value>Prima di impostare il dispositivo è necessario leggerne prima il contenuto correttamente.</value>
+  </data>
+  <data name="ModemStatusOn" xml:space="preserve">
+    <value>Attivo</value>
+  </data>
+  <data name="ModemStatusOff" xml:space="preserve">
+    <value>Non attivo</value>
+  </data>
+  <data name="NetworkStatusCommunicationSessionTimeout" xml:space="preserve">
+    <value>Timeout</value>
+  </data>
+  <data name="NetworkStatusCommunicationSessionValid" xml:space="preserve">
+    <value>Valida</value>
+  </data>
+  <data name="NetworkStatusConnectionStateKo" xml:space="preserve">
+    <value>Non connesso</value>
+  </data>
+  <data name="NetworkStatusConnectionStateOk" xml:space="preserve">
+    <value>Connesso</value>
+  </data>
+  <data name="NetworkStrategyDisconnected" xml:space="preserve">
+    <value>Utente disconnesso</value>
+  </data>
+  <data name="NetworkStrategyNormal" xml:space="preserve">
+    <value>Normale operativita'</value>
+  </data>
+  <data name="NetworkStrategyOrphan" xml:space="preserve">
+    <value>GdM orfano</value>
+  </data>
+  <data name="NetworkStrategyUnknown" xml:space="preserve">
+    <value>Sconosciuta</value>
+  </data>
+</root>

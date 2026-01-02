@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tm:ReadingPublish
+	tm:MessageId="f63118e0-b3e0-4ace-84e1-45b726ea3973"
+	tm:MessageTimestamp="2023-01-01T12:00:00"
+	tm:CompanyCode="0001"
+	xmlns:tm="http://tamm.terranovasoftware.eu/measures/readings/publishes/1.0"
+  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://tamm.terranovasoftware.eu/measures/readings/publishes/1.0 ReadingPublish-1.0.xsd">
+  <tm:Outcome>Failed</tm:Outcome>
+  <tm:ErrorCode>RE01</tm:ErrorCode>
+  <tm:ErrorMessage>General Publish Error</tm:ErrorMessage>
+</tm:ReadingPublish>

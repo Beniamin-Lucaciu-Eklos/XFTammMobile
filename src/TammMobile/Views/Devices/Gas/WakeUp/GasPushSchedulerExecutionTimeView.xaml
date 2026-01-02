@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<StackLayout xmlns="http://xamarin.com/schemas/2014/forms" 
+             xmlns:views="clr-namespace:TammMobile.Views;assembly=TammMobile"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+             xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+             xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"  
+             Spacing="{DynamicResource DefaultItemSpacing}"
+             x:Class="TammMobile.Views.Devices.Gas.WakeUp.GasPushSchedulerExecutionTimeView">
+
+    <c:TrnValidatedSwitch Header="{Binding ScheduleEnabledHeader}"
+                          IsToggled="{Binding IsScheduleEnabled}"
+                          HorizontalOptions="Start"/>
+
+            <c:TrnValidatedPicker Header="{x:Static ResClient:Resources.General_DayOfMonth}"
+                                  ItemsSource="{Binding DaysInMonth}"
+                                  SelectedItem="{Binding SelectedDayOfMonth}" 
+                                  IsEditable="{Binding IsScheduleEnabled}"
+                                  IsVisible="{Binding IsScheduleEnabled}"
+                                  ValidationPath="SelectedDayOfMonth"/>
+
+            <c:TrnValidatedPicker Header="{x:Static ResClient:Resources.General_DayOfWeek}"  
+                                  ItemsSource="{Binding DayOfWeekNames}"
+                                  SelectedItem="{Binding SelectedDayOfWeek}"
+                                  IsEditable="{Binding IsScheduleEnabled}"
+                                  IsVisible="{Binding IsScheduleEnabled}"
+                                  ValidationPath="SelectedDayOfWeek"/>
+
+    <c:TrnValidatedNullableTimePicker Header="{x:Static ResClient:Resources.AwakeningTime}"
+                                      Time="{Binding AwakeningTime1}"
+                                      IsEditable="{Binding IsScheduleEnabled}"
+                                      IsVisible="{Binding IsScheduleEnabled}"
+                                      TimeFormat="HH:mm"                                                                  
+                                      ValidationPath="AwakeningTime1"/>
+</StackLayout>

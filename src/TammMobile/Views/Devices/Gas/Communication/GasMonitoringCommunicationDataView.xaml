@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<StackLayout xmlns="http://xamarin.com/schemas/2014/forms" 
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+             xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+             xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+             xmlns:vm="clr-namespace:TammMobile.ViewModels.Devices.Gas.Communication"
+             x:DataType="vm:GasMonitoringCommunicationDataViewModel"
+             Spacing="{DynamicResource DefaultItemSpacing}"
+             x:Class="TammMobile.Views.Devices.Gas.Communication.GasMonitoringCommunicationDataView">
+
+    <c:TrnValidatedEntry Header="{x:Static ResClient:Resources.MonitoringCommunicationDataNumberOfActivations}"
+                         TextAsUInt="{Binding NumberOfActivations}"
+                         ValidationPath="NumberOfActivations"
+                         IsEditable="False"/>
+
+    <c:TrnValidatedEntry Header="{x:Static ResClient:Resources.MonitoringCommunicationDataTotalTimeOfActivity}"
+                         TextAsUInt="{Binding TotalTimeOfActivity}"
+                         ValidationPath="TotalTimeOfActivity"
+                         IsEditable="False"/>
+
+    <c:TrnValidatedEntry Header="{x:Static ResClient:Resources.MonitoringCommunicationDataNumberOfNetworkRegistrations}"
+                         TextAsUInt="{Binding NumberOfNetworkRegistrations}"
+                         ValidationPath="NumberOfNetworkRegistrations"
+                         IsEditable="False"/>
+
+    <c:TrnValidatedEntry Header="{x:Static ResClient:Resources.MonitoringCommunicationDataTotalTimeSpentInNetworkRegistration}"
+                         TextAsUInt="{Binding TotalTimeSpentInNetworkRegistration}"
+                         ValidationPath="TotalTimeSpentInNetworkRegistration"
+                         IsEditable="False"/>
+
+    <c:TrnValidatedEntry Header="{x:Static ResClient:Resources.MonitoringCommunicationDataNumberOfSentBytes}"
+                         TextAsUInt="{Binding NumberOfSentBytes}"
+                         ValidationPath="NumberOfSentBytes"
+                         IsEditable="False"/>
+
+    <c:TrnValidatedEntry Header="{x:Static ResClient:Resources.MonitoringCommunicationDataNumberOfReceivedBytes}"
+                         TextAsUInt="{Binding NumberOfReceivedBytes}"
+                         ValidationPath="NumberOfReceivedBytes"
+                         IsEditable="False"/>
+
+    <c:TrnValidatedEntry Header="{x:Static ResClient:Resources.MonitoringCommunicationDataNumberOfReceivedFirmwarePacket}"
+                         TextAsUInt="{Binding NumberOfReceivedFirmwarePacket}"
+                         ValidationPath="NumberOfReceivedFirmwarePacket"
+                         IsEditable="False"/>
+
+    <c:TrnValidatedEntry Header="{x:Static ResClient:Resources.MonitoringCommunicationDataTotalTimeSpentInPaging}"
+                         TextAsUInt="{Binding TotalTimeSpentInPaging}"
+                         ValidationPath="TotalTimeSpentInPaging"
+                         IsEditable="False"/>
+
+    <c:TrnValidatedEntry Header="{x:Static ResClient:Resources.MonitoringCommunicationDataTotalTimeSpentInDeepSleep}"
+                         TextAsUInt="{Binding TotalTimeSpentInDeepSleep}"
+                         ValidationPath="TotalTimeSpentInDeepSleep"
+                         IsEditable="False"/>
+</StackLayout>

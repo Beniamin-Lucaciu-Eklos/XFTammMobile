@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<c:TrnValidationView xmlns="http://xamarin.com/schemas/2014/forms" 
+                     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                     xmlns:d="http://xamarin.com/schemas/2014/forms/design"
+                     xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+                     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                     x:Name="_self"
+                     mc:Ignorable="d" ColumnDefinitions="*,Auto"
+                     RowDefinitions="Auto, *"
+                     x:Class="TammMobile.Views.Cards.Gas.Write.GasValidatedFileNameView">
+
+    <Label Text="{Binding Header, Source={x:Reference _self}}"
+           Style="{DynamicResource FormLabelStyle}" />
+    
+    <StackLayout Orientation="Horizontal" Grid.Row="1">
+        <c:TrnEntry Margin="0"
+                    IsHeaderVisible="False"
+                    HorizontalOptions="FillAndExpand"
+                    Style="{StaticResource ReadOnlyEntryStyle}"
+                    Text="{Binding FileName, Source={x:Reference _self}}"/>
+
+        <Button Command="{Binding BrowseFileCommand, Source={x:Reference _self}}"
+                Text="..."  
+                Style="{StaticResource BrowseFileButtonStyle}"/>
+    </StackLayout>
+
+    <c:TrnValidationControl Grid.Row="1" Grid.Column="1" Property="{Binding ValidationPath, Source={x:Reference _self}}" />
+
+</c:TrnValidationView>

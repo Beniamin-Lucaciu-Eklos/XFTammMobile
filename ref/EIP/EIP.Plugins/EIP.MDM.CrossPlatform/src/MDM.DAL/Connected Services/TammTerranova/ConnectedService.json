@@ -1,0 +1,17 @@
+{
+  "ExtendedData": {
+    "inputs": [
+      "http://localhost:9949/MDMServiceEvents.svc"
+    ],
+    "collectionTypes": [
+      "System.Array",
+      "System.Collections.Generic.Dictionary`2"
+    ],
+    "namespaceMappings": [
+      "*, TammTerranova"
+    ],
+    "sync": true,
+    "targetFramework": "net472",
+    "typeReuseMode": "None"
+  }
+}

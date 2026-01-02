@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<c:TrnCard xmlns="http://xamarin.com/schemas/2014/forms" 
+           xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+           xmlns:d="http://xamarin.com/schemas/2014/forms/design"
+           xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+           xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+           xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+           xmlns:vc="clr-namespace:TammMobile.Views.Controls"
+           xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+           HeaderCaption="{x:Static ResClient:Resources.ImportConfiguration}"
+           HeaderSymbol="{x:Static r:TrnIconFont.Search}"
+           BindingContext="{Binding ConfigurationImportFileViewModel}"
+           mc:Ignorable="d"
+           x:Class="TammMobile.Views.ImportConfigurationCard">
+
+    <vc:ConfigurationImportFileSelectorView XmlFileName="{Binding XmlFileName}"
+                                            AcquireFileCommand="{Binding AcquireFileCommand}"
+                                            LoadFileText="{x:Static ResClient:Resources.LoadConfigurationFromFile}"
+                                            LoadFileCommand="{Binding LoadConfigurationFromFileCommand}"
+                                            IsLoadFileEnabledCommand="{Binding CanExecuteLoadConfigurationFromFileCommand}"
+                                            VerticalOptions="Start"/>
+</c:TrnCard>

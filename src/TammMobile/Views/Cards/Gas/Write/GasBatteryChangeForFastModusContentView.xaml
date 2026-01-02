@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ContentView xmlns="http://xamarin.com/schemas/2014/forms" 
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:d="http://xamarin.com/schemas/2014/forms/design"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+             xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+             xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+             xmlns:res="clr-namespace:TammMobile.Resources;assembly=TammMobile.Resources"
+             xmlns:local="clr-namespace:TammMobile.Core.Comm;assembly=TammMobile.Core"
+             mc:Ignorable="d"
+             x:Class="TammMobile.Views.Cards.Gas.Write.GasBatteryChangeForFastModusContentView">
+
+    <ContentView.Resources>
+        <Style x:Key="DescriptionLabelStyle" TargetType="Label" BasedOn="{StaticResource FormLabelStyle}">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="TextColor" Value="Black"/>
+            <Setter Property="Margin" Value="{DynamicResource OnlyTopMargin}"/>
+        </Style>
+
+        <Style x:Key="DisplayNameGroupLabelStyle" TargetType="Label" BasedOn="{StaticResource DescriptionLabelStyle}">
+            <Setter Property="TextColor" Value="{DynamicResource SecondaryColor}"/>
+        </Style>
+    </ContentView.Resources>
+
+    <StackLayout x:Name="content" Spacing="0">
+        <Label Text="{x:Static ResClient:Resources.BatteryChangeFastModusPremessa}" 
+               Style="{DynamicResource DescriptionLabelStyle}"/>
+
+        <c:TrnImage Style="{DynamicResource DialogSignImageStyle}" 
+                    Source="battery_change_fast_modus_img1"
+                    Margin="{DynamicResource OnlyTopMargin}"/>
+
+        <Label Text="{x:Static ResClient:Resources.BatteryChangeFastModusStepDescription}" 
+               Style="{DynamicResource DescriptionLabelStyle}"/>
+
+        <c:TrnImage Style="{DynamicResource DialogSignImageStyle}" 
+                    Source="battery_change_fast_modus_batteryCPU"
+                    Margin="{DynamicResource OnlyTopMargin}"/>
+
+        <c:TrnImage Style="{DynamicResource DialogSignImageStyle}" 
+                    Source="battery_change_fast_modus_batteryModem"
+                    Margin="{DynamicResource OnlyTopMargin}"/>
+    </StackLayout>
+</ContentView>

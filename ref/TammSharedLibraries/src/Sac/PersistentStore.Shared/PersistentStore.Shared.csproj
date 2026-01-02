@@ -1,0 +1,58 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!-- ProjectGuid is a requirement for some tools -->
+		<ProjectGuid>{E7F4D9FF-D13E-4929-BEBA-420F4C9D374F}</ProjectGuid>
+		<TargetFramework>netstandard2.0</TargetFramework>
+		<RootNamespace>PersistentStore</RootNamespace>
+		<Description>PersistentStore Shared</Description>
+		<ApplicationIcon>Tamm-Logo-Symbol.ico</ApplicationIcon>
+		<PackageIcon>Tamm-Logo-Symbol.png</PackageIcon>
+		<PackageIconUrl>http://nuget.twsfi.local/images/Tamm-Logo-Symbol.png</PackageIconUrl>
+	</PropertyGroup>
+
+	<ItemGroup>
+	  <None Remove="FileStore\ProtDlmsResources\CAT_25300000.xml" />
+	  <None Remove="FileStore\ProtDlmsResources\CAT_26200000.xml" />
+	  <None Remove="FileStore\ProtDlmsResources\CAT_26500000.xml" />
+	  <None Remove="FileStore\ProtDlmsResources\CAT_26900000.xml" />
+	  <None Remove="FileStore\ProtDlmsResources\CAT_B22.xml" />
+	  <None Remove="FileStore\ProtDlmsResources\CAT_B23.xml" />
+	  <None Remove="FileStore\ProtDlmsResources\CAT_B24.xml" />
+	  <None Remove="FileStore\ProtDlmsResources\CAT_B30.xml" />
+	  <None Remove="FileStore\ProtDlmsResources\CAT_B31.xml" />
+	  <None Remove="FileStore\ProtDlmsResources\CAT_B31old.xml" />
+	  <None Remove="FileStore\ProtDlmsResources\CAT_B32.xml" />
+	  <None Remove="FileStore\ProtDlmsResources\CAT_B40.xml" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <EmbeddedResource Include="FileStore\ProtDlmsResources\CAT_25300000.xml" />
+	  <EmbeddedResource Include="FileStore\ProtDlmsResources\CAT_26200000.xml" />
+	  <EmbeddedResource Include="FileStore\ProtDlmsResources\CAT_26500000.xml" />
+	  <EmbeddedResource Include="FileStore\ProtDlmsResources\CAT_26900000.xml" />
+	  <EmbeddedResource Include="FileStore\ProtDlmsResources\CAT_B22.xml" />
+	  <EmbeddedResource Include="FileStore\ProtDlmsResources\CAT_B23.xml" />
+	  <EmbeddedResource Include="FileStore\ProtDlmsResources\CAT_B24.xml" />
+	  <EmbeddedResource Include="FileStore\ProtDlmsResources\CAT_B30.xml" />
+	  <EmbeddedResource Include="FileStore\ProtDlmsResources\CAT_B31.xml" />
+	  <EmbeddedResource Include="FileStore\ProtDlmsResources\CAT_B31old.xml" />
+	  <EmbeddedResource Include="FileStore\ProtDlmsResources\CAT_B32.xml" />
+	  <EmbeddedResource Include="FileStore\ProtDlmsResources\CAT_B40.xml" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\SharedDataStore.Shared\SharedDataStore.Shared.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="..\..\..\images\Tamm-Logo-Symbol.png">
+			<Pack>True</Pack>
+			<PackagePath></PackagePath>
+		</None>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <PackageReference Include="System.Security.Permissions" Version="7.0.0" />
+	</ItemGroup>
+</Project>

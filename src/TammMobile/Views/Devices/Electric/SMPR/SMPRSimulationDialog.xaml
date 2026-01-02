@@ -1,0 +1,872 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Frame xmlns="http://xamarin.com/schemas/2014/forms" 
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" 
+       xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+       Padding="0"         
+       x:Class="TammMobile.Views.Devices.Electric.SMPR.SMPRSimulationDialog"
+       Style="{DynamicResource DialogFrameStyle}"
+       xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+       xmlns:cards="clr-namespace:TammMobile.Views.Cards.Electric.SMPR"
+       xmlns:mvvm="http://terranovasoftware.eu"
+       mvvm:DialogLayout.RelativeWidthRequest="0.9"
+       mvvm:DialogLayout.RelativeHeightRequest="0.8"
+       mvvm:DialogLayout.CloseOnBackgroundTapped="{Binding DialogCanBeCanceled}"
+       x:Name="_page">
+
+    <Frame.Resources>
+        <ResourceDictionary>
+            <Style x:Key="TabItemStyle"
+                   TargetType="c:TrnTabItem">
+                <Setter Property="BackgroundColor"
+                        Value="{DynamicResource SecondaryColor}" />
+                <Setter Property="HeaderStyle"
+                        Value="{StaticResource TabIconHeaderStyle}" />
+                <Setter Property="UnderlineSelectedBackgroundColor" Value="{DynamicResource PrimaryColor}"/>
+                <Setter Property="HeaderLabelTextColor" Value="White" />
+            </Style>
+
+            <ControlTemplate x:Key="TabItemControlTemplate">
+                <StackLayout Spacing="0"
+                             BackgroundColor="{TemplateBinding BackgroundColor}">
+                    <Label Text="{TemplateBinding Header}"
+                           Style="{StaticResource TabIconHeaderStyle}"
+                           TextColor="{TemplateBinding HeaderTextSelectedColor}"
+                           HorizontalOptions="CenterAndExpand"
+                           Margin="0, 10" />
+
+                    <BoxView BackgroundColor="{TemplateBinding UnderlineBackgroundColor}"
+                             HeightRequest="3"
+                             Opacity="0">
+                        <BoxView.Triggers>
+                            <DataTrigger TargetType="BoxView"
+                                         Binding="{TemplateBinding IsSelected}"
+                                         Value="True">
+                                <Setter Property="Opacity"
+                                        Value="1" />
+                            </DataTrigger>
+                        </BoxView.Triggers>
+                    </BoxView>
+                </StackLayout>
+            </ControlTemplate>
+
+            <Style x:Key="TabItemContentScrollView" TargetType="ScrollView">
+                <Setter Property="Padding" Value="15"/>
+                <Setter Property="HeightRequest" Value="400"/>
+                <Setter Property="VerticalScrollBarVisibility" Value="Always"/>
+                <Setter Property="BackgroundColor" Value="{OnPlatform UWP='White'}"/>
+            </Style>
+        </ResourceDictionary>
+    </Frame.Resources>
+
+    <Grid RowDefinitions="Auto,*, Auto" Margin="0" Padding="0">
+        <TemplatedView ControlTemplate="{StaticResource DialogTitleControlTemplate}"/>
+
+        <c:TrnTab VerticalOptions="FillAndExpand" 
+                  Margin="{DynamicResource CenterDialogContentMargin}"
+                  Grid.Row="1">
+            <c:TrnTabItem Header="{x:Static r:TrnIconFont.Info}"
+                          Style="{StaticResource TabItemStyle}"
+                          ControlTemplate="{StaticResource TabItemControlTemplate}"
+                          IsSelected="{Binding BindingContext.IsMainTabSelected, Source={x:Reference _page}, Mode=TwoWay}">
+                <ScrollView Style="{StaticResource TabItemContentScrollView}">
+                    <StackLayout BindingContext="{Binding BindingContext, Source={x:Reference _page}}"
+                                 Spacing="{DynamicResource DefaultItemSpacing}">
+                        <c:TrnValidatedPicker Header="ResultCode"
+                                              ItemsSource="{Binding ResultCodes}"
+                                              SelectedItem="{Binding ResultCode}"
+                                              ValidationPath="ResultCode"/>
+
+                        <c:TrnValidatedEntry Header="Result Error" Text="{Binding ResultError}" ValidationPath="ResultError"/>
+
+                        <c:TrnValidatedDatePicker Header="EXECUTION_DATE" Date="{Binding EXECUTION_DATE}" ValidationPath="EXECUTION_DATE"/>
+
+                        <c:TrnValidatedEntry Header="SUPPLY_POINT_ID" 
+                                             Text="{Binding SUPPLY_POINT_ID}" 
+                                             ValidationPath="SUPPLY_POINT_ID"/>
+
+                        <c:TrnValidatedEntry Header="KAPI"
+                                             TextAsUInt="{Binding KAPI}"
+                                             ValidationPath="KAPI"
+                                             IsVisible="{Binding IsKapiKasiSupported}"
+                                             Keyboard="Numeric" />
+
+                        <c:TrnValidatedEntry Header="KASI"
+                                             TextAsUInt="{Binding KASI}"
+                                             ValidationPath="KASI"
+                                             IsVisible="{Binding IsKapiKasiSupported}"
+                                             Keyboard="Numeric" />
+
+                        <c:TrnValidatedEntry Header="METER_SERIAL_NUMBER" Text="{Binding METER_SERIAL_NUMBER}" ValidationPath="METER_SERIAL_NUMBER"/>
+
+                        <c:TrnValidatedEntry Header="METER_CODE" Text="{Binding METER_CODE}" ValidationPath="METER_CODE"/>
+
+                        <c:TrnValidatedEntry Header="CUST_ID_INFORCE" Text="{Binding CUST_ID_INFORCE}" ValidationPath="CUST_ID_INFORCE"/>
+
+                        <c:TrnValidatedEntry Header="NORMAL_STATUS_WORD" Text="{Binding NORMAL_STATUS_WORD}" ValidationPath="NORMAL_STATUS_WORD"/>
+
+                        <c:TrnValidatedEntry Header="EXTENDED_STATUS_WORD" Text="{Binding EXTENDED_STATUS_WORD}" ValidationPath="EXTENDED_STATUS_WORD"/>
+
+                        <c:TrnValidatedEntry Header="EXTENDED_STATUS_WORD_2" Text="{Binding EXTENDED_STATUS_WORD_2}"/>
+
+                        <c:TrnValidatedEntry Header="EXTENDED_STATUS_WORD_3" Text="{Binding EXTENDED_STATUS_WORD_3}"/>
+
+                        <c:TrnValidatedEntry Header="HARDWARE_VERSION" Text="{Binding HARDWARE_VERSION}" ValidationPath="HARDWARE_VERSION"/>
+
+                        <c:TrnValidatedEntry Header="SOFTWARE_VERSION" Text="{Binding SOFTWARE_VERSION}" ValidationPath="SOFTWARE_VERSION"/>
+
+                        <c:TrnValidatedEntry Header="APP2_SOFTWARE_VERSION" Text="{Binding APP2_SOFTWARE_VERSION}" ValidationPath="APP2_SOFTWARE_VERSION"/>
+
+                        <c:TrnValidatedEntry Header="SWVRFIXED" Text="{Binding SWVRFIXED}" ValidationPath="SWVRFIXED"/>
+
+                        <c:TrnValidatedEntry Header="METER_TYPE" Text="{Binding METER_TYPE}" ValidationPath="METER_TYPE"/>
+
+                        <c:TrnValidatedEntry Header="ADCE" Text="{Binding ADCE}" ValidationPath="METER_TYPE"/>
+
+                        <c:TrnValidatedEntry Header="GROUP_TYPE" Text="{Binding GROUP_TYPE}" ValidationPath="GROUP_TYPE"/>
+
+                        <c:TrnValidatedEntry Header="MANUFACTURER" Text="{Binding MANUFACTURER}" ValidationPath="MANUFACTURER"/>
+                    </StackLayout>
+                </ScrollView>
+            </c:TrnTabItem>
+
+            <c:TrnTabItem Header="{x:Static r:TrnIconFont.Build}"
+                          Style="{StaticResource TabItemStyle}"
+                          ControlTemplate="{StaticResource TabItemControlTemplate}"
+                          IsSelected="{Binding BindingContext.IsSecondTabSelected, Source={x:Reference _page}, Mode=TwoWay}">
+                <ScrollView Style="{StaticResource TabItemContentScrollView}">
+                    <StackLayout BindingContext="{Binding BindingContext, Source={x:Reference _page}}" Spacing="{DynamicResource DefaultItemSpacing}">
+                        <c:TrnValidatedEntry Header="POWER_AVAILABLE_1 (kW)" TextAsDouble="{Binding POWER_AVAILABLE_1}"
+                                             ValidationPath="POWER_AVAILABLE_1"
+                                             IsVisible="{Binding IsAvailablePowerkWT1Supported}"/>
+
+                        <c:TrnValidatedEntry Header="POWER_AVAILABLE_2 (kW)" 
+                                             TextAsDouble="{Binding POWER_AVAILABLE_2}"
+                                             ValidationPath="POWER_AVAILABLE_2"
+                                             IsVisible="{Binding IsAvailablePowerkWT2Supported}"/>
+
+                        <c:TrnValidatedEntry Header="POWER_AVAILABLE_3 (kW)" TextAsDouble="{Binding POWER_AVAILABLE_3}" 
+                                             ValidationPath="POWER_AVAILABLE_3"
+                                             IsVisible="{Binding IsAvailablePowerkWT3Supported}"/>
+
+                        <c:TrnValidatedEntry Header="POWER_AVAILABLE_4 (kW)" TextAsDouble="{Binding POWER_AVAILABLE_4}"
+                                             ValidationPath="POWER_AVAILABLE_4"
+                                             IsVisible="{Binding IsAvailablePowerkWT4Supported}"/>
+
+                        <c:TrnValidatedEntry Header="POWER_AVAILABLE_5 (kW)" TextAsDouble="{Binding POWER_AVAILABLE_5}" 
+                                             ValidationPath="POWER_AVAILABLE_5"
+                                             IsVisible="{Binding IsAvailablePowerkWT5Supported}"/>
+
+                        <c:TrnValidatedEntry Header="POWER_AVAILABLE_6 (kW)" TextAsDouble="{Binding POWER_AVAILABLE_6}" 
+                                             ValidationPath="POWER_AVAILABLE_6"
+                                             IsVisible="{Binding IsAvailablePowerkWT6Supported}"/>
+
+                        <c:TrnValidatedEntry Header="POWER_CONTRACTUAL_1 (kW)" TextAsDouble="{Binding POWER_CONTRACTUAL_1}" 
+                                             ValidationPath="POWER_CONTRACTUAL_1"
+                                             IsVisible="{Binding IsContractualPowerkWT1Supported}"/>
+
+                        <c:TrnValidatedEntry Header="POWER_CONTRACTUAL_2 (kW)" TextAsDouble="{Binding POWER_CONTRACTUAL_2}" 
+                                             ValidationPath="POWER_CONTRACTUAL_2"
+                                             IsVisible="{Binding IsContractualPowerkWT2Supported}"/>
+
+                        <c:TrnValidatedEntry Header="POWER_CONTRACTUAL_3 (kW)" TextAsDouble="{Binding POWER_CONTRACTUAL_3}" 
+                                             ValidationPath="POWER_CONTRACTUAL_3"
+                                             IsVisible="{Binding IsContractualPowerkWT3Supported}"/>
+
+                        <c:TrnValidatedEntry Header="POWER_CONTRACTUAL_4 (kW)" TextAsDouble="{Binding POWER_CONTRACTUAL_4}" 
+                                             ValidationPath="POWER_CONTRACTUAL_4"
+                                             IsVisible="{Binding IsContractualPowerkWT4Supported}"/>
+
+                        <c:TrnValidatedEntry Header="POWER_CONTRACTUAL_5 (kW)" TextAsDouble="{Binding POWER_CONTRACTUAL_5}" 
+                                             ValidationPath="POWER_CONTRACTUAL_5"
+                                             IsVisible="{Binding IsContractualPowerkWT5Supported}"/>
+
+                        <c:TrnValidatedEntry Header="POWER_CONTRACTUAL_6 (kW)" TextAsDouble="{Binding POWER_CONTRACTUAL_6}" 
+                                             ValidationPath="POWER_CONTRACTUAL_6"
+                                             IsVisible="{Binding IsContractualPowerkWT6Supported}"/>
+
+                        <c:TrnValidatedEntry Header="RIM_A1_CUR" TextAsUInt="{Binding RIM_A1_CUR}"
+                                             ValidationPath="RIM_A1_CUR"
+                                             IsVisible="{Binding IsCurrentActiveEnergyInputT1Supported}"/>
+
+                        <c:TrnValidatedEntry Header="RIM_A2_CUR" TextAsUInt="{Binding RIM_A2_CUR}"
+                                             ValidationPath="RIM_A2_CUR"
+                                             IsVisible="{Binding IsCurrentActiveEnergyInputT2Supported}"/>
+
+                        <c:TrnValidatedEntry Header="RIM_A3_CUR" TextAsUInt="{Binding RIM_A3_CUR}" 
+                                             ValidationPath="RIM_A3_CUR"
+                                             IsVisible="{Binding IsCurrentActiveEnergyInputT3Supported}"/>
+
+                        <c:TrnValidatedEntry Header="RIM_A4_CUR" TextAsUInt="{Binding RIM_A4_CUR}"
+                                             ValidationPath="RIM_A4_CUR"
+                                             IsVisible="{Binding IsCurrentActiveEnergyInputT4Supported}"/>
+
+                        <c:TrnValidatedEntry Header="RIM_A5_CUR" TextAsUInt="{Binding RIM_A5_CUR}"
+                                             ValidationPath="RIM_A5_CUR"
+                                             IsVisible="{Binding IsCurrentActiveEnergyInputT5Supported}"/>
+
+                        <c:TrnValidatedEntry Header="RIM_A6_CUR" TextAsUInt="{Binding RIM_A6_CUR}"
+                                             ValidationPath="RIM_A6_CUR"
+                                             IsVisible="{Binding IsCurrentActiveEnergyInputT6Supported}"/>
+
+                        <c:TrnValidatedEntry Header="RIM_A1_PRE" TextAsUInt="{Binding RIM_A1_PRE}"
+                                             ValidationPath="RIM_A1_PRE"
+                                             IsVisible="{Binding IsPreviousActiveEnergyInputT1Supported}"/>
+
+                        <c:TrnValidatedEntry Header="RIM_A2_PRE" TextAsUInt="{Binding RIM_A2_PRE}"
+                                             ValidationPath="RIM_A2_PRE"
+                                             IsVisible="{Binding IsPreviousActiveEnergyInputT2Supported}"/>
+
+                        <c:TrnValidatedEntry Header="RIM_A3_PRE" TextAsUInt="{Binding RIM_A3_PRE}" 
+                                             ValidationPath="RIM_A3_PRE"
+                                             IsVisible="{Binding IsPreviousActiveEnergyInputT3Supported}"/>
+
+                        <c:TrnValidatedEntry Header="RIM_A4_PRE" TextAsUInt="{Binding RIM_A4_PRE}"
+                                             ValidationPath="RIM_A4_PRE"
+                                             IsVisible="{Binding IsPreviousActiveEnergyInputT4Supported}"/>
+
+                        <c:TrnValidatedEntry Header="RIM_A5_PRE" TextAsUInt="{Binding RIM_A5_PRE}"
+                                             ValidationPath="RIM_A5_PRE"
+                                             IsVisible="{Binding IsPreviousActiveEnergyInputT5Supported}"/>
+
+                        <c:TrnValidatedEntry Header="RIM_A6_PRE" TextAsUInt="{Binding RIM_A6_PRE}"
+                                             ValidationPath="RIM_A6_PRE"
+                                             IsVisible="{Binding IsPreviousActiveEnergyInputT6Supported}"/>
+
+                        <c:TrnValidatedDatePicker Header="RIM_TS_PRE" Date="{Binding RIM_TS_PRE}"
+                                                  ValidationPath="RIM_TS_PRE"
+                                                  IsVisible="{Binding IsPreviousReadingTimestampSupported}"/>
+
+                        <c:TrnValidatedDatePicker Header="RIM_TS_CUR" Date="{Binding RIM_TS_CUR}"
+                                                  ValidationPath="RIM_TS_CUR"
+                                                  IsVisible="{Binding IsCurrentReadingTimestampSupported}"/>
+
+                        <StackLayout IsVisible="{Binding IsInterestedToPreviousReadings, Converter={StaticResource InverseBoolConverter}}">
+                            <c:TrnValidatedEntry Header="ET_CURRENT" TextAsDouble="{Binding ET_CURRENT}"
+                                                 ValidationPath="ET_CURRENT"/>
+
+                            <c:TrnValidatedEntry Header="RAT_CURRENT" TextAsDouble="{Binding RAT_CURRENT}"
+                                                 ValidationPath="RAT_CURRENT"/>
+
+                            <c:TrnValidatedEntry Header="W_CURRENT" TextAsDouble="{Binding W_CURRENT}"
+                                                 ValidationPath="W_CURRENT"/>
+
+                            <c:TrnValidatedDatePicker Header="DT_W_CURRENT" Date="{Binding DT_W_CURRENT}"
+                                                      ValidationPath="DT_W_CURRENT"/>
+
+                            <c:TrnValidatedEntry Header="ET1_CURRENT" TextAsDouble="{Binding ET1_CURRENT}"
+                                                 ValidationPath="ET1_CURRENT"/>
+
+                            <c:TrnValidatedEntry Header="RAT1_CURRENT" TextAsDouble="{Binding RAT1_CURRENT}"
+                                                 ValidationPath="RAT1_CURRENT"/>
+
+                            <c:TrnValidatedEntry Header="W1_CURRENT" TextAsDouble="{Binding W1_CURRENT}"
+                                                 ValidationPath="W1_CURRENT"/>
+
+                            <c:TrnValidatedDatePicker Header="DT_W1_CURRENT" Date="{Binding DT_W1_CURRENT}"
+                                                      ValidationPath="DT_W1_CURRENT"/>
+
+                            <c:TrnValidatedEntry Header="ET2_CURRENT" TextAsDouble="{Binding ET2_CURRENT}"
+                                                 ValidationPath="ET2_CURRENT"/>
+
+                            <c:TrnValidatedEntry Header="RAT2_CURRENT" TextAsDouble="{Binding RAT2_CURRENT}"
+                                                 ValidationPath="RAT2_CURRENT"/>
+
+                            <c:TrnValidatedEntry Header="W2_CURRENT" TextAsDouble="{Binding W2_CURRENT}"
+                                                 ValidationPath="W2_CURRENT"/>
+
+                            <c:TrnValidatedDatePicker Header="DT_W2_CURRENT" Date="{Binding DT_W2_CURRENT}"
+                                                      ValidationPath="DT_W2_CURRENT"/>
+
+                            <c:TrnValidatedEntry Header="ET3_CURRENT" TextAsDouble="{Binding ET3_CURRENT}"
+                                                 ValidationPath="ET3_CURRENT"/>
+
+                            <c:TrnValidatedEntry Header="RAT3_CURRENT" TextAsDouble="{Binding RAT3_CURRENT}"
+                                                 ValidationPath="RAT3_CURRENT"/>
+
+                            <c:TrnValidatedEntry Header="W3_CURRENT" TextAsDouble="{Binding W3_CURRENT}"
+                                                 ValidationPath="W3_CURRENT"/>
+
+                            <c:TrnValidatedDatePicker Header="DT_W3_CURRENT" Date="{Binding DT_W3_CURRENT}"
+                                                      ValidationPath="DT_W3_CURRENT"/>
+
+                            <c:TrnValidatedEntry Header="ET4_CURRENT" TextAsDouble="{Binding ET4_CURRENT}"
+                                                 ValidationPath="ET4_CURRENT"/>
+
+                            <c:TrnValidatedEntry Header="RAT4_CURRENT" TextAsDouble="{Binding RAT4_CURRENT}"
+                                                 ValidationPath="RAT4_CURRENT"/>
+
+                            <c:TrnValidatedEntry Header="W4_CURRENT" TextAsDouble="{Binding W4_CURRENT}"
+                                                 ValidationPath="W4_CURRENT"/>
+
+                            <c:TrnValidatedDatePicker Header="DT_W4_CURRENT" Date="{Binding DT_W4_CURRENT}" 
+                                                      ValidationPath="DT_W4_CURRENT"/>
+
+                            <c:TrnValidatedEntry Header="ET5_CURRENT" TextAsDouble="{Binding ET5_CURRENT}"
+                                                 ValidationPath="ET5_CURRENT"/>
+
+                            <c:TrnValidatedEntry Header="RAT5_CURRENT" TextAsDouble="{Binding RAT5_CURRENT}"
+                                                 ValidationPath="RAT5_CURRENT"/>
+
+                            <c:TrnValidatedEntry Header="W5_CURRENT" TextAsDouble="{Binding W5_CURRENT}"
+                                                 ValidationPath="W5_CURRENT"/>
+
+                            <c:TrnValidatedDatePicker Header="DT_W5_CURRENT" Date="{Binding DT_W5_CURRENT}"
+                                                      ValidationPath="DT_W5_CURRENT"/>
+
+                            <c:TrnValidatedEntry Header="ET6_CURRENT" TextAsDouble="{Binding ET6_CURRENT}"
+                                                 ValidationPath="ET6_CURRENT"/>
+
+                            <c:TrnValidatedEntry Header="RAT6_CURRENT" TextAsDouble="{Binding RAT6_CURRENT}"
+                                                 ValidationPath="RAT6_CURRENT"/>
+
+                            <c:TrnValidatedEntry Header="W6_CURRENT" TextAsDouble="{Binding W6_CURRENT}"
+                                                 ValidationPath="W6_CURRENT"/>
+
+                            <c:TrnValidatedDatePicker Header="DT_W6_CURRENT" Date="{Binding DT_W6_CURRENT}"
+                                                      ValidationPath="DT_W6_CURRENT"/>
+
+                            <c:TrnValidatedEntry Header="ET_NEG_CURRENT" TextAsDouble="{Binding ET_NEG_CURRENT}"
+                                                 ValidationPath="ET_NEG_CURRENT"/>
+
+                            <c:TrnValidatedEntry Header="ERI_PROD_CURRENT" TextAsDouble="{Binding ERI_PROD_CURRENT}"
+                                                 ValidationPath="ERI_PROD_CURRENT"/>
+
+                            <c:TrnValidatedEntry Header="W_PRODOTTA_T_CURRENT" TextAsDouble="{Binding W_PRODOTTA_T_CURRENT}" ValidationPath="W_PRODOTTA_T_CURRENT"/>
+
+                            <c:TrnValidatedDatePicker Header="DT_W_PRODOTTA_T_CURRENT" Date="{Binding DT_W_PRODOTTA_T_CURRENT}" ValidationPath="DT_W_PRODOTTA_T_CURRENT"/>
+
+                            <c:TrnValidatedEntry Header="ET1_NEG_CURRENT" TextAsDouble="{Binding ET1_NEG_CURRENT}" 
+                                                 ValidationPath="ET1_NEG_CURRENT"/>
+
+                            <c:TrnValidatedEntry Header="ERI1_PROD_CURRENT" TextAsDouble="{Binding ERI1_PROD_CURRENT}"
+                                                 ValidationPath="ERI1_PROD_CURRENT"/>
+
+                            <c:TrnValidatedEntry Header="W_PRODOTTA_T1_CURRENT" TextAsDouble="{Binding W_PRODOTTA_T1_CURRENT}" 
+                                                 ValidationPath="W_PRODOTTA_T1_CURRENT"/>
+
+                            <c:TrnValidatedDatePicker Header="DT_W_PRODOTTA_T1_CURRENT" Date="{Binding DT_W_PRODOTTA_T1_CURRENT}" ValidationPath="DT_W_PRODOTTA_T1_CURRENT"/>
+
+                            <c:TrnValidatedEntry Header="ET2_NEG_CURRENT" TextAsDouble="{Binding ET2_NEG_CURRENT}"
+                                                 ValidationPath="ET2_NEG_CURRENT"/>
+
+                            <c:TrnValidatedEntry Header="ERI2_PROD_CURRENT" TextAsDouble="{Binding ERI2_PROD_CURRENT}" 
+                                                 ValidationPath="ERI2_PROD_CURRENT"/>
+
+                            <c:TrnValidatedEntry Header="W_PRODOTTA_T2_CURRENT" TextAsDouble="{Binding W_PRODOTTA_T2_CURRENT}" 
+                                                 ValidationPath="W_PRODOTTA_T2_CURRENT"/>
+
+                            <c:TrnValidatedDatePicker Header="DT_W_PRODOTTA_T2_CURRENT" Date="{Binding DT_W_PRODOTTA_T2_CURRENT}"
+                                                      ValidationPath="DT_W_PRODOTTA_T2_CURRENT"/>
+
+                            <c:TrnValidatedEntry Header="ET3_NEG_CURRENT" TextAsDouble="{Binding ET3_NEG_CURRENT}"
+                                                 ValidationPath="ET3_NEG_CURRENT"/>
+
+                            <c:TrnValidatedEntry Header="ERI3_PROD_CURRENT" TextAsDouble="{Binding ERI3_PROD_CURRENT}"
+                                                 ValidationPath="ERI3_PROD_CURRENT"/>
+
+                            <c:TrnValidatedEntry Header="W_PRODOTTA_T3_CURRENT" TextAsDouble="{Binding W_PRODOTTA_T3_CURRENT}"
+                                                 ValidationPath="W_PRODOTTA_T3_CURRENT"/>
+
+                            <c:TrnValidatedDatePicker Header="DT_W_PRODOTTA_T3_CURRENT" Date="{Binding DT_W_PRODOTTA_T3_CURRENT}"
+                                                      ValidationPath="DT_W_PRODOTTA_T3_CURRENT"/>
+
+                            <c:TrnValidatedEntry Header="ET4_NEG_CURRENT" TextAsDouble="{Binding ET4_NEG_CURRENT}" 
+                                                 ValidationPath="ET4_NEG_CURRENT"/>
+
+                            <c:TrnValidatedEntry Header="ERI4_PROD_CURRENT" TextAsDouble="{Binding ERI4_PROD_CURRENT}" 
+                                                 ValidationPath="ERI4_PROD_CURRENT"/>
+
+                            <c:TrnValidatedEntry Header="W_PRODOTTA_T4_CURRENT" TextAsDouble="{Binding W_PRODOTTA_T4_CURRENT}"
+                                                 ValidationPath="W_PRODOTTA_T4_CURRENT"/>
+
+                            <c:TrnValidatedDatePicker Header="DT_W_PRODOTTA_T4_CURRENT" Date="{Binding DT_W_PRODOTTA_T4_CURRENT}"
+                                                      ValidationPath="DT_W_PRODOTTA_T4_CURRENT"/>
+
+                            <c:TrnValidatedEntry Header="ET5_NEG_CURRENT" TextAsDouble="{Binding ET5_NEG_CURRENT}"
+                                                 ValidationPath="ET5_NEG_CURRENT"/>
+
+                            <c:TrnValidatedEntry Header="ERI5_PROD_CURRENT" TextAsDouble="{Binding ERI5_PROD_CURRENT}"
+                                                 ValidationPath="ERI5_PROD_CURRENT"/>
+
+                            <c:TrnValidatedEntry Header="W_PRODOTTA_T5_CURRENT" TextAsDouble="{Binding W_PRODOTTA_T5_CURRENT}"
+                                                 ValidationPath="W_PRODOTTA_T5_CURRENT"/>
+
+                            <c:TrnValidatedDatePicker Header="DT_W_PRODOTTA_T5_CURRENT" Date="{Binding DT_W_PRODOTTA_T5_CURRENT}"
+                                                      ValidationPath="DT_W_PRODOTTA_T5_CURRENT"/>
+
+                            <c:TrnValidatedEntry Header="ET6_NEG_CURRENT" TextAsDouble="{Binding ET6_NEG_CURRENT}"
+                                                 ValidationPath="ET6_NEG_CURRENT"/>
+
+                            <c:TrnValidatedEntry Header="ERI6_PROD_CURRENT" TextAsDouble="{Binding ERI6_PROD_CURRENT}" 
+                                                 ValidationPath="ERI6_PROD_CURRENT"/>
+
+                            <c:TrnValidatedEntry Header="W_PRODOTTA_T6_CURRENT" TextAsDouble="{Binding W_PRODOTTA_T6_CURRENT}"
+                                                 ValidationPath="W_PRODOTTA_T6_CURRENT"/>
+
+                            <c:TrnValidatedDatePicker Header="DT_W_PRODOTTA_T6_CURRENT" Date="{Binding DT_W_PRODOTTA_T6_CURRENT}"
+                                                      ValidationPath="DT_W_PRODOTTA_T6_CURRENT"/>
+                        </StackLayout>
+
+                        <c:TrnValidatedEntry Header="ERC4_CURRENT" Text="{Binding ERC4_CURRENT}"/>
+
+                        <c:TrnValidatedEntry Header="ERC2_PROD_CURRENT" Text="{Binding ERC2_PROD_CURRENT}"/>
+
+                        <c:TrnValidatedEntry Header="ERC1_CURRENT" Text="{Binding ERC1_CURRENT}"/>
+
+                        <c:TrnValidatedEntry Header="BASIC_CURRENT" Text="{Binding BASIC_CURRENT}"/>
+
+                        <c:TrnValidatedEntry Header="ERC1_PROD_CURRENT" Text="{Binding ERC1_PROD_CURRENT}"/>
+
+                        <c:TrnValidatedEntry Header="ERC3_CURRENT" Text="{Binding ERC3_CURRENT}"/>
+
+                        <c:TrnValidatedEntry Header="ERC3_PROD_CURRENT" Text="{Binding ERC3_PROD_CURRENT}"/>
+
+                        <c:TrnValidatedEntry Header="ERC5_PROD_CURRENT" Text="{Binding ERC5_PROD_CURRENT}"/>
+
+                        <c:TrnValidatedEntry Header="ERC6_CURRENT" Text="{Binding ERC6_CURRENT}"/>
+
+                        <c:TrnValidatedEntry Header="ERC_CURRENT" Text="{Binding ERC_CURRENT}"/>
+
+                        <StackLayout IsVisible="{Binding IsInterestedToPreviousReadings}">
+                            <c:TrnValidatedEntry Header="ET_PREVIOUS" TextAsDouble="{Binding ET_PREVIOUS}" 
+                                                 ValidationPath="ET_PREVIOUS"/>
+
+                            <c:TrnValidatedEntry Header="RAT_PREVIOUS" TextAsDouble="{Binding RAT_PREVIOUS}"
+                                                 ValidationPath="RAT_PREVIOUS"/>
+
+                            <c:TrnValidatedEntry Header="W_PREVIOUS" TextAsDouble="{Binding W_PREVIOUS}"
+                                                 ValidationPath="W_PREVIOUS"/>
+
+                            <c:TrnValidatedDatePicker Header="DT_W_PREVIOUS" Date="{Binding DT_W_PREVIOUS}"
+                                                      ValidationPath="DT_W_PREVIOUS"/>
+
+                            <c:TrnValidatedEntry Header="ET1_PREVIOUS" TextAsDouble="{Binding ET1_PREVIOUS}"
+                                                 ValidationPath="ET1_PREVIOUS"/>
+
+                            <c:TrnValidatedEntry Header="RAT1_PREVIOUS" TextAsDouble="{Binding RAT1_PREVIOUS}"
+                                                 ValidationPath="RAT1_PREVIOUS"/>
+
+                            <c:TrnValidatedEntry Header="W1_PREVIOUS" TextAsDouble="{Binding W1_PREVIOUS}" 
+                                                 ValidationPath="W1_PREVIOUS"/>
+
+                            <c:TrnValidatedDatePicker Header="DT_W1_PREVIOUS" Date="{Binding DT_W1_PREVIOUS}"
+                                                      ValidationPath="DT_W1_PREVIOUS"/>
+
+                            <c:TrnValidatedEntry Header="ET2_PREVIOUS" TextAsDouble="{Binding ET2_PREVIOUS}"
+                                                 ValidationPath="ET2_PREVIOUS"/>
+
+                            <c:TrnValidatedEntry Header="RAT2_PREVIOUS" TextAsDouble="{Binding RAT2_PREVIOUS}"
+                                                 ValidationPath="RAT2_PREVIOUS"/>
+
+                            <c:TrnValidatedEntry Header="W2_PREVIOUS" TextAsDouble="{Binding W2_PREVIOUS}"
+                                                 ValidationPath="W2_PREVIOUS"/>
+
+                            <c:TrnValidatedDatePicker Header="DT_W2_PREVIOUS" Date="{Binding DT_W2_PREVIOUS}"
+                                                      ValidationPath="DT_W2_PREVIOUS"/>
+
+                            <c:TrnValidatedEntry Header="ET3_PREVIOUS" TextAsDouble="{Binding ET3_PREVIOUS}"
+                                                 ValidationPath="ET3_PREVIOUS"/>
+
+                            <c:TrnValidatedEntry Header="RAT3_PREVIOUS" TextAsDouble="{Binding RAT3_PREVIOUS}"
+                                                 ValidationPath="RAT3_PREVIOUS"/>
+
+                            <c:TrnValidatedEntry Header="W3_PREVIOUS" TextAsDouble="{Binding W3_PREVIOUS}"
+                                                 ValidationPath="W3_PREVIOUS"/>
+
+                            <c:TrnValidatedDatePicker Header="DT_W3_PREVIOUS" Date="{Binding DT_W3_PREVIOUS}"
+                                                      ValidationPath="DT_W3_PREVIOUS"/>
+
+                            <c:TrnValidatedEntry Header="ET4_PREVIOUS" TextAsDouble="{Binding ET4_PREVIOUS}"
+                                                 ValidationPath="ET4_PREVIOUS"/>
+
+                            <c:TrnValidatedEntry Header="RAT4_PREVIOUS" TextAsDouble="{Binding RAT4_PREVIOUS}" 
+                                                 ValidationPath="RAT4_PREVIOUS"/>
+
+                            <c:TrnValidatedEntry Header="W4_PREVIOUS" TextAsDouble="{Binding W4_PREVIOUS}" 
+                                                 ValidationPath="W4_PREVIOUS"/>
+
+                            <c:TrnValidatedDatePicker Header="DT_W4_PREVIOUS" Date="{Binding DT_W4_PREVIOUS}" 
+                                                      ValidationPath="DT_W4_PREVIOUS"/>
+
+                            <c:TrnValidatedEntry Header="ET5_PREVIOUS" TextAsDouble="{Binding ET5_PREVIOUS}" 
+                                                 ValidationPath="ET5_PREVIOUS"/>
+
+                            <c:TrnValidatedEntry Header="RAT5_PREVIOUS" TextAsDouble="{Binding RAT5_PREVIOUS}" 
+                                                 ValidationPath="RAT5_PREVIOUS"/>
+
+                            <c:TrnValidatedEntry Header="W5_PREVIOUS" TextAsDouble="{Binding W5_PREVIOUS}" 
+                                                 ValidationPath="W5_PREVIOUS"/>
+
+                            <c:TrnValidatedDatePicker Header="DT_W5_PREVIOUS" Date="{Binding DT_W5_PREVIOUS}" 
+                                                      ValidationPath="DT_W5_PREVIOUS"/>
+
+                            <c:TrnValidatedEntry Header="ET6_PREVIOUS" TextAsDouble="{Binding ET6_PREVIOUS}" 
+                                                 ValidationPath="ET6_PREVIOUS"/>
+
+                            <c:TrnValidatedEntry Header="RAT6_PREVIOUS" TextAsDouble="{Binding RAT6_PREVIOUS}"
+                                                 ValidationPath="RAT6_PREVIOUS"/>
+
+                            <c:TrnValidatedEntry Header="W6_PREVIOUS" TextAsDouble="{Binding W6_PREVIOUS}"
+                                                 ValidationPath="W6_PREVIOUS"/>
+
+                            <c:TrnValidatedDatePicker Header="DT_W6_PREVIOUS" Date="{Binding DT_W6_PREVIOUS}" 
+                                                      ValidationPath="DT_W6_PREVIOUS"/>
+
+                            <c:TrnValidatedEntry Header="ET_NEG_PREVIOUS" TextAsDouble="{Binding ET_NEG_PREVIOUS}" 
+                                                 ValidationPath="ET_NEG_PREVIOUS"/>
+
+                            <c:TrnValidatedEntry Header="ERI_PROD_PREVIOUS" TextAsDouble="{Binding ERI_PROD_PREVIOUS}"
+                                                 ValidationPath="ERI_PROD_PREVIOUS"/>
+
+                            <c:TrnValidatedEntry Header="W_PRODOTTA_T_PREVIOUS" TextAsDouble="{Binding W_PRODOTTA_T_PREVIOUS}"
+                                                 ValidationPath="W_PRODOTTA_T_PREVIOUS"/>
+
+                            <c:TrnValidatedDatePicker Header="DT_W_PRODOTTA_T_PREVIOUS" Date="{Binding DT_W_PRODOTTA_T_PREVIOUS}"
+                                                      ValidationPath="DT_W_PRODOTTA_T_PREVIOUS"/>
+
+                            <c:TrnValidatedEntry Header="ET1_NEG_PREVIOUS" TextAsDouble="{Binding ET1_NEG_PREVIOUS}" 
+                                                 ValidationPath="ET1_NEG_PREVIOUS"/>
+
+                            <c:TrnValidatedEntry Header="ERI1_PROD_PREVIOUS" TextAsDouble="{Binding ERI1_PROD_PREVIOUS}" 
+                                                 ValidationPath="ERI1_PROD_PREVIOUS"/>
+
+                            <c:TrnValidatedEntry Header="W_PRODOTTA_T1_PREVIOUS" TextAsDouble="{Binding W_PRODOTTA_T1_PREVIOUS}"
+                                                 ValidationPath="W_PRODOTTA_T1_PREVIOUS"/>
+
+                            <c:TrnValidatedDatePicker Header="DT_W_PRODOTTA_T1_PREVIOUS" Date="{Binding DT_W_PRODOTTA_T1_PREVIOUS}"
+                                                      ValidationPath="DT_W_PRODOTTA_T1_PREVIOUS"/>
+
+                            <c:TrnValidatedEntry Header="ET2_NEG_PREVIOUS" TextAsDouble="{Binding ET2_NEG_PREVIOUS}" 
+                                                 ValidationPath="ET2_NEG_PREVIOUS"/>
+
+                            <c:TrnValidatedEntry Header="ERI2_PROD_PREVIOUS" TextAsDouble="{Binding ERI2_PROD_PREVIOUS}" 
+                                                 ValidationPath="ERI2_PROD_PREVIOUS"/>
+
+                            <c:TrnValidatedEntry Header="W_PRODOTTA_T2_PREVIOUS" TextAsDouble="{Binding W_PRODOTTA_T2_PREVIOUS}"
+                                                 ValidationPath="W_PRODOTTA_T2_PREVIOUS"/>
+
+                            <c:TrnValidatedDatePicker Header="DT_W_PRODOTTA_T2_PREVIOUS" Date="{Binding DT_W_PRODOTTA_T2_PREVIOUS}"
+                                                      ValidationPath="DT_W_PRODOTTA_T2_PREVIOUS"/>
+
+                            <c:TrnValidatedEntry Header="ET3_NEG_PREVIOUS" TextAsDouble="{Binding ET3_NEG_PREVIOUS}"
+                                                 ValidationPath="ET3_NEG_PREVIOUS"/>
+
+                            <c:TrnValidatedEntry Header="ERI3_PROD_PREVIOUS" TextAsDouble="{Binding ERI3_PROD_PREVIOUS}" 
+                                                 ValidationPath="ERI3_PROD_PREVIOUS"/>
+
+                            <c:TrnValidatedEntry Header="W_PRODOTTA_T3_PREVIOUS" TextAsDouble="{Binding W_PRODOTTA_T3_PREVIOUS}"
+                                                 ValidationPath="W_PRODOTTA_T3_PREVIOUS"/>
+
+                            <c:TrnValidatedDatePicker Header="DT_W_PRODOTTA_T3_PREVIOUS" Date="{Binding DT_W_PRODOTTA_T3_PREVIOUS}"
+                                                      ValidationPath="DT_W_PRODOTTA_T3_PREVIOUS"/>
+
+                            <c:TrnValidatedEntry Header="ET4_NEG_PREVIOUS" TextAsDouble="{Binding ET4_NEG_PREVIOUS}" 
+                                                 ValidationPath="ET4_NEG_PREVIOUS"/>
+
+                            <c:TrnValidatedEntry Header="ERI4_PROD_PREVIOUS" TextAsDouble="{Binding ERI4_PROD_PREVIOUS}" 
+                                                 ValidationPath="ERI4_PROD_PREVIOUS"/>
+
+                            <c:TrnValidatedEntry Header="W_PRODOTTA_T4_PREVIOUS" TextAsDouble="{Binding W_PRODOTTA_T4_PREVIOUS}"
+                                                 ValidationPath="W_PRODOTTA_T4_PREVIOUS"/>
+
+                            <c:TrnValidatedDatePicker Header="DT_W_PRODOTTA_T4_PREVIOUS" Date="{Binding DT_W_PRODOTTA_T4_PREVIOUS}"
+                                                      ValidationPath="DT_W_PRODOTTA_T4_PREVIOUS"/>
+
+                            <c:TrnValidatedEntry Header="ET5_NEG_PREVIOUS" TextAsDouble="{Binding ET5_NEG_PREVIOUS}" 
+                                                 ValidationPath="ET5_NEG_PREVIOUS"/>
+
+                            <c:TrnValidatedEntry Header="ERI5_PROD_PREVIOUS" TextAsDouble="{Binding ERI5_PROD_PREVIOUS}" 
+                                                 ValidationPath="ERI5_PROD_PREVIOUS"/>
+
+                            <c:TrnValidatedEntry Header="W_PRODOTTA_T5_PREVIOUS" TextAsDouble="{Binding W_PRODOTTA_T5_PREVIOUS}"
+                                                 ValidationPath="W_PRODOTTA_T5_PREVIOUS"/>
+
+                            <c:TrnValidatedDatePicker Header="DT_W_PRODOTTA_T5_PREVIOUS" Date="{Binding DT_W_PRODOTTA_T5_PREVIOUS}"
+                                                      ValidationPath="DT_W_PRODOTTA_T5_PREVIOUS"/>
+
+                            <c:TrnValidatedEntry Header="ET6_NEG_PREVIOUS" TextAsDouble="{Binding ET6_NEG_PREVIOUS}" 
+                                                 ValidationPath="ET6_NEG_PREVIOUS"/>
+
+                            <c:TrnValidatedEntry Header="ERI6_PROD_PREVIOUS" TextAsDouble="{Binding ERI6_PROD_PREVIOUS}" 
+                                                 ValidationPath="ERI6_PROD_PREVIOUS"/>
+
+                            <c:TrnValidatedEntry Header="W_PRODOTTA_T6_PREVIOUS" TextAsDouble="{Binding W_PRODOTTA_T6_PREVIOUS}"
+                                                 ValidationPath="W_PRODOTTA_T6_PREVIOUS"/>
+
+                            <c:TrnValidatedDatePicker Header="DT_W_PRODOTTA_T6_PREVIOUS" Date="{Binding DT_W_PRODOTTA_T6_PREVIOUS}"
+                                                      ValidationPath="DT_W_PRODOTTA_T6_PREVIOUS"/>
+                        </StackLayout>
+                    </StackLayout>
+                </ScrollView>
+            </c:TrnTabItem>
+
+            <c:TrnTabItem Header="{x:Static r:TrnIconFont.Archive}"
+                          Style="{StaticResource TabItemStyle}"
+                          ControlTemplate="{StaticResource TabItemControlTemplate}"
+                          IsSelected="{Binding BindingContext.IsAdditionalTabSelected, Source={x:Reference _page}, Mode=TwoWay}">
+                <ScrollView Style="{StaticResource TabItemContentScrollView}">
+                    <StackLayout BindingContext="{Binding BindingContext, Source={x:Reference _page}}" Spacing="{DynamicResource DefaultItemSpacing}">
+                        <c:TrnValidatedDatePicker Header="DT_EXECUTION_PREVIOUS" 
+                                                  Date="{Binding DT_EXECUTION_PREVIOUS}" 
+                                                  ValidationPath="DT_EXECUTION_PREVIOUS"/>
+
+                        <c:TrnValidatedEntry Header="MT_PACKAGE_VERSION" 
+                                             Text="{Binding MT_PACKAGE_VERSION}"/>
+
+                        <c:TrnValidatedEntry Header="MT_PACKAGE_NAME"
+                                             Text="{Binding MT_PACKAGE_NAME}"/>
+
+                        <c:TrnValidatedPicker Header="FLG_BREAKER"
+                                              ItemsSource="{Binding DisconnectableSupplyItems}"
+                                              SelectedItem="{Binding FLG_BREAKER}" 
+                                              ValidationPath="FLG_BREAKER"
+                                              IsVisible="{Binding IsDisconnectableSupplySupported}"/>
+
+                        <c:TrnValidatedEntry Header="TARIFF_CODE"
+                                             Text="{Binding TARIFF_CODE}"
+                                             ValidationPath="TARIFF_CODE"
+                                             IsVisible="{Binding IsTariffCodeSupported}"/>
+
+                        <c:TrnValidatedPicker Header="SUPPLY_DIR" 
+                                              ItemsSource="{Binding SupplyTypes}" 
+                                              SelectedItem="{Binding SUPPLY_DIR}"
+                                              IsVisible="{Binding IsSupplyTypeSupported}"
+                                              ValidationPath="SUPPLY_DIR"/>
+
+                        <c:TrnValidatedPicker Header="LANGUAGE" 
+                                              ItemsSource="{Binding Languages}" 
+                                              SelectedItem="{Binding LANGUAGE}"
+                                              IsVisible="{Binding IsSelectedLanguageSupported}"
+                                              ValidationPath="LANGUAGE"/>
+
+                        <c:TrnValidatedPicker Header="REDUCTION_FACTOR" 
+                                              ItemsSource="{Binding PowerReductionFactors}"
+                                              SelectedItem="{Binding REDUCTION_FACTOR}"
+                                              IsVisible="{Binding IsPowerReductionFactorSupported}"
+                                              ValidationPath="REDUCTION_FACTOR"/>
+
+                        <c:TrnValidatedEntry Header="MESSAGE_1" Text="{Binding MESSAGE_1}"
+                                             ValidationPath="MESSAGE_1"
+                                             IsVisible="{Binding IsMessage1Supported}"/>
+
+                        <c:TrnValidatedEntry Header="MESSAGE_2" Text="{Binding MESSAGE_2}"
+                                             ValidationPath="MESSAGE_2"
+                                             IsVisible="{Binding IsMessage2Supported}"/>
+
+                        <c:TrnValidatedEntry Header="MESSAGE_3" Text="{Binding MESSAGE_3}" 
+                                             ValidationPath="MESSAGE_3"
+                                             IsVisible="{Binding IsMessage3Supported}"/>
+
+                        <c:TrnValidatedEntry Header="MESSAGE_4" Text="{Binding MESSAGE_4}" 
+                                             ValidationPath="MESSAGE_4"
+                                             IsVisible="{Binding IsMessage4Supported}"/>
+
+                        <c:TrnValidatedEntry Header="MESSAGE_5" Text="{Binding MESSAGE_5}" 
+                                             ValidationPath="MESSAGE_5"
+                                             IsVisible="{Binding IsMessage5Supported}"/>
+
+                        <c:TrnValidatedEntry Header="TRADER_NAME" Text="{Binding TRADER_NAME}" 
+                                             ValidationPath="TRADER_NAME"
+                                             IsVisible="{Binding IsTraderDescriptionSupported}"/>
+
+                        <c:TrnValidatedEntry Header="TRADER_PHONE" Text="{Binding TRADER_PHONE}" 
+                                             ValidationPath="TRADER_PHONE"
+                                             IsVisible="{Binding IsTraderPhoneSupported}"/>
+
+                        <c:TrnValidatedEntry Header="EID_CUSTOMER" Text="{Binding EID_CUSTOMER}" 
+                                             ValidationPath="EID_CUSTOMER"
+                                             IsVisible="{Binding IsCustomerCodeSupported}"/>
+
+                        <c:TrnValidatedEntryDate Header="CONTRACT_START_DATE"
+                                                 Date="{Binding CONTRACT_START_DATE}"
+                                                 Text="{Binding SupplyContractStartDateAsText}"
+                                                 ValidationPath="CONTRACT_START_DATE"  
+                                                 IsVisible="{Binding IsSupplyContractStartDateSupported}"
+                                                 DisplayAsDatePicker="{Binding IsSupplyContractStartDateEditable}"/>
+
+
+                        <c:TrnValidatedPicker Header="SAMPLE_FREQUENCY" 
+                                              ItemsSource="{Binding SampleFrequencies}" 
+                                              SelectedItem="{Binding SAMPLE_FREQUENCY}"
+                                              IsVisible="{Binding IsSampleFrequencySupported}"
+                                              ValidationPath="SAMPLE_FREQUENCY"/>
+
+                        <c:TrnValidatedPicker Header="STATUS" 
+                                              ItemsSource="{Binding SupplyStatuses}"
+                                              SelectedItem="{Binding STATUS}"
+                                              IsVisible="{Binding IsSupplyStatusSupported}"
+                                              ValidationPath="STATUS"/>
+
+                        <c:TrnValidatedDatePicker Header="ACTIVATION_DATE" 
+                                                  Date="{Binding ACTIVATION_DATE}"
+                                                  ValidationPath="ACTIVATION_DATE"
+                                                  IsVisible="{Binding IsSupplyStartDateSupported}"/>
+
+                        <c:TrnValidatedDatePicker Header="DEACTIVATION_DATE" 
+                                                  Date="{Binding DEACTIVATION_DATE}"
+                                                  ValidationPath="DEACTIVATION_DATE"
+                                                  IsVisible="{Binding IsSupplyEndDateSupported}"/>
+
+                        <c:TrnValidatedDatePicker Header="INITIAL_DATE" 
+                                                  Date="{Binding INITIAL_DATE}"
+                                                  ValidationPath="INITIAL_DATE"
+                                                  IsVisible="{Binding IsBillingStartDateSupported}"/>
+
+                        <c:TrnValidatedPicker Header="PERIODICITY" 
+                                              ItemsSource="{Binding BillingPeriodicities}"
+                                              SelectedItem="{Binding PERIODICITY}"
+                                              ValidationPath="PERIODICITY"
+                                              IsVisible="{Binding IsBillingPeriodicitySupported}"/>
+
+                        <c:TrnValidatedPicker Header="TSEN"
+                                              ItemsSource="{Binding Tsens}"
+                                              SelectedItem="{Binding TSEN}"
+                                              ValidationPath="TSEN"
+                                              IsVisible="{Binding IsTsenSupported}"/>
+
+                        <c:TrnValidatedEntry Header="CALENDAR_CODE" 
+                                             Text="{Binding CALENDAR_CODE}"
+                                             ValidationPath="CALENDAR_CODE"
+                                             IsVisible="{Binding IsCalendarCodeSupported}"/>
+
+                        <c:TrnValidatedEntry Header="PEGI_CODE" 
+                                             Text="{Binding PEGI_CODE}" 
+                                             ValidationPath="PEGI_CODE"
+                                             IsVisible="{Binding IsPegiCodeSupported}"/>
+
+                        <c:TrnValidatedEntry Header="DISPLAY_CODE" 
+                                             Text="{Binding DISPLAY_CODE}"
+                                             IsVisible="{Binding IsDisplayCodeSupported}"/>
+
+                        <c:TrnValidatedEntry Header="JWT_TOKEN" Text="{Binding JWT_TOKEN}"/>
+
+                        <c:TrnValidatedEntry Header="SEND_DATA_TO" Text="{Binding SEND_DATA_TO}"/>
+
+                        <c:TrnValidatedEntry Header="OLU" Text="{Binding OLU}"/>
+
+                        <c:TrnValidatedEntry Header="DRAM" Text="{Binding DRAM}"/>
+
+                        <c:TrnValidatedEntry Header="CAPACITY" Text="{Binding CAPACITY}"/>
+
+                        <c:TrnValidatedEntry Header="DISI_INFORCE" Text="{Binding DISI_INFORCE}"/>
+
+                        <c:TrnValidatedEntry Header="MAG" Text="{Binding MAG}"/>
+
+                        <c:TrnValidatedEntry Header="ID_DEVICE" Text="{Binding ID_DEVICE}"/>
+
+                        <c:TrnValidatedEntry Header="MANUFACTURING_YEAR" Text="{Binding MANUFACTURING_YEAR}"/>
+
+                        <c:TrnValidatedEntry Header="E_PLUS" Text="{Binding E_PLUS}"/>
+
+                        <c:TrnValidatedEntry Header="ENELTEL_INFORCE" Text="{Binding ENELTEL_INFORCE}"/>
+
+                        <c:TrnValidatedEntry Header="ONSI" Text="{Binding ONSI}"/>
+
+                        <c:TrnValidatedEntry Header="DMIS" Text="{Binding DMIS}"/>
+
+                        <c:TrnValidatedEntry Header="DFLA" Text="{Binding DFLA}"/>
+
+                        <c:TrnValidatedEntry Header="PIC" Text="{Binding PIC}"/>
+
+                        <c:TrnValidatedEntry Header="WOG" Text="{Binding WOG}"/>
+
+                        <c:TrnValidatedEntry Header="INTA" Text="{Binding INTA}"/>
+
+                        <c:TrnValidatedEntry Header="PAD" Text="{Binding PAD}"/>
+
+                        <c:TrnValidatedEntry Header="VRSW_MODEM" Text="{Binding VRSW_MODEM}"/>
+
+                        <c:TrnValidatedEntry Header="SGR" Text="{Binding SGR}"/>
+
+                        <c:TrnValidatedEntry Header="FVP" Text="{Binding FVP}"/>
+
+                        <c:TrnValidatedEntry Header="ALL" Text="{Binding ALL}"/>                        
+
+                        <c:TrnValidatedEntry Header="SERIAL_NUM_CE" Text="{Binding SERIAL_NUM_CE}"/>
+
+                        <c:TrnValidatedEntry Header="NAMEPLATE_VOLTAGE" Text="{Binding NAMEPLATE_VOLTAGE}"/>
+
+                        <c:TrnValidatedEntry Header="DZCR" Text="{Binding DZCR}"/>
+
+                        <c:TrnValidatedEntry Header="EMR" Text="{Binding EMR}"/>
+
+                        <c:TrnValidatedEntry Header="TSP" Text="{Binding TSP}"/>
+
+                        <c:TrnValidatedEntry Header="DATE" Text="{Binding DATE}"/>
+
+                        <c:TrnValidatedEntry Header="AFC" Text="{Binding AFC}"/>
+
+                        <c:TrnValidatedEntry Header="ORD" Text="{Binding ORD}"/>
+
+                        <c:TrnValidatedEntry Header="REVISION" Text="{Binding REVISION}"/>
+
+                        <c:TrnValidatedEntry Header="DDSP" Text="{Binding DDSP}"/>
+
+                        <c:TrnValidatedEntry Header="CPF4" Text="{Binding CPF4}"/>
+
+                        <c:TrnValidatedEntry Header="CPF3" Text="{Binding CPF3}"/>
+
+                        <c:TrnValidatedEntry Header="CPF2" Text="{Binding CPF2}"/>
+
+                        <c:TrnValidatedEntry Header="CPF1" Text="{Binding CPF1}"/>
+
+                        <c:TrnValidatedEntry Header="NOTIFICATION_STATUS_WORD_2" Text="{Binding NOTIFICATION_STATUS_WORD_2}"/>
+
+                        <c:TrnValidatedEntry Header="CAPE" Text="{Binding CAPE}"/>
+
+                        <c:TrnValidatedEntry Header="TIPO_CE" Text="{Binding TIPO_CE}"/>
+
+                        <c:TrnValidatedEntry Header="PUP" Text="{Binding PUP}"/>
+
+                        <c:TrnValidatedEntry Header="TIME" Text="{Binding TIME}"/>
+
+                        <c:TrnValidatedEntry Header="DEEP" Text="{Binding DEEP}"/>
+
+                        <c:TrnValidatedEntry Header="SCE1" Text="{Binding SCE1}"/>
+
+                        <c:TrnValidatedEntry Header="SCE2" Text="{Binding SCE2}"/>
+
+                        <c:TrnValidatedEntry Header="NOTIFICATION_STATUS_WORD" Text="{Binding NOTIFICATION_STATUS_WORD}"/>
+
+                        <c:TrnValidatedEntry Header="Esito" Text="{Binding Esito}"/>
+
+                        <c:TrnValidatedEntry Header="MT_BUNDLE_DATA_TYPE" Text="{Binding MT_BUNDLE_DATA_TYPE}"/>
+
+                        <c:TrnValidatedEntry Header="COMMAND" Text="{Binding COMMAND}"/>
+
+                        <cards:SMPRTrnTariffConfigurationsCard />
+                    </StackLayout>
+                </ScrollView>
+            </c:TrnTabItem>
+        </c:TrnTab>
+
+        <StackLayout x:Name="commands" 
+                     Margin="{DynamicResource EndDialogContentMargin}" 
+                     VerticalOptions="End"
+                     Grid.Row="2"
+                     Style="{StaticResource ToolbarPanelStyle}">
+
+            <Button Text="{x:Static r:TrnIconFont.CompareArrows}"
+                    Command="{Binding ProceedCommand}"
+                    Style="{DynamicResource IconBtnStyle}"
+                    BackgroundColor="{DynamicResource PrimaryColor}"
+                    TextColor="{DynamicResource SecondaryColor}"
+                    HorizontalOptions="EndAndExpand"/>
+        </StackLayout>
+
+        <!--<cc:StatusBar VerticalOptions="End" />-->
+    </Grid>
+</Frame>
+
+<!--<smprViews:SMPRContentPage
+    xmlns:smprViews="clr-namespace:TammMobile.Views.Devices.Electric.SMPR"
+    xmlns="http://xamarin.com/schemas/2014/forms"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+    xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+    Style="{StaticResource OperationsPageStyle}"
+    Title="{x:Static ResClient:Resources.Devices_Enel_SMPR_SimulatorViewPageTitle}"
+    x:Class="TammMobile.Views.Devices.Electric.SMPR.SimulatorViewPage"
+    x:Name="_page">
+
+</smprViews:SMPRContentPage>-->

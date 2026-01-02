@@ -1,0 +1,450 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{7F78C080-E0DE-49ED-874D-6F1555449B65}</ProjectGuid>
+    <ProjectTypeGuids>{EFBA0AD7-5A72-4C68-AF49-83D382785DCF};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>TammMobile.Droid</RootNamespace>
+    <AssemblyName>TammMobile.Android</AssemblyName>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkVersion>v13.0</TargetFrameworkVersion>
+    <AndroidApplication>True</AndroidApplication>
+    <AndroidResgenFile>Resources\Resource.designer.cs</AndroidResgenFile>
+    <GenerateSerializationAssemblies>Off</GenerateSerializationAssemblies>
+    <AndroidResgenClass>Resource</AndroidResgenClass>
+    <AndroidManifest>Properties\AndroidManifest.xml</AndroidManifest>
+    <MonoAndroidResourcePrefix>Resources</MonoAndroidResourcePrefix>
+    <MonoAndroidAssetsPrefix>Assets</MonoAndroidAssetsPrefix>
+    <AndroidStoreUncompressedFileExtensions />
+    <MandroidI18n />
+    <JavaMaximumHeapSize />
+    <JavaOptions />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <AndroidSupportedAbis>armeabi-v7a;x86</AndroidSupportedAbis>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug</OutputPath>
+    <DefineConstants>DEBUG;</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <AndroidLinkMode>None</AndroidLinkMode>
+    <EmbedAssembliesIntoApk>false</EmbedAssembliesIntoApk>
+    <AndroidUseSharedRuntime>true</AndroidUseSharedRuntime>
+    <AotAssemblies>false</AotAssemblies>
+    <EnableLLVM>false</EnableLLVM>
+    <BundleAssemblies>false</BundleAssemblies>
+    <AndroidEnableProfiledAot>false</AndroidEnableProfiledAot>
+    <AndroidKeyStore>false</AndroidKeyStore>
+    <AndroidSigningKeyStore>C:\Users\gbondi\AppData\Local\Xamarin\Mono for Android\Keystore\TammMobile\TammMobile.keystore</AndroidSigningKeyStore>
+    <AndroidSigningStorePass>TammMobile</AndroidSigningStorePass>
+    <AndroidSigningKeyPass>TammMobile</AndroidSigningKeyPass>
+    <AndroidSigningKeyAlias>TammMobile</AndroidSigningKeyAlias>
+    <AndroidHttpClientHandlerType>Xamarin.Android.Net.AndroidClientHandler</AndroidHttpClientHandlerType>
+    <AndroidEnableSGenConcurrent>true</AndroidEnableSGenConcurrent>
+    <AndroidSupportedAbis>armeabi-v7a;arm64-v8a;x86</AndroidSupportedAbis>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>false</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release</OutputPath>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <AndroidManagedSymbols>true</AndroidManagedSymbols>
+    <AndroidUseSharedRuntime>false</AndroidUseSharedRuntime>
+    <AotAssemblies>false</AotAssemblies>
+    <EnableLLVM>false</EnableLLVM>
+    <AndroidEnableProfiledAot>true</AndroidEnableProfiledAot>
+    <BundleAssemblies>false</BundleAssemblies>
+    <AndroidHttpClientHandlerType>Xamarin.Android.Net.AndroidClientHandler</AndroidHttpClientHandlerType>
+    <AndroidPackageFormat>apk</AndroidPackageFormat>
+    <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+    <MandroidI18n />
+    <AndroidSupportedAbis>armeabi-v7a;arm64-v8a</AndroidSupportedAbis>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug_Test_Features|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\Debug_Test_Features\</OutputPath>
+    <DefineConstants>DEBUG;DEBUG_TEST_FEATURES</DefineConstants>
+    <DebugType>portable</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <GenerateSerializationAssemblies>Off</GenerateSerializationAssemblies>
+    <LangVersion>10.0</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+    <AndroidSupportedAbis>arm64-v8a;x86_64;x86</AndroidSupportedAbis>
+    <AndroidLinkMode>None</AndroidLinkMode>
+    <AotAssemblies>false</AotAssemblies>
+    <EnableLLVM>false</EnableLLVM>
+    <AndroidEnableProfiledAot>false</AndroidEnableProfiledAot>
+    <BundleAssemblies>false</BundleAssemblies>
+    <MandroidI18n />
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Mono.Android" />
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Rg.Plugins.Popup">
+      <Version>2.1.0</Version>
+    </PackageReference>
+    <PackageReference Include="System.Diagnostics.PerformanceCounter">
+      <Version>7.0.0</Version>
+    </PackageReference>
+    <PackageReference Include="System.IO.Ports">
+      <Version>5.0.1</Version>
+    </PackageReference>
+    <PackageReference Include="System.ServiceModel.Primitives">
+      <Version>4.10.0</Version>
+    </PackageReference>
+    <PackageReference Include="System.Threading.Tasks.Extensions">
+      <Version>4.5.4</Version>
+    </PackageReference>
+    <PackageReference Include="Terranova.TSMLWrapper" Version="2.4.4-b11" />
+    <PackageReference Include="Xamarin.Essentials">
+      <Version>1.8.1</Version>
+    </PackageReference>
+    <PackageReference Include="System.ServiceModel.NetTcp">
+      <Version>4.8.1</Version>
+    </PackageReference>
+    <PackageReference Include="System.ServiceModel.Security">
+      <Version>4.8.1</Version>
+    </PackageReference>
+    <PackageReference Include="System.ServiceModel.Duplex">
+      <Version>4.8.1</Version>
+    </PackageReference>
+    <PackageReference Include="Xamarin.Forms">
+      <Version>5.0.0.2662</Version>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App\TMAndroidAppBuilder.cs" />
+    <Compile Include="App\TMAndroidApplication.cs" />
+    <Compile Include="Data\TrnAndroidBundleExtensions.cs" />
+    <Compile Include="Devices\Enel\SMPR\SMPRAndroidBundleFactory.cs" />
+    <Compile Include="Data\TrnAndroidSerializableJavaDictionary.cs" />
+    <Compile Include="Data\TrnAndroidBundle.cs" />
+    <Compile Include="Data\TrnAndroidBundleJavaDictionary.cs" />
+    <Compile Include="Devices\Enel\SMPR\SMPRAndroidLauncherService.cs" />
+    <Compile Include="Devices\Enel\SMPR\SMPRAndroidLauncherServiceFactory.cs" />
+    <Compile Include="MainActivity.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Devices\Enel\SMPR\SMPRReceiverService.cs" />
+    <Compile Include="App\TMAndroidPermissions.cs" />
+    <Compile Include="App\ApplicationUpdateReceiver.cs" />
+    <Compile Include="App\TMAndroidPlatformService.cs" />
+    <Compile Include="Resources\Resource.designer.cs" />
+    <Compile Include="WFM\WorkOrder\WfmBundleHelper.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\AboutResources.txt" />
+    <None Include="Assets\AboutAssets.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\drawable\alloggiamento_batteria_explorer_mini.png" />
+    <AndroidResource Include="Resources\drawable\batteria_explorer_plus.png" />
+    <AndroidResource Include="Resources\drawable\collegamento_batteria_explorer_mini.png" />
+    <AndroidResource Include="Resources\drawable\display_1_explorer_plus.png" />
+    <AndroidResource Include="Resources\drawable\display_login_explorer_plus.png" />
+    <AndroidResource Include="Resources\drawable\ecor3_display_configurazione_strumento.PNG" />
+    <AndroidResource Include="Resources\drawable\ecor3_display_configurazione_strumento_pwd.PNG" />
+    <AndroidResource Include="Resources\drawable\ecor3_display_configurazione_strumento_reset_archivi.PNG" />
+    <AndroidResource Include="Resources\drawable\ecor3_display_configurazione_strumento_reset_archivi_eventi.PNG" />
+    <AndroidResource Include="Resources\drawable\ecor3_display_configurazione_strumento_reset_archivi_eventi_conferma.PNG" />
+    <AndroidResource Include="Resources\drawable\ecor3_display_configurazione_strumento_salva.PNG" />
+    <AndroidResource Include="Resources\drawable\ecor3_display_home.PNG" />
+    <AndroidResource Include="Resources\drawable\ecor3_display_pwd.PNG" />
+    <AndroidResource Include="Resources\drawable\ecor3_display_pwd_inserita.PNG" />
+    <AndroidResource Include="Resources\drawable\elgas_picoelcor_cambio_batteria_metrologica_1.png" />
+    <AndroidResource Include="Resources\drawable\elgas_picoelcor_cambio_batteria_metrologica_2.png" />
+    <AndroidResource Include="Resources\drawable\elgas_picoelcor_cambio_batteria_metrologica_3.png" />
+    <AndroidResource Include="Resources\drawable\elgas_picoelcor_cambio_batteria_modem_1.png" />
+    <AndroidResource Include="Resources\drawable\elgas_picoelcor_cambio_batteria_modem_2.png" />
+    <AndroidResource Include="Resources\drawable\elgas_picoelcor_cambio_batteria_modem_3.png" />
+    <AndroidResource Include="Resources\drawable\elgas_picoelcor_cambio_batteria_modem_4.png" />
+    <AndroidResource Include="Resources\drawable\interno_cpl_ecor3.png" />
+    <AndroidResource Include="Resources\drawable\interno_dx_itron_corus.png" />
+    <AndroidResource Include="Resources\drawable\interno_meteritalia_ecor4.png" />
+    <AndroidResource Include="Resources\drawable\interno_sx_cpl_f4.png" />
+    <AndroidResource Include="Resources\drawable\interno_tecnosytem_pitagora.png" />
+    <AndroidResource Include="Resources\drawable\menu_config_alimentazione1_itron_corus.png" />
+    <AndroidResource Include="Resources\drawable\menu_config_alimentazione2_itron_corus.png" />
+    <AndroidResource Include="Resources\drawable\menu_config_itron_corus.png" />
+    <AndroidResource Include="Resources\drawable\switch_explorer_mini.png" />
+    <AndroidResource Include="Resources\drawable\switch_explorer_plus.png" />
+    <AndroidResource Include="Resources\drawable\switch_meteritalia_ecor4.png" />
+    <AndroidResource Include="Resources\drawable\tasto_prog_tecnosytem_pitagora.png" />
+    <AndroidResource Include="Resources\values\styles.xml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:UpdateGeneratedFiles</Generator>
+    </AndroidResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Properties\AndroidManifest.xml">
+      <SubType>Designer</SubType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\drawable\validationError.png" />
+    <AndroidResource Include="Resources\drawable\TAMMLogo.png" />
+    <AndroidResource Include="Resources\drawable\background_splash.xml" />
+    <AndroidResource Include="Resources\values\colors.xml" />
+    <AndroidResource Include="Resources\xml\provider_paths.xml" />
+    <AndroidResource Include="Resources\drawable\textbox_background.xml">
+      <SubType>Designer</SubType>
+    </AndroidResource>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\ref\CrossPlatform.Core\src\Core\Terranova.CrossPlatform.Core.csproj">
+      <Project>{b46b5b06-f3a4-49c6-952f-82d243fcca5c}</Project>
+      <Name>Terranova.CrossPlatform.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ref\CrossPlatform.Core\src\Data.Sqlite\Terranova.CrossPlatform.Core.Data.Sqlite.csproj">
+      <Project>{09374dbb-053f-41fb-ba23-15afbf4ad2c6}</Project>
+      <Name>Terranova.CrossPlatform.Core.Data.Sqlite</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ref\CrossPlatform.Core\src\Data\Terranova.CrossPlatform.Core.Data.csproj">
+      <Project>{a7f67a6d-f02d-40b7-a2d9-056ccca850d5}</Project>
+      <Name>Terranova.CrossPlatform.Core.Data</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ref\CrossPlatform.Core\src\Diagnostics.NLog\Terranova.CrossPlatform.Core.Diagnostics.NLog.csproj">
+      <Project>{c2d8089b-85d9-4927-8d73-deb14c0a1563}</Project>
+      <Name>Terranova.CrossPlatform.Core.Diagnostics.NLog</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ref\CrossPlatform.Core\src\Diagnostics.TUFramework\Terranova.CrossPlatform.Core.Diagnostics.TUFramework.csproj">
+      <Project>{9c7a1ee6-d86b-4946-adc4-0be756c674ef}</Project>
+      <Name>Terranova.CrossPlatform.Core.Diagnostics.TUFramework</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ref\CrossPlatform.Core\src\Diagnostics\Terranova.CrossPlatform.Core.Diagnostics.csproj">
+      <Project>{62D97E7C-1DBA-4499-AF67-25453813B3BE}</Project>
+      <Name>Terranova.CrossPlatform.Core.Diagnostics</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ref\CrossPlatform.Mobile\src\MVVM.Abstractions\Terranova.CrossPlatform.Mobile.MVVM.Abstractions.csproj">
+      <Project>{18857b6a-bee7-46d8-bbec-90c561b98b39}</Project>
+      <Name>Terranova.CrossPlatform.Mobile.MVVM.Abstractions</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ref\CrossPlatform.Mobile\src\MVVM.Container.DryIoc\Terranova.CrossPlatform.Mobile.MVVM.Container.DryIoc.csproj">
+      <Project>{50e7d50d-10c0-4e4a-9428-c10da3b02075}</Project>
+      <Name>Terranova.CrossPlatform.Mobile.MVVM.Container.DryIoc</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ref\CrossPlatform.Mobile\src\MVVM.Core\Terranova.CrossPlatform.Mobile.MVVM.Core.csproj">
+      <Project>{999d2c11-42e2-4d9c-bfdc-7af2ee5ce44e}</Project>
+      <Name>Terranova.CrossPlatform.Mobile.MVVM.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ref\CrossPlatform.Mobile\src\MVVM.Events\Terranova.CrossPlatform.Mobile.MVVM.Events.csproj">
+      <Project>{9064218d-b674-47a2-b9ab-790043aa690f}</Project>
+      <Name>Terranova.CrossPlatform.Mobile.MVVM.Events</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ref\CrossPlatform.Mobile\src\MVVM.Forms\Terranova.CrossPlatform.Mobile.MVVM.Forms.csproj">
+      <Project>{e2f59296-9a7d-4543-b6ca-666ccfa40b63}</Project>
+      <Name>Terranova.CrossPlatform.Mobile.MVVM.Forms</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ref\CrossPlatform.Mobile\src\MVVM.Popups.Forms\Terranova.CrossPlatform.Mobile.MVVM.Popups.Forms.csproj">
+      <Project>{9516d167-95c0-47a4-a6e1-dcc067a629be}</Project>
+      <Name>Terranova.CrossPlatform.Mobile.MVVM.Popups.Forms</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ref\CrossPlatform.Mobile\src\Resources\Terranova.CrossPlatform.Mobile.Resources.csproj">
+      <Project>{11a54dc3-c9f2-4ff5-bb4a-4c49719291d9}</Project>
+      <Name>Terranova.CrossPlatform.Mobile.Resources</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ref\EIP\EIP.Plugins\EIP.MDM.CrossPlatform\src\Integration\MDM.Integration.Common.Abstractions\MDM.Integration.Common.Abstractions.csproj">
+      <Project>{C72FDC64-95E1-4C19-80F0-A33FE122BA18}</Project>
+      <Name>MDM.Integration.Common.Abstractions</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ref\EIP\EIP.Plugins\EIP.MDM.CrossPlatform\src\Integration\MDM.Integration.Erp.Abstractions\MDM.Integration.Erp.Abstractions.csproj">
+      <Project>{318c388d-bc81-47b7-bcef-c75f542688f6}</Project>
+      <Name>MDM.Integration.Erp.Abstractions</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ref\EIP\EIP.Plugins\EIP.MDM.CrossPlatform\src\Integration\MDM.Integration.TammMobile.Abstractions\MDM.Integration.TammMobile.Abstractions.csproj">
+      <Project>{BDB7B392-115E-4005-9B05-1640E1CD1C31}</Project>
+      <Name>MDM.Integration.TammMobile.Abstractions</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ref\CrossPlatform.Mobile\src\Droid\Terranova.CrossPlatform.Mobile.Droid.csproj">
+      <Project>{16fbf33c-ce9a-460f-a0b5-58c72c069c0e}</Project>
+      <Name>Terranova.CrossPlatform.Mobile.Droid</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ref\CrossPlatform.Mobile\src\Core\Terranova.CrossPlatform.Mobile.Core.csproj">
+      <Project>{557AAFDA-8AF6-409B-8AA2-AE0E81DE7233}</Project>
+      <Name>Terranova.CrossPlatform.Mobile.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ref\TammSharedLibraries\src\Abstractions\Terranova.Tamm.Abstractions.csproj">
+      <Project>{37b42236-e692-4c75-ba01-7ea1017b3a85}</Project>
+      <Name>Terranova.Tamm.Abstractions</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ref\TammSharedLibraries\src\Mappers.Erp\Terranova.Tamm.Mappers.Erp.csproj">
+      <Project>{e3038fc1-603d-4e50-aa10-fa3102f5a7df}</Project>
+      <Name>Terranova.Tamm.Mappers.Erp</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ref\TammSharedLibraries\src\Mappers.Hes\Terranova.Tamm.Mappers.Hes.csproj">
+      <Project>{422109ed-5886-4429-9d90-39e6cf196318}</Project>
+      <Name>Terranova.Tamm.Mappers.Hes</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ref\TammSharedLibraries\src\Protocols\Terranova.Tamm.Protocols.csproj">
+      <Project>{4ee0a040-1c80-41a7-ac81-1d612345ce74}</Project>
+      <Name>Terranova.Tamm.Protocols</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ref\TammSharedLibraries\src\Sac\PersistentStore.Shared\PersistentStore.Shared.csproj">
+      <Project>{e7f4d9ff-d13e-4929-beba-420f4c9d374f}</Project>
+      <Name>PersistentStore.Shared</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ref\TammSharedLibraries\src\Sac\SacObjects.Abstractions\SacObjects.Abstractions.csproj">
+      <Project>{988E368A-6D8E-4933-AB81-207B1FE440B3}</Project>
+      <Name>SacObjects.Abstractions</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ref\TammSharedLibraries\src\Sac\SacObjects.Communications.Shared\SacObjects.Communications.Shared.csproj">
+      <Project>{b69bbb60-9342-44ca-908d-c975359f39a3}</Project>
+      <Name>SacObjects.Communications.Shared</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ref\TammSharedLibraries\src\Sac\SacObjects.Extra\SACObjects.Extra.csproj">
+      <Project>{b12d511a-51ef-4c16-83ab-3ec6090a9b83}</Project>
+      <Name>SACObjects.Extra</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ref\TammSharedLibraries\src\Sac\SharedDataStore.Shared\SharedDataStore.Shared.csproj">
+      <Project>{c8baf987-0426-4126-b634-d492aa9266e7}</Project>
+      <Name>SharedDataStore.Shared</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ref\TammSharedLibraries\src\Sac\SlimCryptoLib2\SlimCryptoLib2.csproj">
+      <Project>{1d0e883a-18cf-4900-a6fb-be0a9cbec3e2}</Project>
+      <Name>SlimCryptoLib2</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ref\TammSharedLibraries\src\Sac\XmlPdu\XmlPdu.csproj">
+      <Project>{eb6f3536-3704-4500-b62d-77455ec7daa4}</Project>
+      <Name>XmlPdu</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\comm\TammMobile.Comm.CTR\TammMobile.Comm.Ctr.csproj">
+      <Project>{8D94CF41-EA5F-4969-A51F-2C10C27309BA}</Project>
+      <Name>TammMobile.Comm.Ctr</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\comm\TammMobile.Comm.Dlms\TammMobile.Comm.DLMS.csproj">
+      <Project>{6efd743e-ee90-48ec-9e61-10b160febda8}</Project>
+      <Name>TammMobile.Comm.DLMS</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\comm\TammMobile.Comm.Enel\TammMobile.Comm.Enel.csproj">
+      <Project>{39c36c97-9507-4cf3-a22a-02ca2528655c}</Project>
+      <Name>TammMobile.Comm.Enel</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\comm\TammMobile.Comm.Fiorentini.Nfc\TammMobile.Comm.Fiorentini.Nfc.csproj">
+      <Project>{1714de45-8f80-4e5f-a8c7-c37c985bc024}</Project>
+      <Name>TammMobile.Comm.Fiorentini.Nfc</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\comm\TammMobile.Comm.IEC21.Shared\TammMobile.Comm.IEC21.Shared.csproj">
+      <Project>{f95a85d8-2418-44a1-ae09-569ea9484337}</Project>
+      <Name>TammMobile.Comm.IEC21.Shared</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\comm\TammMobile.Comm.IEC21\TammMobile.Comm.IEC21.csproj">
+      <Project>{d9207abf-127b-4a00-9c4b-ed47e7a185f4}</Project>
+      <Name>TammMobile.Comm.IEC21</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\comm\TammMobile.Comm.Oms\TammMobile.Comm.Oms.csproj">
+      <Project>{f0d32d7c-67d7-44aa-9ba5-3a7d1bd63e40}</Project>
+      <Name>TammMobile.Comm.Oms</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\comm\TammMobile.Comm.Shared\TammMobile.Comm.Shared.csproj">
+      <Project>{4c534e90-3f46-40ed-96dd-b4cc79404ad3}</Project>
+      <Name>TammMobile.Comm.Shared</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\comm\TammMobile.Comm\TammMobile.Comm.csproj">
+      <Project>{46abb45f-41e9-4649-8165-aecff4eaf6fa}</Project>
+      <Name>TammMobile.Comm</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\TammMobile.Core\TammMobile.Core.csproj">
+      <Project>{6F5B9F11-711A-4119-AB4C-1BAE4E32EA35}</Project>
+      <Name>TammMobile.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\TammMobile.Resources\TammMobile.Resources.csproj">
+      <Project>{683a4d18-d4d5-4b7e-92b2-2b3fc5641997}</Project>
+      <Name>TammMobile.Resources</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\TammMobile\TammMobile.csproj">
+      <Project>{3B5B16F5-A68C-4E4D-B1E8-DDAFA1950892}</Project>
+      <Name>TammMobile</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ref\CrossPlatform.Core\src\Abstractions\Terranova.CrossPlatform.Core.Abstractions.csproj">
+      <Project>{5FA1CF90-B405-4231-B26B-63EFF1EA9475}</Project>
+      <Name>Terranova.CrossPlatform.Core.Abstractions</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Resources\drawable-anydpi\" />
+    <Folder Include="Resources\drawable-en-hdpi\" />
+    <Folder Include="Resources\drawable-en-ldpi\" />
+    <Folder Include="Resources\drawable-en-mdpi\" />
+    <Folder Include="Resources\drawable-en-xhdpi\" />
+    <Folder Include="Resources\drawable-en-xxhdpi\" />
+    <Folder Include="Resources\drawable-hdpi\" />
+    <Folder Include="Resources\drawable-ldpi\" />
+    <Folder Include="Resources\drawable-mdpi\" />
+    <Folder Include="Resources\drawable-v21\" />
+    <Folder Include="Resources\drawable-v24\" />
+    <Folder Include="Resources\drawable-xhdpi\" />
+    <Folder Include="Resources\drawable-xxhdpi\" />
+    <Folder Include="Resources\drawable-xxxhdpi\" />
+    <Folder Include="Resources\mipmap-hdpi\" />
+    <Folder Include="Resources\mipmap-mdpi\" />
+    <Folder Include="Resources\mipmap-xhdpi\" />
+    <Folder Include="Resources\mipmap-xxhdpi\" />
+    <Folder Include="Resources\mipmap-xxxhdpi\" />
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\drawable\terranova_logo.png">
+      <Generator>MSBuild:UpdateGeneratedFiles</Generator>
+    </AndroidResource>
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\drawable\battery_change_fast_modus_batteryCPU.png">
+      <Generator>MSBuild:UpdateGeneratedFiles</Generator>
+    </AndroidResource>
+    <AndroidResource Include="Resources\drawable\battery_change_fast_modus_batteryModem.png">
+      <Generator>MSBuild:UpdateGeneratedFiles</Generator>
+    </AndroidResource>
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\drawable\battery_change_fast_modus_img1.png">
+      <Generator>MSBuild:UpdateGeneratedFiles</Generator>
+    </AndroidResource>
+    <AndroidResource Include="Resources\drawable\reset_diagnostics_fast_modus_fig10.png">
+      <Generator>MSBuild:UpdateGeneratedFiles</Generator>
+    </AndroidResource>
+    <AndroidResource Include="Resources\drawable\reset_diagnostics_fast_modus_fig9.png">
+      <Generator>MSBuild:UpdateGeneratedFiles</Generator>
+    </AndroidResource>
+  </ItemGroup>
+  <ItemGroup>
+    <AndroidResource Include="Resources\drawable\battery_change_DeDImpFc_step1.png" />
+    <AndroidResource Include="Resources\drawable\battery_change_DeDImpFc_step2A.png" />
+    <AndroidResource Include="Resources\drawable\battery_change_DeDImpFc_step2B.png" />
+    <AndroidResource Include="Resources\drawable\battery_change_DeDImpFc_step3.png" />
+    <AndroidResource Include="Resources\drawable\battery_change_DeDImpFc_step4.png" />
+    <AndroidResource Include="Resources\drawable\sigillo_hwswitchprog_dedimpc_step1.png" />
+    <AndroidResource Include="Resources\drawable\sigillo_hwswitchprog_dedimpc_step2.png" />
+  </ItemGroup>
+  <Import Project="$(MSBuildExtensionsPath)\Xamarin\Android\Xamarin.Android.CSharp.targets" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <UserProperties TriggeredFromHotReload="False" XamarinHotReloadDebuggerTimeoutExceptionTammMobileAndroidHideInfoBar="True" />
+    </VisualStudio>
+  </ProjectExtensions>
+  <PropertyGroup>
+    <TrnCleanBinObjEnabled>true</TrnCleanBinObjEnabled>
+  </PropertyGroup>
+  <Target Name="TrnCleanBinObj" Condition="'$(TrnCleanBinObjEnabled)' == 'true' ">
+    <Message Text="Deleting obj folder from $(MSBuildProjectName)..." Importance="high" />
+    <RemoveDir Directories="$(BaseIntermediateOutputPath)" Condition="Exists('$(BaseIntermediateOutputPath)')" ContinueOnError="WarnAndContinue" />
+    <Message Text="Deleting bin folder from $(MSBuildProjectName)..." Importance="high" />
+    <RemoveDir Directories="$(BaseOutputPath)" Condition="Exists('$(BaseOutputPath)')" ContinueOnError="WarnAndContinue" />
+  </Target>
+</Project>

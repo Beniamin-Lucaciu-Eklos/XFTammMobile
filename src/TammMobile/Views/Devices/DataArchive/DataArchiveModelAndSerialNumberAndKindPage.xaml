@@ -1,0 +1,97 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<deviceViews:DeviceContentPage 
+    xmlns="http://xamarin.com/schemas/2014/forms"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:deviceViews="clr-namespace:TammMobile.Views.Devices"
+    x:Class="TammMobile.Views.Devices.DataArchive.DataArchiveModelAndSerialNumberAndKindPage"
+    Style="{DynamicResource PageStyle}"
+    Title="{Binding Title}"
+    x:Name="_self"
+    xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core">
+    
+    <deviceViews:DeviceContentPage.Resources>
+        <Style x:Key="StatusCircleButtonStyle" TargetType="Button">
+            <Setter Property="CornerRadius" Value="15"/>
+            <Setter Property="WidthRequest" Value="30"/>
+            <Setter Property="HeightRequest" Value="30"/>
+            <Setter Property="VerticalOptions" Value="Start"/>
+            <Setter Property="HorizontalOptions" Value="Center"/>
+            <Setter Property="InputTransparent" Value="True" />
+            <Setter Property="BackgroundColor" Value="{DynamicResource AndroidEventWarningColor}"/>
+            <Setter Property="Margin" Value="15"/>
+            <Style.Triggers>
+                <DataTrigger TargetType="Button"
+                             Binding="{Binding Path=HasSentDate}" Value="True">
+                    <Setter Property="BackgroundColor" Value="{DynamicResource AndroidEventInfoColor}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="RowDataDescriptionLabelStyle" TargetType="Label" BasedOn="{StaticResource FormLabelStyle}">
+            <Setter Property="Padding" Value="12" />
+            <Setter Property="VerticalOptions" Value="StartAndExpand" />
+            <Setter Property="TextColor" Value="Black"/>
+            <Setter Property="LineBreakMode" Value="WordWrap"/>
+            <Setter Property="FontSize" Value="14" />
+        </Style>
+    </deviceViews:DeviceContentPage.Resources>
+    
+    <Grid RowDefinitions="Auto,Auto, *" RowSpacing="0">
+        <Label BindingContext="{Binding GroupedItem}"
+               Padding="12"
+               BackgroundColor="{DynamicResource SecondaryColor}">
+            <Label.FormattedText>
+                <FormattedString>
+                    <Span Text="{Binding ModelKind}" TextColor="White" FontSize="Small" FontAttributes="Italic" />
+                    <Span Text=" - " TextColor="White" FontSize="Small" />
+                    <Span Text="{Binding SerialNumber}" TextColor="White" FontSize="Small" FontAttributes="Italic" />
+                </FormattedString>
+            </Label.FormattedText>
+        </Label>
+
+        <Label Padding="12,0,12,12"
+               Text="{Binding StatusBarMessage}"
+               TextColor="White"
+               FontSize="Small"
+               FontAttributes="Italic"
+               BackgroundColor="{DynamicResource SecondaryColor}"
+               Grid.Row="1"/>
+
+        <CollectionView Grid.Row="2"
+                        ItemsSource="{Binding GroupedItemData}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid RowDefinitions="Auto,1"
+                          ColumnDefinitions="*, Auto"
+                          ColumnSpacing="0"
+                          Padding="0"
+                          Margin="0"
+                          BackgroundColor="White">                        
+                        <StackLayout>
+                            <Label Text="{Binding Path=RawDataContentFormatted}"
+                                   Style="{StaticResource RowDataDescriptionLabelStyle}"
+                                   VerticalOptions="StartAndExpand"/>
+                            
+                            <Label Text="{Binding Path=TimestampAsString}"
+                                   Style="{StaticResource LocalTimeDescriptionLabelStyle}"
+                                   Padding="12,0,12,12"
+                                   TextColor="Black"
+                                   VerticalOptions="End"/>
+                        </StackLayout>
+
+                        <Button Style="{StaticResource StatusCircleButtonStyle}"
+                                Grid.Column="1"/>
+
+                        <BoxView Style="{DynamicResource SeparatorStyle}"
+                                 Grid.Row="1" Grid.ColumnSpan="2"/>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <ActivityIndicator VerticalOptions="Center" 
+                           HorizontalOptions="Center"
+                           IsRunning="{Binding IsBusy}"
+                           IsVisible="{Binding IsBusy}"/>
+    </Grid>
+</deviceViews:DeviceContentPage>

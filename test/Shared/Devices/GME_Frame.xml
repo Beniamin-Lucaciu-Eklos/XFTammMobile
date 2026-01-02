@@ -1,0 +1,1060 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<GMEFrame>
+<Frame Nome="Frame1">
+    <Enabled>true</Enabled>
+    <Costruttore>LANDISGYR</Costruttore>
+    <DataBegin>2017,10,29,0,15,00</DataBegin>
+    <DataEnd>2017,10,30,0,14,59</DataEnd>
+    <Note>LGZ80265239: Fine DST, Set clock da 02:05 a 02:04, Power Down corto tra 19:15 e 20:00</Note>
+    <Risposta>
+      <ReadResponse Qty='0001' >
+        <Data>
+          <Array Qty='0068' >
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07000F00FF800080' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='0000001E' />
+              <DoubleLong Value='00000028' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07001E00FF800080' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000046' />
+              <DoubleLong Value='00000046' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07002D00FF800080' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='0000006E' />
+              <DoubleLong Value='0000006E' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07010000FF800080' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='0000001E' />
+              <DoubleLong Value='0000001E' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07010F00FF800080' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000028' />
+              <DoubleLong Value='00000028' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07011E00FF800080' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='0000003C' />
+              <DoubleLong Value='00000032' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07012D00FF800080' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='0000005A' />
+              <DoubleLong Value='00000050' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07020000FF800080' />    <!--  01:45 02:00 -->
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000014' />     
+              <DoubleLong Value='00000014' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07020502FF800080' />
+              <DoubleLongUnsigned Value='00008004' />     <!-- 02:00 02:05   Vecchio orario, da scartare -->
+              <DoubleLong Value='000000CC' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D0702042BFF800080' />
+              <DoubleLongUnsigned Value='00080020' />   <!-- 02:00 02:04   Nuovo orario si prende e si somma con la successiva -->
+              <DoubleLong Value='000000CC' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07020F00FF800080' />   <!-- 02:04 02:15   lo stato 04 indica disturbed, cioè non è un quarto d'ora completo -->
+              <DoubleLongUnsigned Value='00800004' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07021E00FF800080' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='0000001E' />
+              <DoubleLong Value='00000032' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07022D00FF800080' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000028' />
+              <DoubleLong Value='00000046' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000014' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000000A' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07030000FF800080' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000003C' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07020000FF800000' />
+              <DoubleLongUnsigned Value='00080008' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000003C' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07020F00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000032' />
+              <DoubleLong Value='00000014' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07021E00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000014' />
+              <DoubleLong Value='00000032' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07022D00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='0000001E' />
+              <DoubleLong Value='00000046' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07030000FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000001E' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='0000000A' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07030F00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000014' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07031E00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000028' />
+              <DoubleLong Value='00000028' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07032D00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='0000006E' />
+              <DoubleLong Value='00000032' />
+              <DoubleLong Value='00000014' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07040000FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='0000001E' />
+              <DoubleLong Value='00000032' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07040F00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000028' />
+              <DoubleLong Value='0000003C' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07041E00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000046' />
+              <DoubleLong Value='00000050' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07042D00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='0000003C' />
+              <DoubleLong Value='0000003C' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07050000FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07050F00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='0000001E' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07051E00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000050' />
+              <DoubleLong Value='00000028' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07052D00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000046' />
+              <DoubleLong Value='00000032' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07060000FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000000A' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07060F00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='0000003C' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07061E00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='0000005A' />
+              <DoubleLong Value='00000028' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07062D00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='0000006E' />
+              <DoubleLong Value='0000001E' />
+              <DoubleLong Value='00000014' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07070000FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07070F00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000032' />
+              <DoubleLong Value='00000014' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07071E00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000050' />
+              <DoubleLong Value='0000003C' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07072D00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='0000005A' />
+              <DoubleLong Value='00000046' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07080000FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000000A' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07080F00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07081E00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000032' />
+              <DoubleLong Value='0000003C' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07082D00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000032' />
+              <DoubleLong Value='00000050' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07090000FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000001E' />
+              <DoubleLong Value='00000028' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07090F00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000014' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000001E' />
+              <DoubleLong Value='00000014' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07091E00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000014' />
+              <DoubleLong Value='00000014' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000014' />
+              <DoubleLong Value='0000001E' />
+              <DoubleLong Value='0000000A' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07092D00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000014' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000046' />
+              <DoubleLong Value='00000028' />
+              <DoubleLong Value='0000000A' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D070A0000FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000008C' />
+              <DoubleLong Value='00000028' />
+              <DoubleLong Value='0000000A' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D070A0F00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000008C' />
+              <DoubleLong Value='0000003C' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D070A1E00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000008C' />
+              <DoubleLong Value='00000050' />
+              <DoubleLong Value='0000000A' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D070A2D00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='000000C8' />
+              <DoubleLong Value='0000005A' />
+              <DoubleLong Value='0000000A' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D070B0000FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000104' />
+              <DoubleLong Value='00000046' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D070B0F00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='000000C8' />
+              <DoubleLong Value='0000001E' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D070B1E00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000014' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000096' />
+              <DoubleLong Value='0000003C' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D070B2D00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000050' />
+              <DoubleLong Value='00000014' />
+              <DoubleLong Value='0000001E' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D070C0000FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='000000C8' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='0000000A' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D070C0F00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='000000C8' />
+              <DoubleLong Value='00000028' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D070C1E00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='000000C8' />
+              <DoubleLong Value='0000003C' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D070C2D00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000082' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='0000000A' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D070D0000FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='000000F0' />
+              <DoubleLong Value='0000001E' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D070D0F00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='000000D2' />
+              <DoubleLong Value='00000028' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D070D1E00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='000000AA' />
+              <DoubleLong Value='0000003C' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D070D2D00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000064' />
+              <DoubleLong Value='00000014' />
+              <DoubleLong Value='0000001E' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D070E0000FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='000000BE' />
+              <DoubleLong Value='00000014' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D070E0F00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000008C' />
+              <DoubleLong Value='00000028' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D070E1E00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000006E' />
+              <DoubleLong Value='00000032' />
+              <DoubleLong Value='0000000A' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D070E2D00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000003C' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000014' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D070F0000FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000078' />
+              <DoubleLong Value='00000028' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D070F0F00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000005A' />
+              <DoubleLong Value='0000001E' />
+              <DoubleLong Value='0000000A' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D070F1E00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000014' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000014' />
+              <DoubleLong Value='00000014' />
+              <DoubleLong Value='00000014' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D070F2D00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='0000003C' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000028' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07100000FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000014' />
+              <DoubleLong Value='00000014' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07100F00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000014' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07101E00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000032' />
+              <DoubleLong Value='00000014' />
+              <DoubleLong Value='00000014' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07102D00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000028' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000001E' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000000A' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07110000FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000028' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000014' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07110F00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000014' />
+              <DoubleLong Value='00000014' />
+              <DoubleLong Value='0000000A' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07111E00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000014' />
+              <DoubleLong Value='0000001E' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07112D00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='0000003C' />
+              <DoubleLong Value='00000046' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07120000FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000028' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000000A' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07120F00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000014' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07121E00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='0000001E' />
+              <DoubleLong Value='00000032' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07122D00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000032' />
+              <DoubleLong Value='00000046' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07130000FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000014' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07130F00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000014' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07131E00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000032' />
+              <DoubleLong Value='0000003C' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07132D00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000046' />
+              <DoubleLong Value='00000046' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07140000FF800000' />
+              <DoubleLongUnsigned Value='008000C0' />
+              <DoubleLong Value='00000064' />
+              <DoubleLong Value='0000001E' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07140F00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000186' />
+              <DoubleLong Value='0000006E' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07141E00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000032' />
+              <DoubleLong Value='0000003C' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000014' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07142D00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000032' />
+              <DoubleLong Value='0000006E' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07150000FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000028' />
+              <DoubleLong Value='00000014' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07150F00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000014' />
+              <DoubleLong Value='0000001E' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000014' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07151E00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000014' />
+              <DoubleLong Value='00000028' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000014' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07152D00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='0000005A' />
+              <DoubleLong Value='0000003C' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07160000FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000014' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000014' />
+              <DoubleLong Value='00000014' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07160F00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='0000001E' />
+              <DoubleLong Value='0000001E' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07161E00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='0000003C' />
+              <DoubleLong Value='00000050' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07162D00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000032' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='0000001E' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000000A' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07170000FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000028' />
+              <DoubleLong Value='00000014' />
+              <DoubleLong Value='00000014' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07170F00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000028' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07171E00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000028' />
+              <DoubleLong Value='00000050' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000000A' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1D07172D00FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000032' />
+              <DoubleLong Value='0000005A' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1E01000000FF800000' />
+              <DoubleLongUnsigned Value='00800000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000001E' />
+              <DoubleLong Value='0000001E' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+            <Structure Qty='0008' >
+              <OctetString Value='07E10A1E01000000FF800000' />
+              <DoubleLongUnsigned Value='00080000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='00000000' />
+              <DoubleLong Value='0000001E' />
+              <DoubleLong Value='0000001E' />
+              <DoubleLong Value='00000000' />
+            </Structure>
+          </Array>
+        </Data>
+      </ReadResponse>
+    </Risposta>
+    <CheckResult>0,8,Ok,21.4;3,11,Ok,6;3,12,Ok,2;0,79,Ok,10;3,96,Ok,5;1,97,Ok,5;1,98,Ok,7;3,99,Ok,3</CheckResult>
+  </Frame>
+</GMEFrame>
+ 

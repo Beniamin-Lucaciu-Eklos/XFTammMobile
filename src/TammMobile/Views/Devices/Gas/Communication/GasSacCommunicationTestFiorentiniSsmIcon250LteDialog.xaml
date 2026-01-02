@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Frame xmlns="http://xamarin.com/schemas/2014/forms" 
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       x:Class="TammMobile.Views.Devices.Gas.Communication.SacCommunicationTestFiorentiniSsmIcon250Dialog"
+       Padding="0"
+       xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+       Style="{DynamicResource DialogFrameStyle}">
+
+    <Grid RowDefinitions="Auto,*,Auto" Margin="0" Padding="0">
+        <TemplatedView ControlTemplate="{StaticResource DialogTitleControlTemplate}"/>
+
+        <StackLayout Margin="{DynamicResource CenterDialogContentMargin}" 
+             Spacing="{DynamicResource DefaultLeftRightMarginSize}"
+             Grid.Row="1">
+
+            <Label Text="{Binding Message}" 
+                   LineBreakMode="WordWrap" 
+                   Style="{StaticResource DialogMessageLabelStyle}"/>
+
+        </StackLayout>
+
+        <StackLayout Style="{StaticResource CommandButtonsContainerStackLayoutStyle}" Grid.Row="2">
+            <Button Command="{Binding CheckCommunicationTestResultCommand}"
+                    HorizontalOptions="CenterAndExpand"
+                    Text="{x:Static ResClient:Resources.FiorentiniSsmIcom250LteSacCommTestCheckResult}"
+                    Style="{DynamicResource CommandPrimaryButtonStyle}"/>
+        </StackLayout>
+    </Grid>
+</Frame>

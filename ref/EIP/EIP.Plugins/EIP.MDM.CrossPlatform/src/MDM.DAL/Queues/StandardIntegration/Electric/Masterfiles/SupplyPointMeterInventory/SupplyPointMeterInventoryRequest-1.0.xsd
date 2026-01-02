@@ -1,0 +1,88 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tm="http://tamm.terranovasoftware.eu/masterfiles/supplypointmeterinventory/requests/1.0" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://tamm.terranovasoftware.eu/masterfiles/supplypointmeterinventory/requests/1.0">
+  <xs:element name="SupplyPointMeterInventoryRequest">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="AddMeterToSupplyPoint" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="SupplyPointCode" type="tm:SupplyPointCodeType" />
+              <xs:element name="MeterSerialNumber" type="tm:MeterSerialNumberType" />
+              <xs:element name="InstallationDate" type="xs:date" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="UpdateSupplyPointMeterInfo" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="SupplyPointCode" type="tm:SupplyPointCodeType" />
+              <xs:element name="MeterSerialNumber" type="tm:MeterSerialNumberType" />
+              <xs:element name="InstallationDate" type="xs:date" />
+              <xs:element name="RemovalDate" type="xs:date" minOccurs="0" />
+              <xs:element name="MeterStatus" type="tm:MeterStatusType" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="RemoveMeterFromSupplyPoint" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="SupplyPointCode" type="tm:SupplyPointCodeType" />
+              <xs:element name="MeterSerialNumber" type="tm:MeterSerialNumberType" />
+              <xs:element name="RemovalDate" type="xs:date" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute ref="tm:RequestId" use="required" />
+      <xs:attribute ref="tm:RequestTimestamp" use="optional" />
+      <xs:attribute ref="tm:Action" use="required" />
+      <xs:attribute ref="tm:CompanyCode" use="optional" />
+    </xs:complexType>
+  </xs:element>
+
+  <xs:simpleType name="SupplyPointCodeType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Z0-9_]{1,32}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="MeterSerialNumberType">
+    <xs:restriction base="xs:string"/>
+  </xs:simpleType>
+
+  <xs:simpleType name="MeterStatusType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Installed"/>
+      <xs:enumeration value="Removed"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:attribute name="RequestId" type="tm:IdType" />
+
+  <xs:attribute name="RequestTimestamp" type="xs:dateTime" />
+
+  <xs:simpleType name="IdType">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="36"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:attribute name="Action" >
+    <xs:simpleType>
+      <xs:restriction base="xs:string">
+        <xs:enumeration value="AddMeterToSupplyPoint"/>
+        <xs:enumeration value="UpdateSupplyPointMeterInfo"/>
+        <xs:enumeration value="RemoveMeterFromSupplyPoint"/>
+      </xs:restriction>
+    </xs:simpleType>
+  </xs:attribute>
+
+  <xs:attribute name="CompanyCode" type="tm:CompanyCodeType" />
+
+  <xs:simpleType name="CompanyCodeType">
+    <xs:restriction base = "xs:string">
+      <xs:length value = "4"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+</xs:schema>

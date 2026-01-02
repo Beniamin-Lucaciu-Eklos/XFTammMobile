@@ -1,0 +1,2 @@
+curl -i -H "Accept: application/json" -H "Content-Type:application/json" -X POST --data "{\"text\": \"%~1\"}" https://terranovasrl.webhook.office.com/webhookb2/081fad02-3e89-47f5-bed2-edd8079b3455@13f45c3d-de31-49ef-a728-d3c20085a3cb/IncomingWebhook/565f7ca0d50d4b309cbdd3e593a44661/741d23e3-0fa0-41d9-ac73-037097749f73
+pause

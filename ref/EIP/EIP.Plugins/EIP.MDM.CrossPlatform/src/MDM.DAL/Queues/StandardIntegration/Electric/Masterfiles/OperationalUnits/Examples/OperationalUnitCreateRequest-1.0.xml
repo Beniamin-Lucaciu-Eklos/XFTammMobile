@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<tm:OperationalUnitRequest
+	tm:RequestId="9b1caeec-0a17-4568-ad2a-21fbb5001c50"
+	tm:RequestTimestamp="2023-01-01T12:00:00"
+	tm:Action="Create"
+	tm:CompanyCode="0001"
+	xmlns:tm="http://tamm.terranovasoftware.eu/masterfiles/operationalunits/requests/1.0"
+  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://tamm.terranovasoftware.eu/masterfiles/operationalunits/requests/1.0 OperationalUnitRequest-1.0.xsd">
+  <tm:Create>
+    <tm:OperationalUnitId>24211TG127YUSAYU</tm:OperationalUnitId>
+    <tm:OperationalUnitDescription>Unità operativa interna</tm:OperationalUnitDescription>
+    <tm:OperationalUnitKind>Internal</tm:OperationalUnitKind>
+  </tm:Create>
+</tm:OperationalUnitRequest>

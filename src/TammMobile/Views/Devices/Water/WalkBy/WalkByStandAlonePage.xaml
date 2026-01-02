@@ -1,0 +1,85 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<tmViews:TMContentPage 
+            xmlns:tmViews="clr-namespace:TammMobile.Views;assembly=TammMobile"
+            xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+             xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+             xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+             xmlns:local="clr-namespace:TammMobile.ViewModels.Devices.Water.WalkBy"
+             Title="{x:Static ResClient:Resources.WalkByPageTitle}" 
+             Padding="12"
+             x:Class="TammMobile.Views.Devices.Water.WalkBy.WalkByStandAlonePage">
+
+    <StackLayout>
+        <Label HeightRequest="50"  VerticalTextAlignment="Center" HorizontalTextAlignment="Center"
+                   BackgroundColor="{Binding StatusColor}" TextColor="White" FontAttributes="Bold" Text="{Binding StatusLabel}"/>
+        <StackLayout Orientation="Horizontal">
+            <Label VerticalOptions="Center" 
+                       Text="{Binding ImportedKeysLabel}"
+                       HorizontalOptions="FillAndExpand"/>
+            <Button Text="{x:Static r:TrnIconFont.Search}"
+                    Style="{StaticResource IconBtnTransparentStyle}"
+                    Margin="{StaticResource OnlyVerticalMargin}"                                        
+                    Command="{Binding ImportDeviceSecurityKeysCommandFromFile}"/>
+
+        </StackLayout>
+
+        <c:TrnValidatedPicker Header="{x:Static ResClient:Resources.General_Grouping}"
+                                  ItemsSource="{Binding GroupingOptions}"
+                                  SelectedItem="{Binding GroupBy}"/>
+
+        <CollectionView ItemsSource="{Binding Items}" 
+                            VerticalOptions="FillAndExpand"
+                            ItemsUpdatingScrollMode="KeepScrollOffset">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid RowDefinitions="Auto,Auto,Auto,Auto,1" Margin="0,8" ColumnDefinitions="Auto,Auto,*">
+                        <Label Text="{x:Static ResClient:Resources.General_Matricola}" />
+                        <Label Text="{Binding OmsData.Ldn}" Grid.Column="1"/>
+
+                        <Label Grid.Row="1" Text="{x:Static ResClient:Resources.General_ReceivedTimestampHeader}" />
+                        <Label Grid.Row="1" BindingContext="{Binding Wmbd}" Text="{Binding ReceivedTimestamp}" Grid.Column="1"/>
+
+                        <Label Grid.Row="2" Text="{x:Static ResClient:Resources.General_TimestampHeader}" />
+                        <Label Grid.Row="2" Text="{Binding TimestampAsString}" Grid.Column="1"/>
+
+                        <Label Grid.Row="3" Text="{x:Static ResClient:Resources.General_TotalizerHeader}" />
+                        <Label Grid.Row="3" Text="{Binding TotalizerAsString}" Grid.Column="1"/>
+
+                        <Button Style="{DynamicResource CommandButtonStyle}"
+                                    Margin="{DynamicResource OnlyHorizontalMargin}"
+                                    WidthRequest="100" 
+                                    HeightRequest="50" 
+                                    HorizontalOptions="End"  
+                                    VerticalOptions="Center"
+                                    Grid.RowSpan="4"
+                                    Grid.Column="2" 
+                                    CommandParameter="{Binding .}" 
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type local:WalkByStandAloneViewModel}}, Path=DetailsCommand}"                                   
+                                    Text="{x:Static ResClient:Resources.General_Details}"/>
+
+                        <Line HeightRequest="1" Grid.ColumnSpan="3" BackgroundColor="Black" Grid.Row="4"/>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <StackLayout Orientation="Horizontal"
+                     HorizontalOptions="Center">
+            <Button HeightRequest="50" 
+                    Command="{Binding StartStopReceivingCommand}" 
+                    Text="{Binding ReceivingActionName}" 
+                    Style="{DynamicResource CommandButtonStyle}"/>
+
+            <Button HeightRequest="50" 
+                    Command="{Binding StartStopRecordingSessionCommand}" 
+                    Text="{Binding RecordingSessionActionName}"
+                    IsEnabled="{Binding CanStartRecordingSession}"
+                    Style="{DynamicResource CommandPrimaryButtonStyle}"/>
+        </StackLayout>
+    </StackLayout>
+</tmViews:TMContentPage>

@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<views:TrnContentPage 
+    xmlns="http://xamarin.com/schemas/2014/forms"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:d="http://xamarin.com/schemas/2014/forms/design"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:views="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views;assembly=Terranova.CrossPlatform.Mobile.Core"
+    Title="{Binding Title}"
+    Style="{DynamicResource PageStyle}"
+    mc:Ignorable="d"
+    x:Class="TammMobile.Views.Devices.Gas.DataReadings.GasHourlyTracePage">
+
+    <Grid RowDefinitions="*,Auto">
+        <CollectionView 
+            ItemsSource="{Binding HourlyLoadProfiles}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <StackLayout>
+                        <Label
+                            Text="{Binding Path=SampleGroupDescription}"
+                            Style="{StaticResource QbcDescriptionLabelStyle}" />
+                        <Label
+                            Margin="10,0,0,0"
+                            Text="{Binding Path=Key, StringFormat='{}{0:d}'}"
+                            Style="{StaticResource LocalTimeDescriptionLabelStyle}" />
+                        <BoxView 
+                            Style="{DynamicResource SeparatorStyle}"
+                            Grid.Row="3" />
+                    </StackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Label
+            Text="{Binding StatusBarMessage}"
+            Grid.Row="1" 
+            Style="{StaticResource StatusBarLabelStyle}"/>
+    </Grid>
+</views:TrnContentPage>

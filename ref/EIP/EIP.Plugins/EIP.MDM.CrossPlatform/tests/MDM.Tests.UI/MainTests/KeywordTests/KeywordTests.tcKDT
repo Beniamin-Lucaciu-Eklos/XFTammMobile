@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Root signature="{9576DAFD-0ADD-41A8-9897-C72F150AF6BB}" version="14.0">
+	<children>
+		<folder name="CommonKT">
+			<child name="Click_ProfilesPage" key="{D162D54A-BD76-42F8-AA80-21B2BA6BBA35}" path="Click_ProfilesPage.tcKDTest" />
+			<child name="PdmSelectionStep_NewProcess" key="{857C1EB7-CC22-47C6-B462-E93F094A21A5}" path="PdmSelectionStep_NewProcess.tcKDTest" />
+			<child name="PowerAndTariffCode" key="{965816A3-DF8C-4E18-9BC1-60E716DAECDD}" path="PowerAndTariffCode.tcKDTest" />
+			<child name="Run_Browser" key="{4C83A629-8511-4829-B57F-BEF1A297218F}" path="Run_Browser.tcKDTest" />
+			<child name="Test_Login" key="{8B131DDC-B0B3-429D-909A-9E418600E850}" path="Test_Login.tcKDTest" />
+			<child name="CompanySelection" key="{2B4B32B8-0048-4CE3-9648-3866565BF972}" path="CompanySelection.tcKDTest" />
+			<child name="Test_LeftMenuNavigation" key="{F37B641F-1564-4C74-8C50-DA4291F858ED}" path="Test_LeftMenuNavigation.tcKDTest" />
+			<child name="FilterByProcessTypeAndShowResult" key="{6EE91679-987E-4479-92DE-650DC8E282CF}" path="FilterByProcessTypeAndShowResult.tcKDTest" />
+			<child name="FilterByCommandTypeAndShowResult" key="{85791ED3-4A8F-4625-B1F5-254CFD28CA1F}" path="FilterByCommandTypeAndShowResult.tcKDTest" />
+			<child name="Click_IconGasService" key="{ADE223F4-CB99-49C0-8EC9-85091FB3F44F}" path="Click_IconGasService.tcKDTest" />
+			<child name="InboundGasAddWindowes" key="{220B653B-F74B-495C-A64B-6B10B50F438C}" path="InboundGasAddWindowes.tcKDTest" />
+			<child name="FilterByFieldActivitiesAndShowResult" key="{EC705079-38E7-4EB6-B4B6-B76A7705AC0E}" path="FilterByFieldActivitiesAndShowResult.tcKDTest" />
+			<child name="SelectionStep_NewCampaign" key="{995B78D9-9673-4C26-BD29-4AAAE0A5B6F0}" path="SelectionStep_NewCampaign.tcKDTest" />
+			<child name="Click_IconElectricService" key="{D6D92E2A-E683-4377-9CBE-A8C3C2BFD489}" path="Click_IconElectricService.tcKDTest" />
+			<child name="ReturnToTheMenu" key="{E7290559-E7BF-49C3-81CA-C87FE076A115}" path="ReturnToTheMenu.tcKDTest" />
+			<child name="FilterByCampaignAndShowResult" key="{1C4C0F87-924F-47B0-A438-D1D1ED4C4CFE}" path="FilterByCampaignAndShowResult.tcKDTest" />
+			<child name="ReturnToTheMenuFromSecondLevel" key="{3FB35697-7878-4C84-838A-BAFB68F47FD4}" path="ReturnToTheMenuFromSecondLevel.tcKDTest" />
+			<child name="close_browser" key="{9CC94D89-2FD0-4548-8C71-0EF86A592A1A}" path="close_browser.tcKDTest" />
+		</folder>
+		<folder name="PageProcess">
+			<child name="CreateProcess" key="{4F687171-6358-4D09-9CAB-956EE42DEEB6}" path="CreateProcess.tcKDTest" />
+			<child name="Test13_RiprogrammazioneMisureEnel2Beat" key="{ED02D5D2-5FDA-4B3E-882E-64CBA915003D}" path="Test13_RiprogrammazioneMisureEnel2Beat.tcKDTest" />
+			<child name="Test14_RiprogrammazioneMisureTerranova" key="{466F65AB-75CD-4A40-BA7D-68BBD712781F}" path="Test14_RiprogrammazioneMisureTerranova.tcKDTest" />
+			<child name="Test15_RiprogrammazioneMisureProgrammazioneLibera" key="{E7641A84-0DA7-4DBD-A242-86D58935AA37}" path="Test15_RiprogrammazioneMisureProgrammazioneLibera.tcKDTest" />
+			<child name="CreateProcessGas" key="{A334A8DB-E4BE-4EC1-84DB-AE2722FD3019}" path="CreateProcessGas.tcKDTest" />
+		</folder>
+		<folder name="PageCommands">
+			<child name="PageTelemanagementCommands" key="{497A18AA-6243-4B05-A2D3-6B1E46D582D9}" path="PageTelemanagementCommands.tcKDTest" />
+		</folder>
+		<folder name="PageProfiles">
+			<child name="ChangeProfile" key="{F47FBF0E-6654-45D4-895F-75B794C49B65}" path="ChangeProfile.tcKDTest" />
+			<child name="NewProfile" key="{BBDF888C-BF5D-4528-A8CD-DEA77325F33E}" path="NewProfile.tcKDTest" />
+		</folder>
+		<folder name="PageConfigurationUsersAccounts">
+			<child name="NewOperator" key="{244E977E-5A18-4694-969D-71FFE1E366A9}" path="NewOperator.tcKDTest" />
+			<child name="ChangeOperator" key="{28251620-8A05-48C0-AA4D-DF5AF307BEA1}" path="ChangeOperator.tcKDTest" />
+			<child name="NewAccount" key="{35E764D4-03B4-41D7-9917-566DA513DEE0}" path="NewAccount.tcKDTest" />
+			<child name="ChangeAccount" key="{36F74BFA-CD6C-4EBD-8D37-F0F17AA17B5F}" path="ChangeAccount.tcKDTest" />
+		</folder>
+		<folder name="PageHoldingCompanies">
+			<child name="NewHolding" key="{FB1436EC-7ED7-4CFF-AF6C-BF1A8EB3E785}" path="NewHolding.tcKDTest" />
+			<child name="ChangeHolding" key="{F795C610-25CB-441A-9A31-5F34207BB77F}" path="ChangeHolding.tcKDTest" />
+			<child name="NewCompany" key="{A61DD802-B23F-4BCE-B0D3-7E05E17D4B93}" path="NewCompany.tcKDTest" />
+			<child name="ChangeCompany" key="{44652E91-0FF2-4925-B339-CACC7DAD288F}" path="ChangeCompany.tcKDTest" />
+			<child name="ApplicationSettings" key="{F757112D-8BB4-42B1-BCA4-E2C98F9CDF41}" path="ApplicationSettings.tcKDTest" />
+			<child name="TestButton_SACPrimaryUrlKeys" key="{A9F19377-BF75-4D14-B9C7-F3272129C3FA}" path="TestButton_SACPrimaryUrlKeys.tcKDTest" />
+			<child name="TestButton_SACSecondaryUrlKeys" key="{1F52740C-F92A-4D2E-B8FC-E3682C71EF58}" path="TestButton_SACSecondaryUrlKeys.tcKDTest" />
+		</folder>
+		<folder name="PageTelemanagementCampaigns">
+			<child name="NewCampaign" key="{63912C52-5910-4A3B-A14B-48EF44454CF9}" path="NewCampaign.tcKDTest" />
+			<child name="NewCampaignGas" key="{B22BC5C9-3822-49BF-9970-4E734DD4E674}" path="NewCampaignGas.tcKDTest" />
+		</folder>
+		<folder name="MasterData">
+			<child name="NewCustomer" key="{E25FB8D5-58A6-40C0-AB43-5E51533DD22D}" path="NewCustomer.tcKDTest" />
+			<child name="ChangeCustomer" key="{AD0F2C19-6877-4C3A-8E54-3A286962565C}" path="ChangeCustomer.tcKDTest" />
+			<child name="NewMeter" key="{82EE09CF-9B23-45B0-A743-C5C0CD202CAB}" path="NewMeter.tcKDTest" />
+			<child name="ChangeMeter" key="{F8C85D2F-9635-48DC-A89F-F16BB790CC83}" path="ChangeMeter.tcKDTest" />
+			<child name="NewSpid" key="{9C4B4361-7E75-4EA6-81D7-353A4844F466}" path="NewSpid.tcKDTest" />
+			<child name="ChangeSpid" key="{912D6D29-FC1B-451B-A300-1FFEA13AEF65}" path="ChangeSpid.tcKDTest" />
+			<child name="NewFirmware" key="{BE844579-6547-468E-BABB-ED220F03CEF7}" path="NewFirmware.tcKDTest" />
+			<child name="ChangeFirmware" key="{F1582BBA-DFA3-4952-A5E3-8FEA7847C600}" path="ChangeFirmware.tcKDTest" />
+			<child name="DownloadFirmware" key="{0E4C4C93-2220-4C68-BA9A-B8FBA03D4347}" path="DownloadFirmware.tcKDTest" />
+		</folder>
+		<folder name="TammMobile">
+			<child name="Download_ButtonCalculate" key="{50865A5E-3527-4E5A-B44B-C7430F386775}" path="Download_ButtonCalculate.tcKDTest" />
+			<child name="ManagementLicense" key="{472A552A-7C10-4D74-BD9F-685B1C668BB0}" path="ManagementLicense.tcKDTest" />
+			<child name="LicenseLog" key="{050A36BE-53A9-4FEA-A1B8-0095300C0510}" path="LicenseLog.tcKDTest" />
+			<child name="NewFieldActivitiesElectricService" key="{F889FAC6-35F8-48EC-A852-2DFF6C625683}" path="NewFieldActivitiesElectricService.tcKDTest" />
+			<child name="NewFieldActivitiesGasService" key="{0563FE9D-39CC-42B3-97B4-40F5D17788BA}" path="NewFieldActivitiesGasService.tcKDTest" />
+		</folder>
+		<folder name="Measurements">
+			<child name="Totalizers" key="{E07521FD-4E6C-4DB1-9A3E-5B6C7F3EBF16}" path="Totalizers.tcKDTest" />
+			<child name="MonthlyTraces" key="{7E101E8A-9188-4965-98CC-48C83A41F10A}" path="MonthlyTraces.tcKDTest" />
+			<child name="DailyTraces" key="{D8CDF398-7EDD-4164-B01B-2F7307F34848}" path="DailyTraces.tcKDTest" />
+			<child name="Traces" key="{AEA8FE04-F449-4A8C-A0ED-AB5B507DE364}" path="Traces.tcKDTest" />
+			<child name="GraphTraces" key="{FC3F6362-861D-4D85-B192-25ACAA7AD834}" path="GraphTraces.tcKDTest" />
+		</folder>
+		<folder name="Diagnostic">
+			<child name="Records" key="{CD5810A5-0FD4-44BB-9248-0CC87961DE28}" path="Records.tcKDTest" />
+			<child name="Parameters" key="{779E4D32-300F-41E5-9B8C-B5160FE0F593}" path="Parameters.tcKDTest" />
+		</folder>
+		<folder name="Dialog">
+			<child name="DialogPreferences" key="{1A877344-BD6D-4E32-9C80-B4BCF59B66EF}" path="DialogPreferences.tcKDTest" />
+			<child name="DialogAccount" key="{1B6825EB-EF07-4799-A7B5-92FAAB1C518E}" path="DialogAccount.tcKDTest" />
+			<child name="DialogAccountLogOut" key="{532C8499-0DCB-4870-BC11-71E302F4D54A}" path="DialogAccountLogOut.tcKDTest" />
+		</folder>
+		<folder name="TestFindObject">
+			<child name="TestObjects" key="{6217E7D3-A8D6-4A13-B025-195B457A9A94}" path="TestObjects.tcKDTest" />
+		</folder>
+	</children>
+</Root>

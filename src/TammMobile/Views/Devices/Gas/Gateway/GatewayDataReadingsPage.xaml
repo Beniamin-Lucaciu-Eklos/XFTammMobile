@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<deviceViews:DeviceContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+                                     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                                     xmlns:d="http://xamarin.com/schemas/2014/forms/design"
+                                     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                                     xmlns:deviceViews="clr-namespace:TammMobile.Views.Devices"
+                                     xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+                                     xmlns:cvw="clr-namespace:TammMobile.Views.Controls"
+                                     xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+                                     xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+                                     Title="{Binding Title}"
+                                     Style="{DynamicResource PageStyle}"
+                                     mc:Ignorable="d"
+                                     x:Name="_page"
+                                     x:Class="TammMobile.Views.Devices.Gas.Gateway.GatewayDataReadingsPage">
+    <Grid
+        RowDefinitions="*,Auto">
+        <ScrollView>
+            <StackLayout 
+                x:Name="content" 
+                Spacing="{DynamicResource DefaultItemSpacing}"
+                Padding="{DynamicResource DefaultMarginSize}"
+                VerticalOptions="StartAndExpand">
+
+            </StackLayout>
+        </ScrollView>
+        
+        <StackLayout
+            Grid.Row="1"
+            x:Name="commands" 
+            Style="{StaticResource ToolbarPanelStyle}">
+            <cvw:CommandBarButtonView Text="{x:Static ResClient:Resources.Aggiorna}"
+                                      FontIconUnicode="{x:Static r:TrnIconFont.Cached}"
+                                      Command="{Binding RefreshDeviceContentCommand}"/>
+
+            <StackLayout 
+                HorizontalOptions="CenterAndExpand" 
+                Orientation="Horizontal" 
+                x:Name="innerCommands">
+
+            </StackLayout>
+
+            <cvw:CommandBarButtonView Text="{x:Static ResClient:Resources.General_Proceed}"
+                                      FontIconUnicode="{x:Static r:TrnIconFont.ImportExport}"
+                                      Command="{Binding ProceedCommand}"
+                                      IsVisible="{Binding Source={x:Reference _page}, Path=IsProceedVisible}"
+                                      IsEnabled="{Binding IsProceedEnabled}"
+                                      HorizontalOptions="EndAndExpand"
+                                      Style="{DynamicResource CommandBarButtonViewPrimaryStyle}"/>
+        </StackLayout>
+    </Grid>
+</deviceViews:DeviceContentPage>

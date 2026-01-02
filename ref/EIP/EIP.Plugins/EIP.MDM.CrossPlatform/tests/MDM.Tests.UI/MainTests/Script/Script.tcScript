@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Root signature="{9252F941-DB23-4FCA-AA50-858B33BB4A19}" version="11.40">
+	<children>
+		<child name="HelperScripts" key="{FC14344D-E098-49C0-8E80-57F347E96DD7}" path="HelperScripts.js" />
+		<child name="HelperLeftMenuNavigation" key="{5F62D0C0-87A3-4765-90C6-FB3B21F3ACC0}" path="HelperLeftMenuNavigation.js" />
+		<child name="HelperCodeExpression" key="{959C01B5-67A7-49A1-BD8E-8BF7C7B452B8}" path="HelperCodeExpression.js" />
+		<child name="HelperDDT" key="{F6F9FD78-0220-499C-B224-7F24BF2AE6C6}" path="HelperDDT.js" />
+		<child name="Main" key="{796F3586-6D38-43B6-B599-080872FD368C}" path="Main.js" />
+		<child name="ObjectsSpy" key="{FAF338B6-0D67-46F5-BD53-5FF2A843D009}" path="ObjectsSpy.js" />
+	</children>
+</Root>

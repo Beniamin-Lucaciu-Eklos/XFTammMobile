@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Grid xmlns="http://xamarin.com/schemas/2014/forms" 
+      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+      xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+      xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+      x:Class="TammMobile.Views.WarningEnsureOpticalPortIsReadyFrame"
+      Padding="{DynamicResource DefaultMarginSize}"
+      RowDefinitions="Auto"
+      VerticalOptions="Start">
+
+    <StackLayout  
+    BindingContext="{Binding BindingContext}"
+    Spacing="{DynamicResource DefaultItemSpacing}"
+    x:Name="OpticalPortAlertContent"
+    Padding="0">
+
+        <Frame
+        IsVisible="{Binding HasDeviceModelConnected}"
+        CornerRadius="8"
+        Padding="12"
+        HeightRequest="50"
+        BackgroundColor="#EA1E63">
+            <Grid
+            HorizontalOptions="Start" 
+            VerticalOptions="Center"
+            ColumnDefinitions="40,*"
+            ColumnSpacing="12">
+                <Label
+                Text="{x:Static r:TrnIconFont.Star}"  
+                Style="{DynamicResource LabelIconStyle}"
+                FontSize="32"
+                TextColor="White">
+                </Label>
+                <Label
+                Grid.Column="1"
+                VerticalOptions="Center"
+                FontSize="Small"
+                TextColor="White"
+                Text="{x:Static ResClient:Resources.EnsureOpticalPortIsReady}"/>
+            </Grid>
+        </Frame>
+
+    </StackLayout>
+
+</Grid>

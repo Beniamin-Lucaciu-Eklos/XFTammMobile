@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<c:TrnCardStack 
+    xmlns="http://xamarin.com/schemas/2014/forms" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+    xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+    xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+    xmlns:smprCards="clr-namespace:TammMobile.Views.Cards.Electric.SMPR"
+    x:Class="TammMobile.Views.Devices.Electric.SMPR.SMPRLanguageReprogrammingView">
+
+    <smprCards:SMPRTrnWorkOrderCard IsVisible="{Binding HasWorkOrder}" />
+
+    <smprCards:SMPRTrnDeviceCard />
+
+    <c:TrnCard HeaderCaption="{x:Static ResClient:Resources.Devices_Enel_SMPR_ConfigurationParametersCardHeader}"
+                   HeaderSymbol="{x:Static r:TrnIconFont.Settings}">
+        <StackLayout Spacing="{DynamicResource DefaultItemSpacing}">
+
+            <c:TrnValidatedPicker Header="{x:Static ResClient:Resources.Devices_Enel_SMPR_TammMobileDeviceLanguage}"
+                                      ItemsSource="{Binding Languages}"
+                                      SelectedItem="{Binding SelectedLanguage}"
+                                      ValidationPath="SelectedLanguage"
+                                      IsEditable="{Binding IsSelectedLanguageEditable}" />
+
+        </StackLayout>
+    </c:TrnCard>
+
+    <smprCards:SMPRTrnTariffConfigurationsCard />
+</c:TrnCardStack>

@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:to="http://twobeat.enel.com/publishvvro/types/1.1" targetNamespace="http://twobeat.enel.com/publishvvro/types/1.1" elementFormDefault="qualified" attributeFormDefault="unqualified">
+	<xs:attribute name="responseListIdentifier" type="xs:string"/>
+	<xs:attribute name="numberOfRecords" type="xs:integer"/>
+	<xs:attribute name="currentDate" type="xs:dateTime"/>
+	<xs:attribute name="replyId" type="xs:string"/>
+	<xs:attribute name="period" type="xs:string"/>
+	<xs:attribute name="company">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:pattern value="[a-zA-Z0-9_ ]{1,16}"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="status">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:enumeration value="EXE"/>
+				<xs:enumeration value="ERR"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="result">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:enumeration value="OK"/>
+				<xs:enumeration value="FAILED"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="supplyPointId">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:pattern value="[A-Z0-9_]{1,32}"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="meterSerialNumber" type="xs:string"/>
+	<xs:attribute name="readingDate" type="xs:dateTime"/>
+	<xs:attribute name="startPeriodDate" type="xs:dateTime"/>
+	<xs:attribute name="endPeriodDate" type="xs:dateTime"/>
+	<xs:attribute name="invertedPhaseFlag" type="xs:boolean"/>
+	<xs:attribute name="vtOk" type="xs:integer"/>
+	<xs:attribute name="vtKo" type="xs:integer"/>
+	<xs:attribute name="vMin" type="xs:integer"/>
+	<xs:attribute name="vMax" type="xs:integer"/>
+	<xs:attribute name="vMis" type="xs:integer"/>		
+	<xs:attribute name="tVt" type="xs:integer"/>
+	<xs:attribute name="pVt" type="xs:integer"/>
+	<xs:attribute name="sPlusDeltaVt" type="xs:integer"/>
+	<xs:attribute name="sMinusDeltaVt" type="xs:integer"/>
+	<xs:attribute name="deltaTx" type="xs:integer"/>
+	<xs:attribute name="dateVt" type="xs:dateTime"/>
+	<xs:attribute name="s2PlusDeltaVt" type="xs:integer"/>
+	<xs:attribute name="s2MinusDeltaVt" type="xs:integer"/>
+	<xs:attribute name="vContr" type="xs:integer"/>
+	<xs:attribute name="varTh" type="xs:integer"/>
+	<xs:attribute name="varYTh" type="xs:integer"/>
+	<xs:attribute name="varType" type="xs:integer"/>
+	<xs:attribute name="vtPlusKo" type="xs:integer"/>
+	<xs:attribute name="vtMinusKo" type="xs:integer"/>	
+	<xs:attribute name="vt2PlusKo" type="xs:integer"/>
+	<xs:attribute name="vt2MinusKo" type="xs:integer"/>
+	<xs:attribute name="vtPlusKoY" type="xs:integer"/>
+	<xs:attribute name="vtMinusKoY" type="xs:integer"/>
+	<xs:attribute name="vt2PlusKoY" type="xs:integer"/>
+	<xs:attribute name="vt2MinusKoY" type="xs:integer"/>
+	<xs:attribute name="vtPlusKoPY" type="xs:integer"/>
+	<xs:attribute name="vtMinusKoPY" type="xs:integer"/>
+	<xs:attribute name="vt2PlusKoPY" type="xs:integer"/>
+	<xs:attribute name="vt2MinusKoPY" type="xs:integer"/>	
+	<xs:attribute name="vMinTs" type="xs:dateTime"/>	
+	<xs:attribute name="vMaxTs" type="xs:dateTime"/>
+	<xs:attribute name="vDipSweEn" type="xs:integer"/>
+	<xs:attribute name="vDipThr1" type="xs:integer"/>
+	<xs:attribute name="vDipThr2" type="xs:integer"/>
+	<xs:attribute name="vDipThr3" type="xs:integer"/>
+	<xs:attribute name="vDipThr4" type="xs:integer"/>
+	<xs:attribute name="vSweThr1" type="xs:integer"/>
+	<xs:attribute name="vSweThr2" type="xs:integer"/>
+	<xs:attribute name="vRes" type="xs:integer"/>
+	<xs:attribute name="vSw" type="xs:integer"/>
+	<xs:attribute name="vHys" type="xs:integer"/>
+	<xs:attribute name="errorCode">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:length value="4"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="errorReason" type="xs:string"/>
+	<xs:attribute name="dateTime" type="xs:dateTime"/>
+	<xs:attribute name="duration" type="xs:integer"/>
+	<xs:attribute name="eventType">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:enumeration value="UV"/>
+				<xs:enumeration value="OV"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="timestamp" type="xs:dateTime"/>
+	<xs:complexType name="voltageVariationEvent">
+		<xs:attribute ref="to:dateTime" use="required"/>
+		<xs:attribute ref="to:duration" use="required"/>
+		<xs:attribute ref="to:eventType" use="optional"/>
+	</xs:complexType>
+	<xs:attribute name="typeOfDipOrSwell" type="xs:integer"/>
+	<xs:attribute name="eventStartTime" type="xs:dateTime"/>
+	<xs:attribute name="durationOfEvent" type="xs:integer"/>
+	<xs:attribute name="residualVoltageOrMaximumVoltage" type="xs:integer"/>
+	<xs:complexType name="vDipSweEventBuffer">
+		<xs:attribute ref="to:typeOfDipOrSwell" use="optional"/>
+		<xs:attribute ref="to:eventStartTime" use="optional"/>
+		<xs:attribute ref="to:durationOfEvent" use="optional"/>
+		<xs:attribute ref="to:residualVoltageOrMaximumVoltage" use="optional"/>
+	</xs:complexType>
+	<xs:attribute name="frequencyAverage" type="xs:integer"/>
+	<xs:attribute name="voltageAverage" type="xs:integer"/>
+	<xs:attribute name="endOfWeekTimestamp" type="xs:dateTime"/>
+	<xs:complexType name="fvWkAvgBuffer">
+		<xs:attribute ref="to:frequencyAverage" use="optional"/>
+		<xs:attribute ref="to:voltageAverage" use="optional"/>
+		<xs:attribute ref="to:endOfWeekTimestamp" use="optional"/>
+	</xs:complexType>
+	<xs:element name="publishVvroList">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="publishVvro" maxOccurs="unbounded">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="phaseR" minOccurs="0">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="voltageVariationEvent" type="to:voltageVariationEvent" minOccurs="0" maxOccurs="20" />
+										<xs:element name="vDipSweEventBuffer" type="to:vDipSweEventBuffer" minOccurs="0" maxOccurs="140" />
+									</xs:sequence>
+									<xs:attribute ref="to:vtOk" use="optional"/>
+									<xs:attribute ref="to:vtKo" use="optional"/>
+									<xs:attribute ref="to:vMin" use="optional"/>
+									<xs:attribute ref="to:vMax" use="optional"/>	
+									<xs:attribute ref="to:vMis" use="optional"/>																	
+									<xs:attribute ref="to:vtPlusKo" use="optional"/>
+									<xs:attribute ref="to:vtMinusKo" use="optional"/>	
+									<xs:attribute ref="to:vt2PlusKo" use="optional"/>
+									<xs:attribute ref="to:vt2MinusKo" use="optional"/>						
+									<xs:attribute ref="to:vMinTs" use="optional"/>
+									<xs:attribute ref="to:vMaxTs" use="optional"/>
+									<xs:attribute ref="to:tVt" use="optional"/>
+									<xs:attribute ref="to:pVt" use="optional"/>
+									<xs:attribute ref="to:sPlusDeltaVt" use="optional"/>
+									<xs:attribute ref="to:sMinusDeltaVt" use="optional"/>
+									<xs:attribute ref="to:deltaTx" use="optional"/>
+									<xs:attribute ref="to:s2PlusDeltaVt" use="optional"/>
+									<xs:attribute ref="to:s2MinusDeltaVt" use="optional"/>
+									<xs:attribute ref="to:vContr" use="optional"/>
+									<xs:attribute ref="to:varTh" use="optional"/>
+									<xs:attribute ref="to:varYTh" use="optional"/>
+									<xs:attribute ref="to:varType" use="optional"/>		
+									<xs:attribute ref="to:vtPlusKoY" use="optional"/>
+									<xs:attribute ref="to:vtMinusKoY" use="optional"/>
+									<xs:attribute ref="to:vt2PlusKoY" use="optional"/>
+									<xs:attribute ref="to:vt2MinusKoY" use="optional"/>
+									<xs:attribute ref="to:vtPlusKoPY" use="optional"/>
+									<xs:attribute ref="to:vtMinusKoPY" use="optional"/>
+									<xs:attribute ref="to:vt2PlusKoPY" use="optional"/>
+									<xs:attribute ref="to:vt2MinusKoPY" use="optional"/>
+									<xs:attribute ref="to:vDipSweEn" use="optional"/>
+									<xs:attribute ref="to:vDipThr1" use="optional"/>
+									<xs:attribute ref="to:vDipThr2" use="optional"/>
+									<xs:attribute ref="to:vDipThr3" use="optional"/>
+									<xs:attribute ref="to:vDipThr4" use="optional"/>
+									<xs:attribute ref="to:vSweThr1" use="optional"/>
+									<xs:attribute ref="to:vSweThr2" use="optional"/>
+									<xs:attribute ref="to:vRes" use="optional"/>
+									<xs:attribute ref="to:vSw" use="optional"/>
+									<xs:attribute ref="to:vHys" use="optional"/>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="phaseS" minOccurs="0">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="voltageVariationEvent" type="to:voltageVariationEvent" minOccurs="0" maxOccurs="20" />
+										<xs:element name="vDipSweEventBuffer" type="to:vDipSweEventBuffer" minOccurs="0" maxOccurs="140" />
+									</xs:sequence>
+									<xs:attribute ref="to:vtOk" use="optional"/>
+									<xs:attribute ref="to:vtKo" use="optional"/>
+									<xs:attribute ref="to:vMin" use="optional"/>
+									<xs:attribute ref="to:vMax" use="optional"/>	
+									<xs:attribute ref="to:vMis" use="optional"/>																	
+									<xs:attribute ref="to:vtPlusKo" use="optional"/>
+									<xs:attribute ref="to:vtMinusKo" use="optional"/>	
+									<xs:attribute ref="to:vt2PlusKo" use="optional"/>
+									<xs:attribute ref="to:vt2MinusKo" use="optional"/>						
+									<xs:attribute ref="to:vMinTs" use="optional"/>
+									<xs:attribute ref="to:vMaxTs" use="optional"/>
+									<xs:attribute ref="to:tVt" use="optional"/>
+									<xs:attribute ref="to:pVt" use="optional"/>
+									<xs:attribute ref="to:sPlusDeltaVt" use="optional"/>
+									<xs:attribute ref="to:sMinusDeltaVt" use="optional"/>
+									<xs:attribute ref="to:deltaTx" use="optional"/>
+									<xs:attribute ref="to:s2PlusDeltaVt" use="optional"/>
+									<xs:attribute ref="to:s2MinusDeltaVt" use="optional"/>
+									<xs:attribute ref="to:vContr" use="optional"/>
+									<xs:attribute ref="to:varTh" use="optional"/>
+									<xs:attribute ref="to:varYTh" use="optional"/>
+									<xs:attribute ref="to:varType" use="optional"/>		
+									<xs:attribute ref="to:vtPlusKoY" use="optional"/>
+									<xs:attribute ref="to:vtMinusKoY" use="optional"/>
+									<xs:attribute ref="to:vt2PlusKoY" use="optional"/>
+									<xs:attribute ref="to:vt2MinusKoY" use="optional"/>
+									<xs:attribute ref="to:vtPlusKoPY" use="optional"/>
+									<xs:attribute ref="to:vtMinusKoPY" use="optional"/>
+									<xs:attribute ref="to:vt2PlusKoPY" use="optional"/>
+									<xs:attribute ref="to:vt2MinusKoPY" use="optional"/>
+									<xs:attribute ref="to:vDipSweEn" use="optional"/>
+									<xs:attribute ref="to:vDipThr1" use="optional"/>
+									<xs:attribute ref="to:vDipThr2" use="optional"/>
+									<xs:attribute ref="to:vDipThr3" use="optional"/>
+									<xs:attribute ref="to:vDipThr4" use="optional"/>
+									<xs:attribute ref="to:vSweThr1" use="optional"/>
+									<xs:attribute ref="to:vSweThr2" use="optional"/>
+									<xs:attribute ref="to:vRes" use="optional"/>
+									<xs:attribute ref="to:vSw" use="optional"/>
+									<xs:attribute ref="to:vHys" use="optional"/>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="phaseT" minOccurs="0">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="voltageVariationEvent" type="to:voltageVariationEvent" minOccurs="0" maxOccurs="20" />
+										<xs:element name="vDipSweEventBuffer" type="to:vDipSweEventBuffer" minOccurs="0" maxOccurs="140" />
+									</xs:sequence>
+									<xs:attribute ref="to:vtOk" use="optional"/>
+									<xs:attribute ref="to:vtKo" use="optional"/>
+									<xs:attribute ref="to:vMin" use="optional"/>
+									<xs:attribute ref="to:vMax" use="optional"/>	
+									<xs:attribute ref="to:vMis" use="optional"/>																	
+									<xs:attribute ref="to:vtPlusKo" use="optional"/>
+									<xs:attribute ref="to:vtMinusKo" use="optional"/>	
+									<xs:attribute ref="to:vt2PlusKo" use="optional"/>
+									<xs:attribute ref="to:vt2MinusKo" use="optional"/>						
+									<xs:attribute ref="to:vMinTs" use="optional"/>
+									<xs:attribute ref="to:vMaxTs" use="optional"/>
+									<xs:attribute ref="to:tVt" use="optional"/>
+									<xs:attribute ref="to:pVt" use="optional"/>
+									<xs:attribute ref="to:sPlusDeltaVt" use="optional"/>
+									<xs:attribute ref="to:sMinusDeltaVt" use="optional"/>
+									<xs:attribute ref="to:deltaTx" use="optional"/>
+									<xs:attribute ref="to:s2PlusDeltaVt" use="optional"/>
+									<xs:attribute ref="to:s2MinusDeltaVt" use="optional"/>
+									<xs:attribute ref="to:vContr" use="optional"/>
+									<xs:attribute ref="to:varTh" use="optional"/>
+									<xs:attribute ref="to:varYTh" use="optional"/>
+									<xs:attribute ref="to:varType" use="optional"/>		
+									<xs:attribute ref="to:vtPlusKoY" use="optional"/>
+									<xs:attribute ref="to:vtMinusKoY" use="optional"/>
+									<xs:attribute ref="to:vt2PlusKoY" use="optional"/>
+									<xs:attribute ref="to:vt2MinusKoY" use="optional"/>
+									<xs:attribute ref="to:vtPlusKoPY" use="optional"/>
+									<xs:attribute ref="to:vtMinusKoPY" use="optional"/>
+									<xs:attribute ref="to:vt2PlusKoPY" use="optional"/>
+									<xs:attribute ref="to:vt2MinusKoPY" use="optional"/>
+									<xs:attribute ref="to:vDipSweEn" use="optional"/>
+									<xs:attribute ref="to:vDipThr1" use="optional"/>
+									<xs:attribute ref="to:vDipThr2" use="optional"/>
+									<xs:attribute ref="to:vDipThr3" use="optional"/>
+									<xs:attribute ref="to:vDipThr4" use="optional"/>
+									<xs:attribute ref="to:vSweThr1" use="optional"/>
+									<xs:attribute ref="to:vSweThr2" use="optional"/>
+									<xs:attribute ref="to:vRes" use="optional"/>
+									<xs:attribute ref="to:vSw" use="optional"/>
+									<xs:attribute ref="to:vHys" use="optional"/>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="fvWkAvgBuffer" type="to:fvWkAvgBuffer" minOccurs="0" maxOccurs="8" />
+						</xs:sequence>
+						<xs:attribute ref="to:replyId" use="required"/>
+						<xs:attribute ref="to:supplyPointId" use="required"/>
+						<xs:attribute ref="to:meterSerialNumber" use="required"/>
+						<xs:attribute ref="to:status" use="required"/>
+						<xs:attribute ref="to:result" use="required"/>
+						<xs:attribute ref="to:errorCode" use="optional"/>
+						<xs:attribute ref="to:errorReason" use="optional"/>
+						<xs:attribute ref="to:readingDate" use="optional"/>
+						<xs:attribute ref="to:period" use="required"/>
+						<xs:attribute ref="to:dateVt" use="optional"/>
+						<xs:attribute ref="to:startPeriodDate" use="optional"/>
+						<xs:attribute ref="to:endPeriodDate" use="optional"/>
+						<xs:attribute ref="to:invertedPhaseFlag" use="required"/>
+						<xs:attribute ref="to:timestamp" use="required"/>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+			<xs:attribute ref="to:responseListIdentifier" use="required"/>
+			<xs:attribute ref="to:numberOfRecords" use="required"/>
+			<xs:attribute ref="to:company" use="optional"/>
+			<xs:attribute ref="to:currentDate" use="required"/>
+		</xs:complexType>
+		<xs:unique name="iVvroReplyId">
+			<xs:selector xpath="to:publishVvro"/>
+			<xs:field xpath="@to:replyId"/>
+		</xs:unique>
+	</xs:element>
+</xs:schema>

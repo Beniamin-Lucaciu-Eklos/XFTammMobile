@@ -1,0 +1,81 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<c:TrnCard xmlns="http://xamarin.com/schemas/2014/forms" 
+           xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+           xmlns:d="http://xamarin.com/schemas/2014/forms/design"
+           xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+           xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+           xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+           mc:Ignorable="d"
+           HorizontalOptions="FillAndExpand"
+           x:Name="_self"
+           x:Class="TammMobile.Views.Devices.Electric.GME.GMEUIMessageReadCard">
+    <c:TrnCard.ControlTemplate>
+        <ControlTemplate>
+            <Frame BackgroundColor="{Binding Source={x:Reference _self}, Path=ContentBackgroundColor}"
+                   Padding="12, 10"
+                   CornerRadius="8"
+                   HasShadow="True">
+                <ContentPresenter />
+            </Frame>
+        </ControlTemplate>
+    </c:TrnCard.ControlTemplate>
+
+    <c:TrnCard.Resources>        
+        <Style x:Key="detailsStackLayoutStyle" TargetType="StackLayout">
+            <Setter Property="HorizontalOptions" Value="FillAndExpand" />
+            <Setter Property="VerticalOptions" Value="FillAndExpand" />
+        </Style>
+        
+        <Style x:Key="importantButtonStyle" TargetType="Button">
+            <Setter Property="Text" Value="{x:Static r:TrnIconFont.Star}"/>
+            <Setter Property="TextColor" Value="White"/>
+            <Setter Property="InputTransparent" Value="True"/>
+            <Setter Property="FontSize" Value="25" />
+            <Setter Property="WidthRequest"
+                    Value="40" />
+            <Setter Property="HeightRequest"
+                    Value="40" />
+            <Setter Property="Padding"
+                    Value="0" />
+            <Setter Property="FontFamily"
+                    Value="{DynamicResource IconsFontFamily}" />
+            <Setter Property="BackgroundColor" Value="Transparent" />
+            <Setter Property="VerticalOptions" Value="StartAndExpand" />
+        </Style>
+        
+        <Style x:Key="TitleLabelStyle" TargetType="Label">
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="HorizontalOptions" Value="FillAndExpand"/>
+            <Setter Property="VerticalOptions" Value="Start" />
+            <Setter Property="Padding" Value="0,0,0,6"/>
+        </Style>
+        
+        <Style x:Key="MessageLabelStyle" TargetType="Label">
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="HorizontalOptions" Value="FillAndExpand" />
+            <Setter Property="VerticalOptions" Value="StartAndExpand" />
+            <Setter Property="Padding" Value="0,0,0,6"/>
+        </Style>
+    </c:TrnCard.Resources>
+
+    <c:TrnCard.GestureRecognizers>
+        <TapGestureRecognizer BindingContext="{x:Reference _self}" 
+                              Command="{Binding Command}" />
+    </c:TrnCard.GestureRecognizers>
+    
+    <StackLayout Orientation="Horizontal" Margin="0">
+        <Button Style="{StaticResource importantButtonStyle}"/>
+        
+        <StackLayout Style="{StaticResource detailsStackLayoutStyle}"
+                     BindingContext="{x:Reference _self}">
+            <Label Text="{Binding Title}" 
+                   IsVisible="{Binding Title, Converter={StaticResource StringToIsVisibleConverter}}"
+                   Style="{StaticResource TitleLabelStyle}"/>
+            
+            <Label Text="{Binding Message}"
+                   Style="{StaticResource MessageLabelStyle}"/>
+        </StackLayout>
+    </StackLayout>
+</c:TrnCard>

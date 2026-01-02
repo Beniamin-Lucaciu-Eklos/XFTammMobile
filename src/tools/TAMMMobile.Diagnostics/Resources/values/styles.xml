@@ -1,0 +1,48 @@
+<resources>
+
+    <!-- Base application theme. -->
+    <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
+        <!-- Customize your theme here. -->
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+        <item name="colorAccent">@color/colorAccent</item>
+    <!--If you are using revision 22.1 please use just windowNoTitle. Without android:-->
+    <item name="windowNoTitle">true</item>
+    <!--We will be using the toolbar so no need to show ActionBar-->
+    <item name="windowActionBar">false</item>
+  </style>
+
+    <style name="AppTheme.NoActionBar">
+        <item name="windowActionBar">false</item>
+		<item name="android:windowBackground">@drawable/background_splash</item>
+    </style>
+
+    <style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
+
+    <style name="AppTheme.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
+
+  <style name="MyToolbarStyle" parent="Theme.AppCompat.Light">
+    <item name="colorPrimary">#4285F4</item>
+    <!-- colorPrimaryDark is used for the status bar -->
+    <item name="colorPrimaryDark">#3367D6</item>
+    <!-- colorAccent is used as the default value for colorControlActivated
+         which is used to tint widgets -->
+    <item name="colorAccent">#4285F4</item>
+    <!-- Used to for the title of the Toolbar -->
+    <item name="android:textColorPrimary">#FFFFFF</item>
+    <!-- Used to for the title of the Toolbar when parent is Theme.AppCompat.Light -->
+    <item name="android:textColorPrimaryInverse">#fff</item>
+    <!-- Used to color the text of the action menu icons -->
+    <item name="android:textColorSecondary">#fff</item>
+    <!-- Used to color the overflow menu icon -->
+    <item name="actionMenuTextColor">#000000</item>
+    <item name="android:actionMenuTextColor">#000000</item>
+    <!-- Color of the Toolbar -->
+    <!--<item name="android:background">#455a64</item>-->
+  </style>
+
+  <style name="Popup_theme" parent="ThemeOverlay.AppCompat.Light">
+    <item name="android:textColorPrimary">#000000</item>
+    <item name="android:textColorSecondary">#38000000</item>
+  </style>
+</resources>

@@ -1,0 +1,53 @@
+﻿function Main()
+{
+  Project.Variables.BaseUrl = 'http://localhost:6000';
+ // processCommandLineArguments();
+}
+function processCommandLineArguments()
+{
+  for (var i = 0; i < BuiltIn.ParamCount(); i++)
+  {
+    processCommandLineArgument(BuiltIn.ParamStr(i))
+  }
+}
+function processCommandLineArgument(arg)
+{
+  var items = arg.split("=");
+
+  if (items.length != 2)
+  {
+    return;
+  }
+
+  var item = aqString.ToLower(aqString.Replace(aqString.Trim(items[0]), "/", ""));
+  if (item == "config")
+  {
+    // Run the Test routine with the parameter value
+    Test(items[1]);
+  }
+}
+
+
+function setTextFromCodeExpression(elFromCodeExpression, value)
+{  
+  if(!equal(elFromCodeExpression, undefined) && !equal(elFromCodeExpression, null))
+  {
+    if(aqObject.IsSupported(elFromCodeExpression, "SetText"))
+        aqObject.CallMethod(elFromCodeExpression, "SetText", value);
+  }
+}
+
+function setTimeHHmmFromCodeExpression(elFromCodeExpression, value)
+{  
+  if(!equal(elFromCodeExpression, undefined) && !equal(elFromCodeExpression, null))
+  {
+    if(aqObject.IsSupported(elFromCodeExpression, "Click"))
+        aqObject.CallMethod(elFromCodeExpression, "Click");
+    
+    if(aqObject.IsSupported(elFromCodeExpression, "Keys"))
+    {
+        aqObject.CallMethod(elFromCodeExpression, "Keys", "[BS]");
+        aqObject.CallMethod(elFromCodeExpression, "Keys", value);
+    }
+  }
+}

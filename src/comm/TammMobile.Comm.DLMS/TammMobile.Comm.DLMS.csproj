@@ -1,0 +1,53 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!-- ProjectGuid is a requirement for some tools -->
+		<ProjectGuid>{6EFD743E-EE90-48EC-9E61-10B160FEBDA8}</ProjectGuid>
+		<TargetFramework>netstandard2.0</TargetFramework>
+		<Configurations>Debug;Release;Debug_Test_Features</Configurations>
+		<GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+		<Platforms>AnyCPU</Platforms>
+	</PropertyGroup>
+
+	<ItemGroup>
+	  <Compile Remove="Attributes\LLSCP\Actaris\Helpers\**" />
+	  <Compile Remove="Attributes\LLSCP\Janz\**" />
+	  <Compile Remove="Types\Historical\Janz\**" />
+	  <EmbeddedResource Remove="Attributes\LLSCP\Actaris\Helpers\**" />
+	  <EmbeddedResource Remove="Attributes\LLSCP\Janz\**" />
+	  <EmbeddedResource Remove="Types\Historical\Janz\**" />
+	  <None Remove="Attributes\LLSCP\Actaris\Helpers\**" />
+	  <None Remove="Attributes\LLSCP\Janz\**" />
+	  <None Remove="Types\Historical\Janz\**" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Compile Remove="Maps\DLMSJanzDeviceOperationMap.cs" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\..\ref\TammSharedLibraries\src\Sac\SacObjects.Abstractions\SacObjects.Abstractions.csproj" />
+		<ProjectReference Include="..\..\..\ref\TammSharedLibraries\src\Sac\SacObjects.Communications.Shared\SacObjects.Communications.Shared.csproj" />
+		<ProjectReference Include="..\..\..\ref\CrossPlatform.Core\src\Core\Terranova.CrossPlatform.Core.csproj" />
+		<ProjectReference Include="..\..\..\ref\TammSharedLibraries\src\Protocols\Terranova.Tamm.Protocols.csproj" />
+		<ProjectReference Include="..\..\TammMobile.Core\TammMobile.Core.csproj" />
+		<ProjectReference Include="..\TammMobile.Comm.IEC21.Shared\TammMobile.Comm.IEC21.Shared.csproj" />
+		<ProjectReference Include="..\TammMobile.Comm.Shared\TammMobile.Comm.Shared.csproj" />
+	</ItemGroup>
+
+	<ItemGroup Condition="'$(Configuration)'=='Debug_Test_Features'">
+		<PackageReference Include="Bogus" Version="35.6.1" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Folder Include="Attributes\UniTS\Readings\HourlyLoadProfile\" />
+	</ItemGroup>
+
+	<Target Name="TrnCleanBinObj" Condition="'$(TrnCleanBinObjEnabled)' == 'true' ">
+		<Message Text="Deleting obj folder from $(MSBuildProjectName)..." Importance="high" />
+		<RemoveDir Directories="$(BaseIntermediateOutputPath)" Condition="Exists('$(BaseIntermediateOutputPath)')" ContinueOnError="WarnAndContinue" />
+		<Message Text="Deleting bin folder from $(MSBuildProjectName)..." Importance="high" />
+		<RemoveDir Directories="$(BaseOutputPath)" Condition="Exists('$(BaseOutputPath)')" ContinueOnError="WarnAndContinue" />
+	</Target>
+</Project>

@@ -1,0 +1,1647 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Root signature="{B9D9273E-7266-43E0-BF02-97F168593604}" version="14.0">
+	<TestData Description="" Key="{60D04ED5-97A9-4D23-B459-FD4BCB663640}" Type="{79147B28-EE20-4294-B773-1D3787FBF37B}">
+		<Data>
+			<Extenders>
+				<NodeBitmaps>
+					<Bitmap Name="Aliases.browser.pageTammInternalConfigurationApplicationSettings" Data="61717A697000000001000000360400007801CD935F48935118C67FD96CB0749F5337BD089C905484906456E49FADD852A88DA68ED9160A6B9222B9968D2E2208528A6241D308648A34C8CA30096D4917FD61AE1422B0282846E6B28B4A4244BB89F599DBD5747457EFCBF3BEE770F83DE71C3867EFC112097FA244AC9B4565C4B406B5381223B6BE3C59AE51FECF148AAE222FEE8AA9F3AF4FA9D4F859BBCD8744FB9054438875A620D2EA20A915FDA834BEA43ECAAA41910B90E67887E264844CD714196D11642D33A4B57E426A1F27D71258D54352114070865176CC92E3FC48FABEFB6CD075915FDB8BBC7D16C5E5EF480F3F59914F290F906E7B45E6851F088E0FAC374DC281D764EDEAA3667B3986238DE4DC5E4476364C4AD5488287DCF818C59988A819D8FA88C21D6DB88CBBC9370F6335DAB8A28172CF0079A3BF101A9E26F08ABA31723BE790DB5E22940D91ADBF8755ABE356A39A1E7B01D70F65616F3D4AE9FB28AAE660022F5842E479C57B777C65D3A52FD4DE5960A3E901D3FD7A26AF9531704C4DCB090795133F119AC612F8A557B8E4A1F67C4375FA3305AE6964FA17584C76E69F99B97BAA10E70D1F7B6E4EADC8C6F9EC8B0B28DA1791D484D8B2D34BBDD9CADC78337E7729D5C36F283E3F9194AFACF7B2DFDE0DBAB73C1FED263ADF4378E438BD4D4534B83DABB2F1FDE3BFC95D67A1CF6D60F09C01BF4B9B948B33FFA2FF0680E9AFF9" />
+				</NodeBitmaps>
+			</Extenders>
+		</Data>
+		<Children>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.dropdownCompanyId;" />
+				</Data>
+				<Children>
+					<Operation Type="{206B0810-0B42-45AB-90F5-9F8DF0D669D2}">
+						<Data Description="Selects a company on Company dropdownlist" DescriptionEdited="True" TestName="selectValueKendoDropdownlistByObjectSpy" Unit="HelperScripts">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="dropDownList" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{FC0DF733-E97F-46DD-8307-EA4DFF891298}" Expression="Aliases.browser.pageTammInternalConfigurationApplicationSettings.dropdownCompanyId" />
+								<Parameter Name="selectedIndex" DefVarType="12" DefValueType="0" DefValueValue="0" VarType="12" ValueType="0" ValueValue="0" />
+								<Parameter Name="textValue" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="Company_Id" />
+							</Parameters>
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{206B0810-0B42-45AB-90F5-9F8DF0D669D2}">
+				<Data Description="For modules grid on MDM settings section" DescriptionEdited="True" TestName="fillTableFromArrayParameter" Unit="HelperScripts">
+					<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+						<Parameter Name="stringArray" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="MDMSettings" />
+						<Parameter Name="tableVariable" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{83D6F80C-4323-4034-92E3-FD2A65D2E6FC}" VariableType="4" VariableName="VarMDMSettings" />
+						<Parameter Name="tableColumnName" DefVarType="12" DefValueType="0" DefValueValue="0" VarType="8" ValueType="6" ValueValue="cellCheckboxSelector" />
+						<Parameter Name="separator" DefVarType="12" DefValueType="0" DefValueValue="0" VarType="8" ValueType="6" ValueValue="," />
+					</Parameters>
+				</Data>
+			</Operation>
+			<Operation Type="{94838C49-976F-4128-8B05-4E7C3E9C579D}">
+				<Data VariableType="4" VariableName="VarMDMSettings">
+					<Records FromBegin="True" ToEnd="True" StartRecord="1" StopIndex="1" />
+				</Data>
+				<Children>
+					<Operation Type="{206B0810-0B42-45AB-90F5-9F8DF0D669D2}">
+						<Data Description="For modules grid on MDM settings section" DescriptionEdited="True" TestName="setIsCheckedKendoGrid" Unit="HelperScripts">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="kendoGridSelector" DefVarType="12" DefValueType="0" DefValueValue="0" VarType="8" ValueType="6" ValueValue="div[class=&apos;card fullWidth&apos;] kendo-grid" />
+								<Parameter Name="cellCheckboxSelector" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{874735FC-322E-4380-A0DD-AB0206EE8AA0}" VariableType="4" VariableName="VarMDMSettings" ColumnName="cellCheckboxSelector" />
+							</Parameters>
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+				<Data Description="Clicks on Save button inside MDM settings section " DescriptionEdited="True" Action="Click">
+					<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+						<Parameter Name="ClientX" DefVarType="3" DefValueType="1" DefValueValue="-1" VarType="3" ValueType="1" ValueValue="-1" />
+						<Parameter Name="ClientY" DefVarType="3" DefValueType="1" DefValueValue="-1" VarType="3" ValueType="1" ValueValue="-1" />
+						<Parameter Name="Shift" DefVarType="12" DefValueType="1" DefValueValue="0" VarType="3" ValueType="1" ValueValue="0">
+							<Values IsEnum="True">
+								<Value Type="1" Value="0" Text="skNoShift" />
+								<Value Type="1" Value="8192" Text="skShift" />
+								<Value Type="1" Value="32768" Text="skAlt" />
+								<Value Type="1" Value="16384" Text="skCtrl" />
+							</Values>
+						</Parameter>
+					</Parameters>
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.buttonSaveMDMSettings;" />
+				</Data>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxUnidirectionalSupplyTariffCode;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Unidirectional supply tariff code textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="UnidirectionalSupplyTariffCode" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxUnidirectionalSupplyTariffCode;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxBidirectionalSupplyTariffCode;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Bidirectional supply tariff code textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="BidirectionalSupplyTariffCode" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxBidirectionalSupplyTariffCode;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxCustomTariff1Desc;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Custom tariff 1 description textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="CustomTariff1Desc" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxCustomTariff1Desc;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxCustomTariff1Val;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Custom tariff 1 value" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="CustomTariff1Val" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxCustomTariff1Val;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxCustomTariff2Desc;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Custom tariff 2 description textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="CustomTariff2Desc" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxCustomTariff2Desc;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxCustomTariff2Val;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Custom tariff 2 value textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="CustomTariff2Val" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxCustomTariff2Val;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxCustomTariff3Desc;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Custom tariff 3 description textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="CustomTariff3Desc" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxCustomTariff3Desc;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxCustomTariff3Val;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Custom tariff 3 value textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="CustomTariff3Val" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxCustomTariff3Val;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxCustomTariff4Desc;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Custom tariff 4 description textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="CustomTariff4Desc" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxCustomTariff4Desc;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxCustomTariff4Val;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Custom tariff 4 value textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="CustomTariff4Val" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxCustomTariff4Val;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxLoadProfileSamplingFrequency;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Load profile sampling frequency textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="LoadProfileSamplingFrequency" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxLoadProfileSamplingFrequency;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxCalendarCode;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on calendar code textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="CalendarCode" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxCalendarCode;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxPegicode;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Pegi code textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="PegiCode" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxPegicode;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxDeviceDisplayCustomMessage1;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Device display custom message 1 textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="DeviceDisplayCustomMessage1" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxDeviceDisplayCustomMessage1;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxDeviceDisplayCustomMessage2;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Device display custom message 2 textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="DeviceDisplayCustomMessage2" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxDeviceDisplayCustomMessage2;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxDeviceDisplayCustomMessage3;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Device display custom message 3 textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="DeviceDisplayCustomMessage3" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxDeviceDisplayCustomMessage3;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxDeviceDisplayCustomMessage4;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Device display custom message 4 textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="DeviceDisplayCustomMessage4" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxDeviceDisplayCustomMessage4;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxDeviceDisplayCustomMessage5;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Device display custom message 5 textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="DeviceDisplayCustomMessage5" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxDeviceDisplayCustomMessage5;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxDeviceDisplayTraderDescription;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Device display trader description textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="DeviceDisplayTraderDescription" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxDeviceDisplayTraderDescription;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxDeviceDisplayTraderPhoneNumber;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Device display trader phone number textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="DeviceDisplayTraderPhoneNumber" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxDeviceDisplayTraderPhoneNumber;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.DatePickerdeviceDisplaySupplyContractStartDate;" />
+				</Data>
+				<Children>
+					<Operation Type="{206B0810-0B42-45AB-90F5-9F8DF0D669D2}">
+						<Data Description="Sets a date on device display supply contract start date datepicker" DescriptionEdited="True" TestName="setKendoDatePickerByParms" Unit="HelperScripts">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="datePickerElement" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{FC0DF733-E97F-46DD-8307-EA4DFF891298}" Expression="Aliases.browser.pageTammInternalConfigurationApplicationSettings.DatePickerdeviceDisplaySupplyContractStartDate" />
+								<Parameter Name="kendoDatePickerParameters" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="DeviceDisplaySupplyContractStartDate" />
+							</Parameters>
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.dropdownDeviceDisplayMessageMode;" />
+				</Data>
+				<Children>
+					<Operation Type="{206B0810-0B42-45AB-90F5-9F8DF0D669D2}">
+						<Data Description="Selects an item from deviceDisplayMessageMode dropdownlist" DescriptionEdited="True" TestName="selectValueKendoDropdownlistByObjectSpy" Unit="HelperScripts">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="dropDownList" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{FC0DF733-E97F-46DD-8307-EA4DFF891298}" Expression="Aliases.browser.pageTammInternalConfigurationApplicationSettings.dropdownDeviceDisplayMessageMode" />
+								<Parameter Name="selectedIndex" DefVarType="12" DefValueType="0" DefValueValue="0" VarType="12" ValueType="0" ValueValue="0" />
+								<Parameter Name="textValue" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="DeviceDisplayMessageMode" />
+							</Parameters>
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxCompanyCode;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Company code textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="CompanyCode" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxCompanyCode;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.MultiselectEnabledCategoriesForCompanyCode;" />
+				</Data>
+				<Children>
+					<Operation Type="{206B0810-0B42-45AB-90F5-9F8DF0D669D2}">
+						<Data Description="Runs a script routine." TestName="fillTableFromArrayParameter" Unit="HelperScripts">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="stringArray" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="EnabledCategoriesForCompanyCode" />
+								<Parameter Name="tableVariable" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{83D6F80C-4323-4034-92E3-FD2A65D2E6FC}" VariableType="4" VariableName="VarEnabledCategoriesForCompanyCode" />
+								<Parameter Name="tableColumnName" DefVarType="12" DefValueType="0" DefValueValue="0" VarType="8" ValueType="6" ValueValue="selectedIndex" />
+								<Parameter Name="separator" DefVarType="12" DefValueType="0" DefValueValue="0" VarType="8" ValueType="6" ValueValue="," />
+							</Parameters>
+						</Data>
+					</Operation>
+					<Operation Type="{94838C49-976F-4128-8B05-4E7C3E9C579D}">
+						<Data VariableType="4" VariableName="VarEnabledCategoriesForCompanyCode">
+							<Records FromBegin="False" ToEnd="False" StartRecord="2" StopIndex="4" />
+						</Data>
+						<Children>
+							<Operation Type="{206B0810-0B42-45AB-90F5-9F8DF0D669D2}">
+								<Data Description="Runs a script routine." TestName="selectValueKendoDropdownlistByObjectSpy" Unit="HelperScripts">
+									<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+										<Parameter Name="dropDownList" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{FC0DF733-E97F-46DD-8307-EA4DFF891298}" Expression="Aliases.browser.pageTammInternalConfigurationApplicationSettings.MultiselectEnabledCategoriesForCompanyCode" />
+										<Parameter Name="selectedIndex" DefVarType="12" DefValueType="0" DefValueValue="0" VarType="12" ValueType="0" ValueValue="0" />
+										<Parameter Name="textValue" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{874735FC-322E-4380-A0DD-AB0206EE8AA0}" VariableType="4" VariableName="VarEnabledCategoriesForCompanyCode" ColumnName="selectedIndex" />
+									</Parameters>
+								</Data>
+							</Operation>
+						</Children>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.DatePickerBillingStartDate;" />
+				</Data>
+				<Children>
+					<Operation Type="{206B0810-0B42-45AB-90F5-9F8DF0D669D2}">
+						<Data Description="Sets a date on Billing start date datepicker" DescriptionEdited="True" TestName="setKendoDatePickerByParms" Unit="HelperScripts">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="datePickerElement" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{FC0DF733-E97F-46DD-8307-EA4DFF891298}" Expression="Aliases.browser.pageTammInternalConfigurationApplicationSettings.DatePickerBillingStartDate" />
+								<Parameter Name="kendoDatePickerParameters" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="BillingStartDate" />
+							</Parameters>
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxTsen;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on tsen textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="Tsen" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxTsen;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.DatePickerSupplyStartDate;" />
+				</Data>
+				<Children>
+					<Operation Type="{206B0810-0B42-45AB-90F5-9F8DF0D669D2}">
+						<Data Description="Sets a date on Supply start date datepicker" DescriptionEdited="True" TestName="setKendoDatePickerByParms" Unit="HelperScripts">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="datePickerElement" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{FC0DF733-E97F-46DD-8307-EA4DFF891298}" Expression="Aliases.browser.pageTammInternalConfigurationApplicationSettings.DatePickerSupplyStartDate" />
+								<Parameter Name="kendoDatePickerParameters" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="supplyStartDate" />
+							</Parameters>
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.DatePickerSupplyEndDate;" />
+				</Data>
+				<Children>
+					<Operation Type="{206B0810-0B42-45AB-90F5-9F8DF0D669D2}">
+						<Data Description="Sets a date on Supply end date datepicker" DescriptionEdited="True" TestName="setKendoDatePickerByParms" Unit="HelperScripts">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="datePickerElement" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{FC0DF733-E97F-46DD-8307-EA4DFF891298}" Expression="Aliases.browser.pageTammInternalConfigurationApplicationSettings.DatePickerSupplyEndDate" />
+								<Parameter Name="kendoDatePickerParameters" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="supplyEndDate" />
+							</Parameters>
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxDeviceDisplayCustomCode1Desc;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Device display custom code 1 description textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="deviceDisplayCustomCode1Desc" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxDeviceDisplayCustomCode1Desc;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxDeviceDisplayCustomCode1Val;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Device display custom code 1 value textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="deviceDisplayCustomCode1Val" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxDeviceDisplayCustomCode1Val;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxDeviceDisplayCustomCode2Desc;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Device display custom code 2 description textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="deviceDisplayCustomCode2Desc" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxDeviceDisplayCustomCode2Desc;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxDeviceDisplayCustomCode2Val;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Device display custom code 2 value textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="deviceDisplayCustomCode2Val" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxDeviceDisplayCustomCode2Val;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxDeviceDisplayCustomCode3Desc;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Device display custom code 3 description textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="deviceDisplayCustomCode3Desc" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxDeviceDisplayCustomCode3Desc;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxDeviceDisplayCustomCode3Val;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Device display custom code 3 value textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="deviceDisplayCustomCode3Val" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxDeviceDisplayCustomCode3Val;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxDeviceDisplayCustomCode4Desc;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Device display custom code 4 description textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="deviceDisplayCustomCode4Desc" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxDeviceDisplayCustomCode4Desc;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxDeviceDisplayCustomCode4Val;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Device display custom 4 value textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="deviceDisplayCustomCode4Val" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxDeviceDisplayCustomCode4Val;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxCustomNumberOfTokenValidityDays1Desc;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Custom number of token validity days 1 description textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="customNumberOfTokenValidityDays1Desc" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxCustomNumberOfTokenValidityDays1Desc;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxCustomNumberOfTokenValidityDays1Val;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Custom number of token validity days 1 value textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="customNumberOfTokenValidityDays1Val" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxCustomNumberOfTokenValidityDays1Val;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxCustomNumberOfTokenValidityDays2Desc;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Custom number of token validity days 2 description textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="deviceDisplayCustomCode2Desc" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxCustomNumberOfTokenValidityDays2Desc;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxCustomNumberOfTokenValidityDays2Val;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Custom number of token validity days 2 value textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="customNumberOfTokenValidityDays2Val" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxCustomNumberOfTokenValidityDays2Val;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxGeographicalAreaCode;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Geographical area code textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="GeographicalAreaCode" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxGeographicalAreaCode;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.dropdownBidirectionalSupply;" />
+				</Data>
+				<Children>
+					<Operation Type="{206B0810-0B42-45AB-90F5-9F8DF0D669D2}">
+						<Data Description="Selects an item on Bidirectional supply dropdownlist" DescriptionEdited="True" TestName="selectValueKendoDropdownlistByObjectSpy" Unit="HelperScripts">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="dropDownList" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{FC0DF733-E97F-46DD-8307-EA4DFF891298}" Expression="Aliases.browser.pageTammInternalConfigurationApplicationSettings.dropdownBidirectionalSupply" />
+								<Parameter Name="selectedIndex" DefVarType="12" DefValueType="0" DefValueValue="0" VarType="12" ValueType="0" ValueValue="0" />
+								<Parameter Name="textValue" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="bidirectionalSupply" />
+							</Parameters>
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxMonoPhaseDeviceEngagedPower;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Mono phase device engaged power textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="MonoPhaseDeviceEngagedPower" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxMonoPhaseDeviceEngagedPower;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxMonoPhaseDeviceAvailablePower;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Mono phase device available power textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="MonoPhaseDeviceAvailablePower" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxMonoPhaseDeviceAvailablePower;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxThreePhaseDeviceEngagedPower;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Three phase device engaged power textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="ThreePhaseDeviceEngagedPower" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxThreePhaseDeviceEngagedPower;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxThreePhaseDeviceAvailablePower;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Three phase device available power textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="ThreePhaseDeviceAvailablePower" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxThreePhaseDeviceAvailablePower;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxSemiDirectDeviceEngagedPower;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Semidirect device engaged power textbox " DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="semiDirectDeviceEngagedPower" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxSemiDirectDeviceEngagedPower;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxSemiDirectDeviceAvailablePower;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Semidirect device available power textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="SemiDirectDeviceAvailablePower" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxSemiDirectDeviceAvailablePower;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxBillingPeriodicity;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Billing periodicity textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="BillingPeriodicity" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxBillingPeriodicity;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxDeviceDisplayCustomerCode;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Device display customer code textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="DeviceDisplayCustomerCode" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxDeviceDisplayCustomerCode;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxReadingDay;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Reading day textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="ReadingDay" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxReadingDay;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxReadingMonth;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Reading month textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="ReadingMonth" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxReadingMonth;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxReadingRecurrence;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Reading recurrence textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="ReadingRecurrence" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxReadingRecurrence;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxDeviceDisplayCode;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Device display code textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="deviceDisplayCode" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxDeviceDisplayCode;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.dropdownReductionFactor;" />
+				</Data>
+				<Children>
+					<Operation Type="{206B0810-0B42-45AB-90F5-9F8DF0D669D2}">
+						<Data Description="Selects an item on Reduction factor dropdownlist" DescriptionEdited="True" TestName="selectValueKendoDropdownlistByObjectSpy" Unit="HelperScripts">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="dropDownList" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{FC0DF733-E97F-46DD-8307-EA4DFF891298}" Expression="Aliases.browser.pageTammInternalConfigurationApplicationSettings.dropdownReductionFactor" />
+								<Parameter Name="selectedIndex" DefVarType="12" DefValueType="0" DefValueValue="0" VarType="12" ValueType="0" ValueValue="0" />
+								<Parameter Name="textValue" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="ReductionFactor" />
+							</Parameters>
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxPrimaryElementRatioTransformer;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Primary element ratio transformer textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="PrimaryElementRatioTransformer" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxPrimaryElementRatioTransformer;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxSecondaryElementRatioTransformer;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Secondary element ratio transformer" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="SecondaryElementRatioTransformer" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxSecondaryElementRatioTransformer;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.dropdownDisconnectableSupply;" />
+				</Data>
+				<Children>
+					<Operation Type="{206B0810-0B42-45AB-90F5-9F8DF0D669D2}">
+						<Data Description="Selects an item on Disconnectable supply dropdownlist" DescriptionEdited="True" TestName="selectValueKendoDropdownlistByObjectSpy" Unit="HelperScripts">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="dropDownList" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{FC0DF733-E97F-46DD-8307-EA4DFF891298}" Expression="Aliases.browser.pageTammInternalConfigurationApplicationSettings.dropdownDisconnectableSupply" />
+								<Parameter Name="selectedIndex" DefVarType="12" DefValueType="0" DefValueValue="0" VarType="12" ValueType="0" ValueValue="0" />
+								<Parameter Name="textValue" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="DisconnectableSupply" />
+							</Parameters>
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+				<Data Description="Clicks on Save button for Command settings section" DescriptionEdited="True" Action="Click">
+					<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+						<Parameter Name="ClientX" DefVarType="3" DefValueType="1" DefValueValue="-1" VarType="3" ValueType="1" ValueValue="-1" />
+						<Parameter Name="ClientY" DefVarType="3" DefValueType="1" DefValueValue="-1" VarType="3" ValueType="1" ValueValue="-1" />
+						<Parameter Name="Shift" DefVarType="12" DefValueType="1" DefValueValue="0" VarType="3" ValueType="1" ValueValue="0">
+							<Values IsEnum="True">
+								<Value Type="1" Value="0" Text="skNoShift" />
+								<Value Type="1" Value="8192" Text="skShift" />
+								<Value Type="1" Value="32768" Text="skAlt" />
+								<Value Type="1" Value="16384" Text="skCtrl" />
+							</Values>
+						</Parameter>
+					</Parameters>
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.buttonSaveCommandsSettings;" />
+				</Data>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxAssignedLicensesTotalNumber;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a number on Assigned licenses total number textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="AssignedLicensesTotalNumber" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxAssignedLicensesTotalNumber;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxNumberOfTokenLicenseValidityDays;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a number on Number of token license validity days textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="NumberOfTokenLicenseValidityDays" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxNumberOfTokenLicenseValidityDays;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxServerUrl;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Server url textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="ServerUrl" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxServerUrl;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.dropdownLicenseAssignmentModeVal;" />
+				</Data>
+				<Children>
+					<Operation Type="{206B0810-0B42-45AB-90F5-9F8DF0D669D2}">
+						<Data Description="Selects an item on License assignment mode dropdownlist" DescriptionEdited="True" TestName="selectValueKendoDropdownlistByObjectSpy" Unit="HelperScripts">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="dropDownList" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{FC0DF733-E97F-46DD-8307-EA4DFF891298}" Expression="Aliases.browser.pageTammInternalConfigurationApplicationSettings.dropdownLicenseAssignmentModeVal" />
+								<Parameter Name="selectedIndex" DefVarType="12" DefValueType="0" DefValueValue="0" VarType="12" ValueType="0" ValueValue="0" />
+								<Parameter Name="textValue" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="LicenseAssignmentModeVal" />
+							</Parameters>
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+				<Data Description="Clicks on Save button on Mobile settings section" DescriptionEdited="True" Action="Click">
+					<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+						<Parameter Name="ClientX" DefVarType="3" DefValueType="1" DefValueValue="-1" VarType="3" ValueType="1" ValueValue="-1" />
+						<Parameter Name="ClientY" DefVarType="3" DefValueType="1" DefValueValue="-1" VarType="3" ValueType="1" ValueValue="-1" />
+						<Parameter Name="Shift" DefVarType="12" DefValueType="1" DefValueValue="0" VarType="3" ValueType="1" ValueValue="0">
+							<Values IsEnum="True">
+								<Value Type="1" Value="0" Text="skNoShift" />
+								<Value Type="1" Value="8192" Text="skShift" />
+								<Value Type="1" Value="32768" Text="skAlt" />
+								<Value Type="1" Value="16384" Text="skCtrl" />
+							</Values>
+						</Parameter>
+					</Parameters>
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.buttonSaveMobileSettings;" />
+				</Data>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.CheckboxIsPrimaryHesPluginEnabled;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Clicks on checkbox for isPrimaryHesPluginEnabled on HES settings section" DescriptionEdited="True" Action="Click">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="ClientX" DefVarType="3" DefValueType="1" DefValueValue="-1" VarType="3" ValueType="1" ValueValue="-1" />
+								<Parameter Name="ClientY" DefVarType="3" DefValueType="1" DefValueValue="-1" VarType="3" ValueType="1" ValueValue="-1" />
+								<Parameter Name="Shift" DefVarType="12" DefValueType="1" DefValueValue="0" VarType="3" ValueType="1" ValueValue="0">
+									<Values IsEnum="True">
+										<Value Type="1" Value="0" Text="skNoShift" />
+										<Value Type="1" Value="8192" Text="skShift" />
+										<Value Type="1" Value="32768" Text="skAlt" />
+										<Value Type="1" Value="16384" Text="skCtrl" />
+									</Values>
+								</Parameter>
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.CheckboxIsPrimaryHesPluginEnabled;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxPrimaryHesPluginDesc;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Primary Hes plugin description textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="PrimaryHesPluginDesc" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxPrimaryHesPluginDesc;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.dropdownPrimaryHesPluginVal;" />
+				</Data>
+				<Children>
+					<Operation Type="{206B0810-0B42-45AB-90F5-9F8DF0D669D2}">
+						<Data Description="Selects an item on Primary Hes Plugin dropdownlist" DescriptionEdited="True" TestName="selectValueKendoDropdownlistByObjectSpy" Unit="HelperScripts">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="dropDownList" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{FC0DF733-E97F-46DD-8307-EA4DFF891298}" Expression="Aliases.browser.pageTammInternalConfigurationApplicationSettings.dropdownPrimaryHesPluginVal" />
+								<Parameter Name="selectedIndex" DefVarType="12" DefValueType="0" DefValueValue="0" VarType="12" ValueType="0" ValueValue="0" />
+								<Parameter Name="textValue" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="PrimaryHesPluginVal" />
+							</Parameters>
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxPrimaryAddress;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Primary address textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="PrimaryAddress" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxPrimaryAddress;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxSecondaryAddress;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Secondary address textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="SecondaryAddress" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxSecondaryAddress;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxSacPUrlKeys;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on SAC url keys textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="SacPUrlKeys" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxSacPUrlKeys;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxConnectionFactory;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Connection factory textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="ConnectionFactory" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxConnectionFactory;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.dropdownSecurityImplementationKind;" />
+				</Data>
+				<Children>
+					<Operation Type="{206B0810-0B42-45AB-90F5-9F8DF0D669D2}">
+						<Data Description="Selects an item on Security implementation kind dropdownlist" DescriptionEdited="True" TestName="selectValueKendoDropdownlistByObjectSpy" Unit="HelperScripts">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="dropDownList" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{FC0DF733-E97F-46DD-8307-EA4DFF891298}" Expression="Aliases.browser.pageTammInternalConfigurationApplicationSettings.dropdownSecurityImplementationKind" />
+								<Parameter Name="selectedIndex" DefVarType="12" DefValueType="0" DefValueValue="0" VarType="12" ValueType="0" ValueValue="0" />
+								<Parameter Name="textValue" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="SecurityImplementationKind" />
+							</Parameters>
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxPrimaryAddressFeatures;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Primary address features textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="PrimaryAddressFeatures" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxPrimaryAddressFeatures;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxSecondaryAddressFeatures;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Secondary address features textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="SecondaryAddressFeatures" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxSecondaryAddressFeatures;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxSacPPasswordC;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on SAC password client textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="sacPPasswordC" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxSacPPasswordC;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxServiceCertificatePassword;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Service certificate password textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="ServiceCertificatePassword" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxServiceCertificatePassword;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.CheckboxIsSecondaryHesPluginEnabled;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Clicks on checkbox of Secondary Hes Plugin Enabled of Secondary HES subsection" DescriptionEdited="True" Action="Click">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="ClientX" DefVarType="3" DefValueType="1" DefValueValue="-1" VarType="3" ValueType="1" ValueValue="-1" />
+								<Parameter Name="ClientY" DefVarType="3" DefValueType="1" DefValueValue="-1" VarType="3" ValueType="1" ValueValue="-1" />
+								<Parameter Name="Shift" DefVarType="12" DefValueType="1" DefValueValue="0" VarType="3" ValueType="1" ValueValue="0">
+									<Values IsEnum="True">
+										<Value Type="1" Value="0" Text="skNoShift" />
+										<Value Type="1" Value="8192" Text="skShift" />
+										<Value Type="1" Value="32768" Text="skAlt" />
+										<Value Type="1" Value="16384" Text="skCtrl" />
+									</Values>
+								</Parameter>
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.CheckboxIsSecondaryHesPluginEnabled;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxSecondaryHesPluginDesc;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Secondary hes plugin description textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="SecondaryHesPluginDesc" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxSecondaryHesPluginDesc;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.dropdownSecondaryHesPluginVal;" />
+				</Data>
+				<Children>
+					<Operation Type="{206B0810-0B42-45AB-90F5-9F8DF0D669D2}">
+						<Data Description="Selects an item on Secondary Hes Plugin Value dropdownlist" DescriptionEdited="True" TestName="selectValueKendoDropdownlistByObjectSpy" Unit="HelperScripts">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="dropDownList" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{FC0DF733-E97F-46DD-8307-EA4DFF891298}" Expression="Aliases.browser.pageTammInternalConfigurationApplicationSettings.dropdownSecondaryHesPluginVal" />
+								<Parameter Name="selectedIndex" DefVarType="12" DefValueType="0" DefValueValue="0" VarType="12" ValueType="0" ValueValue="0" />
+								<Parameter Name="textValue" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="SecondaryHesPluginVal" />
+							</Parameters>
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxSecondaryHesPluginPrimaryAddress;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Secondary hes plugin primary address textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="SecondaryHesPluginPrimaryAddress" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxSecondaryHesPluginPrimaryAddress;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxSecondaryHesPluginSecondaryAddress;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Secondary Hes Plugin Secondary address textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="SecondaryHesPluginSecondaryAddress" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxSecondaryHesPluginSecondaryAddress;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxSacSUrlKeys;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Sac secondary URL keys textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="SacSUrlKeys" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxSacSUrlKeys;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxConnectionFactory2;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Connection factory (from secondary hes plugin) textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="ConnectionFactorySecondary" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxConnectionFactory2;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.dropdownSecurityImplementationKind2;" />
+				</Data>
+				<Children>
+					<Operation Type="{206B0810-0B42-45AB-90F5-9F8DF0D669D2}">
+						<Data Description="Selects an item on security implementation kind (from secondary hes plugin) dropdownlist" DescriptionEdited="True" TestName="selectValueKendoDropdownlistByObjectSpy" Unit="HelperScripts">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="dropDownList" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{FC0DF733-E97F-46DD-8307-EA4DFF891298}" Expression="Aliases.browser.pageTammInternalConfigurationApplicationSettings.dropdownSecurityImplementationKind2" />
+								<Parameter Name="selectedIndex" DefVarType="12" DefValueType="0" DefValueValue="0" VarType="12" ValueType="0" ValueValue="0" />
+								<Parameter Name="textValue" DefVarType="12" DefValueType="0" DefValueValue="0" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="SecurityImplementationKindSecondary" />
+							</Parameters>
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxPrimaryAddressFeatures2;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Primary address features (from secondary hes plugin) textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="PrimaryAddressFeaturesSecondary" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxPrimaryAddressFeatures2;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxSecondaryAddressFeatures2;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on Secondary address features (from secondary hes plugin) textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="SecondaryAddressFeaturesSecondary" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxSecondaryAddressFeatures2;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxClientCertificatePassword;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on client certificate password textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="ClientCertificatePassword" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxClientCertificatePassword;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{A41774FA-ACCE-483C-B514-F3AA3A8769B3}">
+				<Data>
+					<CommonData WaitTimeout="150" />
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxServiceCertificatePassword2;" />
+				</Data>
+				<Children>
+					<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+						<Data Description="Sets a value on service certificate password (from secondary hes plugin) textbox" DescriptionEdited="True" Action="SetText">
+							<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+								<Parameter Name="Text" DefVarType="8" ParamType="{91E40FC5-34AB-4B37-B86A-789030413699}" Parameter="ServiceCertificatePasswordSecondary" />
+							</Parameters>
+							<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.textboxServiceCertificatePassword2;" />
+						</Data>
+					</Operation>
+				</Children>
+			</Operation>
+			<Operation Type="{575D0372-CCEB-4D0F-AFE8-D2004F108913}">
+				<Data Description="Clicks on Save button for Hes settings section" DescriptionEdited="True" Action="Click">
+					<Parameters LangId="{90F89436-9452-4F95-9882-6B5210079F13}">
+						<Parameter Name="ClientX" DefVarType="3" DefValueType="1" DefValueValue="-1" VarType="3" ValueType="1" ValueValue="-1" />
+						<Parameter Name="ClientY" DefVarType="3" DefValueType="1" DefValueValue="-1" VarType="3" ValueType="1" ValueValue="-1" />
+						<Parameter Name="Shift" DefVarType="12" DefValueType="1" DefValueValue="0" VarType="3" ValueType="1" ValueValue="0">
+							<Values IsEnum="True">
+								<Value Type="1" Value="0" Text="skNoShift" />
+								<Value Type="1" Value="8192" Text="skShift" />
+								<Value Type="1" Value="32768" Text="skAlt" />
+								<Value Type="1" Value="16384" Text="skCtrl" />
+							</Values>
+						</Parameter>
+					</Parameters>
+					<ObjectSyntax LangId="{90F89436-9452-4F95-9882-6B5210079F13}" Code="Aliases.browser.pageTammInternalConfigurationApplicationSettings.buttonSaveHESsettings;" />
+				</Data>
+			</Operation>
+		</Children>
+	</TestData>
+	<Variables Version="4" Key="{BE482B5A-89D2-40AB-8570-FED12DEAA7F1}">
+		<Items>
+			<Variable Name="VarMDMSettings" Type="Table" Local="False">
+				<DefValue RowCount="0" ColumnCount="0">
+					<Columns />
+				</DefValue>
+			</Variable>
+			<Variable Name="VarEnabledCategoriesForCompanyCode" Type="Table" Local="False">
+				<DefValue RowCount="0" ColumnCount="0">
+					<Columns />
+				</DefValue>
+			</Variable>
+		</Items>
+	</Variables>
+	<Parameters Key="{DA6B2E81-F89A-4D18-B482-8F21C7A66BAC}">
+		<Parameter0 Name="Company_Id" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="dUB0RBE-MAkqICkkNQ" Description="Selects a company from Company Dropdownlist" />
+		<Parameter1 Name="MDMSettings" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="td input[id=&apos;checkT-ECON001&apos;] + label,td input[id=&apos;checkT-ECON002&apos;] + label,td input[id=&apos;checkT-ECON004&apos;] + label,td input[id=&apos;checkT-ECON008&apos;] + label,td input[id=&apos;checkT-ECON009&apos;] + label,td input[id=&apos;checkT-ECON010&apos;] + label,td input[id=&apos;checkT-ECON011&apos;] + label,td input[id=&apos;checkT-EMMP001&apos;] + label,td input[id=&apos;checkT-XMDM001&apos;] + label,td input[id=&apos;checkT-XMDM010&apos;] + label,td input[id=&apos;checkT-XMMP001&apos;] + label" Description="Inserted the selectors for checkbox of Settings MDM grid section" />
+		<Parameter2 Name="UnidirectionalSupplyTariffCode" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="Unidirectional supply 1" Description="Sets a value on unidirectionalSupplyTariffCode textbox" />
+		<Parameter3 Name="BidirectionalSupplyTariffCode" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="Bidirectional supply 1" Description="Sets a value on bidirectionalSupplyTariffCode textbox" />
+		<Parameter4 Name="CustomTariff1Desc" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="Custom tariff 1 description" Description="Sets a value on customTariff1Desc textbox " />
+		<Parameter5 Name="CustomTariff1Val" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="Custom tariff 1 value" Description="Sets a value on customTariff1Val textbox" />
+		<Parameter6 Name="CustomTariff2Desc" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="Custom tariff 2 description" Description="Sets a value on customTariff2Desc textbox" />
+		<Parameter7 Name="CustomTariff2Val" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="Custom tariff 2 value" Description="Sets a value on customTariff2Val textbox" />
+		<Parameter8 Name="CustomTariff3Desc" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="Custom tariff 3 description" Description="Sets a value on customTariff3Desc" />
+		<Parameter9 Name="CustomTariff3Val" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="Custom tariff 3 value" Description="Sets a value on customTariff3Val" />
+		<Parameter10 Name="CustomTariff4Desc" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="Custom tariff 4 description" Description="Sets a value on customTariff4Desc" />
+		<Parameter11 Name="CustomTariff4Val" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="Custom tariff 4 value" Description="Sets a value on customTariff4Val" />
+		<Parameter12 Name="LoadProfileSamplingFrequency" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="155" Description="Sets a value on loadProfileSamplingFrequency textbox" />
+		<Parameter13 Name="CalendarCode" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="it_cal" Description="Sets a value on calendarCode textbox" />
+		<Parameter14 Name="PegiCode" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="PEGI CODE 1" Description="Sets a value on pegiCode textbox" />
+		<Parameter15 Name="DeviceDisplayCustomMessage1" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="Messaggio promo 1" Description="Sets a value on deviceDisplayCustomMessage1 textbox" />
+		<Parameter16 Name="DeviceDisplayCustomMessage2" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="Messaggio promo 2" Description="Sets a value on deviceDisplayCustomMessage2 textbox" />
+		<Parameter17 Name="DeviceDisplayCustomMessage3" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="Messaggio promo 3" Description="Sets a value on deviceDisplayCustomMessage3 textbox" />
+		<Parameter18 Name="DeviceDisplayCustomMessage4" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="Messaggio promo 4" Description="Sets a value on deviceDisplayCustomMessage4 textbox" />
+		<Parameter19 Name="DeviceDisplayCustomMessage5" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="Messaggio promo 5" Description="Sets a value on deviceDisplayCustomMessage5 textbox" />
+		<Parameter20 Name="DeviceDisplayTraderDescription" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="Display trader 1" Description="Sets a value on deviceDisplayTraderDescription textbox" />
+		<Parameter21 Name="DeviceDisplayTraderPhoneNumber" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="05648888889" Description="Sets a phone on deviceDisplayTraderPhoneNumber textbox" />
+		<Parameter22 Name="BillingStartDate" VarType="8" IsOptional="True" DefValueType="6" DefValueValue=" , , , , , ,True,G," Description="Sets a date on BillingStartDate datepicker" />
+		<Parameter23 Name="DeviceDisplaySupplyContractStartDate" VarType="8" IsOptional="True" DefValueType="6" DefValueValue=" , , , , , ,True,G," Description="Sets a date on deviceDisplaySupplyContractStartDate datepicker" />
+		<Parameter24 Name="DeviceDisplayMessageMode" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="Visualization" Description="Selects an item on deviceDisplayMessageMode dropdownlist (otherwise Configuration)" />
+		<Parameter25 Name="CompanyCode" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="Company code 1" Description="Sets a value on companyCode textbox" />
+		<Parameter26 Name="Tsen" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="1" Description="Sets a value on tsen textbox" />
+		<Parameter27 Name="supplyStartDate" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="01,07,2021,0,0,0,undefined,undefined," Description="Sets a date on supplyStartDate datepicker" />
+		<Parameter28 Name="supplyEndDate" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="31,12,2022,0,0,0,undefined,undefined," Description="Sets a date on supplyEndDate datepicker" />
+		<Parameter29 Name="EnabledCategoriesForCompanyCode" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="HesInventoryManagement,DataReading,CustomerManagementOrder,QualityOfService,MeasurementReprogramming,NetworkInventoryManagement" Description="Selects one or more values on enabledCategoriesForCompanyCode kendo-multiselect" />
+		<Parameter30 Name="deviceDisplayCustomCode1Desc" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="Display custom code 1 description" Description="Sets a value on deviceDisplayCustomCode1Desc textbox" />
+		<Parameter31 Name="deviceDisplayCustomCode1Val" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="Display custom code 1 value" Description="Sets a value on deviceDisplayCustomCode1Val textbox" />
+		<Parameter32 Name="deviceDisplayCustomCode2Desc" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="Display custom code 2 description" Description="Sets a value on deviceDisplayCustomCode2Desc textbox" />
+		<Parameter33 Name="deviceDisplayCustomCode2Val" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="Display custom code 2 value" Description="Sets a value on deviceDisplayCustomCode2Val textbox" />
+		<Parameter34 Name="deviceDisplayCustomCode3Desc" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="Display custom code 3 description" Description="Sets a value on deviceDisplayCustomCode3Desc textbox" />
+		<Parameter35 Name="deviceDisplayCustomCode3Val" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="Display custom code 3 value" Description="Sets a value on deviceDisplayCustomCode3Val textbox" />
+		<Parameter36 Name="deviceDisplayCustomCode4Desc" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="Display custom code 4 description" Description="Sets a value on deviceDisplayCustomCode4Desc textbox" />
+		<Parameter37 Name="deviceDisplayCustomCode4Val" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="Display custom code 4 value" Description="Sets a value on deviceDisplayCustomCode4Val textbox" />
+		<Parameter38 Name="customNumberOfTokenValidityDays1Desc" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="30" Description="Sets a value on customNumberOfTokenValidityDays1Desc textbox" />
+		<Parameter39 Name="customNumberOfTokenValidityDays1Val" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="3" Description="Sets a value on customNumberOfTokenValidityDays1Val textbox" />
+		<Parameter40 Name="customNumberOfTokenValidityDays2Desc" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="35" Description="Sets a value on customNumberOfTokenValidityDays2Desc textbox" />
+		<Parameter41 Name="customNumberOfTokenValidityDays2Val" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="5" Description="Sets a value on customNumberOfTokenValidityDays2Val textbox" />
+		<Parameter42 Name="GeographicalAreaCode" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="Geo 1" Description="Sets a value on geographicalAreaCode textbox" />
+		<Parameter43 Name="bidirectionalSupply" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="true" Description="Selects an item on bidirectionalSupply dropdownlist (otherwise false)" />
+		<Parameter44 Name="MonoPhaseDeviceEngagedPower" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="3" Description="Sets a value on monoPhaseDeviceEngagedPower textbox" />
+		<Parameter45 Name="MonoPhaseDeviceAvailablePower" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="3" Description="Sets a value on monoPhaseDeviceAvailablePower textbox" />
+		<Parameter46 Name="ThreePhaseDeviceEngagedPower" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="3" Description="Sets a value on threePhaseDeviceEngagedPower textbox" />
+		<Parameter47 Name="ThreePhaseDeviceAvailablePower" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="3" Description="Sets a value on threePhaseDeviceAvailablePower textbox" />
+		<Parameter48 Name="semiDirectDeviceEngagedPower" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="3" Description="Sets a value on semiDirectDeviceEngagedPower textbox" />
+		<Parameter49 Name="SemiDirectDeviceAvailablePower" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="3" Description="Sets a value on semiDirectDeviceAvailablePower textbox" />
+		<Parameter50 Name="BillingPeriodicity" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="4" Description="Sets a value on billingPeriodicity textbox" />
+		<Parameter51 Name="DeviceDisplayCustomerCode" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="Customer code 1" Description="Sets a value on deviceDisplayCustomerCode textbox" />
+		<Parameter52 Name="ReadingDay" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="2" Description="Sets a value on readingDay textbox" />
+		<Parameter53 Name="ReadingMonth" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="6" Description="Sets a value on readingMonth textbox" />
+		<Parameter54 Name="ReadingRecurrence" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="7" Description="Sets a value on readingRecurrence textbox" />
+		<Parameter55 Name="deviceDisplayCode" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="Display code 1" Description="Sets a value on deviceDisplayCode textbox" />
+		<Parameter56 Name="ReductionFactor" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="15" Description="Sets a value on reductionFactor dropdownlist (otherwise 0 or 100)" />
+		<Parameter57 Name="PrimaryElementRatioTransformer" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="10" Description="Sets a value on primaryElementRatioTransformer textbox" />
+		<Parameter58 Name="SecondaryElementRatioTransformer" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="100" Description="Sets a value on secondaryElementRatioTransformer textbox" />
+		<Parameter59 Name="DisconnectableSupply" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="true" Description="Selects an item on disconnectableSupply dropdownlist (otherwise false)" />
+		<Parameter60 Name="AssignedLicensesTotalNumber" VarType="3" IsOptional="True" DefValueType="1" DefValueValue="30" Description="Sets a number on assignedLicensesTotalNumber textbox" />
+		<Parameter61 Name="NumberOfTokenLicenseValidityDays" VarType="3" IsOptional="True" DefValueType="1" DefValueValue="31" Description="Sets a number on numberOfTokenLicenseValidityDays textbox" />
+		<Parameter62 Name="ServerUrl" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="10.0.0.89.8080 web server" Description="Sets a value on serverUrl textbox" />
+		<Parameter63 Name="LicenseAssignmentModeVal" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="Automatic" Description="Selects an item on licenseAssignmentModeVal dropdownlist (otherwise Manual)" />
+		<Parameter64 Name="PrimaryHesPluginDesc" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="Enel Two Beat" Description="Sets a value on primaryHesPluginDesc textbox" />
+		<Parameter65 Name="PrimaryHesPluginVal" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="EnelTwoBeat" Description="Selects an item on primaryHesPluginVal dropdownlist (otherwise Terranova)" />
+		<Parameter66 Name="PrimaryAddress" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="t3://atwdlas01d.met.edyna.net:4200" Description="Sets a value on primaryAddress textbox" />
+		<Parameter67 Name="SecondaryAddress" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="t3://localhost:4200" Description="Sets a value on secondaryAddress textbox" />
+		<Parameter68 Name="SacPUrlKeys" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="http://atwplas01p.met.edyna.net:4201/AMMServicesWeb/services/QueryMeterKeyService/" Description="Sets a value on sacPUrlKeys textbox" />
+		<Parameter69 Name="ConnectionFactory" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="t3://localhost:2222" Description="Sets a value on connectionFactory textbox" />
+		<Parameter70 Name="SecurityImplementationKind" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="EnelTwoBeatSecure" Description="Selects an item on securityImplementationKind dropdownlist" />
+		<Parameter71 Name="PrimaryAddressFeatures" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="t3://localhost:3333" Description="Sets a value on primaryAddressFeatures textbox" />
+		<Parameter72 Name="SecondaryAddressFeatures" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="t3://localhost:4444" Description="Sets a value on secondaryAddressFeatures textbox" />
+		<Parameter73 Name="sacPPasswordC" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="sacPPasswordC" Description="Sets a value on sacPPasswordC textbox" />
+		<Parameter74 Name="ServiceCertificatePassword" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="PasswordCertificatoService" Description="Sets a value on serviceCertificatePassword textbox" />
+		<Parameter75 Name="SecondaryHesPluginDesc" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="Terranova Hes" Description="Sets a value on secondaryHesPluginDesc textbox" />
+		<Parameter76 Name="SecondaryHesPluginVal" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="Terranova" Description="Selects an item on secondaryHesPluginVal dropdownlist (otherwise EnelTwoBeat)" />
+		<Parameter77 Name="SecondaryHesPluginPrimaryAddress" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="http://172.31.60.68:8731/SACService/" Description="Sets a value on secondaryHesPluginPrimaryAddress textbox" />
+		<Parameter78 Name="SecondaryHesPluginSecondaryAddress" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="t3://localhost:1111" Description="Sets a value on secondaryHesPluginSecondaryAddress textbox" />
+		<Parameter79 Name="SacSUrlKeys" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="5557777" Description="Sets a value on sacSUrlKeys textbox" />
+		<Parameter80 Name="ConnectionFactorySecondary" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="t3://localhost:2222" Description="Sets a value on connectionFactory textbox" />
+		<Parameter81 Name="SecurityImplementationKindSecondary" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="EnelTwoBeatSecure" Description="Selects an item on securityImplementationKind dropdownlist (otherwise Https - None)" />
+		<Parameter82 Name="PrimaryAddressFeaturesSecondary" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="t3://localhost:3333" Description="Sets a value on primaryAddressFeatures textbox" />
+		<Parameter83 Name="SecondaryAddressFeaturesSecondary" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="t3://localhost:4444" Description="Sets a value on secondaryAddressFeatures textbox" />
+		<Parameter84 Name="ClientCertificatePassword" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="Password01" Description="Sets a value on clientCertificatePassword textbox" />
+		<Parameter85 Name="ServiceCertificatePasswordSecondary" VarType="8" IsOptional="True" DefValueType="6" DefValueValue="Password02" Description="Sets a value on serviceCertificatePassword textbox" />
+	</Parameters>
+</Root>

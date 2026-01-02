@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<tm:OperatorRequest
+	tm:RequestId="9b1caeec-0a17-4568-ad2a-21fbb5001c50"
+	tm:RequestTimestamp="2023-01-01T12:00:00"
+	tm:Action="Delete"
+	tm:CompanyCode="0001"
+	xmlns:tm="http://tamm.terranovasoftware.eu/masterfiles/operators/requests/1.0"
+  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://tamm.terranovasoftware.eu/masterfiles/operators/requests/1.0 OperatorRequest-1.0.xsd">
+  <tm:Delete>
+    <tm:OperatorId>24211TG127YUSAYU</tm:OperatorId>
+  </tm:Delete>
+</tm:OperatorRequest>

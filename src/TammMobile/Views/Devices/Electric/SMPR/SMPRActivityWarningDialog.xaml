@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Frame xmlns="http://xamarin.com/schemas/2014/forms"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       x:Class="TammMobile.Views.Devices.Electric.SMPR.SMPRActivityWarningDialog"
+       xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+       Style="{DynamicResource DialogFrameStyle}">
+    
+    <Frame.Resources>
+        <Style x:Key="DialogMessageLabelStyle" TargetType="Label">
+            <Setter Property="Margin" Value="0,0,0,10" />
+            <Setter Property="TextColor" Value="#99000000" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontAttributes" Value="Bold" />
+        </Style>
+    </Frame.Resources>
+
+    <Grid RowSpacing="0" Background="White">
+        <StackLayout>
+            <Frame Style="{StaticResource DialogTitleFrameStyle}">
+                <Label Style="{StaticResource DialogTitleLabelStyle}"
+                       Text="{x:Static ResClient:Resources.GeneralWarning}"/>
+            </Frame>
+
+            <Grid Margin="{DynamicResource CenterDialogContentMargin}"
+                  VerticalOptions="FillAndExpand"
+                  BackgroundColor="White" 
+                  RowSpacing="{StaticResource DefaultLeftRightMarginSize}"
+                  RowDefinitions="*,Auto,Auto,Auto">
+
+                <Label Text="{Binding Message}" 
+                       LineBreakMode="WordWrap" 
+                       Style="{StaticResource DialogMessageLabelStyle}"/>
+
+                <Button Command="{Binding TryAgainCommand}"
+                        Style="{StaticResource CommandButtonStyle}"
+                        HorizontalOptions="FillAndExpand"
+                        Text="{x:Static ResClient:Resources.GeneralActionTryAgain}" 
+                        Grid.Row="1"/>
+
+                <Button Command="{Binding CompleteWithoutReadingCommand}" 
+                        Style="{StaticResource CommandButtonStyle}"                     
+                        HorizontalOptions="FillAndExpand"
+                        Text="{x:Static ResClient:Resources.GeneralActionCompleteWithoutReading}"
+                        Grid.Row="2"/>
+
+                <Button Command="{Binding CancelCommand}" 
+                        HorizontalOptions="FillAndExpand"
+                        Style="{StaticResource CommandButtonStyle}"     
+                        Text="{x:Static ResClient:Resources.General_Cancel}"
+                        Grid.Row="3"/>
+            </Grid>
+        </StackLayout>
+    </Grid>
+</Frame>

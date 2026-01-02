@@ -1,0 +1,137 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<c:TrnCard xmlns="http://xamarin.com/schemas/2014/forms" 
+           xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+           xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+           x:Class="TammMobile.Views.Cards.Electric.SMPR.SMPRTrnTariffConfigurationsCard"
+           xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+           xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+           xmlns:cvw="clr-namespace:TammMobile.Views.Controls"
+           HeaderCaption="{x:Static ResClient:Resources.Devices_Enel_SMPR_TariffConfiguration}"
+           HeaderSymbol="{x:Static r:TrnIconFont.Settings}">
+
+    <c:TrnCard.Resources>
+        <Style x:Key="TariffConfigurationsStackLayoutStyle" TargetType="StackLayout">
+            <Setter Property="BindableLayout.ItemsSource" Value="{Binding TariffConfigurations}" />
+            <Setter Property="BindableLayout.ItemTemplate">
+                <DataTemplate>
+                    <c:TrnValidationView ColumnDefinitions="Auto, 36" x:Name="validationView"  
+                                         ValidationPath="CodeOrTimeValidation"
+                                         ColumnSpacing="{DynamicResource DefaultItemSpacing}">
+
+                        <StackLayout Orientation="Horizontal" Spacing="{DynamicResource DefaultItemSpacing}" Margin="{StaticResource OnlyBottomMargin}">
+                            <c:TrnEntry Header="{x:Static ResClient:Resources.General_Tariff}" 
+                                        IsReadOnly="{Binding IsEditable, Converter={StaticResource InverseBoolConverter}}"
+                                        WidthRequest="70"
+                                        Text="{Binding Code}"/>
+
+                            <c:TrnValidatedNullableTimePicker Time="{Binding EndTime}"
+                                                              ValidationPath="EndTime" 
+                                                              TimeFormat="HH:mm"
+                                                              IsEditable="{Binding IsEditable}"
+                                                              Header="{x:Static ResClient:Resources.General_EndTime}"/>
+
+                            <StackLayout x:Name="commands"
+                                         Orientation="Horizontal"
+                                         VerticalOptions="Center"
+                                         Margin="{StaticResource OnlyTopMargin}"
+                                         Padding="{StaticResource OnlyTopMargin}"
+                                         IsVisible="{Binding IsEditable}"
+                                         HorizontalOptions="Start">
+
+                                <Button Text="{x:Static r:TrnIconFont.Remove}"
+                                        Style="{DynamicResource IconBtnStyle}"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type StackLayout},AncestorLevel=3, Mode=FindAncestor},
+                                                      Path=BindingContext.RemoveTariffConfigurationCommand}" 
+                                        CommandParameter="{Binding}"
+                                        BackgroundColor="{DynamicResource ValidationStatusErrorColor}"
+                                        IsVisible="{Binding CanRemoveConfiguration}"/>
+
+                                <Button Text="{x:Static r:TrnIconFont.Add}" 
+                                        Style="{DynamicResource IconBtnStyle}"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type StackLayout}, AncestorLevel=3, Mode=FindAncestor},  
+                                    Path=BindingContext.AddTariffConfigurationCommand}" 
+                                        BackgroundColor="{DynamicResource PrimaryColor}"
+                                        TextColor="{DynamicResource SecondaryColor}"
+                                        IsVisible="{Binding CanAddConfiguration}"/>
+                            </StackLayout>
+                        </StackLayout>
+
+                        <c:TrnValidationControl Property="{Binding ValidationPath, Source={x:Reference validationView}}"
+                                                HorizontalOptions="Start"    
+                                                VerticalOptions="Center"
+                                                Margin="{StaticResource OnlyTopMargin}"
+                                                Grid.Column="1"
+                                                x:Name="validationControl"/>
+                    </c:TrnValidationView>
+                </DataTemplate>
+            </Setter>
+        </Style>
+    </c:TrnCard.Resources>
+
+    <StackLayout Spacing="{DynamicResource DefaultItemSpacing}">
+        <c:TrnValidatedEntry Header="{x:Static ResClient:Resources.Devices_TariffCode}"
+                             Text="{Binding TariffCode}"
+                             ValidationPath="TariffCode"
+                             IsEditable="{Binding IsTariffCodeEditable}" />
+
+        <BoxView Style="{DynamicResource SeparatorStyle}" Margin="0,14,0,0" />
+
+        <StackLayout Spacing="{DynamicResource DefaultItemSpacing}"
+                     BindingContext="{Binding WeekTariffConfiguration}">
+            <Label Text="{x:Static ResClient:Resources.MdmTariffDay_Monday}"
+                   Style="{DynamicResource FormLabelStyle}"
+                   LineBreakMode="NoWrap"/>
+            <StackLayout Style="{StaticResource TariffConfigurationsStackLayoutStyle}"
+                         BindingContext="{Binding WorkOrderMondayTariffConfigurations}"/>
+            <BoxView Style="{DynamicResource SeparatorStyle}"/>
+
+            <Label Text="{x:Static ResClient:Resources.MdmTariffDay_Tuesday}"
+                   Style="{DynamicResource FormLabelStyle}"
+                   LineBreakMode="NoWrap"/>
+            <StackLayout Style="{StaticResource TariffConfigurationsStackLayoutStyle}"
+                         BindingContext="{Binding WorkOrderTuesdayTariffConfigurations}"/>
+            <BoxView Style="{DynamicResource SeparatorStyle}"/>
+
+            <Label Text="{x:Static ResClient:Resources.MdmTariffDay_Wednesday}"
+                   Style="{DynamicResource FormLabelStyle}"
+                   LineBreakMode="NoWrap"/>
+            <StackLayout Style="{StaticResource TariffConfigurationsStackLayoutStyle}"     
+                         BindingContext="{Binding WorkOrderWednesdayTariffConfigurations}"/>
+            <BoxView Style="{DynamicResource SeparatorStyle}"/>
+
+            <Label Text="{x:Static ResClient:Resources.MdmTariffDay_Thursday}"
+                   Style="{DynamicResource FormLabelStyle}"
+                   LineBreakMode="NoWrap"/>
+            <StackLayout Style="{StaticResource TariffConfigurationsStackLayoutStyle}"
+                         BindingContext="{Binding WorkOrderThursdayTariffConfigurations}"/>
+            <BoxView Style="{DynamicResource SeparatorStyle}"/>
+
+            <Label Text="{x:Static ResClient:Resources.MdmTariffDay_Friday}"
+                   Style="{DynamicResource FormLabelStyle}"
+                   LineBreakMode="NoWrap"/>
+            <StackLayout Style="{StaticResource TariffConfigurationsStackLayoutStyle}"
+                         BindingContext="{Binding WorkOrderFridayTariffConfigurations}"/>
+            <BoxView Style="{DynamicResource SeparatorStyle}"/>
+
+            <Label Text="{x:Static ResClient:Resources.MdmTariffDay_Saturday}"
+                   Style="{DynamicResource FormLabelStyle}"
+               LineBreakMode="NoWrap"/>
+            <StackLayout Style="{StaticResource TariffConfigurationsStackLayoutStyle}"
+                         BindingContext="{Binding WorkOrderSaturdayTariffConfigurations}"/>
+            <BoxView Style="{DynamicResource SeparatorStyle}"/>
+
+            <Label Text="{x:Static ResClient:Resources.MdmTariffDay_Sunday}"
+                   Style="{DynamicResource FormLabelStyle}"
+                   LineBreakMode="NoWrap"/>
+            <StackLayout Style="{StaticResource TariffConfigurationsStackLayoutStyle}"
+                         BindingContext="{Binding WorkOrderSundayTariffConfigurations}"/>
+            <BoxView Style="{DynamicResource SeparatorStyle}"/>
+
+            <Label Text="{x:Static ResClient:Resources.MdmTariffDay_Holiday}"
+                   Style="{DynamicResource FormLabelStyle}"
+                   LineBreakMode="NoWrap"/>
+            <StackLayout Style="{StaticResource TariffConfigurationsStackLayoutStyle}"
+                         BindingContext="{Binding WorkOrderHolidayTariffConfigurations}"/>
+        </StackLayout>
+    </StackLayout>
+</c:TrnCard>

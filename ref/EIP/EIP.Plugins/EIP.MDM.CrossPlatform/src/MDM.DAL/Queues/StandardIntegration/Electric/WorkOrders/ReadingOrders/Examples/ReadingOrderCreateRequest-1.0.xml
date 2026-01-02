@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<tm:ReadingOrderRequest
+	tm:RequestId="9b1caeec-0a17-4568-ad2a-21fbb5001c50"
+	tm:RequestTimestamp="2022-12-30T12:00:00"
+	tm:Action="Create"
+	tm:CompanyCode="0001"
+	xmlns:tm="http://tamm.terranovasoftware.eu/workorders/readingorders/requests/1.0"
+  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://tamm.terranovasoftware.eu/workorders/readingorders/requests/1.0 ReadingOrderRequest-1.0.xsd">
+  <tm:Create
+      tm:OrdersCount="2">
+    <tm:Order
+      tm:RequestId="9b1caeec-0a17-4568-ad2a-21fbb5001c51">
+      <tm:SupplyPointCode>IT005E00000001</tm:SupplyPointCode>
+      <tm:MeterSerialNumber>14T9M5C0000000001</tm:MeterSerialNumber>
+      <tm:ExecutionMode>Auto</tm:ExecutionMode>
+      <tm:StartDate>2023-01-01T00:00:00</tm:StartDate>
+      <tm:DueDate>2023-01-04T00:00:00</tm:DueDate>
+      <tm:ReadingPeriod>LastBillingPeriod</tm:ReadingPeriod>
+      <tm:PhysicalQuantity>ImportedActiveEnergy</tm:PhysicalQuantity>
+      <tm:PhysicalQuantity>ExportedActiveEnergy</tm:PhysicalQuantity>
+      <tm:ExternalId>REA-01-01</tm:ExternalId>
+    </tm:Order>
+    <tm:Order
+      tm:RequestId="9b1caeec-0a17-4568-ad2a-21fbb5001c52">
+      <tm:SupplyPointCode>IT005E00000002</tm:SupplyPointCode>
+      <tm:MeterSerialNumber>14T9M5C0000000002</tm:MeterSerialNumber>
+      <tm:ExecutionMode>Auto</tm:ExecutionMode>
+      <tm:StartDate>2023-01-01T00:00:00</tm:StartDate>
+      <tm:DueDate>2023-01-04T00:00:00</tm:DueDate>
+      <tm:ReadingPeriod>LastBillingPeriod</tm:ReadingPeriod>
+      <tm:PhysicalQuantity>ImportedActiveEnergy</tm:PhysicalQuantity>
+      <tm:ExternalId>REA-01-02</tm:ExternalId>
+    </tm:Order>
+  </tm:Create>
+</tm:ReadingOrderRequest>

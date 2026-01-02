@@ -1,0 +1,512 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tm="http://tamm.terranovasoftware.eu/workorders/unplannedorders/requests/1.0" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://tamm.terranovasoftware.eu/workorders/unplannedorders/requests/1.0">
+  <xs:element name="UnplannedOrderRequest">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Create" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Outcome" type="tm:OutcomeType" />
+              <xs:element name="WorkOrderCode" type="tm:WorkOrderCode" />
+              <xs:element name="SupplyPointCode" type="tm:SupplyPointCodeType" />
+              <xs:element name="SupplyPointGroup" type="xs:string" minOccurs="0" />
+              <xs:element name="ExecutionMode" type="tm:ExecutionModeType" />
+              <xs:element name="ExecutionTimestamp" type="xs:dateTime" />
+              <xs:element name="ExternalId" type="tm:FreeTextType" minOccurs="0" />
+              <xs:element name="WorkForceInfo" minOccurs="0">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="PositionAddress" type="tm:FreeTextType" minOccurs="0" />
+                    <xs:element name="PositionMunicipality" type="tm:FreeTextType" minOccurs="0" />
+                    <xs:element name="OperatorId" type="tm:OperatorIdType" />
+                    <xs:element name="OperationalUnitId" type="tm:OperationalUnitIdType" minOccurs="0" />
+                    <xs:element name="OperatorExecutionNotes" type="tm:FreeTextType" minOccurs="0" />
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="EmergencyInstallation" minOccurs="0">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="MeterSerialNumber" type="tm:MeterSerialNumberType" />
+                    <xs:element name="InstalledMeterType" type="tm:MeterType" />
+                    <xs:element name="MeterInstallationDate" type="xs:dateTime" />
+                    <xs:element name="Parameters" minOccurs="0">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="PrimaryElementRatioTransformer" type="tm:RatioTransformerType" minOccurs="0" />
+                          <xs:element name="SecondaryElementRatioTransformer" type="tm:RatioTransformerType" minOccurs="0" />
+                          <xs:element name="DisconnectableSupply" type="xs:boolean" />
+                          <xs:element name="ReductionFactor" type="tm:ReductionFactorType" />
+                          <xs:element name="SupplyStatus" type="tm:SupplyStatusType" />
+                          <xs:element name="BidirectionalSupply" type="xs:boolean" />
+                          <xs:element name="Powers" type="tm:Powers" />
+                          <xs:element name="Tariffs" type="tm:Tariffs" />
+                          <xs:element name="PegiCode" type="tm:PegiCodeType" minOccurs="0" />
+                          <xs:element name="Tsen" type="tm:TsenType" />
+                          <xs:element name="CalendarCode" type="tm:CalendarCodeType" />
+                          <xs:element name="ReadingDay" type="tm:ReadingDayType" />
+                          <xs:element name="ReadingMonth" type="tm:ReadingMonthType" />
+                          <xs:element name="ReadingRecurrence" type="tm:ReadingRecurrenceType" />
+                          <xs:element name="SupplyStartDate" type="xs:dateTime" minOccurs="0" />
+                          <xs:element name="SupplyEndDate" type="xs:dateTime" minOccurs="0" />
+                          <xs:element name="BillingStartDate" type="xs:dateTime" />
+                          <xs:element name="BillingPeriodicity" type="tm:BillingPeriodicityType" />
+                          <xs:element name="DeviceDisplay" type="tm:DeviceDisplay" minOccurs="0" />
+                          <xs:element name="PLCConcentratorId" type="xs:string" minOccurs="0" />
+                          <xs:element name="NormalStatusWord" type="xs:string" minOccurs="0" />
+                          <xs:element name="ExtendedStatusWord" type="xs:string" minOccurs="0" />
+                          <xs:element name="HwVersion" type="xs:string" />
+                          <xs:element name="SwVersion" type="xs:string" />
+                          <xs:element name="FixedSwVersion" type="xs:string" />
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="EmergencyRemoval" minOccurs="0">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="MeterSerialNumber" type="tm:MeterSerialNumberType" />
+                    <xs:element name="MeterRemovalDate" type="xs:dateTime" />
+                    <xs:element name="MeterRemovalCause" type="tm:FreeTextType" />
+                    <xs:element name="MeterInventoryStatus" type="tm:MeterInventoryStatusType" />
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="EmergencySubstitution" minOccurs="0">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="MeterSerialNumber" type="tm:MeterSerialNumberType" />
+                    <xs:element name="InstalledMeterType" type="tm:MeterType" />
+                    <xs:element name="MeterInstallationDate" type="xs:dateTime" />
+                    <xs:element name="RemovedMeterSerialNumber" type="tm:MeterSerialNumberType" />
+                    <xs:element name="MeterRemovalDate" type="xs:dateTime" />
+                    <xs:element name="MeterRemovalCause" type="tm:FreeTextType" />
+                    <xs:element name="RemovedMeterInventoryStatus" type="tm:MeterInventoryStatusType" />
+                    <xs:element name="Parameters" minOccurs="0">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="PrimaryElementRatioTransformer" type="tm:RatioTransformerType" minOccurs="0" />
+                          <xs:element name="SecondaryElementRatioTransformer" type="tm:RatioTransformerType" minOccurs="0" />
+                          <xs:element name="DisconnectableSupply" type="xs:boolean" />
+                          <xs:element name="ReductionFactor" type="tm:ReductionFactorType" />
+                          <xs:element name="SupplyStatus" type="tm:SupplyStatusType" />
+                          <xs:element name="BidirectionalSupply" type="xs:boolean" />
+                          <xs:element name="Powers" type="tm:Powers" />
+                          <xs:element name="Tariffs" type="tm:Tariffs" />
+                          <xs:element name="PegiCode" type="tm:PegiCodeType" minOccurs="0" />
+                          <xs:element name="Tsen" type="tm:TsenType" />
+                          <xs:element name="CalendarCode" type="tm:CalendarCodeType" />
+                          <xs:element name="ReadingDay" type="tm:ReadingDayType" />
+                          <xs:element name="ReadingMonth" type="tm:ReadingMonthType" />
+                          <xs:element name="ReadingRecurrence" type="tm:ReadingRecurrenceType" />
+                          <xs:element name="SupplyStartDate" type="xs:dateTime" minOccurs="0" />
+                          <xs:element name="SupplyEndDate" type="xs:dateTime" minOccurs="0" />
+                          <xs:element name="BillingStartDate" type="xs:dateTime" />
+                          <xs:element name="BillingPeriodicity" type="tm:BillingPeriodicityType" />
+                          <xs:element name="DeviceDisplay" type="tm:DeviceDisplay" minOccurs="0" />
+                          <xs:element name="PLCConcentratorId" type="xs:string" minOccurs="0" />
+                          <xs:element name="NormalStatusWord" type="xs:string" minOccurs="0" />
+                          <xs:element name="ExtendedStatusWord" type="xs:string" minOccurs="0" />
+                          <xs:element name="RemovedMeterNormalStatusWord" type="xs:string" minOccurs="0" />
+                          <xs:element name="RemovedMeterExtendedStatusWord" type="xs:string" minOccurs="0" />
+                          <xs:element name="HwVersion" type="xs:string" />
+                          <xs:element name="SwVersion" type="xs:string" />
+                          <xs:element name="FixedSwVersion" type="xs:string" />
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="Readings" minOccurs="0">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="Reading" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="MeterSerialNumber" type="tm:MeterSerialNumberType" />
+                          <xs:element name="Timestamp" type="xs:dateTime" />
+                          <xs:element name="PhysicalQuantity" type="tm:PhysicalQuantityType" />
+                          <xs:element name="Type" type="tm:ReadingType" />
+                          <xs:element name="Values" type="xs:string" />
+                          <xs:element name="Validity" type="tm:ValidityType" />
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="Attachments" minOccurs="0">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="Attachment" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="Id" type="xs:string" />
+                          <xs:element name="FileName" type="xs:string" />
+                          <xs:element name="Type" type="tm:AttachmentType" />
+                          <xs:element name="Folder" type="xs:string" minOccurs="0" />
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="ErrorCode" type="tm:ErrorCodeType" minOccurs="0" />
+              <xs:element name="ErrorMessage" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute ref="tm:RequestId" use="required" />
+      <xs:attribute ref="tm:RequestTimestamp" use="optional" />
+      <xs:attribute ref="tm:Action" use="required" />
+      <xs:attribute ref="tm:CompanyCode" use="required" />
+    </xs:complexType>
+  </xs:element>
+
+  <xs:simpleType name="OutcomeType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Success"/>
+      <xs:enumeration value="Failed"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="WorkOrderCode">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="EmergencyInstallation"/>
+      <xs:enumeration value="EmergencySubstitution"/>
+      <xs:enumeration value="EmergencyRemoval"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="FreeTextType">
+    <xs:restriction base="xs:string">
+      <xs:whiteSpace value="preserve"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="OperatorIdType">
+    <xs:restriction base="xs:string"/>
+  </xs:simpleType>
+
+  <xs:simpleType name="OperationalUnitIdType">
+    <xs:restriction base="xs:string"/>
+  </xs:simpleType>
+
+  <xs:simpleType name="ExecutionModeType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="WorkForce"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="RatioTransformerType">
+    <xs:restriction base="xs:unsignedInt">
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="SupplyPointCodeType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Z0-9_]{1,32}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="MeterSerialNumberType">
+    <xs:restriction base="xs:string"/>
+  </xs:simpleType>
+
+  <xs:simpleType name="MeterType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="GISM"/>
+      <xs:enumeration value="GIST"/>
+      <xs:enumeration value="GISS"/>
+      <xs:enumeration value="GEMIS"/>
+      <xs:enumeration value="GETIS"/>
+      <xs:enumeration value="GESIS"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="MeterInventoryStatusType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Available"/>
+      <xs:enumeration value="Installed"/>
+      <xs:enumeration value="Dismissed"/>
+      <xs:enumeration value="Verification"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ReductionFactorType">
+    <xs:restriction base="xs:nonNegativeInteger">
+      <xs:totalDigits value="3"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="SupplyStatusType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Activated"/>
+      <xs:enumeration value="Disconnected"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="Powers">
+    <xs:sequence>
+      <xs:element name="EngagedPowerT1" type="tm:PowerType"/>
+      <xs:element name="EngagedPowerT2" type="tm:PowerType"/>
+      <xs:element name="EngagedPowerT3" type="tm:PowerType"/>
+      <xs:element name="EngagedPowerT4" type="tm:PowerType"/>
+      <xs:element name="EngagedPowerT5" type="tm:PowerType"/>
+      <xs:element name="EngagedPowerT6" type="tm:PowerType"/>
+      <xs:element name="AvailablePowerT1" type="tm:PowerType"/>
+      <xs:element name="AvailablePowerT2" type="tm:PowerType"/>
+      <xs:element name="AvailablePowerT3" type="tm:PowerType"/>
+      <xs:element name="AvailablePowerT4" type="tm:PowerType"/>
+      <xs:element name="AvailablePowerT5" type="tm:PowerType"/>
+      <xs:element name="AvailablePowerT6" type="tm:PowerType"/>
+      <xs:element name="MaximumProducedPower" type="tm:PowerType" minOccurs="0" />
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:simpleType name="PowerType">
+    <xs:restriction base="xs:decimal">
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="Tariffs">
+    <xs:sequence>
+      <xs:element name="TariffCode" type="xs:string" />
+      <xs:element name="WeeklyConfigurations" minOccurs="0">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="Monday">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="TariffConfiguration" type="tm:TariffConfiguration" minOccurs="0" maxOccurs="unbounded"/>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="Tuesday">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="TariffConfiguration" type="tm:TariffConfiguration" minOccurs="0" maxOccurs="unbounded"/>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="Wednesday">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="TariffConfiguration" type="tm:TariffConfiguration" minOccurs="0" maxOccurs="unbounded"/>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="Thursday">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="TariffConfiguration" type="tm:TariffConfiguration" minOccurs="0" maxOccurs="unbounded"/>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="Friday">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="TariffConfiguration" type="tm:TariffConfiguration" minOccurs="0" maxOccurs="unbounded"/>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="Saturday">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="TariffConfiguration" type="tm:TariffConfiguration" minOccurs="0" maxOccurs="unbounded"/>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="Sunday">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="TariffConfiguration" type="tm:TariffConfiguration" minOccurs="0" maxOccurs="unbounded"/>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="Holiday">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="TariffConfiguration" type="tm:TariffConfiguration" minOccurs="0" maxOccurs="unbounded"/>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="TariffConfiguration">
+    <xs:sequence>
+      <xs:element name="TariffId" type="tm:TariffIdType"/>
+      <xs:element name="EndOfTariffHour" type="tm:EndOfTariffHourType"/>
+      <xs:element name="EndOfTariffMinutes" type="tm:EndOfTariffMinutesType"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:simpleType name="EndOfTariffHourType">
+    <xs:restriction base="xs:int">
+      <xs:minInclusive value="0"/>
+      <xs:maxInclusive value="23"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="EndOfTariffMinutesType">
+    <xs:restriction base="xs:int">
+      <xs:minInclusive value="0"/>
+      <xs:maxInclusive value="59"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TariffIdType">
+    <xs:restriction base="xs:string">
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="PegiCodeType">
+    <xs:restriction base="xs:string">
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TsenType">
+    <xs:restriction base="xs:string">
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="LoadProfileSamplingFrequencyType">
+    <xs:restriction base="xs:nonNegativeInteger">
+      <xs:totalDigits value="2"/>
+      <xs:maxInclusive value="60"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="CalendarCodeType">
+    <xs:restriction base="xs:string">
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ReadingDayType">
+    <xs:restriction base="xs:positiveInteger">
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ReadingMonthType">
+    <xs:restriction base="xs:positiveInteger">
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ReadingRecurrenceType">
+    <xs:restriction base="xs:positiveInteger">
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="BillingPeriodicityType">
+    <xs:restriction base="xs:nonNegativeInteger">
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="DeviceDisplay">
+    <xs:sequence>
+      <xs:element name="DisplayCode" type="tm:FreeTextType" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="CustomMessagesType">
+    <xs:sequence>
+      <xs:element name="CustomMessage1" type="tm:FreeTextType"/>
+      <xs:element name="CustomMessage2" type="tm:FreeTextType" minOccurs="0" />
+      <xs:element name="CustomMessage3" type="tm:FreeTextType" minOccurs="0" />
+      <xs:element name="CustomMessage4" type="tm:FreeTextType" minOccurs="0" />
+      <xs:element name="CustomMessage5" type="tm:FreeTextType" minOccurs="0" />
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:simpleType name="MessageModeType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Visualization"/>
+      <xs:enumeration value="Configuration"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ReadingType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Daily"/>
+      <xs:enumeration value="Instantaneous"/>
+      <xs:enumeration value="LastBillingPeriod"/>
+      <xs:enumeration value="PreviousBillingPeriod"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ValidityType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Valid"/>
+      <xs:enumeration value="Partial"/>
+      <xs:enumeration value="Invalid"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="PhysicalQuantityType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="ImportedActiveEnergy"/>
+      <xs:enumeration value="ExportedActiveEnergy"/>
+      <xs:enumeration value="ImportedReactiveInductiveEnergy"/>
+      <xs:enumeration value="ExportedReactiveInductiveEnergy"/>
+      <xs:enumeration value="ImportedReactiveCapacitiveEnergy"/>
+      <xs:enumeration value="ExportedReactiveCapacitiveEnergy"/>
+      <xs:enumeration value="ImportedActivePeakPower"/>
+      <xs:enumeration value="ExportedActivePeakPower"/>
+      <xs:enumeration value="ImportedReactiveInductivePeakPower"/>
+      <xs:enumeration value="ExportedReactiveInductivePeakPower"/>
+      <xs:enumeration value="ImportedReactiveCapacitivePeakPower"/>
+      <xs:enumeration value="ExportedReactiveCapacitivePeakPower"/>
+      <xs:enumeration value="ImportedActivePeakPowerAverage"/>
+      <xs:enumeration value="ExportedActivePeakPowerAverage"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="AttachmentType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Image"/>
+      <xs:enumeration value="Audio"/>
+      <xs:enumeration value="Video"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ErrorCodeType">
+    <xs:restriction base = "xs:string">
+      <xs:length value = "4"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:attribute name="RequestId" type="tm:IdType" />
+
+  <xs:attribute name="RequestTimestamp" type="xs:dateTime" />
+
+  <xs:simpleType name="IdType">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="36"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:attribute name="Action" >
+    <xs:simpleType>
+      <xs:restriction base="xs:string">
+        <xs:enumeration value="Create"/>
+      </xs:restriction>
+    </xs:simpleType>
+  </xs:attribute>
+
+  <xs:attribute name="CompanyCode" type="tm:CompanyCodeType" />
+
+  <xs:simpleType name="CompanyCodeType">
+    <xs:restriction base = "xs:string">
+      <xs:length value = "4"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+</xs:schema>

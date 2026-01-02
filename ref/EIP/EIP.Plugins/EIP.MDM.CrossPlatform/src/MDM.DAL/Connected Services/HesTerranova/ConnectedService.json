@@ -1,0 +1,18 @@
+{
+  "ExtendedData": {
+    "inputs": [
+      "http://localhost:8731/SACService/"
+    ],
+    "collectionTypes": [
+      "System.Array",
+      "System.Collections.Generic.Dictionary`2"
+    ],
+    "messageContract": true,
+    "namespaceMappings": [
+      "*, HesTerranova"
+    ],
+    "sync": true,
+    "targetFramework": "net472",
+    "typeReuseMode": "None"
+  }
+}

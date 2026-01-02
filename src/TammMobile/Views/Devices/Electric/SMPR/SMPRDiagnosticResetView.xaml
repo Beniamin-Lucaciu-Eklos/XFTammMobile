@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<c:TrnCardStack xmlns="http://xamarin.com/schemas/2014/forms" 
+                xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+                xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+                xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+                xmlns:smprCards="clr-namespace:TammMobile.Views.Cards.Electric.SMPR"
+                x:Class="TammMobile.Views.Devices.Electric.SMPR.SMPRDiagnosticResetView">
+
+<smprCards:SMPRTrnWorkOrderCard IsVisible="{Binding HasWorkOrder}" />
+    
+<smprCards:SMPRTrnDeviceCard />
+
+        <c:TrnCard HeaderCaption="{x:Static ResClient:Resources.Devices_Enel_SMPR_ConfigurationParametersCardHeader}"
+                   HeaderSymbol="{x:Static r:TrnIconFont.Settings}" >
+        <StackLayout>
+            <c:TrnValidatedEntry Header="{x:Static ResClient:Resources.Devices_Enel_SMPR_KAPI}"
+                                    TextAsUInt="{Binding KAPI}"
+                                    ValidationPath="KAPI"
+                                    IsVisible="{Binding IsKapiKasiSupported}"
+                                    IsEditable="{Binding IsKapiKasiEditable}"
+                                    Keyboard="Numeric" />
+
+            <c:TrnValidatedEntry Header="{x:Static ResClient:Resources.Devices_Enel_SMPR_KASI}"
+                                    TextAsUInt="{Binding KASI}"
+                                    ValidationPath="KASI"
+                                    IsVisible="{Binding IsKapiKasiSupported}"
+                                    IsEditable="{Binding IsKapiKasiEditable}"
+                                    Keyboard="Numeric" />
+        </StackLayout>
+    </c:TrnCard>
+
+<c:TrnCard HeaderCaption="{x:Static ResClient:Resources.Devices_Enel_SMPR_ParametersDetected}"
+                   HeaderSymbol="{x:Static r:TrnIconFont.TrendingUp}">
+        <StackLayout Spacing="{DynamicResource DefaultItemSpacing}">
+
+            <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_StatusWord}"
+                                Text="{Binding StatusWord}"
+                                IsReadOnly="True" />
+            <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_ExtendedStatusWord}"
+                                Text="{Binding ExtendedStatusWord}"
+                                IsReadOnly="True" />
+            <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_ExtendedStatusWord2}"
+                                Text="{Binding ExtendedStatusWord2}"
+                                IsReadOnly="True" />
+            <c:TrnEntry Header="{x:Static ResClient:Resources.Devices_ExtendedStatusWord3}"
+                                Text="{Binding ExtendedStatusWord3}"
+                                IsReadOnly="True" />    
+
+        </StackLayout>
+    </c:TrnCard>
+</c:TrnCardStack>

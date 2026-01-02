@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<StackLayout xmlns="http://xamarin.com/schemas/2014/forms" 
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:d="http://xamarin.com/schemas/2014/forms/design"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             HorizontalOptions="Start"
+             x:Class="TammMobile.Views.Controls.CommandBarButtonView"
+             x:Name="_self">
+
+    <Button BindingContext="{x:Reference _self}"
+            Style="{DynamicResource IconBtnStyle}"
+            HorizontalOptions="Center"
+            BackgroundColor="{Binding ButtonBackgroundColor}"
+            TextColor="{Binding ButtonTextColor}"
+            Command="{Binding Command}"
+            Text="{Binding FontIconUnicode}"
+            IsEnabled="{Binding IsEnabled}"
+            x:Name="button">
+        <Button.Triggers>
+            <Trigger TargetType="Button"
+                         Property="IsEnabled"
+                         Value="False">
+                <Setter Property="TextColor" Value="{StaticResource CommandBarDisabledColor}"/>
+                <Setter Property="BackgroundColor" Value="{StaticResource CommandBarButtonDisabledBackgroundColor}"/>
+            </Trigger>
+        </Button.Triggers>
+    </Button>
+
+    <Label BindingContext="{x:Reference _self}"
+           Style="{DynamicResource FormLabelStyle}"
+           TextColor="{DynamicResource SecondaryColor}"
+           Text="{Binding Text}"
+           IsVisible="{Binding Text, Converter={StaticResource StringToIsVisibleConverter}}"
+           HorizontalOptions="Center"
+           VerticalOptions="EndAndExpand"
+           IsEnabled="{Binding IsEnabled}">
+        <Label.Triggers>
+            <Trigger TargetType="Label"
+                         Property="IsEnabled"
+                         Value="False">
+                <Setter Property="TextColor" Value="{StaticResource CommandBarDisabledColor}"/>
+            </Trigger>
+        </Label.Triggers>
+        <Label.GestureRecognizers>
+            <TapGestureRecognizer Command="{Binding Command}" />
+        </Label.GestureRecognizers>
+    </Label>
+</StackLayout>

@@ -1,0 +1,16 @@
+{
+  "ExtendedData": {
+    "inputs": [
+      "../../Service References/WriteMeterRegistersService1.0/WriteMeterRegistersService1.0.wsdl"
+    ],
+    "collectionTypes": [
+      "System.Array",
+      "System.Collections.Generic.Dictionary`2"
+    ],
+    "namespaceMappings": [
+      "*, WriteMeterRegistersService1_0"
+    ],
+    "targetFramework": "net472",
+    "typeReuseMode": "None"
+  }
+}

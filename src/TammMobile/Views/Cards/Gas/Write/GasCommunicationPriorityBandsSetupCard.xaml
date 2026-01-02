@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<c:TrnCard xmlns="http://xamarin.com/schemas/2014/forms" 
+           xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+           xmlns:d="http://xamarin.com/schemas/2014/forms/design"
+           xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+           xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+           xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+           xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+           HeaderCaption="{x:Static ResClient:Resources.BandsSetup}"
+           HeaderSymbol="{x:Static r:TrnIconFont.LTEMobileDataBadge}"
+           mc:Ignorable="d"
+           x:Class="TammMobile.Views.Cards.Gas.Write.GasCommunicationPriorityBandsSetupCard">
+    <StackLayout x:Name="content" Spacing="{DynamicResource DefaultItemSpacing}">
+    </StackLayout>
+</c:TrnCard>

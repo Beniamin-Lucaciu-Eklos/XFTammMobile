@@ -1,0 +1,74 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!-- ProjectGuid is a requirement for some tools -->
+		<ProjectGuid>{B69BBB60-9342-44CA-908D-C975359F39A3}</ProjectGuid>
+		<TargetFramework>netstandard2.0</TargetFramework>
+		<RootNamespace>SACObjects.Communications</RootNamespace>
+		<Description>Shared Communications Common Sac Objects</Description>
+		<ApplicationIcon>Tamm-Logo-Symbol.ico</ApplicationIcon>
+		<PackageIcon>Tamm-Logo-Symbol.png</PackageIcon>
+		<PackageIconUrl>http://nuget.twsfi.local/images/Tamm-Logo-Symbol.png</PackageIconUrl>
+	</PropertyGroup>
+
+	<ItemGroup>
+	  <None Remove="Protocols\Unused\CTRCrc.txt" />
+	  <None Remove="Protocols\Unused\CTRV3GSMProtocol.txt" />
+	  <None Remove="Protocols\Unused\CTRV3SocketProtocol.txt" />
+	  <None Remove="Protocols\Unused\CTRV5GSMProtocol.txt" />
+	  <None Remove="Protocols\Unused\CTRV5SMSProtocol.txt" />
+	  <None Remove="Protocols\Unused\CTRV5SocketProtocol.txt" />
+	  <None Remove="Protocols\Unused\CTRV6SMSProtocol.txt" />
+	  <None Remove="Protocols\Unused\CTRV6SocketProtocol.txt" />
+	  <None Remove="Protocols\Unused\CTRV8SMSProtocolCPL302.txt" />
+	  <None Remove="Protocols\Unused\TecnosystemBaseSMSProtocol.txt" />
+	  <None Remove="Protocols\Unused\TecnosystemProtocol.txt" />
+	  <None Remove="Protocols\Unused\TecnosystemSMSProtocol.txt" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Content Include="Protocols\Unused\CTRCrc.txt" />
+	  <Content Include="Protocols\Unused\CTRV3GSMProtocol.txt" />
+	  <Content Include="Protocols\Unused\CTRV3SocketProtocol.txt" />
+	  <Content Include="Protocols\Unused\CTRV5GSMProtocol.txt" />
+	  <Content Include="Protocols\Unused\CTRV5SMSProtocol.txt" />
+	  <Content Include="Protocols\Unused\CTRV5SocketProtocol.txt" />
+	  <Content Include="Protocols\Unused\CTRV6SMSProtocol.txt" />
+	  <Content Include="Protocols\Unused\CTRV6SocketProtocol.txt" />
+	  <Content Include="Protocols\Unused\CTRV8SMSProtocolCPL302.txt" />
+	  <Content Include="Protocols\Unused\TecnosystemBaseSMSProtocol.txt" />
+	  <Content Include="Protocols\Unused\TecnosystemProtocol.txt" />
+	  <Content Include="Protocols\Unused\TecnosystemSMSProtocol.txt" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <PackageReference Include="System.Formats.Cbor" Version="8.0.0" />
+	  <PackageReference Include="System.Security.Cryptography.Xml" Version="7.0.0" />
+	</ItemGroup>
+	
+	<ItemGroup>
+	  <ProjectReference Include="..\..\..\..\CrossPlatform.Core\src\Core\Terranova.CrossPlatform.Core.csproj" />
+	  <ProjectReference Include="..\..\Abstractions\Terranova.Tamm.Abstractions.csproj" />
+	  <ProjectReference Include="..\..\Mappers.Hes\Terranova.Tamm.Mappers.Hes.csproj" />
+	  <ProjectReference Include="..\PersistentStore.Shared\PersistentStore.Shared.csproj" />
+	  <ProjectReference Include="..\SACObjects.Abstractions\SACObjects.Abstractions.csproj" />
+	  <ProjectReference Include="..\SACObjects.Extra\SACObjects.Extra.csproj" />
+	  <ProjectReference Include="..\SharedDataStore.Shared\SharedDataStore.Shared.csproj" />
+	  <ProjectReference Include="..\SlimCryptoLib2\SlimCryptoLib2.csproj" />
+	  <ProjectReference Include="..\XmlPdu\XmlPdu.csproj" />
+	</ItemGroup>
+	
+	<ItemGroup>
+	  <EmbeddedResource Update="Resource.en-US.resx">
+	    <LastGenOutput>Resource.en-US.Designer.cs</LastGenOutput>
+	    <Generator>ResXFileCodeGenerator</Generator>
+	  </EmbeddedResource>
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="..\..\..\images\Tamm-Logo-Symbol.png">
+			<Pack>True</Pack>
+			<PackagePath></PackagePath>
+		</None>
+	</ItemGroup>
+</Project>

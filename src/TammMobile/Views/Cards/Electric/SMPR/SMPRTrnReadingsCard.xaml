@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<c:TrnCard xmlns="http://xamarin.com/schemas/2014/forms"
+              xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TammMobile.Views.Cards.Electric.SMPR.SMPRTrnReadingsCard"
+             xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+            xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+            HeaderCaption="{x:Static ResClient:Resources.Devices_Enel_SMPR_ReadingsDetected}"
+                    HeaderSymbol="{x:Static r:TrnIconFont.TrendingUp}">
+
+    <StackLayout Spacing="{DynamicResource DefaultItemSpacing}" Margin="0">
+
+        <ContentView Style="{StaticResource ReadingsInputContentView}"/>
+        <ContentView Style="{StaticResource ReadingsOutputContentView}"/>
+
+    </StackLayout>
+</c:TrnCard>

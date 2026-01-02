@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ResourceDictionary xmlns="http://xamarin.com/schemas/2014/forms"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                    xmlns:helpers="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Helpers;assembly=Terranova.CrossPlatform.Mobile.Core"
+                    x:Class="TammMobile.Core.ResourceDictionaries.Styles">
+
+    <Style x:Key="IconBtnTransparentStyle"
+                 TargetType="Button">
+        <Setter Property="WidthRequest"
+                    Value="50" />
+        <Setter Property="HeightRequest"
+                    Value="50" />
+        <Setter Property="Padding"
+                    Value="0" />
+        <Setter Property="BackgroundColor"
+                    Value="Transparent" />
+        <Setter Property="TextColor"
+                    Value="{DynamicResource SecondaryColor}" />
+        <Setter Property="FontSize"
+                    Value="{x:Static helpers:FontHelper.DefaultIconButtonFontSize}" />
+        <Setter Property="FontFamily"
+                    Value="{DynamicResource IconsFontFamily}" />
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup x:Name="CommonStates">
+                    <!--"Normal", "Disabled", "Focused"-->
+                    <VisualState x:Name="Normal">
+                        <VisualState.Setters>
+                            <Setter Property="TextColor" Value="Black" />
+                        </VisualState.Setters>
+                    </VisualState>
+                    <VisualState x:Name="Disabled">
+                        <VisualState.Setters>
+                            <Setter Property="TextColor" Value="{DynamicResource BgButtonDisabledColor}" />
+                            <Setter Property="Opacity" Value="0.6" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateGroupList>
+        </Setter>
+    </Style>
+
+    <Style TargetType="NavigationPage">
+        <Setter Property="BarBackgroundColor"
+                    Value="{DynamicResource SecondaryColor}" />
+        <Setter Property="BarTextColor"
+                    Value="White" />
+    </Style>
+
+    <Style x:Key="TabIconHeaderStyle"
+                 TargetType="Label">
+        <Setter Property="FontSize"
+                    Value="{x:Static helpers:FontHelper.DefaultIconLabelFontSize}" />
+        <Setter Property="FontFamily"
+                    Value="{DynamicResource IconsFontFamily}" />
+    </Style>
+
+
+    <Style x:Key="ToolbarPanelStyle"
+                 TargetType="StackLayout">
+        <Setter Property="Orientation"
+                    Value="Horizontal" />
+        <Setter Property="BackgroundColor"
+                    Value="{DynamicResource ToolbarPanelBackgroundColor}" />
+        <Setter Property="VerticalOptions"
+                    Value="End" />
+        <Setter Property="Padding"
+                    Value="7" />
+        <Setter Property="Spacing"
+                    Value="10" />
+    </Style>
+
+</ResourceDictionary>

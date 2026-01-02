@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<StackLayout xmlns="http://xamarin.com/schemas/2014/forms" 
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Spacing="{DynamicResource DefaultItemSpacing}"
+             xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+             xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+             x:Class="TammMobile.Views.Cards.Electric.GME.GMELoggerSettingsSingleChannelCewePrometerWrite">
+
+    <c:TrnValidatedPicker ItemsSource="{Binding ChannelTypes}"
+                          SelectedItem="{Binding SelectedChannelType}"
+                          ValidationPath="SelectedChannelType"
+                          Header="{x:Static ResClient:Resources.Devices_GME_ChannelDeviceMeasures}"/>
+
+    <c:TrnValidatedPicker ItemsSource="{Binding ChannelPhases}"
+                          SelectedItem="{Binding SelectedChannelPhase}"
+                          ValidationPath="SelectedChannelPhase"
+                          Header="{x:Static ResClient:Resources.Devices_GME_ChannelLogPhases}"/>
+
+    <c:TrnValidatedPicker ItemsSource="{Binding ChannelValues}"
+                          SelectedItem="{Binding SelectedChannelValue}"
+                          ValidationPath="SelectedChannelValue"
+                          Header="{x:Static ResClient:Resources.Devices_GME_ChannelLogValueTypes}"/>
+</StackLayout>

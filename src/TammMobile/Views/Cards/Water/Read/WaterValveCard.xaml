@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<c:TrnCard xmlns="http://xamarin.com/schemas/2014/forms" 
+           xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+           x:Class="TammMobile.Views.Cards.Water.Read.WaterValveCard"
+           xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+           xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+           xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+           HeaderCaption="{x:Static ResClient:Resources.Valve}"
+           HeaderSymbol="{x:Static r:TrnIconFont.Valve}">
+    <StackLayout x:Name="content" Spacing="{DynamicResource DefaultItemSpacing}">
+
+    </StackLayout>
+</c:TrnCard>

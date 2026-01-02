@@ -1,0 +1,84 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ContentView xmlns="http://xamarin.com/schemas/2014/forms" 
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:d="http://xamarin.com/schemas/2014/forms/design"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+             xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+             xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+             xmlns:res="clr-namespace:TammMobile.Resources;assembly=TammMobile.Resources"
+             xmlns:local="clr-namespace:TammMobile.Core.Comm;assembly=TammMobile.Core"
+             mc:Ignorable="d"
+             x:Class="TammMobile.Views.Cards.Gas.Write.GasMetrologicalLogbookResetForCplEcor3ContentView">
+
+    <ContentView.Resources>
+        <Style x:Key="DescriptionLabelStyle" TargetType="Label" BasedOn="{StaticResource FormLabelStyle}">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="TextColor" Value="Black"/>
+        </Style>
+
+        <Style x:Key="DisplayNameGroupLabelStyle" TargetType="Label" BasedOn="{StaticResource DescriptionLabelStyle}">
+            <Setter Property="TextColor" Value="{DynamicResource SecondaryColor}"/>
+            <Setter Property="Margin" Value="0,20"/>
+        </Style>
+    </ContentView.Resources>
+
+    <StackLayout x:Name="content" Spacing="0">
+
+        <Label Text="{x:Static ResClient:Resources.Ecor3ResetEventStep1}"
+               Style="{DynamicResource DescriptionLabelStyle}"/>
+        
+        <c:TrnImage Style="{DynamicResource DialogSignImageStyle}" 
+                    Source="ecor3_display_home"
+                    Margin="{DynamicResource OnlyTopMargin}"/>
+
+        <Label Text="{x:Static ResClient:Resources.Ecor3ResetEventStep2}"
+               Style="{DynamicResource DescriptionLabelStyle}"/>
+
+        <c:TrnImage Style="{DynamicResource DialogSignImageStyle}" 
+                    Source="ecor3_display_configurazione_strumento"
+                    Margin="{DynamicResource OnlyTopMargin}"/>
+
+        <Label Text="{x:Static ResClient:Resources.Ecor3ResetEventStep3}"
+               Style="{DynamicResource DescriptionLabelStyle}"/>
+
+        <c:TrnImage Style="{DynamicResource DialogSignImageStyle}" 
+                    Source="ecor3_display_configurazione_strumento_pwd"
+                    Margin="{DynamicResource OnlyTopMargin}"/>
+
+        <Label Text="{x:Static ResClient:Resources.Ecor3ResetEventStep4}"
+               Style="{DynamicResource DescriptionLabelStyle}"/>
+
+        <c:TrnImage Style="{DynamicResource DialogSignImageStyle}"   
+                    Source="ecor3_display_pwd_inserita"
+                    Margin="{DynamicResource OnlyTopMargin}"/>
+
+        <Label Text="{x:Static ResClient:Resources.Ecor3ResetEventStep5}"
+               Style="{DynamicResource DescriptionLabelStyle}"/>
+
+        <c:TrnImage Style="{DynamicResource DialogSignImageStyle}"   
+                    Source="ecor3_display_configurazione_strumento_reset_archivi"
+                    Margin="{DynamicResource OnlyTopMargin}"/>
+
+        <Label Text="{x:Static ResClient:Resources.Ecor3ResetEventStep6}"
+               Style="{DynamicResource DescriptionLabelStyle}"/>
+
+        <c:TrnImage Style="{DynamicResource DialogSignImageStyle}"   
+                    Source="ecor3_display_configurazione_strumento_reset_archivi_eventi"
+                    Margin="{DynamicResource OnlyTopMargin}"/>
+
+        <Label Text="{x:Static ResClient:Resources.Ecor3ResetEventStep7}"
+               Style="{DynamicResource DescriptionLabelStyle}"/>
+
+        <c:TrnImage Style="{DynamicResource DialogSignImageStyle}"   
+                    Source="ecor3_display_configurazione_strumento_reset_archivi_eventi_conferma"
+                    Margin="{DynamicResource OnlyTopMargin}"/>
+
+        <Label Text="{x:Static ResClient:Resources.Ecor3ResetEventStep8}"
+               Style="{DynamicResource DescriptionLabelStyle}"/>
+
+        <c:TrnImage Style="{DynamicResource DialogSignImageStyle}"   
+                    Source="ecor3_display_configurazione_strumento_salva"
+                    Margin="{DynamicResource OnlyTopMargin}"/>
+    </StackLayout>
+</ContentView>

@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tm="http://tamm.terranovasoftware.eu/workorders/readingorders/responses/1.0" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://tamm.terranovasoftware.eu/workorders/readingorders/responses/1.0">
+  <xs:element name="ReadingOrderResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="RequestId" type="tm:IdType" />
+        <xs:element name="Outcome" type="tm:OutcomeType" />
+        <xs:element name="ErrorCode" type="tm:ErrorCodeType" minOccurs="0" />
+        <xs:element name="ErrorMessage" type="xs:string" minOccurs="0" />
+      </xs:sequence>
+      <xs:attribute ref="tm:MessageId" use="required" />
+      <xs:attribute ref="tm:MessageTimestamp" use="required" />
+      <xs:attribute ref="tm:CompanyCode" use="optional" />
+    </xs:complexType>
+  </xs:element>
+
+  <xs:attribute name="MessageId" type="tm:IdType" />
+
+  <xs:attribute name="MessageTimestamp" type="xs:dateTime" />
+
+  <xs:simpleType name="IdType">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="36"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="OutcomeType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Success"/>
+      <xs:enumeration value="Failed"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ErrorCodeType">
+    <xs:restriction base = "xs:string">
+      <xs:length value = "4"/>
+    </xs:restriction>
+  </xs:simpleType>
+  
+  <xs:attribute name="CompanyCode" type="tm:CompanyCodeType" />
+
+  <xs:simpleType name="CompanyCodeType">
+    <xs:restriction base = "xs:string">
+      <xs:length value = "4"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+
+</xs:schema>

@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<StackLayout xmlns="http://xamarin.com/schemas/2014/forms" 
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:d="http://xamarin.com/schemas/2014/forms/design"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" Spacing="0"
+             x:Class="TammMobile.Views.Controls.Historical.ItemTemplates.TotalizerItemTemplate">
+    <Label x:Name="lblDescription" FontSize="Medium"  TextColor="Black" />
+    <Label x:Name="lblTimeStamp" FontSize="Small" FontAttributes="Italic"  TextColor="{DynamicResource TMHistoricalListItemLabelTimeStampTextColor}" />
+    <BoxView HeightRequest="1" BackgroundColor="Gray"/>
+</StackLayout>

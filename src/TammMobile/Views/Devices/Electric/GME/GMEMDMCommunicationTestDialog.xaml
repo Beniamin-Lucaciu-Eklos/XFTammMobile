@@ -1,0 +1,83 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Frame xmlns="http://xamarin.com/schemas/2014/forms"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:mvvm="http://terranovasoftware.eu"
+        mvvm:DialogLayout.CloseOnBackgroundTapped="{Binding DialogCanBeCanceled}"
+       xmlns:cd="clr-namespace:TammMobile.Core.Devices;assembly=TammMobile.Core"
+       xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+       xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+       xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+       x:Class="TammMobile.Views.Devices.Electric.GME.GMEMDMCommunicationTestDialog"
+       mvvm:DialogLayout.RelativeWidthRequest="0.9"
+       Style="{DynamicResource DialogFrameStyle}">
+
+    <Grid RowSpacing="0" RowDefinitions="Auto,Auto,Auto,Auto">
+        <TemplatedView ControlTemplate="{StaticResource DialogTitleControlTemplate}"/>
+
+        <StackLayout Margin="{DynamicResource CenterDialogContentMargin}" 
+                     Spacing="{DynamicResource DefaultLeftRightMarginSize}"
+                     Grid.Row="1">
+
+            <c:TrnValidatedEntry x:Name="remoteReadingIdEntry"
+                                 Header="{x:Static ResClient:Resources.RemoteReadingId}"
+                                 Text="{Binding RemoteReadingId}"
+                                 ValidationPath="RemoteReadingId"/>
+
+            <c:TrnValidatedPicker x:Name="hesProtocolCodePicker"
+                                  Header="{x:Static ResClient:Resources.Protocol}"
+                                  ItemsSource="{Binding HesProtocolCodes}"
+                                  SelectedItem="{Binding SelectedHesProtocolCode}"
+                                  ValidationPath="SelectedHesProtocolCode"
+                                  IsVisible="{Binding IsHesProtocolCodesVisible}"/>
+
+            <c:TrnValidatedPicker x:Name="hesReferencePicker"
+                                  Header="{x:Static ResClient:Resources.HESReference}"
+                                  ItemsSource="{Binding HesPlugins}"
+                                  SelectedItem="{Binding SelectedHesPlugin}"
+                                  ValidationPath="SelectedHesPlugin"
+                                  IsEditable="{Binding IsHesPluginsEditable, Mode=TwoWay}"/>
+            
+            <c:TrnValidatedPicker x:Name="communicationTypePicker"
+                                  Header="{x:Static ResClient:Resources.CommunicationType}"
+                                  ItemsSource="{Binding CommunicationTypes}"
+                                  SelectedItem="{Binding SelectedCommunicationType}"
+                                  ValidationPath="SelectedCommunicationType"
+                                  IsEditable="{Binding IsCommunicationTypesEditable}"/>
+
+            <c:TrnValidatedEntry x:Name="ipAddressEntry"
+                                 Header="{x:Static ResClient:Resources.IPAddress}"
+                                 Text="{Binding IpAddress}"
+                                 ValidationPath="IpAddress"
+                                 IsVisible="{Binding ShowGprsView}"/>
+
+            <c:TrnValidatedEntry x:Name="portEntry"
+                                 Header="{x:Static ResClient:Resources.Port}"
+                                 Text="{Binding Port}"
+                                 ValidationPath="Port"
+                                 IsVisible="{Binding ShowGprsView}"/>
+
+            <c:TrnValidatedEntry x:Name="telephoneEntry"
+                                 Header="{x:Static ResClient:Resources.PhoneNumber}"
+                                 Text="{Binding PhoneNumber}"
+                                 ValidationPath="PhoneNumber"
+                                 IsVisible="{Binding ShowGsmOrAccessServerView}"/>
+
+            <c:TrnValidatedEntry x:Name="physicalAddress"
+                                 Header="{x:Static ResClient:Resources.PhysicalAddress}"
+                                 Text="{Binding PhysicalAddress}"
+                                 ValidationPath="PhysicalAddress"/>
+
+            <c:TrnValidatedEntry x:Name="deviceSecurityKey"
+                                 Header="{x:Static ResClient:Resources.General_Password}"
+                                 Text="{Binding DeviceSecurityKey}"
+                                 ValidationPath="DeviceSecurityKey"/>
+        </StackLayout>
+
+        <Button Command="{Binding StartCommand}"
+                Text="{x:Static ResClient:Resources.General_Start}"
+                Margin="{DynamicResource EndDialogContentMargin}" 
+                Style="{DynamicResource CommandPrimaryButtonStyle}"
+                HorizontalOptions="Fill"
+                Grid.Row="2"/>
+    </Grid>
+</Frame>

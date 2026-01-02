@@ -1,0 +1,69 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!-- ProjectGuid is a requirement for some tools -->
+		<ProjectGuid>{8D94CF41-EA5F-4969-A51F-2C10C27309BA}</ProjectGuid>
+		<TargetFramework>netstandard2.0</TargetFramework>
+		<Configurations>Debug;Release;Debug_Test_Features</Configurations>
+		<GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+		<Platforms>AnyCPU</Platforms>
+	</PropertyGroup>
+
+	<ItemGroup>
+	  <Compile Remove="Attributes\Excluded\**" />
+	  <Compile Remove="HAL\**" />
+	  <EmbeddedResource Remove="Attributes\Excluded\**" />
+	  <EmbeddedResource Remove="HAL\**" />
+	  <None Remove="Attributes\Excluded\**" />
+	  <None Remove="HAL\**" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Compile Remove="Attributes\CO2Attribute.cs" />
+	  <Compile Remove="Attributes\DGASAttribute.cs" />
+	  <Compile Remove="Attributes\Fiorentini\ICCIDFiotecBaseAttribute.cs" />
+	  <Compile Remove="Attributes\Fiorentini\SNFiotecAttribute.cs" />
+	  <Compile Remove="Attributes\H2Attribute.cs" />
+	  <Compile Remove="Attributes\PCSAttribute.cs" />
+	  <Compile Remove="Types\ConfigParametersGroup.cs" />
+	  <Compile Remove="Types\CTRConf.cs" />
+	  <Compile Remove="Types\CTV.cs" />
+	  <Compile Remove="Types\DlmsConf.cs" />
+	  <Compile Remove="Types\Enums.cs" />
+	  <Compile Remove="Types\EventBufferInfo.cs" />
+	  <Compile Remove="Types\FIOECUConf.cs" />
+	  <Compile Remove="Types\GprsDce.cs" />
+	  <Compile Remove="Types\InboundData.cs" />
+	  <Compile Remove="Types\MeterCommandResult.cs" />
+	  <Compile Remove="Types\MeterConfiguration.cs" />
+	  <Compile Remove="Types\MeterInfo.cs" />
+	  <Compile Remove="Types\MeterReading.cs" />
+	  <Compile Remove="Types\MeterTable.cs" />
+	  <Compile Remove="Types\Network.cs" />
+	  <Compile Remove="Types\ParametriComandoValvola.cs" />
+	  <Compile Remove="Types\RealTimeData.cs" />
+	  <Compile Remove="Types\RealTimeReading.cs" />
+	  <Compile Remove="Types\RecordLOG.cs" />
+	  <Compile Remove="Types\SACReferenceGroup.cs" />
+	  <Compile Remove="Types\ServerReferenceGroup.cs" />
+	  <Compile Remove="Types\StrategyCommand.cs" />
+	  <Compile Remove="Types\StrategyResult.cs" />
+	  <Compile Remove="Types\StrategyResultInternalInfo.cs" />
+	  <Compile Remove="Types\StrategyWindow.cs" />
+	  <Compile Remove="Types\TerminaleExtraInfo.cs" />
+	  <Compile Remove="Types\ValveStatusGroup.cs" />
+	  <Compile Remove="Types\VolumeConversionGroup.cs" />
+	  <Compile Remove="Types\VoluntaryConfiguration.cs" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\..\ref\TammSharedLibraries\src\Sac\SacObjects.Abstractions\SacObjects.Abstractions.csproj" />
+		<ProjectReference Include="..\..\..\ref\TammSharedLibraries\src\Sac\SacObjects.Communications.Shared\SacObjects.Communications.Shared.csproj" />
+		<ProjectReference Include="..\..\..\ref\CrossPlatform.Core\src\Core\Terranova.CrossPlatform.Core.csproj" />
+		<ProjectReference Include="..\..\..\ref\TammSharedLibraries\src\Protocols\Terranova.Tamm.Protocols.csproj" />
+		<ProjectReference Include="..\..\TammMobile.Core\TammMobile.Core.csproj" />
+		<ProjectReference Include="..\TammMobile.Comm.Shared\TammMobile.Comm.Shared.csproj" />
+	</ItemGroup>
+
+</Project>

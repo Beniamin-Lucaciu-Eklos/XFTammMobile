@@ -1,0 +1,191 @@
+<?xml version="1.0"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns="http://xmlns.enel.com/schema/beat/2018/03/06/WorkOrderActivityCancellationRequestReply.xsd"
+           targetNamespace="http://xmlns.enel.com/schema/beat/2018/03/06/WorkOrderActivityCancellationRequestReply.xsd"
+           elementFormDefault="qualified" version="1.3">
+
+    <xs:element name="WorkOrderActivityCancellationRequestReply">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="Header" type="Header"/>
+                <xs:element name="Reply" type="Reply"/>
+                <xs:element name="Payload" type="Payload" minOccurs="0"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:complexType name="Header">
+        <xs:sequence>
+            <xs:element name="MessageID" type="MessageID"/>
+            <xs:element name="Source" type="Source"/>
+            <xs:element name="CorrelationID" type="CorrelationID" minOccurs="0"/>
+            <xs:element name="Target" type="Target"/>
+            <xs:element name="Verb" type="Verb"/>
+            <xs:element name="Noun" type="Noun"/>
+            <xs:element name="Revision" type="Revision"/>
+            <xs:element name="Timestamp" type="xs:dateTime"/>
+            <xs:element name="User" type="User" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="Reply">
+        <xs:sequence>
+            <xs:element name="Result" type="ReplyResult"/>
+            <xs:element name="ResultCode" type="ReplyResultCode" minOccurs="0"/>
+            <xs:element name="ErrorDescription" type="ReplyErrorDescription" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="Payload">
+        <xs:sequence>
+            <xs:element name="WorkOrderActivityCancellationRequestReply "
+                        type="WorkOrderActivityCancellationRequestReply"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="User">
+        <xs:sequence>
+            <xs:element name="Organization" type="Organization"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="WorkOrderActivityCancellationRequestReply">
+        <xs:sequence>
+            <xs:element name="RequestId" type="RequestId"/>
+            <xs:element name="WorkOrder" type="WorkOrder"/>
+            <xs:element name="Error" type="Error" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="WorkOrder">
+        <xs:sequence>
+            <xs:element name="ActivityId" type="ActivityId"/>
+            <xs:element name="ResultCode" type="ResultCode"/>
+            <xs:element name="ResultDescription" type="ResultDescription" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="Error">
+        <xs:sequence>
+            <xs:element name="ErrorCode" type="ErrorCode"/>
+            <xs:element name="ErrorDescription" type="ErrorDescription" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:simpleType name="MessageID">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="50"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="Source">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="20"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="CorrelationID">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="50"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="Target">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="20"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="Verb">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="Reply"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="Noun">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="WorkOrderActivityCancellationRequestReply"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="Revision">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="20"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="Organization">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="16"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="ReplyResult">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="OK"/>
+            <xs:enumeration value="KO"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="ReplyResultCode">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="10"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="ReplyErrorDescription">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="1000"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="RequestId">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="50"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="ActivityId">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="50"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="ResultCode">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="10"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="ResultDescription">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="1000"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="ErrorCode">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="10"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="ErrorDescription">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="1000"/>
+        </xs:restriction>
+    </xs:simpleType>
+</xs:schema>

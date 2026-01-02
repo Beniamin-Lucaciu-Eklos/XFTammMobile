@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<views:TrnContentView 
+             xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+             xmlns:views="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views;assembly=Terranova.CrossPlatform.Mobile.Core"
+             xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" 
+             x:Class="TammMobile.Views.Devices.Water.Configurator.WaterDeviceMainContentView">
+
+    <StackLayout x:Name="stackLayout">
+        <c:TrnCardStack x:Name="content">
+
+        </c:TrnCardStack>
+    </StackLayout>
+</views:TrnContentView>

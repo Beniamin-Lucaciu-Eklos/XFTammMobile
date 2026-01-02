@@ -1,0 +1,99 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	
+	<PropertyGroup>
+		<!-- ProjectGuid is a requirement for some tools -->
+		<ProjectGuid>{8EDF4429-251A-416D-BB68-93F227191BCF}</ProjectGuid>
+		<Description>MDM Tests</Description>
+		<Authors>Terranova USI 5 - USI 6</Authors>
+		<Company>Terranova S.r.l.</Company>
+		<Product>Terranova.EIP.MDM.Tests</Product>
+		<ApplicationIcon>Mdm-logo-symbol.ico</ApplicationIcon>
+		<TargetFramework>net472</TargetFramework>
+		<GenerateProgramFile>false</GenerateProgramFile>
+		<OutputType>Exe</OutputType>
+		<RootNamespace>Terranova.EIP.Plugin.MDM.Tests</RootNamespace>
+		<Configurations>Debug;Release;Debug_Test_Features</Configurations>
+		<!-- Exclude the project from analysis -->
+		<SonarQubeExclude>true</SonarQubeExclude>
+	</PropertyGroup>
+	
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug_Test_Features|AnyCPU'">
+	  <DefineConstants>$(DefineConstants);DEBUG</DefineConstants>
+	</PropertyGroup>
+	
+	<ItemGroup>
+	  <Compile Remove="VirtualServices\Mocks\DeviceDiagnosticVirtualServiceMock.cs" />
+	  <Compile Remove="VirtualServices\Mocks\MCDMIntegrationVirtualServiceMock.cs" />
+	</ItemGroup>
+	<ItemGroup>
+	  <EmbeddedResource Include="..\..\src\MDM\Modules\App_LocalResources\mConfigTab2_ALARMSVS_Alarms.ascx.resx" Link="ExternalResources\mConfigTab2_ALARMSVS_Alarms.ascx.resx" />
+	  <EmbeddedResource Include="..\..\src\MDM\Modules\App_LocalResources\mConfigTab2_COREVS_TriggerManagement.ascx.resx" Link="ExternalResources\mConfigTab2_COREVS_TriggerManagement.ascx.resx" />
+	  <EmbeddedResource Include="..\..\src\MDM\Modules\App_LocalResources\mConfigTab2_DIAGOPVS_DeviceDiagnostic.ascx.resx" Link="ExternalResources\mConfigTab2_DIAGOPVS_DeviceDiagnostic.ascx.resx" />
+	  <EmbeddedResource Include="..\..\src\MDM\Modules\App_LocalResources\mConfigTab2_HESMGTVS_TerranovaHesSACIntegration.ascx.resx" Link="ExternalResources\mConfigTab2_HESMGTVS_TerranovaHesSACIntegration.ascx.resx" />
+	  <EmbeddedResource Include="..\..\src\MDM\Modules\App_LocalResources\mConfigTab2_MASOPEVS_MassiveOperation.ascx.resx" Link="ExternalResources\mConfigTab2_MASOPEVS_MassiveOperation.ascx.resx" />
+	  <EmbeddedResource Include="..\..\src\MDM\Modules\App_LocalResources\mConfigTab2_MCDOPEVS_SupplyPointDataOperation.ascx.resx" Link="ExternalResources\mConfigTab2_MCDOPEVS_SupplyPointDataOperation.ascx.resx" />
+	  <EmbeddedResource Include="..\..\src\MDM\Modules\App_LocalResources\mConfigTab2_MEASVS_Measurement.ascx.resx" Link="ExternalResources\mConfigTab2_MEASVS_Measurement.ascx.resx" />
+	  <EmbeddedResource Include="..\..\src\MDM\Modules\App_LocalResources\mConfigTab2_MSFMGTVS_MasterfilesManagement.ascx.resx" Link="ExternalResources\mConfigTab2_MSFMGTVS_MasterfilesManagement.ascx.resx" />
+	  <EmbeddedResource Include="..\..\src\MDM\Modules\App_LocalResources\mConfigTab2_RETIEVS_RetiEnergia.ascx.resx" Link="ExternalResources\mConfigTab2_RETIEVS_RetiEnergia.ascx.resx" />
+	  <EmbeddedResource Include="..\..\src\MDM\Modules\App_LocalResources\mConfigTab2_TLMNGVS_Telemanagement.ascx.resx" Link="ExternalResources\mConfigTab2_TLMNGVS_Telemanagement.ascx.resx" />
+	  <EmbeddedResource Include="..\..\src\MDM\Modules\App_LocalResources\mConfigTab2_TMOBVS_TAMMMobile.ascx.resx" Link="ExternalResources\mConfigTab2_TMOBVS_TAMMMobile.ascx.resx" />
+	  <EmbeddedResource Include="..\..\src\MDM\Modules\App_LocalResources\mConfigTab2_ATLMFCVS_MasterfilesCommands.ascx.resx" Link="ExternalResources\mConfigTab2_ATLMFCVS_MasterfilesCommands.ascx.resx" />
+	  <EmbeddedResource Include="..\..\src\MDM\Modules\App_LocalResources\mConfigTab2_QUEUEVS_Queues.ascx.resx" Link="ExternalResources\mConfigTab2_QUEUEVS_Queues.ascx.resx" />
+	  <EmbeddedResource Include="..\..\src\MDM\Modules\App_LocalResources\mConfigTab2_ZECMFCVS_MasterfilesCommands.ascx.resx" Link="ExternalResources\mConfigTab2_ZECMFCVS_MasterfilesCommands.ascx.resx" />
+	  <EmbeddedResource Include="..\..\src\MDM\Modules\App_LocalResources\mConfigTab2_RETIAMVS_TerranovaTammIntegration.ascx.resx" Link="ExternalResources\mConfigTab2_RETIAMVS_TerranovaTammIntegration.ascx.resx" />
+	  <EmbeddedResource Include="..\..\src\MDM\Modules\App_LocalResources\mConfigTab2_IBMMFCVS_MasterfilesCommands.ascx.resx" Link="ExternalResources\mConfigTab2_IBMMFCVS_MasterfilesCommands.ascx.resx" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Moq" Version="4.18.2" />
+		<PackageReference Include="NSubstitute" Version="4.3.0" />
+
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+		<PackageReference Include="Terranova.EIP.Model" Version="6.2.0" />
+		<PackageReference Include="Unity.Abstractions" Version="5.11.7" />
+		<PackageReference Include="Unity.Container" Version="5.11.11" />
+		<PackageReference Include="xunit" Version="2.8.1" />
+		<PackageReference Include="xunit.runner.msbuild" Version="2.4.2">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+		<PackageReference Include="xunit.runner.visualstudio" Version="2.4.5">
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+			<PrivateAssets>all</PrivateAssets>
+		</PackageReference>
+		<PackageReference Include="XunitXml.TestLogger" Version="3.0.70" />
+		<PackageReference Include="coverlet.collector" Version="3.2.0">
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+			<PrivateAssets>all</PrivateAssets>
+		</PackageReference>
+		<PackageReference Include="coverlet.msbuild" Version="3.2.0">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+	</ItemGroup>
+	<ItemGroup>
+		<Reference Include="MDMM_MDMMisura_Domain">
+		  <HintPath>..\..\lib\net46\MDMM_MDMMisura_Domain.dll</HintPath>
+		</Reference>
+		<Reference Include="WebLogic.Messaging">
+			<HintPath>..\..\lib\net46\WebLogic.Messaging.dll</HintPath>
+		</Reference>
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\..\src\Integration\MDM.Integration.Common.Abstractions\MDM.Integration.Common.Abstractions.csproj" />
+		<ProjectReference Include="..\..\src\Integration\MDM.Integration.Erp.Abstractions\MDM.Integration.Erp.Abstractions.csproj" />
+		<ProjectReference Include="..\..\src\Integration\MDM.Integration.TammMobile.Abstractions\MDM.Integration.TammMobile.Abstractions.csproj" />
+		<ProjectReference Include="..\..\src\MDM.Abstractions\MDM.Abstractions.csproj" />
+		<ProjectReference Include="..\..\src\MDM.BL\MDM.BL.csproj" />
+		<ProjectReference Include="..\..\src\MDM.DAL\MDM.DAL.csproj" />
+		<ProjectReference Include="..\..\src\MDM\MDM.csproj" />
+		<ProjectReference Include="..\..\src\Tools\jmsClient\jmsClient.csproj" />
+		<ProjectReference Include="..\MDM.Tests.SampleData\Terranova.EIP.Plugin.MDM.Tests.SampleData.csproj" />
+		<ProjectReference Include="..\..\..\..\..\CrossPlatform.Core\src\Data.SqlServer\Terranova.CrossPlatform.Core.Data.SqlServer.csproj" />
+		<ProjectReference Include="..\..\..\..\..\CrossPlatform.WebApi\src\WebApi\Terranova.WebApi.csproj" />
+	</ItemGroup>
+	<ItemGroup>
+	  <Folder Include="SecurityKeysResources\" />
+	</ItemGroup>
+
+</Project>

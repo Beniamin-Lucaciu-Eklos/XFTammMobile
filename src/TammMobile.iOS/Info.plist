@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>UIDeviceFamily</key>
+	<array>
+		<integer>1</integer>
+		<integer>2</integer>
+	</array>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+	<key>MinimumOSVersion</key>
+	<string>10</string>
+	<key>CFBundleDisplayName</key>
+	<string>TammMobile</string>
+	<key>CFBundleIdentifier</key>
+	<string>eu.terranovasoftware.tammmobile</string>
+	<key>XSAppIconAssets</key>
+	<string>Assets.xcassets/TammIcon.appiconset</string>
+	<key>UILaunchStoryboardName</key>
+	<string>LaunchScreen</string>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+	</dict>
+	<key>UIUserInterfaceStyle</key>
+	<string>Light</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>This is needed to communicate with external device</string>
+	<key>NSBluetoothPeripheralUsageDescription</key>
+	<string>This is needed to communicate with external device</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>bluetooth-central</string>
+		<string>bluetooth-peripheral</string>
+	</array>
+	<key>UISupportsDocumentBrowser</key>
+	<true/>
+	<key>CFBundleShortVersionString</key>
+	<string>4.2.11</string>
+	<key>CFBundleVersion</key>
+	<string>251</string>
+	<key>UIRequiresFullScreen</key>
+	<true/>
+</dict>
+</plist>

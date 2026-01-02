@@ -1,0 +1,88 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Frame xmlns="http://xamarin.com/schemas/2014/forms" 
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:d="http://xamarin.com/schemas/2014/forms/design"
+       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+       xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+       mc:Ignorable="d" 
+       Margin="0"
+       CornerRadius="8"
+       Padding="12"
+       HorizontalOptions="FillAndExpand"
+       HasShadow="True" 
+       x:Name="_self"
+       d:BackgroundColor="{DynamicResource DataReadingCardDesignBackgroundColor}"
+       x:Class="TammMobile.Views.Cards.Gas.Read.Gateway.GatewayCurrentSessionDownloadedDataCardViewFrame">
+
+    <Frame.Resources>
+        <Style x:Key="dateTimeLabelStyle" TargetType="Label">
+            <Setter Property="FontSize" Value="Small" />
+            <Setter Property="FontAttributes" Value="Italic" />
+            <Setter Property="HorizontalOptions" Value="Start"/>
+            <Setter Property="LineBreakMode" Value="TailTruncation" />
+            <Setter Property="TextColor" Value="{DynamicResource CommandBarDisabledColor}" />
+        </Style>
+    </Frame.Resources>
+    <Grid
+        ColumnSpacing="12"
+        ColumnDefinitions="40,*,40">
+        <BoxView
+            BindingContext="{x:Reference _self}"
+            HeightRequest="40"
+            WidthRequest="40"
+            CornerRadius="20"
+            BackgroundColor="{Binding CounterBackgroundColor}"/>
+        <Label
+            BindingContext="{x:Reference _self}"
+            VerticalOptions="Center"
+            HorizontalOptions="Center"
+            TextColor="{DynamicResource CommandButtonOnSecondaryColor}"
+            FontSize="Small"
+            Text="{Binding Title}"
+            d:Text="6"/>
+        <StackLayout
+            BindingContext="{x:Reference _self}"
+            Orientation="Vertical"
+            VerticalOptions="Center"
+            Spacing="0"
+            Grid.Column="1">
+            <Label
+                TextColor="{DynamicResource DarkColor}"
+                Text="{Binding SubTitle}"
+                FontSize="Small"
+                 d:Text="Eventi"/>
+            <Label
+                Style="{StaticResource dateTimeLabelStyle}"
+                Text="{Binding DateTimeAsString}"
+                 d:Text="al 23/01/2020 17.06.22"/>
+        </StackLayout>
+        <Label
+            Grid.Column="2"
+            BindingContext="{x:Reference _self}" 
+            IsVisible="{Binding IsSearchVisible}"
+            Text="{x:Static r:TrnIconFont.Search}"  
+            Style="{DynamicResource LabelIconStyle}"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Center"
+                                    FontSize="24">
+            <Label.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding CommandSearch}" />
+            </Label.GestureRecognizers>
+        </Label>
+
+        <Label
+            Grid.Column="2"
+            BindingContext="{x:Reference _self}" 
+            IsVisible="{Binding IsDownloadVisible}"
+            Text="{x:Static r:TrnIconFont.ArrowDownload}"  
+            Style="{DynamicResource LabelIconStyle}"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Center"
+                                    FontSize="24">
+            <Label.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding CommandDownload}" />
+            </Label.GestureRecognizers>
+        </Label>
+    </Grid>
+   
+</Frame>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Root signature="{B9D9273E-7266-43E0-BF02-97F168593604}" version="14.0">
+	<TestData Description="" Key="{A467C153-CCA4-4F80-8A27-0BBDCDD4E178}" Type="{79147B28-EE20-4294-B773-1D3787FBF37B}">
+		<Data>
+			<Extenders>
+				<NodeBitmaps />
+			</Extenders>
+		</Data>
+	</TestData>
+	<Variables Version="4" Key="{E91FAE8F-3122-4E9E-9C83-127EBA870A32}">
+		<Items>
+			<Variable Name="VarAlineamentoHesCreazione" Type="Table" Local="False">
+				<DefValue RowCount="3" ColumnCount="2">
+					<Columns />
+					<Row No="0" Cell0="1" Cell1="1" />
+					<Row No="1" Cell0="1" Cell1="1" />
+					<Row No="2" Cell0="1" Cell1="1" />
+				</DefValue>
+			</Variable>
+		</Items>
+	</Variables>
+	<Parameters Key="{FA6F8E69-C626-478E-BEC1-0430C0817880}" />
+</Root>

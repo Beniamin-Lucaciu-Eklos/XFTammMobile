@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:to="http://twobeat.enel.com/publishcmo/types/1.0" targetNamespace="http://twobeat.enel.com/publishcmo/types/1.0" elementFormDefault="qualified" attributeFormDefault="unqualified">
+	<xs:attribute name="responseListIdentifier">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="36"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>	
+	<xs:attribute name="itemId">
+		<xs:simpleType>
+			<xs:restriction base="xs:long"/>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="replyId">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="36"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="company">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:pattern value="[a-zA-Z0-9_ ]{1,16}"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>	
+	<xs:attribute name="result">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:enumeration value="OK"/>
+				<xs:enumeration value="FAILED"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+    <xs:attribute name = "errorCode">
+        <xs:simpleType>
+            <xs:restriction base = "xs:string">
+                <xs:length value = "4"/>
+            </xs:restriction>
+        </xs:simpleType>
+    </xs:attribute>
+	<xs:attribute name="errorReason" type="xs:string"/>
+	<xs:attribute name="numberOfRecords" type="xs:int"/>	
+	<xs:attribute name="currentDate" type="xs:dateTime"/>	
+	<xs:attribute name="timestamp" type="xs:dateTime"/>		
+	<xs:attribute name="commissioningDate" type="xs:dateTime"/>		
+	<xs:attribute name="meterSerialNumber" type="xs:string" />
+	<xs:attribute name="workOrderTypeCode">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="8" />
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="supplyPointId">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:pattern value="[A-Z0-9]{1,32}" />
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="status">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="4" />
+				<xs:enumeration value="INS" />
+				<xs:enumeration value="RUN" />
+				<xs:enumeration value="EXE" />
+				<xs:enumeration value="ERR" />
+				<xs:enumeration value="CANC" />
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="normalStatusWord">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:pattern value="([0-1]{32})|([0-1]{16})" />
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="extendedStatusWord">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:pattern value="([0-1]{32})|([0-1]{16})" />
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="executionDate" type="xs:dateTime" />
+	<xs:attribute name="executionStatus">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:length value="1" />
+				<xs:enumeration value="O" />
+				<xs:enumeration value="K" />
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="partialProgramming" type="xs:boolean" />
+	<xs:attribute name="billingDate" type="xs:dateTime" />
+	<xs:attribute name="t1" type="xs:double" />
+	<xs:attribute name="t2" type="xs:double" />
+	<xs:attribute name="t3" type="xs:double" />
+	<xs:attribute name="t4" type="xs:double" />
+	<xs:attribute name="t5" type="xs:double" />
+	<xs:attribute name="t6" type="xs:double" />
+	<xs:attribute name="total" type="xs:double" />
+	<xs:attribute name="max" type="xs:double" />
+	<xs:attribute name="t1Date" type="xs:dateTime" />
+	<xs:attribute name="t2Date" type="xs:dateTime" />
+	<xs:attribute name="t3Date" type="xs:dateTime" />
+	<xs:attribute name="t4Date" type="xs:dateTime" />
+	<xs:attribute name="t5Date" type="xs:dateTime" />
+	<xs:attribute name="t6Date" type="xs:dateTime" />
+	<xs:attribute name="maxDate" type="xs:dateTime" />
+	<xs:element name="publishCmoList">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="publishCmo"
+					maxOccurs="unbounded">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="billingData" minOccurs="0">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="importedActive">
+											<xs:complexType>
+												<xs:attribute ref="to:t1" />
+												<xs:attribute ref="to:t2" />
+												<xs:attribute ref="to:t3" />
+												<xs:attribute ref="to:t4" />
+												<xs:attribute ref="to:t5" />
+												<xs:attribute ref="to:t6" />
+												<xs:attribute ref="to:total" />
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="importedReactive" minOccurs="0">
+											<xs:complexType>
+												<xs:attribute ref="to:t1" />
+												<xs:attribute ref="to:t2" />
+												<xs:attribute ref="to:t3" />
+												<xs:attribute ref="to:t4" />
+												<xs:attribute ref="to:t5" />
+												<xs:attribute ref="to:t6" />
+												<xs:attribute ref="to:total" />
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="importedReactiveCapacitive"
+											minOccurs="0">
+											<xs:complexType>
+												<xs:attribute ref="to:t1" />
+												<xs:attribute ref="to:t2" />
+												<xs:attribute ref="to:t3" />
+												<xs:attribute ref="to:t4" />
+												<xs:attribute ref="to:t5" />
+												<xs:attribute ref="to:t6" />
+												<xs:attribute ref="to:total" />
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="importedReactiveInductive"
+											minOccurs="0">
+											<xs:complexType>
+												<xs:attribute ref="to:t1" />
+												<xs:attribute ref="to:t2" />
+												<xs:attribute ref="to:t3" />
+												<xs:attribute ref="to:t4" />
+												<xs:attribute ref="to:t5" />
+												<xs:attribute ref="to:t6" />
+												<xs:attribute ref="to:total" />
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="importedMaxPower" minOccurs="0">
+											<xs:complexType>
+												<xs:attribute ref="to:t1" />
+												<xs:attribute ref="to:t2" />
+												<xs:attribute ref="to:t3" />
+												<xs:attribute ref="to:t4" />
+												<xs:attribute ref="to:t5" />
+												<xs:attribute ref="to:t6" />
+												<xs:attribute ref="to:max" />
+												<xs:attribute ref="to:t1Date" />
+												<xs:attribute ref="to:t2Date" />
+												<xs:attribute ref="to:t3Date" />
+												<xs:attribute ref="to:t4Date" />
+												<xs:attribute ref="to:t5Date" />
+												<xs:attribute ref="to:t6Date" />
+												<xs:attribute ref="to:maxDate" />
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="exportedActive" minOccurs="0">
+											<xs:complexType>
+												<xs:attribute ref="to:t1" />
+												<xs:attribute ref="to:t2" />
+												<xs:attribute ref="to:t3" />
+												<xs:attribute ref="to:t4" />
+												<xs:attribute ref="to:t5" />
+												<xs:attribute ref="to:t6" />
+												<xs:attribute ref="to:total" />
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="exportedReactive" minOccurs="0">
+											<xs:complexType>
+												<xs:attribute ref="to:t1" />
+												<xs:attribute ref="to:t2" />
+												<xs:attribute ref="to:t3" />
+												<xs:attribute ref="to:t4" />
+												<xs:attribute ref="to:t5" />
+												<xs:attribute ref="to:t6" />
+												<xs:attribute ref="to:total" />
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="exportedReactiveCapacitive"
+											minOccurs="0">
+											<xs:complexType>
+												<xs:attribute ref="to:t1" />
+												<xs:attribute ref="to:t2" />
+												<xs:attribute ref="to:t3" />
+												<xs:attribute ref="to:t4" />
+												<xs:attribute ref="to:t5" />
+												<xs:attribute ref="to:t6" />
+												<xs:attribute ref="to:total" />
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="exportedReactiveInductive"
+											minOccurs="0">
+											<xs:complexType>
+												<xs:attribute ref="to:t1" />
+												<xs:attribute ref="to:t2" />
+												<xs:attribute ref="to:t3" />
+												<xs:attribute ref="to:t4" />
+												<xs:attribute ref="to:t5" />
+												<xs:attribute ref="to:t6" />
+												<xs:attribute ref="to:total" />
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="exportedMaxPower" minOccurs="0">
+											<xs:complexType>
+												<xs:attribute ref="to:t1" />
+												<xs:attribute ref="to:t2" />
+												<xs:attribute ref="to:t3" />
+												<xs:attribute ref="to:t4" />
+												<xs:attribute ref="to:t5" />
+												<xs:attribute ref="to:t6" />
+												<xs:attribute ref="to:max" />
+												<xs:attribute ref="to:t1Date" />
+												<xs:attribute ref="to:t2Date" />
+												<xs:attribute ref="to:t3Date" />
+												<xs:attribute ref="to:t4Date" />
+												<xs:attribute ref="to:t5Date" />
+												<xs:attribute ref="to:t6Date" />
+												<xs:attribute ref="to:maxDate" />
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+									<xs:attribute ref="to:billingDate" />
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+						<xs:attribute ref="to:replyId" use="required"/>
+						<xs:attribute ref="to:itemId" use="required"/>
+						<xs:attribute ref="to:result" use="required"/>
+						<xs:attribute ref="to:errorCode" use="optional"/>
+						<xs:attribute ref="to:errorReason" use="optional"/>	
+						<xs:attribute ref="to:timestamp" use="required"/>	
+						<xs:attribute ref="to:workOrderTypeCode" use="required" />
+						<xs:attribute ref="to:supplyPointId" use="required" />
+						<xs:attribute ref="to:status" use="required" />
+						<xs:attribute ref="to:normalStatusWord" use="optional" />
+						<xs:attribute ref="to:extendedStatusWord" use="optional" />
+						<xs:attribute ref="to:executionDate" use="required" />
+						<xs:attribute ref="to:executionStatus" use="required" />
+						<xs:attribute ref="to:meterSerialNumber" use="required" />
+						<xs:attribute ref="to:partialProgramming" use="optional" />
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+			<xs:attribute ref="to:responseListIdentifier" use="required"/>
+			<xs:attribute ref="to:numberOfRecords" use="required"/>
+			<xs:attribute ref="to:currentDate" use="required"/>
+			<xs:attribute ref="to:company" use="optional"/> 
+		</xs:complexType>
+		<xs:unique name="itemId">
+			<xs:selector xpath="to:publishCmo" />
+			<xs:field xpath="@to:itemId" />
+		</xs:unique>
+	</xs:element>
+</xs:schema>

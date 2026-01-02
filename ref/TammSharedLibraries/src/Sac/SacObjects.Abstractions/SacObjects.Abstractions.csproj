@@ -1,0 +1,32 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!-- ProjectGuid is a requirement for some tools -->
+		<ProjectGuid>{988E368A-6D8E-4933-AB81-207B1FE440B3}</ProjectGuid>
+		<TargetFramework>netstandard2.0</TargetFramework>
+		<RootNamespace>SACObjects.Abstractions</RootNamespace>
+		<Description>SacObjects Abstractions</Description>
+		<ApplicationIcon>Tamm-Logo-Symbol.ico</ApplicationIcon>
+		<PackageIcon>Tamm-Logo-Symbol.png</PackageIcon>
+		<PackageIconUrl>http://nuget.twsfi.local/images/Tamm-Logo-Symbol.png</PackageIconUrl>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="protobuf-net" Version="3.2.52" />
+		<PackageReference Include="System.Configuration.ConfigurationManager" Version="9.0.0" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="..\..\..\images\Tamm-Logo-Symbol.png">
+			<Pack>True</Pack>
+			<PackagePath></PackagePath>
+		</None>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\..\..\..\CrossPlatform.Core\src\Abstractions\Terranova.CrossPlatform.Core.Abstractions.csproj" />
+	  <ProjectReference Include="..\..\..\..\CrossPlatform.Core\src\Core\Terranova.CrossPlatform.Core.csproj" />
+	  <ProjectReference Include="..\..\..\..\CrossPlatform.Core\src\Diagnostics.TUFramework\Terranova.CrossPlatform.Core.Diagnostics.TUFramework.csproj" />
+	  <ProjectReference Include="..\..\Abstractions\Terranova.Tamm.Abstractions.csproj" />
+	</ItemGroup>
+</Project>

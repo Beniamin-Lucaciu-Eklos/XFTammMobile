@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<StackLayout xmlns="http://xamarin.com/schemas/2014/forms" 
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Spacing="{DynamicResource DefaultItemSpacing}"
+             xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+             xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+             xmlns:wcGME="clr-namespace:TammMobile.Views.Cards.Electric.GME"
+             BindingContext="{Binding LoggerSettingsCewePrometer}"
+             x:Class="TammMobile.Views.Cards.Electric.GME.GMELoggerSettingsCewePrometerWrite">
+
+    <c:TrnValidatedPicker Header="{x:Static ResClient:Resources.Devices_GME_LoggerPeriod}"
+                          ItemsSource="{Binding LoggerPeriods}"
+                          SelectedItem="{Binding SelectedLoggerPeriod}"
+                          ValidationPath="SelectedLoggerPeriod"/>
+
+    <c:TrnValidatedPicker Header="{x:Static ResClient:Resources.Devices_GME_LoggerChannelCount}"
+                          ItemsSource="{Binding LoggerChannelCounts}"
+                          SelectedItem="{Binding SelectedLoggerChannelCount}"
+                          ValidationPath="SelectedLoggerChannelCount"/>
+
+    <Label Text="{x:Static ResClient:Resources.Devices_GME_LoggerChannelSettings1}"
+           Style="{DynamicResource FormLabelStyle}"/>
+    <wcGME:GMELoggerSettingsSingleChannelCewePrometerWrite BindingContext="{Binding LoggerChannelSettings1}"/>
+
+    <Label Text="{x:Static ResClient:Resources.Devices_GME_LoggerChannelSettings2}"
+           Style="{DynamicResource FormLabelStyle}"/>
+    <wcGME:GMELoggerSettingsSingleChannelCewePrometerWrite BindingContext="{Binding LoggerChannelSettings2}"/>
+    
+    <Label Text="{x:Static ResClient:Resources.Devices_GME_LoggerChannelSettings3}"
+           Style="{DynamicResource FormLabelStyle}"/>
+    <wcGME:GMELoggerSettingsSingleChannelCewePrometerWrite BindingContext="{Binding LoggerChannelSettings3}"/>
+
+    <Label Text="{x:Static ResClient:Resources.Devices_GME_LoggerChannelSettings4}"
+           Style="{DynamicResource FormLabelStyle}"/>
+    <wcGME:GMELoggerSettingsSingleChannelCewePrometerWrite BindingContext="{Binding LoggerChannelSettings4}"/>
+    
+    <Label Text="{x:Static ResClient:Resources.Devices_GME_LoggerChannelSettings5}"
+           Style="{DynamicResource FormLabelStyle}"/>
+    <wcGME:GMELoggerSettingsSingleChannelCewePrometerWrite BindingContext="{Binding LoggerChannelSettings5}"/>
+
+    <Label Text="{x:Static ResClient:Resources.Devices_GME_LoggerChannelSettings6}"
+           Style="{DynamicResource FormLabelStyle}"/>
+    <wcGME:GMELoggerSettingsSingleChannelCewePrometerWrite BindingContext="{Binding LoggerChannelSettings6}"/>
+
+    <Label Text="{x:Static ResClient:Resources.Devices_GME_LoggerChannelSettings7}"
+           Style="{DynamicResource FormLabelStyle}"/>
+    <wcGME:GMELoggerSettingsSingleChannelCewePrometerWrite BindingContext="{Binding LoggerChannelSettings7}"/>
+
+    <Label Text="{x:Static ResClient:Resources.Devices_GME_LoggerChannelSettings8}"
+           Style="{DynamicResource FormLabelStyle}"/>
+    <wcGME:GMELoggerSettingsSingleChannelCewePrometerWrite BindingContext="{Binding LoggerChannelSettings8}"/>
+
+    <Label Text="{x:Static ResClient:Resources.Devices_GME_LoggerChannelSettings9}"
+           Style="{DynamicResource FormLabelStyle}"/>
+    <wcGME:GMELoggerSettingsSingleChannelCewePrometerWrite BindingContext="{Binding LoggerChannelSettings9}"/>
+
+    <Label Text="{x:Static ResClient:Resources.Devices_GME_LoggerChannelSettings10}"
+           Style="{DynamicResource FormLabelStyle}"/>
+    <wcGME:GMELoggerSettingsSingleChannelCewePrometerWrite BindingContext="{Binding LoggerChannelSettings10}"/>
+</StackLayout>

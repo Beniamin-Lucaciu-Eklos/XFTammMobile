@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:to="http://twobeat.enel.com/enterloadprofile/types/1.0" targetNamespace="http://twobeat.enel.com/enterloadprofile/types/1.0" elementFormDefault="qualified" attributeFormDefault="unqualified">
+	<xs:attribute name="requestListIdentifier">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="36"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="company">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:pattern value="[a-zA-Z0-9_ ]{1,16}"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="requestId">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="36"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="itemId">
+		<xs:simpleType>
+			<xs:restriction base="xs:long"/>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="supplyPointId">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:pattern value="[A-Z0-9]{1,32}"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="startDate" type="xs:dateTime"/>
+	<xs:attribute name="endDate" type="xs:dateTime"/>
+	<xs:attribute name="type">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:enumeration value="A1"/>
+				<xs:enumeration value="A2"/>
+				<xs:enumeration value="R1"/>
+				<xs:enumeration value="R2"/>
+				<xs:enumeration value="R3"/>
+				<xs:enumeration value="R4"/>
+				<xs:enumeration value="D1"/>
+				<xs:enumeration value="D2"/>
+				<xs:enumeration value="D3"/>
+				<xs:enumeration value="D4"/>
+				<xs:enumeration value="D5"/>
+				<xs:enumeration value="D6"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:element name="enterLpRequestList">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="enterLpRequest" maxOccurs="unbounded">
+					<xs:complexType>	
+						<xs:sequence>
+							<xs:element name="energyType" maxOccurs="12">
+								<xs:complexType>
+									<xs:attribute ref="to:type" use="required"/>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>					
+						<xs:attribute ref="to:requestId" use="required"/>
+						<xs:attribute ref="to:itemId" use="required"/>
+						<xs:attribute ref="to:supplyPointId" use="required"/>
+						<xs:attribute ref="to:startDate" use="required"/>
+						<xs:attribute ref="to:endDate" use="required"/>
+					</xs:complexType>
+					<xs:unique name="iEnergyType">
+						<xs:selector xpath="to:energyType"/>
+						<xs:field xpath="@to:type"/>
+					</xs:unique>
+				</xs:element>
+			</xs:sequence>
+			<xs:attribute ref="to:requestListIdentifier" use="required"/>
+			<xs:attribute ref="to:company" use="optional"/>
+		</xs:complexType>
+		<xs:unique name="iLpoItemId">
+			<xs:selector xpath="to:enterLpRequest"/>
+			<xs:field xpath="@to:itemId"/>
+		</xs:unique>
+	</xs:element>
+</xs:schema>

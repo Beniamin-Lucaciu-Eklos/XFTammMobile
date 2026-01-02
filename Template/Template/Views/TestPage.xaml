@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<p:TrnContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Terranova.CrossPlatform.Mobile.Template.Views.TestPage"
+             xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+                   xmlns:p="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views;assembly=Terranova.CrossPlatform.Mobile.Core"
+             xmlns:ResClient="clr-namespace:Terranova.CrossPlatform.Mobile.Template.Resx"
+             x:Name="_page"
+              xmlns:ios="clr-namespace:Xamarin.Forms.PlatformConfiguration.iOSSpecific;assembly=Xamarin.Forms.Core"
+              xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+            xmlns:helpers="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Helpers;assembly=Terranova.CrossPlatform.Mobile.Core"
+             ios:Page.UseSafeArea="true"
+                   Style="{DynamicResource PageStyle}">
+
+    <c:TrnTab  Margin="0, 15, 0, 0">
+        <c:TrnTabItem Header="TAB 1"  Padding="8,12,8,12">
+            <StackLayout>
+                <c:TrnCard
+                    Margin="12"
+                    HeaderCaption="{x:Static ResClient:AppResources.General_DeviceSettings}"
+                   HeaderSymbol="{x:Static r:TrnIconFont.BatteryAlert}" >
+                    <StackLayout Spacing="{DynamicResource DefaultItemSpacing}"
+                                    Padding="{DynamicResource DefaultMarginSize}"
+                                     BindingContext="{Binding BindingContext, Source={x:Reference _page}}">
+                        <c:TrnValidatedEntry Header="{x:Static ResClient:AppResources.General_UserName}"
+                                                   Text="{Binding UserName}"
+                                                   ValidationPath="UserName" />
+
+                        <c:TrnValidatedEntry Header="{x:Static ResClient:AppResources.General_Password}"
+                                                   Text="{Binding Password}"
+                                                   ValidationPath="Password" 
+                                                   IsPassword="true"/>
+
+                        <c:TrnValidatedPicker Header="PickerTest" ItemsSource="{Binding ModelDataSource}"
+                                      SelectedItem="{Binding SelectedModel}"                                      
+                                      ValidationPath="SelectedModel"/>
+
+                    </StackLayout>
+                </c:TrnCard>
+            </StackLayout>
+        
+         
+        </c:TrnTabItem>
+        <c:TrnTabItem Header="TAB 2" 
+                      Padding="8,12,8,12" >
+            <StackLayout>
+                <c:TrnCard 
+                Margin="12"
+                HeaderCaption="{x:Static ResClient:AppResources.General_DeviceSettings}"
+                HeaderSymbol="{x:Static r:TrnIconFont.Settings}" >
+
+                </c:TrnCard>
+            </StackLayout>
+          
+        </c:TrnTabItem>
+    </c:TrnTab>
+</p:TrnContentPage>

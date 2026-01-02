@@ -1,0 +1,149 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!-- ProjectGuid is a requirement for some tools -->
+		<ProjectGuid>{E8551142-C01E-48B4-8E40-499C27BADED7}</ProjectGuid>
+		<Description>MDM DAL</Description>
+		<Authors>Terranova USI 5 - USI 6</Authors>
+		<Company>Terranova S.r.l.</Company>
+		<TargetFramework>net472</TargetFramework>
+		<RootNamespace>Terranova.EIP.Plugin.MDM.DAL</RootNamespace>
+		<Product>Terranova.EIP.MDM.DAL</Product>
+		<ApplicationIcon>Mdm-logo-symbol.ico</ApplicationIcon>
+		<PackageIcon>Mdm-logo-symbol.png</PackageIcon>
+		<PackageIconUrl>http://nuget.twsfi.local/images/Mdm-logo-symbol.png</PackageIconUrl>
+		<Configurations>Debug;Release;Debug_Test_Features</Configurations>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug_Test_Features|AnyCPU'">
+	  <DefineConstants>$(DefineConstants);DEBUG</DefineConstants>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Compile Remove="ORM\M_xLPQx\M_ILPQDB.cs" />
+		<Compile Remove="ORM\M_MMUEX\M_MMUEX_VCHECK.cs" />
+	</ItemGroup>
+	<ItemGroup>
+		<None Remove="JMS\EnelTwoBeat\Processes\EnterLowVoltageNetwork\EnterLVNRequest1.2.xsd" />
+		<None Remove="JMS\EnelTwoBeat\Processes\EnterLowVoltageNetwork\EnterLVNResponse1.2.xsd" />
+		<None Remove="JMS\EnelTwoBeat\Processes\EnterMeter\EnterMeterRequest1.3.xsd" />
+		<None Remove="JMS\EnelTwoBeat\Processes\EnterMeter\EnterMeterRequest1.4.xsd" />
+		<None Remove="JMS\EnelTwoBeat\Processes\EnterMeter\EnterMeterResponse1.3.xsd" />
+		<None Remove="JMS\EnelTwoBeat\Processes\EnterMeter\EnterMeterResponse1.4.xsd" />
+		<None Remove="JMS\EnelTwoBeat\Processes\EnterVvro\EnterVvroRequest1.1.xsd" />
+		<None Remove="JMS\EnelTwoBeat\Processes\EnterVvro\EnterVvroRequest1.2.xsd" />
+		<None Remove="JMS\EnelTwoBeat\Processes\EnterVvro\EnterVvroResponse1.1.xsd" />
+		<None Remove="JMS\EnelTwoBeat\Processes\EnterVvro\EnterVvroResponse1.2.xsd" />
+		<None Remove="JMS\EnelTwoBeat\Processes\PublishCustomerManagementOrder\PublishCMO1.1.xsd" />
+		<None Remove="JMS\EnelTwoBeat\Processes\PublishLoadProfile\PublishLP1.1.xsd" />
+		<None Remove="JMS\EnelTwoBeat\Processes\PublishViro\PublishViro1.1.xsd" />
+		<None Remove="JMS\EnelTwoBeat\Processes\PublishVvro\PublishVvro1.1.xsd" />
+		<None Remove="Queues\StandardIntegration\Electric\WorkOrders\CustomerManagementOrders\CustomerManagementOrderRequest-1.1.xsd" />
+		<None Remove="WebServiceClients\EnelTwoBeat\WriteMeterRegisters\WriteMeterRegisters1.0.xsd" />
+	</ItemGroup>
+	<ItemGroup>
+		<Reference Include="MDMM_MDMMisura_Domain">
+			<HintPath>..\..\lib\net46\MDMM_MDMMisura_Domain.dll</HintPath>
+		</Reference>
+		<Reference Include="System.ServiceModel" />
+		<Reference Include="WebLogic.Messaging">
+			<HintPath>..\..\lib\net46\WebLogic.Messaging.dll</HintPath>
+		</Reference>
+	</ItemGroup>
+	<ItemGroup>
+		<WCFMetadataStorage Include="Service References\EnelTwoBeatQueryKeyService\" />
+		<WCFMetadataStorage Include="Service References\HesTerranova\" />
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\..\..\..\..\CrossPlatform.Core\src\Core.Wcf\Terranova.CrossPlatform.Core.Wcf.csproj" />
+		<ProjectReference Include="..\Integration\MDM.Integration.Common.Abstractions\MDM.Integration.Common.Abstractions.csproj" />
+		<ProjectReference Include="..\Integration\MDM.Integration.Erp.Abstractions\MDM.Integration.Erp.Abstractions.csproj" />
+		<ProjectReference Include="..\Integration\MDM.Integration.TammMobile.Abstractions\MDM.Integration.TammMobile.Abstractions.csproj" />
+		<ProjectReference Include="..\MDM.Abstractions\MDM.Abstractions.csproj" />
+		<ProjectReference Include="..\..\..\..\..\TranslationTier\TAMM.TranslationTier\TAMM.TranslationTier\TAMM.TranslationTier.csproj" />
+		<ProjectReference Include="..\..\..\..\..\CrossPlatform.WebApi\src\WebApi\Terranova.WebApi.csproj" />
+	</ItemGroup>
+	<ItemGroup>
+		<EmbeddedResource Include="JMS\EnelTwoBeat\Processes\EnterCustomerManagementOrder\EnterCMORequest.xsd" />
+		<EmbeddedResource Include="JMS\EnelTwoBeat\Processes\EnterCustomerManagementOrder\EnterCMOResponse.xsd" />
+		<EmbeddedResource Include="JMS\EnelTwoBeat\Processes\EnterCustomerManagementOrder\WorkOrderActivityCancellationRequest.xsd" />
+		<EmbeddedResource Include="JMS\EnelTwoBeat\Processes\EnterCustomerManagementOrder\WorkOrderActivityCancellationRequestReply.xsd" />
+		<EmbeddedResource Include="JMS\EnelTwoBeat\Processes\EnterLoadProfile\EnterLPRequest.xsd" />
+		<EmbeddedResource Include="JMS\EnelTwoBeat\Processes\EnterLoadProfile\EnterLPResponse.xsd" />
+		<EmbeddedResource Include="JMS\EnelTwoBeat\Processes\EnterLowVoltageNetwork\EnterLVNRequest1.2.xsd" />
+		<EmbeddedResource Include="JMS\EnelTwoBeat\Processes\EnterLowVoltageNetwork\EnterLVNResponse1.2.xsd" />
+		<EmbeddedResource Include="JMS\EnelTwoBeat\Processes\EnterMeter\EnterMeterRequest.xsd" />
+		<EmbeddedResource Include="JMS\EnelTwoBeat\Processes\EnterMeter\EnterMeterRequest1.3.xsd" />
+		<EmbeddedResource Include="JMS\EnelTwoBeat\Processes\EnterMeter\EnterMeterRequest1.4.xsd" />
+		<EmbeddedResource Include="JMS\EnelTwoBeat\Processes\EnterMeter\EnterMeterResponse.xsd" />
+		<EmbeddedResource Include="JMS\EnelTwoBeat\Processes\EnterMeter\EnterMeterResponse1.3.xsd" />
+		<EmbeddedResource Include="JMS\EnelTwoBeat\Processes\EnterMeter\EnterMeterResponse1.4.xsd" />
+		<EmbeddedResource Include="JMS\EnelTwoBeat\Processes\EnterRegisterReadingOrder\EnterRRORequest.xsd" />
+		<EmbeddedResource Include="JMS\EnelTwoBeat\Processes\EnterRegisterReadingOrder\EnterRROResponse.xsd" />
+		<EmbeddedResource Include="JMS\EnelTwoBeat\Processes\EnterVvro\EnterVvroRequest1.1.xsd" />
+		<EmbeddedResource Include="JMS\EnelTwoBeat\Processes\EnterVvro\EnterVvroRequest1.2.xsd" />
+		<EmbeddedResource Include="JMS\EnelTwoBeat\Processes\EnterVvro\EnterVvroResponse1.1.xsd" />
+		<EmbeddedResource Include="JMS\EnelTwoBeat\Processes\EnterVvro\EnterVvroResponse1.2.xsd" />
+		<EmbeddedResource Include="JMS\EnelTwoBeat\Processes\PublishCommissioning\PublishCommissioning.xsd" />
+		<EmbeddedResource Include="JMS\EnelTwoBeat\Processes\PublishCommissioning\PublishCommissioning1.1.xsd" />
+		<EmbeddedResource Include="JMS\EnelTwoBeat\Processes\PublishCustomerManagementOrder\PublishCMO.xsd" />
+		<EmbeddedResource Include="JMS\EnelTwoBeat\Processes\PublishCustomerManagementOrder\PublishCMO1.1.xsd" />
+		<EmbeddedResource Include="JMS\EnelTwoBeat\Processes\PublishLoadProfile\PublishLP.xsd" />
+		<EmbeddedResource Include="JMS\EnelTwoBeat\Processes\PublishLoadProfile\PublishLP1.1.xsd" />
+		<EmbeddedResource Include="JMS\EnelTwoBeat\Processes\PublishMeterChangeStatusWordEvent\PublishMeterChangeStatusWordEvent.xsd" />
+		<EmbeddedResource Include="JMS\EnelTwoBeat\Processes\PublishRegisterReadingOrder\PublishRRO.xsd" />
+		<EmbeddedResource Include="JMS\EnelTwoBeat\Processes\PublishDailyClosure\PublishDailyClosure.xsd" />
+		<EmbeddedResource Include="JMS\EnelTwoBeat\Processes\EnterCustomerManagementOrder\WorkOrderActivityExecutionRequest.xsd" />
+		<EmbeddedResource Include="JMS\EnelTwoBeat\Processes\EnterCustomerManagementOrder\WorkOrderActivityExecutionRequestReply.xsd" />
+		<EmbeddedResource Include="JMS\EnelTwoBeat\Processes\EnterLowVoltageNetwork\EnterLVNRequest.xsd" />
+		<EmbeddedResource Include="JMS\EnelTwoBeat\Processes\EnterLowVoltageNetwork\EnterLVNResponse.xsd" />
+		<EmbeddedResource Include="JMS\EnelTwoBeat\Processes\EnterViro\EnterViroRequest.xsd" />
+		<EmbeddedResource Include="JMS\EnelTwoBeat\Processes\EnterViro\EnterViroResponse.xsd" />
+		<EmbeddedResource Include="JMS\EnelTwoBeat\Processes\EnterVvro\EnterVvroRequest.xsd" />
+		<EmbeddedResource Include="JMS\EnelTwoBeat\Processes\EnterVvro\EnterVvroResponse.xsd" />
+		<EmbeddedResource Include="JMS\EnelTwoBeat\Processes\PublishViro\PublishViro.xsd" />
+		<EmbeddedResource Include="JMS\EnelTwoBeat\Processes\PublishViro\PublishViro1.1.xsd" />
+		<EmbeddedResource Include="JMS\EnelTwoBeat\Processes\PublishVvro\PublishVvro.xsd" />
+		<EmbeddedResource Include="JMS\EnelTwoBeat\Processes\PublishVvro\PublishVvro1.1.xsd" />
+		<EmbeddedResource Include="Queues\StandardIntegration\Electric\WorkOrders\CustomerManagementOrders\CustomerManagementOrderRequest-1.1.xsd" />
+		<EmbeddedResource Include="WebServiceClients\EnelTwoBeat\WriteMeterRegisters\WriteMeterRegisters1.0.xsd" />
+		<EmbeddedResource Include="Queues\StandardIntegration\Electric\Commissioning\CommissioningPublish-1.0.xsd" />
+		<EmbeddedResource Include="Queues\StandardIntegration\Electric\LowVoltageNetwork\Inventory\LowVoltageNetworkInventoryRequest-1.0.xsd" />
+		<EmbeddedResource Include="Queues\StandardIntegration\Electric\Masterfiles\Meters\MeterRequest-1.0.xsd" />
+		<EmbeddedResource Include="Queues\StandardIntegration\Electric\Masterfiles\Meters\MeterResponse-1.0.xsd" />
+		<EmbeddedResource Include="Queues\StandardIntegration\Electric\Masterfiles\OperationalUnits\OperationalUnitRequest-1.0.xsd" />
+		<EmbeddedResource Include="Queues\StandardIntegration\Electric\Masterfiles\OperationalUnits\OperationalUnitResponse-1.0.xsd" />
+		<EmbeddedResource Include="Queues\StandardIntegration\Electric\Masterfiles\Operators\OperatorRequest-1.0.xsd" />
+		<EmbeddedResource Include="Queues\StandardIntegration\Electric\Masterfiles\Operators\OperatorResponse-1.0.xsd" />
+		<EmbeddedResource Include="Queues\StandardIntegration\Electric\Masterfiles\SupplyPointMeterInventory\SupplyPointMeterInventoryRequest-1.0.xsd" />
+		<EmbeddedResource Include="Queues\StandardIntegration\Electric\Masterfiles\SupplyPointMeterInventory\SupplyPointMeterInventoryResponse-1.0.xsd" />
+		<EmbeddedResource Include="Queues\StandardIntegration\Electric\Masterfiles\SupplyPoints\SupplyPointRequest-1.0.xsd" />
+		<EmbeddedResource Include="Queues\StandardIntegration\Electric\Masterfiles\SupplyPoints\SupplyPointResponse-1.0.xsd" />
+		<EmbeddedResource Include="Queues\StandardIntegration\Electric\Measures\LoadProfiles\LoadProfilePublish-1.0.xsd" />
+		<EmbeddedResource Include="Queues\StandardIntegration\Electric\Measures\Readings\ReadingPublish-1.0.xsd" />
+		<EmbeddedResource Include="Queues\StandardIntegration\Electric\WorkOrders\CustomerManagementOrders\CustomerManagementOrderPublish-1.0.xsd" />
+		<EmbeddedResource Include="Queues\StandardIntegration\Electric\WorkOrders\CustomerManagementOrders\CustomerManagementOrderRequest-1.0.xsd" />
+		<EmbeddedResource Include="Queues\StandardIntegration\Electric\WorkOrders\CustomerManagementOrders\CustomerManagementOrderResponse-1.0.xsd" />
+		<EmbeddedResource Include="Queues\StandardIntegration\Electric\WorkOrders\ReadingOrders\ReadingOrderPublish-1.0.xsd" />
+		<EmbeddedResource Include="Queues\StandardIntegration\Electric\WorkOrders\ReadingOrders\ReadingOrderRequest-1.0.xsd" />
+		<EmbeddedResource Include="Queues\StandardIntegration\Electric\WorkOrders\ReadingOrders\ReadingOrderResponse-1.0.xsd" />
+		<EmbeddedResource Include="Queues\StandardIntegration\Electric\WorkOrders\UnplannedOrders\UnplannedOrderRequest-1.0.xsd" />
+		<EmbeddedResource Include="Queues\StandardIntegration\Electric\WorkOrders\UnplannedOrders\UnplannedOrderResponse-1.0.xsd" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="..\..\images\Mdm-logo-symbol.png">
+			<Pack>True</Pack>
+			<PackagePath></PackagePath>
+		</None>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <EmbeddedResource Include="Queues\StandardIntegration\Electric\LowVoltageNetwork\Inventory\LowVoltageNetworkInventoryResponse-1.0.xsd" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <PackageReference Include="DiskQueue" Version="1.7.0" />
+	  <PackageReference Include="RabbitMQ.Client" Version="6.8.1" />
+	</ItemGroup>
+</Project>

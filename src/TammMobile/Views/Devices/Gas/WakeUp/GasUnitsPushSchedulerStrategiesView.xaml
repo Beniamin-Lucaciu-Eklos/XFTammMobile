@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<StackLayout xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:views="clr-namespace:TammMobile.Views;assembly=TammMobile"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+             xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+             xmlns:devicesWakeUp="clr-namespace:TammMobile.Views.Devices.Gas.WakeUp"
+             xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+             xmlns:prism="http://prismlibrary.com"
+             Spacing="{DynamicResource DefaultItemSpacing}"
+             x:Class="TammMobile.Views.Devices.Gas.WakeUp.GasUnitsPushSchedulerStrategiesView">
+
+    <devicesWakeUp:GasPushSchedulerExecutionTimeView BindingContext="{Binding PushScheduler1ExecutionTime}"/>
+    <devicesWakeUp:GasPushSchedulerExecutionTimeView BindingContext="{Binding PushScheduler2ExecutionTime}"/>
+    <devicesWakeUp:GasPushSchedulerExecutionTimeView BindingContext="{Binding PushScheduler3ExecutionTime}"/>
+    <devicesWakeUp:GasPushSchedulerExecutionTimeView BindingContext="{Binding PushScheduler4ExecutionTime}"/>
+
+    <c:TrnValidatedNullableTimePicker Header="{x:Static ResClient:Resources.RandomAwakeningWindow}"
+                                      Time="{Binding RandomisationStartInterval}"
+                                      IsEditable="{Binding RandomAwakeningWindowEnabled}"
+                                      IsVisible="{Binding RandomAwakeningWindowEnabled}"
+                                      ValidationPath="RandomisationStartInterval"
+                                      TimeFormat="HH:mm"
+                                      HorizontalOptions="StartAndExpand"/>    
+</StackLayout>

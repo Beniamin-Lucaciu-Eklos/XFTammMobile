@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ContentView xmlns="http://xamarin.com/schemas/2014/forms" 
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:d="http://xamarin.com/schemas/2014/forms/design"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+             xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+             xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+             xmlns:res="clr-namespace:TammMobile.Resources;assembly=TammMobile.Resources"
+             xmlns:local="clr-namespace:TammMobile.Core.Comm;assembly=TammMobile.Core"
+             mc:Ignorable="d"
+             x:Class="TammMobile.Views.Cards.Gas.Write.GasBatteryChangeForItronGallusCellContentView">
+
+    <ContentView.Resources>
+        <Style x:Key="DescriptionLabelStyle" TargetType="Label" BasedOn="{StaticResource FormLabelStyle}">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="TextColor" Value="Black"/>            
+        </Style>
+
+        <Style x:Key="DisplayNameGroupLabelStyle" TargetType="Label" BasedOn="{StaticResource DescriptionLabelStyle}">
+            <Setter Property="TextColor" Value="{DynamicResource SecondaryColor}"/>
+            <Setter Property="Margin" Value="0,20"/>
+        </Style>
+    </ContentView.Resources>    
+    
+    <StackLayout x:Name="content" Spacing="0">
+        <Label Text="{x:Static ResClient:Resources.ItronGallusCellBatteryChangeIntroduction}" 
+               Style="{DynamicResource DescriptionLabelStyle}"/>
+
+        <Label Text="{x:Static ResClient:Resources.BatteryChangeItronGallusCellStep1DisplayName}" 
+               Style="{DynamicResource DisplayNameGroupLabelStyle}"/>
+        <Label Text="{x:Static ResClient:Resources.ItronGallusCellBatteryChangeStep1Text1}" 
+               Style="{DynamicResource DescriptionLabelStyle}"/>
+
+        <c:TrnValidatedPicker Header="{x:Static ResClient:Resources.ItronGallusCellBatteryChangeBatterySelection}"
+                              ItemsSource="{Binding Batteries}"
+                              SelectedItem="{Binding SelectedBattery}"
+                              ValidationPath="SelectedBattery"
+                              Margin="{DynamicResource OnlyTopMargin}"/>
+
+        <c:TrnValidatedEntry Header="{x:Static ResClient:Resources.BatteryChangeMaxDuration}"
+                             TextAsUInt="{Binding TotOperationDurationMinutes}"
+                             ValidationPath="TotOperationDurationMinutes"
+                             Margin="{DynamicResource OnlyTopMargin}"/>
+
+        <Button Text="{x:Static ResClient:Resources.StartOperation}"
+                Style="{DynamicResource CommandPrimaryButtonStyle}"                
+                Command="{Binding ProceedCommand}"
+                HorizontalOptions="Fill"
+                Margin="{DynamicResource OnlyTopMargin}"/>
+
+        <Label Text="{x:Static ResClient:Resources.BatteryChangeItronGallusCellStep2DisplayName}" 
+               Style="{DynamicResource DisplayNameGroupLabelStyle}"/>
+
+        <Label Text="{x:Static ResClient:Resources.ItronGallusCellBatteryChangeStep2Text1}" 
+               Style="{DynamicResource DescriptionLabelStyle}"/>
+
+        <Button Text="{x:Static ResClient:Resources.InitializeChangedBattery}"
+                Command="{Binding InitializeAndRevokeAuthCommand}"
+                Style="{DynamicResource CommandPrimaryButtonStyle}"
+                HorizontalOptions="Fill"
+                Margin="{DynamicResource OnlyTopMargin}"/>
+    </StackLayout>
+</ContentView>

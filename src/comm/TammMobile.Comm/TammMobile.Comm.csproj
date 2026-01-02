@@ -1,0 +1,49 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!-- ProjectGuid is a requirement for some tools -->
+		<ProjectGuid>{46ABB45F-41E9-4649-8165-AECFF4EAF6FA}</ProjectGuid>
+		<TargetFramework>netstandard2.0</TargetFramework>
+		<Configurations>Debug;Release;Debug_Test_Features</Configurations>
+		<GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+		<Platforms>AnyCPU</Platforms>
+	</PropertyGroup>
+
+	<ItemGroup>
+	  <Compile Remove="Tasks\Dlms\LLSCP\Janz\**" />
+	  <Compile Remove="Tasks\Enigma\**" />
+	  <Compile Remove="Tasks\Modbus\**" />
+	  <EmbeddedResource Remove="Tasks\Dlms\LLSCP\Janz\**" />
+	  <EmbeddedResource Remove="Tasks\Enigma\**" />
+	  <EmbeddedResource Remove="Tasks\Modbus\**" />
+	  <None Remove="Tasks\Dlms\LLSCP\Janz\**" />
+	  <None Remove="Tasks\Enigma\**" />
+	  <None Remove="Tasks\Modbus\**" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Compile Remove="Tasks\Dlms\LLSCP\ItronCorus\DailyLoadProfileForItronCorusDownloader_old.cs" />
+	  <Compile Remove="Tasks\Dlms\LLSCP\ItronCorus\HourlyLoadProfileForItronCorusDownloader_old.cs" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\..\ref\CrossPlatform.Core\src\Core\Terranova.CrossPlatform.Core.csproj" />
+		<ProjectReference Include="..\..\TammMobile.Core\TammMobile.Core.csproj" />
+		<ProjectReference Include="..\TammMobile.Comm.CTR\TammMobile.Comm.Ctr.csproj" />
+		<ProjectReference Include="..\TammMobile.Comm.Dlms\TammMobile.Comm.Dlms.csproj" />
+		<ProjectReference Include="..\TammMobile.Comm.Enel\TammMobile.Comm.Enel.csproj" />
+		<ProjectReference Include="..\TammMobile.Comm.Fiorentini.Nfc\TammMobile.Comm.Fiorentini.Nfc.csproj" />
+		<ProjectReference Include="..\TammMobile.Comm.IEC21.Shared\TammMobile.Comm.IEC21.Shared.csproj" />
+		<ProjectReference Include="..\TammMobile.Comm.IEC21\TammMobile.Comm.IEC21.csproj" />
+		<ProjectReference Include="..\TammMobile.Comm.Oms\TammMobile.Comm.Oms.csproj" />
+		<ProjectReference Include="..\TammMobile.Comm.Shared\TammMobile.Comm.Shared.csproj" />
+	</ItemGroup>
+
+	<Target Name="TrnCleanBinObj" Condition="'$(TrnCleanBinObjEnabled)' == 'true' ">
+		<Message Text="Deleting obj folder from $(MSBuildProjectName)..." Importance="high" />
+		<RemoveDir Directories="$(BaseIntermediateOutputPath)" Condition="Exists('$(BaseIntermediateOutputPath)')" ContinueOnError="WarnAndContinue" />
+		<Message Text="Deleting bin folder from $(MSBuildProjectName)..." Importance="high" />
+		<RemoveDir Directories="$(BaseOutputPath)" Condition="Exists('$(BaseOutputPath)')" ContinueOnError="WarnAndContinue" />
+	</Target>
+</Project>

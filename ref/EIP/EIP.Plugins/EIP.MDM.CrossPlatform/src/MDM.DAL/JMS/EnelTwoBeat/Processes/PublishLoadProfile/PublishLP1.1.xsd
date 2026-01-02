@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:to="http://twobeat.enel.com/publishloadprofile/types/1.1" targetNamespace="http://twobeat.enel.com/publishloadprofile/types/1.1" elementFormDefault="qualified" attributeFormDefault="unqualified">
+	<xs:attribute name="responseListIdentifier">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="36"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>	
+	<xs:attribute name="itemId">
+		<xs:simpleType>
+			<xs:restriction base="xs:long"/>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="replyId">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="36"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="company">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:pattern value="[a-zA-Z0-9_ ]{1,16}"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>	
+	<xs:attribute name="result">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:enumeration value="OK"/>
+				<xs:enumeration value="FAILED"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+    <xs:attribute name = "errorCode">
+        <xs:simpleType>
+            <xs:restriction base = "xs:string">
+                <xs:length value = "4"/>
+            </xs:restriction>
+        </xs:simpleType>
+    </xs:attribute>
+	<xs:attribute name="errorReason" type="xs:string"/>
+	<xs:attribute name="numberOfRecords" type="xs:int"/>	
+	<xs:attribute name="currentDate" type="xs:dateTime"/>	
+	<xs:attribute name="timestamp" type="xs:dateTime"/>	
+	<xs:attribute name="meterSerialNumber" type="xs:string"/>
+	<xs:attribute name="sampleDate" type="xs:dateTime"/>
+	<xs:attribute name="sampleValues" type="xs:string"/>
+	<xs:attribute name="meterLastSampleDate" type="xs:dateTime"/>
+	<xs:attribute name="ssSnapshot" type="xs:int"/>
+	<xs:attribute name="recoverable" type="xs:boolean"/>
+	<xs:attribute name="complete" type="xs:boolean"/>
+	<xs:attribute name="supplyPointId">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:pattern value="[A-Z0-9_]{1,32}"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="readDate" type="xs:dateTime"/>
+	<xs:attribute name="energyType">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="2"/>
+				<xs:enumeration value="A1"/>
+				<xs:enumeration value="A2"/>
+				<xs:enumeration value="R1"/>
+				<xs:enumeration value="R2"/>
+				<xs:enumeration value="R3"/>
+				<xs:enumeration value="R4"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="dataValidation">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:maxLength value="1"/>
+				<xs:enumeration value="A"/>
+				<xs:enumeration value="N"/>
+				<xs:enumeration value="P"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:attribute name="sampleFrequency">
+		<xs:simpleType>
+			<xs:restriction base="xs:int">
+                        <xs:enumeration value = "1"/>
+                        <xs:enumeration value = "2"/>
+                        <xs:enumeration value = "3"/>
+                        <xs:enumeration value = "4"/>
+                        <xs:enumeration value = "5"/>
+                        <xs:enumeration value = "6"/>
+                        <xs:enumeration value = "10"/>
+                        <xs:enumeration value = "12"/>
+                        <xs:enumeration value = "15"/>
+                        <xs:enumeration value = "20"/>
+                        <xs:enumeration value = "30"/>
+                        <xs:enumeration value = "60"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:attribute>
+	<xs:element name="publishLpList">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="publishLp" maxOccurs="unbounded">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="publishLpSamples" maxOccurs="unbounded" minOccurs="0" >
+								<xs:complexType>
+									<xs:attribute ref="to:sampleDate" use="required"/>
+									<xs:attribute ref="to:sampleValues" use="required"/>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+						<xs:attribute ref="to:replyId" use="required"/>
+						<xs:attribute ref="to:itemId" use="required"/>
+						<xs:attribute ref="to:result" use="required"/>
+						<xs:attribute ref="to:errorCode" use="optional"/>
+						<xs:attribute ref="to:errorReason" use="optional"/>	
+						<xs:attribute ref="to:timestamp" use="required"/>
+						<xs:attribute ref="to:meterSerialNumber" use="required"/>
+						<xs:attribute ref="to:supplyPointId" use="required"/>
+						<xs:attribute ref="to:readDate" use="required"/>
+						<xs:attribute ref="to:energyType" use="required"/>
+						<xs:attribute ref="to:dataValidation" use="required"/>
+						<xs:attribute ref="to:sampleFrequency" use="required"/>
+						<xs:attribute ref="to:meterLastSampleDate" use="optional"/>
+						<xs:attribute ref="to:ssSnapshot" use="optional"/>
+						<xs:attribute ref="to:recoverable" use="optional"/>
+						<xs:attribute ref="to:complete" use="optional"/>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+			<xs:attribute ref="to:responseListIdentifier" use="required"/>
+			<xs:attribute ref="to:numberOfRecords" use="required"/>
+			<xs:attribute ref="to:currentDate" use="required"/>
+			<xs:attribute ref="to:company" use="optional"/>		
+		</xs:complexType>
+		<xs:unique name="itemId">
+			<xs:selector xpath="to:publishLp"/>
+			<xs:field xpath="@to:itemId"/>
+		</xs:unique>
+	</xs:element>
+</xs:schema>

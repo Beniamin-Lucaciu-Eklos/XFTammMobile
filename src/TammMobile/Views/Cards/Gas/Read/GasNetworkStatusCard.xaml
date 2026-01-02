@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<c:TrnCard
+    x:Class="TammMobile.Views.Cards.Gas.Read.GasNetworkStatusCard"
+    xmlns="http://xamarin.com/schemas/2014/forms"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+    xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+    xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+    HeaderCaption="{x:Static ResClient:Resources.NetworkStatus}"
+    HeaderSymbol="{x:Static r:TrnIconFont.NetworkCheck}">
+    <StackLayout x:Name="content" Spacing="{DynamicResource DefaultItemSpacing}" />
+</c:TrnCard>

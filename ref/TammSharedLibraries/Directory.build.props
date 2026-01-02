@@ -1,0 +1,17 @@
+<Project>
+	<PropertyGroup>
+		<Company>Terranova S.r.l.</Company>
+		<Copyright>2021 Terranova S.r.l.</Copyright>
+		<Authors>Terranova USI 2 - USI 3 - USI 5 - USI 6</Authors>
+		<PackageId>$(AssemblyName)</PackageId>
+		<Version>4.2.3.0</Version>
+		<PackageReleaseNotes></PackageReleaseNotes>
+		<PackageProjectUrl>https://gitlab.twsfi.local/Tamm/tammsharedlibraries</PackageProjectUrl>
+		<RepositoryType>git</RepositoryType>
+		<RepositoryUrl>https://gitlab.twsfi.local/Tamm/tammsharedlibraries.git</RepositoryUrl>
+		<DefaultLanguage>en-US</DefaultLanguage>
+		<Configurations>Debug;Release;Debug_Test_Features</Configurations>
+		<LangVersion>10.0</LangVersion>
+		<NoWarn>1701;1702;NU1803</NoWarn>
+	</PropertyGroup>
+</Project>

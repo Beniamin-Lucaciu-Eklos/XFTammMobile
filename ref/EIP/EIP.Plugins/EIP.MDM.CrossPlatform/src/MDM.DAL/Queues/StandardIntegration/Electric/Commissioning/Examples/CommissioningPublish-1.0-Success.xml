@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tm:CommissioningPublish
+	tm:MessageId="f63118e0-b3e0-4ace-84e1-45b726ea3973"
+	tm:MessageTimestamp="2023-01-01T12:00:00"
+  tm:CompanyCode="0001"
+	xmlns:tm="http://tamm.terranovasoftware.eu/commissioning/publishes/1.0"
+  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://tamm.terranovasoftware.eu/commissioning/publishes/1.0 CommissioningPublish-1.0.xsd">
+  <tm:Outcome>Success</tm:Outcome>
+  <tm:CommissioningTimestamp>2023-01-01T09:35:45</tm:CommissioningTimestamp>
+  <tm:SupplyPointCode>IT005E00000001</tm:SupplyPointCode>
+  <tm:MeterSerialNumber>14T9M5C0000000001</tm:MeterSerialNumber>
+  <tm:MeterStatus>Installed</tm:MeterStatus>
+  <tm:ExecutionTimestamp>2023-01-01T07:31:15</tm:ExecutionTimestamp>
+  <tm:LinePhase>R</tm:LinePhase>
+  <tm:InvertedPhase>true</tm:InvertedPhase>
+  <tm:Source>PLC</tm:Source>
+</tm:CommissioningPublish>

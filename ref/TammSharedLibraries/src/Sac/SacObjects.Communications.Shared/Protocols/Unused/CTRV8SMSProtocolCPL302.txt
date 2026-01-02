@@ -1,0 +1,251 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Runtime.InteropServices;
+using Terranova.CrossPlatform.Core.Diagnostics.TUF;
+using PersistentStore;
+using SACObjects.Communications.Devices;
+using SACObjects.Communications;
+
+namespace SACObjects.Communications.Protocols
+{
+    public class CTRV8SMSProtocolCPL302 : CTRV8SMSProtocol
+    {
+        public CTRV8SMSProtocolCPL302()
+            : base()
+        {
+        }
+
+        public CTRV8SMSProtocolCPL302(SMSDevice smsDev)
+            : base(smsDev)
+        {
+        }
+
+        public override byte[] PackMessage(CTRPacket packetInfo, bool bCrittografiaOn)
+        {
+            if (bCrittografiaOn)
+            {
+                packetInfo.byFunct |= 0x40;     // imposta il flag di pacchetto crittografato
+            }
+
+            CTRSMSPacket packet = new CTRSMSPacket();
+            int packetSize = packet.sizeOf();
+
+            packet.byAdd1 = (byte)((packetInfo.address & 0xff00) >> 8);
+            packet.byAdd0 = (byte)(packetInfo.address & 0xff);
+            packet.byProfi = packetInfo.byProfi;
+            packet.byFunct = packetInfo.byFunct;
+            packet.byStruct = packetInfo.byStruct;
+            packet.byChan = packetInfo.byChan;
+            packet.packetData = packetInfo.packetData;
+
+            // nel caso di pacchetto Identification il CPA non si calcola perche' non essendo
+            // ancora nota l'identita' del Server non si conosce ancora la chiave per cifrare
+            if (packet.byFunct != (byte)CTRFunctions.IDENTIF_V8)
+            {
+                byte[] dataCPA = CalcolaCPA(packetInfo);
+                packet.byCPA3 = dataCPA[0];
+                packet.byCPA2 = dataCPA[1];
+                packet.byCPA1 = dataCPA[2];
+                packet.byCPA0 = dataCPA[3];
+            }
+
+            // costruisce dal pacchetto il byte array con i dati da trasmettere
+            byte[] packedData = packet.structToByteArray();
+
+            if (packedData == null)         // fallito marshalling, impossibile proseguire
+                return null;
+
+            string sTraceUncrypted = HexFormat(packedData);    // @@@@@@@@@@ condizionare
+            LoggerManager.(string.Format("sTrace (Uncrypted): {0}", sTraceUncrypted));
+
+            if (bCrittografiaOn)
+            {
+                int ix, nb, j;                
+                byte[] cryptedCounter = new byte[16];
+                int ixStart = ixStruct;
+                int nBlocks = 8;
+                byte[] counter = new byte[16];
+                counter[0] = counter[4] = counter[8] = counter[12] = packet.byCPA3;
+                counter[1] = counter[5] = counter[9] = counter[13] = packet.byCPA2;
+                counter[2] = counter[6] = counter[10] = counter[14] = packet.byCPA1;
+                counter[3] = counter[7] = counter[11] = counter[15] = packet.byCPA0;
+                for (nb = 0, ix = ixStart; nb < nBlocks; ++nb)
+                {
+                    aes.AES128Crypt(KeyC, counter, ref cryptedCounter);
+                    for (j = 0; j < 16; ++j)
+                        packedData[ix + j] = (byte)(packedData[ix + j] ^ cryptedCounter[j]);
+                    ix += 16;
+
+                    FixerSwapper(counter);
+                    unchecked
+                    {
+                        counter[15]++;
+                        if (counter[15] == 0)
+                        {
+                            counter[14]++;
+                            if (counter[14] == 0)
+                            {
+                                counter[13]++;
+                                if (counter[13] == 0)
+                                    counter[12]++;
+                            }
+                        }
+                    }
+                    FixerSwapper(counter);
+                }
+                aes.AES128Crypt(KeyC, counter, ref cryptedCounter);
+                for (j = 0; j < 2; ++j)
+                    packedData[ix + j] = (byte)(packedData[ix + j] ^ cryptedCounter[j]);
+            }
+            // calcola e memorizza il CRC complessivo del pacchetto da inviare (va fatto
+            // dopo l'eventuale encryption del pacchetto)
+            WriteChecksum(packedData, packetSize);
+
+            string sTraceToBeSent = HexFormat(packedData);    // @@@@@@@@@@ condizionare
+            LoggerManager.(string.Format("sTrace (Final): {0}", sTraceToBeSent));
+
+            return packedData;
+        }
+
+        private void FixerSwapper(byte[] counter)
+        {
+            byte[] temp = new byte[4];
+            temp[0] = counter[12];
+            temp[1] = counter[13];
+            temp[2] = counter[14];
+            temp[3] = counter[15];
+
+            counter[12] = temp[3];
+            counter[13] = temp[2];
+            counter[14] = temp[1];
+            counter[15] = temp[0];
+        }
+
+        public override int ReceiveUnpack(ref CTRPacket packetInfo, int timeOut)
+        {
+            bool bCrittografiaOn = false;
+            CTRSMSPacket packet = new CTRSMSPacket();
+            int packetSize = packet.sizeOf();
+
+            // se l'ultimo pacchetto (SMS) ricevuto era stato utilizzato solo per l'identificazione,
+            // lo riutilizza direttamente per l'elaborazione vera e propria del contenuto
+            if (lastPacket != null)
+            {
+                packetInfo = lastPacket;
+                lastPacket = null;
+                return packetSize;
+            }
+            byte[] packedData; // = new byte[packetSize];
+
+            // riceve il pacchetto
+            int nRxBytes = _device.Receive(out packedData, packetSize, timeOut);
+            IncrementMessageReceivedCounter(nRxBytes);
+
+            string sTraceReceived = HexFormat(packedData);    // @@@@@@@@@@ condizionare
+            LoggerManager.(string.Format("sTraceReceived (SMS): {0}", sTraceReceived));            
+
+            // verifica se sono stati ricevuti tutti i byte attesi
+            //Gestisco questo tipo di pacchetto non valido come gli altri restituendo un valore minore di 0.
+            if (nRxBytes != packetSize)
+                //return nRxBytes;
+                return -5;
+
+            // controlla il CRC del pacchetto
+            if (!VerifyChecksum(packedData, packetSize))
+                return -2;          // @@@@@@ -2 = CRC errato
+
+            if ((packedData[ixFunct] & 0x40) != 0)
+            {
+                bCrittografiaOn = true;     // richiesta crittografia pacchetto
+                byte[] counter = new byte[16];
+                for (int i = 0; i < 4; i++)
+                {
+                    counter[0 + i] = counter[4 + i] = counter[8 + i] = counter[12 + i] = packedData[ixCPA + i];
+                }
+
+                int ix, nb;
+                int ixStart = ixStruct;
+                int nBlocks = 8;
+                byte[] cryptedCounter = new byte[16];
+                for (nb = 0, ix = ixStart; nb < nBlocks; ++nb)
+                {
+                    aes.AES128Crypt(KeyC, counter, ref cryptedCounter);
+                    for (int j = 0; j < 16; ++j)
+                        packedData[ix + j] = (byte)(packedData[ix + j] ^ cryptedCounter[j]);
+                    ix += 16;
+
+                    FixerSwapper(counter);
+                    unchecked
+                    {
+                        counter[15]++;
+                        if (counter[15] == 0)
+                        {
+                            counter[14]++;
+                            if (counter[14] == 0)
+                            {
+                                counter[13]++;
+                                if (counter[13] == 0)
+                                    counter[12]++;
+                            }
+                        }
+                    }
+                    FixerSwapper(counter);
+                }
+                aes.AES128Crypt(KeyC, counter, ref cryptedCounter);
+                for (int j = 0; j < 2; ++j)
+                    packedData[ix + j] = (byte)(packedData[ix + j] ^ cryptedCounter[j]);
+            }
+
+            string sTraceUncrypted = HexFormat(packedData);    // @@@@@@@@@@ condizionare
+            LoggerManager.(string.Format("sTraceUncrypted (Sock): {0}", sTraceUncrypted));
+
+            // ricostruisce il pacchetto dal byte array ricevuto
+            packet.byteArrayToStruct(packedData);
+
+            if (packet == null)                 // fallito marshalling, impossibile proseguire
+                return -4;                      // @@@@@@ -4 = fallito marshalling
+
+
+            // trasferisce i risultati in packetInfo
+            packetInfo.address = (uint)((ushort)(packet.byAdd1) << 8 | (ushort)(packet.byAdd0));
+            packetInfo.byProfi = packet.byProfi;
+            packetInfo.byFunct = packet.byFunct;
+            packetInfo.byStruct = packet.byStruct;
+            packetInfo.byChan = packet.byChan;
+            packetInfo.packetData = packet.getPacketDataCopy();
+
+            // calcola e verifica il Codice di Protezione Aggiuntivo dei dati, a meno che non si
+            // tratti di un pacchetto di Identification Answer, nel qual caso si limita a copia-
+            // re il CPA in packetInfo in modo che possa essere verificato successivamente, dopo
+            // aver ottenuto il valore di KeyC da usare in base al profilo e all'identita' del
+            // Server nota solo dopo aver interpretato i dati ricevuti in questo pacchetto
+            byte normalizedFunct = (byte)(packetInfo.byFunct & 0x3F);
+            if (normalizedFunct != (byte)CTRFunctions.IDENT_ANSW_V8 && normalizedFunct != (byte)CTRFunctions.APP_ACK_V8
+                && normalizedFunct != (byte)CTRFunctions.APP_NACK_V8)
+            {
+                //CPA non calcolato perchè il dispositivo calcola un CPA errato
+                //////////byte[] dataCPA = CalcolaCPA(packetInfo);
+                //////////if (packet.byCPA3 != dataCPA[0] || packet.byCPA2 != dataCPA[1] ||
+                //////////    packet.byCPA1 != dataCPA[2] || packet.byCPA0 != dataCPA[3])
+                //////////{
+                //////////    return -3;          // @@@@@@ -3 = CPA errato
+                //////////}
+            }
+            else
+            {
+                packetInfo.cpa = new byte[4];
+                packetInfo.cpa[0] = packet.byCPA3;
+                packetInfo.cpa[1] = packet.byCPA2;
+                packetInfo.cpa[2] = packet.byCPA1;
+                packetInfo.cpa[3] = packet.byCPA0;
+            }
+
+            if (bCrittografiaOn)
+                packetInfo.byFunct &= 0x3f;         // rimuove il flag di pacchetto crittografato
+
+            return packetSize;
+        }
+    }
+}

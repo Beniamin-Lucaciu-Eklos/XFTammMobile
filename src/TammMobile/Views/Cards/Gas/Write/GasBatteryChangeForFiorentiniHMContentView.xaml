@@ -1,0 +1,86 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ContentView xmlns="http://xamarin.com/schemas/2014/forms" 
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:d="http://xamarin.com/schemas/2014/forms/design"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+             xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+             xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+             xmlns:res="clr-namespace:TammMobile.Resources;assembly=TammMobile.Resources"
+             xmlns:local="clr-namespace:TammMobile.Core.Comm;assembly=TammMobile.Core"
+             mc:Ignorable="d"
+             x:Class="TammMobile.Views.Cards.Gas.Write.GasBatteryChangeForFiorentiniHMContentView">
+
+    <ContentView.Resources>
+        <Style x:Key="DescriptionLabelStyle" TargetType="Label" BasedOn="{StaticResource FormLabelStyle}">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="TextColor" Value="Black"/>
+            <Setter Property="Margin" Value="{DynamicResource OnlyTopMargin}"/>
+        </Style>
+
+        <Style x:Key="DisplayNameGroupLabelStyle" TargetType="Label" BasedOn="{StaticResource DescriptionLabelStyle}">
+            <Setter Property="TextColor" Value="{DynamicResource SecondaryColor}"/>
+        </Style>
+    </ContentView.Resources>    
+    
+    <StackLayout x:Name="content" Spacing="0">
+        <Label Text="{x:Static ResClient:Resources.BatteryChangeFiorentiniHMPremessa}" 
+               Style="{DynamicResource DescriptionLabelStyle}"/>
+
+        <!--<Label Text="{x:Static ResClient:Resources.Batteries_First}" 
+               Style="{DynamicResource DisplayNameGroupLabelStyle}"/>
+
+        <Label Text="{x:Static ResClient:Resources.BatteryChangeFiorentiniHMM1Premessa}" 
+               Style="{DynamicResource DescriptionLabelStyle}"/>
+
+        <Label Text="{x:Static ResClient:Resources.BatteryChangeFiorentiniHMM1Step1}" 
+               Style="{DynamicResource DescriptionLabelStyle}"/>
+
+        <Button Text="{x:Static ResClient:Resources.StartOperation}"
+                Style="{DynamicResource CommandPrimaryButtonStyle}"    
+                Command="{Binding FiorentiniHMM1Button1Command}"
+                HorizontalOptions="Fill"
+                Margin="{DynamicResource OnlyTopMargin}"/>
+
+        <Label Text="{x:Static ResClient:Resources.BatteryChangeFiorentiniHMM1Step2}" 
+               Style="{DynamicResource DescriptionLabelStyle}"/>
+
+        <Label Text="{x:Static ResClient:Resources.BatteryChangeFiorentiniHMM1Step3}"
+               Style="{DynamicResource DescriptionLabelStyle}"/>
+
+        <Button Text="{x:Static ResClient:Resources.InitializeChangedBattery}"
+                Style="{DynamicResource CommandPrimaryButtonStyle}"    
+                Command="{Binding FiorentiniHMM1Button2Command}"
+                HorizontalOptions="Fill"
+                Margin="{DynamicResource OnlyTopMargin}"/>
+        <Label Text="{x:Static ResClient:Resources.BatteryChangeFiorentiniHMM1Fine}"
+               Style="{DynamicResource DescriptionLabelStyle}"/>-->
+
+        <Label Text="{x:Static ResClient:Resources.BatteryM4CTR}"
+               Style="{DynamicResource DisplayNameGroupLabelStyle}"/>
+
+        <Label Text="{x:Static ResClient:Resources.BatteryChangeFiorentiniHMM4Step1}"
+               Style="{DynamicResource DescriptionLabelStyle}"/>
+
+        <Button Text="{x:Static ResClient:Resources.StartOperation}"
+                Style="{DynamicResource CommandPrimaryButtonStyle}"   
+                Command="{Binding FiorentiniHMM4Button1Command}"
+                HorizontalOptions="Fill"
+                Margin="{DynamicResource OnlyTopMargin}"/>
+
+        <Label Text="{x:Static ResClient:Resources.BatteryChangeFiorentiniHMM4Step2}"
+               Style="{DynamicResource DescriptionLabelStyle}"/>
+
+        <Label Text="{x:Static ResClient:Resources.BatteryChangeFiorentiniHMM4Step3}"
+               Style="{DynamicResource DescriptionLabelStyle}"/>
+
+        <Button Text="{x:Static ResClient:Resources.InitializeChangedBattery}"
+                Style="{DynamicResource CommandPrimaryButtonStyle}"    
+                Command="{Binding FiorentiniHMM4Button2Command}"
+                HorizontalOptions="Fill"
+                Margin="{DynamicResource OnlyTopMargin}"/>
+
+        <Label Text="{x:Static ResClient:Resources.BatteryChangeFiorentiniHMM4Fine}"
+               Style="{DynamicResource DescriptionLabelStyle}"/>
+    </StackLayout>
+</ContentView>

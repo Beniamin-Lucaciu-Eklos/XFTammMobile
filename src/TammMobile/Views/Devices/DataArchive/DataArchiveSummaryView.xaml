@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Frame xmlns="http://xamarin.com/schemas/2014/forms" 
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       x:Class="TammMobile.Views.Devices.DataArchive.DataArchiveSummaryView"
+       xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+       xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+       xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+       xmlns:h="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Helpers;assembly=Terranova.CrossPlatform.Mobile.Core"
+       Style="{StaticResource NavigationMenuItemFrameStyle}"       
+       IsVisible="{Binding Enabled}"
+       Margin="0,10,0,0"
+       Padding="12">
+    <StackLayout Spacing="0">
+        <Label Style="{StaticResource MenuItemHeaderCaptionLabelStyle}"
+               Text="{x:Static ResClient:Resources.MenuDataArchive}"/>
+
+        <StackLayout Orientation="Horizontal" Margin="0,10,0,0">
+            <c:TrnBadge HorizontalOptions="StartAndExpand"
+                        Text="{Binding TotalToSendItems,Converter={StaticResource ItemsToSendToTextConverter}}"
+                        TextColor="Black"
+                        Color="{Binding TotalToSendItems,Converter={StaticResource ItemsToSendToColorConverter}}"
+                        TextPadding="{DynamicResource OnlyHorizontalMargin}"/>
+
+            <Button Text="{x:Static r:TrnIconFont.Visibility}"
+                    HorizontalOptions="End"
+                    Style="{DynamicResource IconBtnTransparentStyle}"
+                    TextColor="{DynamicResource Terranova500}"
+                    Command="{Binding DataArchiveCommand}"
+                    IsVisible="{Binding IsDataArchiveVisible}"/>
+
+            <Button Text="{x:Static r:TrnIconFont.Autorenew}"
+                    HorizontalOptions="End"
+                    Style="{DynamicResource IconBtnTransparentStyle}"
+                    TextColor="{DynamicResource Terranova500}"
+                    Command="{Binding SynchronizeCommand}"
+                    IsVisible="{Binding IsSynchronizeVisible}"/>
+        </StackLayout>
+    </StackLayout>
+</Frame>

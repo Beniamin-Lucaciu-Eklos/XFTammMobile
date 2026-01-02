@@ -1,0 +1,382 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Runtime.InteropServices;
+using PersistentStore;
+using Terranova.CrossPlatform.Core.Diagnostics.TUF;
+using SACObjects.Communications.Devices;
+
+namespace SACObjects.Communications.Protocols
+{
+    public class CTRV3SocketProtocol : CTRBaseProtocol
+    {
+        private const int AnswerTimeout = 5000;
+
+        const byte begFrame = 0x0a;     // carattere di inizio trama
+        const byte endFrame = 0x0d;     // carattere di fine trama
+        const int ixFunct = 5;          // indice byte iniziale campo Funct
+        const int ixAleo = 6;           // indice byte iniziale campo Aleo
+        const int ixStruct = 7;         // indice byte iniziale campo Struct
+        const int ixCpa = 9;         // indice byte iniziale campo Struct
+        const int ixData = 11;           // indice byte iniziale campo packetData
+
+        const int DatiSize = 128;
+
+        [StructLayout(LayoutKind.Sequential, Pack = 1)] 
+        class CTRDataPacket            // pacchetto CTR (connessione Dati)
+        {
+            public byte byStx;          // carattere di inizio trama
+            public byte byAdd2;         // indirizzo
+            public byte byAdd1;
+            public byte byAdd0;
+            public byte byProfilo;      // profilo
+            public byte byFunct;        // codice della funzione
+            public byte byAleo;         // utilizzato per la criptatura
+            public byte byStruct;       // codice della struttura dati
+            public byte byChan;         // canale di misura
+            public ushort wCpa;          // Checksum sui dati
+            [MarshalAs(UnmanagedType.ByValArray, SizeConst = DatiSize)]
+            public byte[] packetData;   // dati del pacchetto
+            public byte byCRC1;         // CRC del pacchetto
+            public byte byCRC0;
+            public byte byEtx;          // carattere di fine trama
+        }
+
+        public CTRV3SocketProtocol(SocketDevice socketDev)
+        {
+            this.socketDev = socketDev;
+            protoc = Protocolli.CTRV3;
+            cmod = StrategyMode.GPRS_Inbound;
+            bInitMsg = false;
+        }
+
+        private SocketDevice socketDev;
+        private byte[] puk_s = new byte[16];        
+
+        ////public override string Identification()
+        ////{
+        ////    LoggerManager.Debug(string.Format("{0}: Inizio metodo", LogHelper.CurrentMethodName()), LoggerLevel.Information, LoggerType.TextFile);
+        ////    try
+        ////    {
+        ////        // genera un PUK pseudocasuale che il Server utilizzera', insieme a KEY(profilo),
+        ////        // per il calcolo del VIS che verra' inviato al Client nella risposta
+        ////        for (int ix = 0; ix < puk_s.Length; ++ix)
+        ////            puk_s[ix] = (byte)autoRand.Next(255);
+        ////            LoggerManager.Debug(string.Format("{0}: Generato PUK: {1}", LogHelper.CurrentMethodName(), HexFormat(puk_s)), LoggerLevel.Information, LoggerType.TextFile);
+
+        ////        // prepara la struttura dati con il payload per il pacchetto di Identification
+        ////        CTRIdentifData idData = new CTRIdentifData();
+        ////        idData.byPUK_S = puk_s;                
+        ////        idData.bySACTerm = 1;
+        ////        idData.wSTId = UintHelper.SwapUshort(0);
+
+        ////        // costruisce, impacchetta e trasmette il pacchetto di Identification                
+        ////        CTRIdentifPacket pckI = new CTRIdentifPacket(0, 0, StructToByteArray(idData));
+        ////        LoggerManager.Debug(string.Format("{0}: Preparato messaggio CTRIdentifPacket", LogHelper.CurrentMethodName()), LoggerLevel.Information, LoggerType.TextFile);
+        ////        PackSend(pckI, false);
+        ////        LoggerManager.Debug(string.Format("{0}: Inviato messaggio CTRIdentifPacket; in attesa della risposta CTRIdentifAnsw", LogHelper.CurrentMethodName()), LoggerLevel.Information, LoggerType.TextFile);
+
+        ////        // attende il pacchetto di Identification Answer e lo interpreta
+        ////        CTRPacket answPack = new CTRPacket();
+        ////        int nRx = ReceiveUnpack(ref answPack, AnswerTimeout);
+        ////        string sRes = ValidaPacchettoRx(answPack, nRx, CTRFunctions.IDENT_ANSW, CTRStructs.IDENTIF);
+        ////        if (sRes.Length != 0)
+        ////        {
+        ////            LoggerManager.Debug(string.Format("{0}: Arrivata una risposta non valida: {1}", LogHelper.CurrentMethodName(), sRes), LoggerLevel.Error, LoggerType.TextFile);
+        ////            return string.Empty;
+        ////        }
+
+        ////        CTRIdentifAnsw identifData = new CTRIdentifAnsw();
+        ////        identifData = (CTRIdentifAnsw)ByteArrayToStruct(answPack.packetData, typeof(CTRIdentifAnsw));
+        ////        string sPDR = PDRCache.ByteArrayToString(identifData.byPDR);
+        ////        LoggerManager.Debug(string.Format("{0}: Arrivata risposta CTRIdentifAnsw relativa al misuratore {1}", LogHelper.CurrentMethodName(), sPDR), LoggerLevel.Information, LoggerType.TextFile);
+        ////        // accesso a cache con sPDR per ricavare KEY_MANAGEMENT e key e usarli per ricalcolare il CPA e il VIS
+        ////        // e di conseguenza validare l'identita' del misuratore
+        ////        byte[] key_c = new byte[16];
+        ////        byte[] key = new byte[8];
+        ////        byte[] passw = new byte[6];
+        ////        LoggerManager.Debug(string.Format("{0}: GetKeysByPDR per misuratore={1} profilo={2}", LogHelper.CurrentMethodName(), sPDR, idData.bySACTerm), LoggerLevel.Information, LoggerType.TextFile);
+        ////        if (!PDRCache.GetKeysByPDR(sPDR, idData.bySACTerm, ref key_c, ref key, ref passw))
+        ////        {
+        ////            // PDR non presente nel DB
+        ////            LoggerManager.Debug(string.Format("{0}: Dati misuratore {1} term {2} non presenti nel DB", LogHelper.CurrentMethodName(), sPDR, idData.bySACTerm), LoggerLevel.Warning, LoggerType.TextFile);
+        ////            return string.Empty;
+        ////        }
+        ////        // calcola il MAC da confrontare con quello calcolato dal Server
+        ////        KEY_MANAGEMENT = key_c;
+        ////        Passw = passw;
+        ////        byte[] computedVIS = CalcolaVIS(puk_s, key);
+        ////        if (computedVIS[3] != identifData.byVIS[3] || computedVIS[2] != identifData.byVIS[2] ||
+        ////            computedVIS[1] != identifData.byVIS[1] || computedVIS[0] != identifData.byVIS[0])
+        ////        {
+        ////            // VIS errato
+        ////            LoggerManager.Debug(string.Format("{0}: Validazione misuratore={1} - VIS errato. VIS Calcolato={2}, VIS Ident={3}", LogHelper.CurrentMethodName(), sPDR, HexFormat(computedVIS), HexFormat(identifData.byVIS)), LoggerLevel.Warning, LoggerType.TextFile);
+        ////            //return string.Empty; //ETTORE TEMPORARY COMMENTED OUT to ignore VIS mismatch
+        ////            return sPDR;
+        ////        }
+
+        ////        return sPDR;
+        ////    }
+        ////    catch (Exception ex)
+        ////    {
+        ////        LoggerManager.Debug(string.Format("{0}: incontrato un errore {1}: {2}", LogHelper.CurrentMethodName(), ex.GetType().FullName, ex.Message), LoggerLevel.Error, LoggerType.TextFile);
+        ////        LoggerManager.(ex.StackTrace, LoggerLevel.Error, LoggerType.TextFile);
+        ////        throw;
+        ////    }
+        ////    finally
+        ////    {
+        ////        LoggerManager.Debug(string.Format("{0}: Fine metodo", LogHelper.CurrentMethodName()), LoggerLevel.Information, LoggerType.TextFile);
+        ////    }
+        ////}
+
+        public override CommunicationResult Identification(ref string sResult)
+        {
+            sResult = UnknownIdentification;            
+
+            LoggerManager.Debug(string.Format("{0}: Inizio metodo", LogHelper.CurrentMethodName()), LoggerLevel.Information, LoggerType.TextFile);
+            try
+            {
+                // genera un PUK pseudocasuale che il Server utilizzera', insieme a KEY(profilo),
+                // per il calcolo del VIS che verra' inviato al Client nella risposta
+                for (int ix = 0; ix < puk_s.Length; ++ix)
+                    puk_s[ix] = (byte)autoRand.Next(255);
+                LoggerManager.Debug(string.Format("{0}: Generato PUK: {1}", LogHelper.CurrentMethodName(), HexFormat(puk_s)), LoggerLevel.Information, LoggerType.TextFile);
+
+                // prepara la struttura dati con il payload per il pacchetto di Identification
+                CTRIdentifData idData = new CTRIdentifData();
+                idData.byPUK_S = puk_s;
+                idData.bySACTerm = 1;
+                idData.wSTId = UintHelper.SwapUshort(0);
+
+                // costruisce, impacchetta e trasmette il pacchetto di Identification                
+                CTRIdentifPacket pckI = new CTRIdentifPacket(0, 0, StructToByteArray(idData));
+                LoggerManager.Debug(string.Format("{0}: Preparato messaggio CTRIdentifPacket", LogHelper.CurrentMethodName()), LoggerLevel.Information, LoggerType.TextFile);
+                PackSend(pckI, false);
+                LoggerManager.Debug(string.Format("{0}: Inviato messaggio CTRIdentifPacket; in attesa della risposta CTRIdentifAnsw", LogHelper.CurrentMethodName()), LoggerLevel.Information, LoggerType.TextFile);
+
+                // attende il pacchetto di Identification Answer e lo interpreta
+                CTRPacket answPack = new CTRPacket();
+                int nRx = ReceiveUnpack(ref answPack, AnswerTimeout);
+                string sRes = ValidaPacchettoRx(answPack, nRx, CTRFunctions.IDENT_ANSW, CTRStructs.IDENTIF);
+                if (sRes.Length != 0)
+                {
+                    LoggerManager.Debug(string.Format("{0}: Arrivata una risposta non valida: {1}", LogHelper.CurrentMethodName(), sRes), LoggerLevel.Error, LoggerType.TextFile);
+                    return CommunicationResult.InvalidAnswer;
+                }
+
+                CTRIdentifAnsw identifData = new CTRIdentifAnsw();
+                identifData = (CTRIdentifAnsw)ByteArrayToStruct(answPack.packetData, typeof(CTRIdentifAnsw));
+                string sPDR = PDRCache.ByteArrayToString(identifData.byPDR);
+                sResult = sPDR;
+                LoggerManager.Debug(string.Format("{0}: Arrivata risposta CTRIdentifAnsw relativa al misuratore {1}", LogHelper.CurrentMethodName(), sPDR), LoggerLevel.Information, LoggerType.TextFile);
+                // accesso a cache con sPDR per ricavare KEY_MANAGEMENT e key e usarli per ricalcolare il CPA e il VIS
+                // e di conseguenza validare l'identita' del misuratore
+                byte[] key_c = new byte[16];
+                byte[] key = new byte[8];
+                byte[] passw = new byte[6];
+                LoggerManager.Debug(string.Format("{0}: GetKeysByPDR per misuratore={1} profilo={2}", LogHelper.CurrentMethodName(), sPDR, idData.bySACTerm), LoggerLevel.Information, LoggerType.TextFile);
+                if (!PDRCache.GetKeysByPDR(sPDR, idData.bySACTerm, ref key_c, ref key, ref passw))
+                {
+                    // PDR non presente nel DB
+                    LoggerManager.Debug(string.Format("{0}: Dati misuratore {1} term {2} non presenti nel DB", LogHelper.CurrentMethodName(), sPDR, idData.bySACTerm), LoggerLevel.Warning, LoggerType.TextFile);
+                    return CommunicationResult.KO_UnknownDevice;                    
+                }
+                // calcola il MAC da confrontare con quello calcolato dal Server
+                KEY_MANAGEMENT = key_c;
+                Passw = passw;
+                byte[] computedVIS = CalcolaVIS(puk_s, key);
+                if (computedVIS[3] != identifData.byVIS[3] || computedVIS[2] != identifData.byVIS[2] ||
+                    computedVIS[1] != identifData.byVIS[1] || computedVIS[0] != identifData.byVIS[0])
+                {
+                    // VIS errato
+                    LoggerManager.Debug(string.Format("{0}: Validazione misuratore={1} - VIS errato. VIS Calcolato={2}, VIS Ident={3}", LogHelper.CurrentMethodName(), sPDR, HexFormat(computedVIS), HexFormat(identifData.byVIS)), LoggerLevel.Warning, LoggerType.TextFile);
+                    //return CommunicationResult.KO_SecurityError;   //TODO: ETTORE TEMPORARY COMMENTED OUT to ignore VIS mismatch
+                    return CommunicationResult.OK_OK;
+                }
+
+                return CommunicationResult.OK_OK;
+            }
+            catch (Exception ex)
+            {
+                LoggerManager.Debug(string.Format("{0}: incontrato un errore {1}: {2}", LogHelper.CurrentMethodName(), ex.GetType().FullName, ex.Message), LoggerLevel.Error, LoggerType.TextFile);
+                LoggerManager.(ex.StackTrace, LoggerLevel.Error, LoggerType.TextFile);
+                throw;
+            }
+            finally
+            {
+                LoggerManager.Debug(string.Format("{0}: Fine metodo", LogHelper.CurrentMethodName()), LoggerLevel.Information, LoggerType.TextFile);
+            }
+        }
+
+        public override void EndSession(bool waitForAnswer)
+        {
+            // costruisce, impacchetta e trasmette il pacchetto di End Of Session
+            CTREosPacket pck = new CTREosPacket(0, 0);
+            PackSend(pck, false);
+
+            if (waitForAnswer)
+            {// attende l'eventuale Ack (con timeout)
+                CTRPacket answPack = new CTRPacket();
+                int nRx = ReceiveUnpack(ref answPack, AnswerTimeout);
+            }
+
+            // comunque sia andata, chiude il socket
+            socketDev.CloseComm();
+        }
+
+        public string GetIdentificationExtendedData()
+        {
+            throw new NotImplementedException();
+        }
+
+        public override void PackSend(CTRPacket packetInfo, bool bCrittografiaOn)
+        {
+            CTRDataPacket packet = new CTRDataPacket();
+            int packetSize = Marshal.SizeOf(packet);
+            byte[] packedData;
+
+            packet.byStx = begFrame;
+            packet.byEtx = endFrame;
+            packet.byAdd2 = (byte)((packetInfo.address & 0xff0000) >> 16);
+            packet.byAdd1 = (byte)((packetInfo.address & 0xff00) >> 8);
+            packet.byAdd0 = (byte)(packetInfo.address & 0xff);
+            packet.byProfilo = 0;
+            packet.byFunct = packetInfo.byFunct;
+            packet.byStruct = packetInfo.byStruct;
+            packet.byChan = packetInfo.byChan;
+            packet.packetData = packetInfo.packetData;
+            if (bCrittografiaOn)
+            {
+                packet.byFunct |= 0x80;     // imposta il flag di pacchetto crittografato
+                packet.byAleo = (byte)autoRand.Next(255);       // valorizza aleo
+            }
+
+            // costruisce dal pacchetto il byte array con i dati da trasmettere
+            packedData = StructToByteArray(packet);
+            if (packedData == null)         // fallito marshalling, impossibile proseguire
+                return;
+
+            ushort cpaCRC = CTRCrcDnp.CalcolaCRC(packedData, ixData, DatiSize);
+            packedData[ixCpa] = (byte)(cpaCRC & 0xff);
+            packedData[ixCpa+1] = (byte)((cpaCRC & 0xff00) >> 8);
+            
+            string sTraceUncrypted = HexFormat(packedData);    // @@@@@@@@@@ condizionare
+            LoggerManager.Debug(string.Format("sTraceUncrypted (Sock): {0}", sTraceUncrypted), LoggerLevel.Information, LoggerType.TextFile);
+
+            if (bCrittografiaOn)
+            {
+                // lavora direttamente su packedData, perche' deve fare operazioni che si
+                // estendono su piu' di un campo (anche parzialmente)
+                int ix;
+
+                // addiziona un progressivo (da 1 a DatiSize) al campo DATI
+                for (ix = 0; ix < DatiSize; ++ix)
+                    packedData[ixData + ix] += (byte)(ix + 1);
+
+                // effettua lo xor logico con aleo di 127 byte a partire dal campo STRUCT
+                for (ix = 0; ix < 127; ++ix)
+                    packedData[ixStruct + ix] ^= packet.byAleo;
+
+                // crittografa mediante AES 8 blocchi di 16 byte ciascuno a partire da ALEO
+                CrittografaBuffer(ref packedData, ixAleo, 8);
+
+                //in caso di crittografia, ricalcola
+                cpaCRC = CTRCrcDnp.CalcolaCRC(packedData, ixData, DatiSize);
+                packedData[ixCpa] = (byte)(cpaCRC & 0xff);
+                packedData[ixCpa+1] = (byte)((cpaCRC & 0xff00) >> 8);                
+            }
+
+            // calcola e memorizza il CRC complessivo del pacchetto da inviare (va fatto
+            // dopo l'eventuale encryption del pacchetto)
+            ushort totCRC = CTRCrcDnp.CalcolaCRC(packedData, 1, packetSize - 4);
+            packedData[packetSize - 3] = (byte)(totCRC & 0xff);
+            packedData[packetSize - 2] = (byte)((totCRC & 0xff00) >> 8);
+            
+            string sTraceToBeSent = HexFormat(packedData);    // @@@@@@@@@@ condizionare
+            LoggerManager.Debug(string.Format("sTraceToBeSent  (Sock): {0}", sTraceToBeSent), LoggerLevel.Information, LoggerType.TextFile);
+
+            // invia il pacchetto
+            socketDev.Send(packedData);
+            IncrementMessageSentCounter();
+        }
+
+        public override int ReceiveUnpack(ref CTRPacket packetInfo, int timeOut)
+        {
+            bool bCrittografiaOn = false;
+            CTRDataPacket packet = new CTRDataPacket();
+            int packetSize = Marshal.SizeOf(packet);
+            byte[] packedData = new byte[packetSize];
+
+            // riceve il pacchetto
+            int nRxBytes = socketDev.Receive(ref packedData, packetSize, timeOut);
+            IncrementMessageReceivedCounter();
+
+            string sTraceReceived = HexFormat(packedData);    // @@@@@@@@@@ condizionare
+            LoggerManager.Debug(string.Format("sTraceReceived (Sock): {0}", sTraceReceived), LoggerLevel.Information, LoggerType.TextFile);
+
+            //Verifica che non sia scaduto il timeout.
+            if (nRxBytes == 0)
+            {
+                return -6;
+            }
+
+            // verifica se sono stati ricevuti tutti i byte attesi
+            //Gestisco questo tipo di pacchetto non valido come gli altri restituendo un valore minore di 0.
+            if (nRxBytes != packetSize)
+                //return nRxBytes;
+                return -5;
+
+            // controlla i caratteri di inizio/fine trama
+            if (packedData[0] != begFrame || packedData[packetSize - 1] != endFrame)
+                return -1;          // @@@@@@ -1 = formato trama errato
+
+            // controlla il CRC del pacchetto
+            ushort totCRC = CTRCrcDnp.CalcolaCRC(packedData, 1, packetSize - 4);
+            if (packedData[packetSize - 3] != (byte)(totCRC & 0xff) ||
+                packedData[packetSize - 2] != (byte)((totCRC & 0xff00) >> 8))
+                return -2;          // @@@@@@ -2 = CRC errato
+
+            if ((packedData[ixFunct] & 0x80) != 0)
+            {
+                bCrittografiaOn = true;     // richiesta crittografia pacchetto
+
+                // lavora direttamente su packedData, perche' deve fare operazioni che si
+                // estendono su piu' di un campo (anche parzialmente)
+                int ix;
+
+                // decritta mediante AES 8 blocchi di 16 byte ciascuno a partire da ALEO
+                DecrittaBuffer(ref packedData, ixAleo, 8);
+
+                // effettua lo xor logico con aleo di 127 byte a partire dal campo STRUCT
+                for (ix = 0; ix < 127; ++ix)
+                    packedData[ixStruct + ix] ^= packedData[ixAleo];
+
+                // sottrae un progressivo (da 1 a DatiSize) al campo DATI
+                for (ix = 0; ix < DatiSize; ++ix)
+                    packedData[ixData + ix] -= (byte)(ix + 1);
+            }
+
+            string sTraceUncrypted = HexFormat(packedData);    // @@@@@@@@@@ condizionare
+            LoggerManager.Debug(string.Format("sTraceUncrypted (Sock): {0}", sTraceUncrypted), LoggerLevel.Information, LoggerType.TextFile);
+
+            // ricostruisce il pacchetto dal byte array ricevuto
+            packet = (CTRDataPacket)ByteArrayToStruct(packedData, typeof(CTRDataPacket));
+            if (packet == null)                 // fallito marshalling, impossibile proseguire
+                return -4;                      // @@@@@@ -4 = fallito marshalling
+
+            if (bCrittografiaOn)
+                packet.byFunct &= 0x7f;         // rimuove il flag di pacchetto crittografato
+
+            // trasferisce i risultati in packetInfo
+            packetInfo.address = (uint)(packet.byAdd2) << 16 |
+                                 (uint)(packet.byAdd1) << 8 | (uint)(packet.byAdd0);
+            packetInfo.byFunct = packet.byFunct;
+            packetInfo.byStruct = packet.byStruct;
+            packetInfo.byChan = packet.byChan;
+            packetInfo.packetData = packet.packetData;
+
+            return packetSize;
+        }
+    }
+}

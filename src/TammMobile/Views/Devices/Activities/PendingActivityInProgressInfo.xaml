@@ -1,0 +1,101 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Grid xmlns="http://xamarin.com/schemas/2014/forms" 
+      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+      xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+      xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+      x:Class="TammMobile.Views.Devices.Activities.PendingActivityInProgressInfo"
+      Padding="{DynamicResource DefaultMarginSize}"
+      RowDefinitions="Auto"
+      VerticalOptions="Start">
+
+    <Grid.Resources>
+        <Style x:Key="InfoIconStyle" TargetType="Label">
+            <Setter Property="BackgroundColor" Value="Transparent" />
+            <Setter Property="Margin" Value="{DynamicResource OnlyHorizontalMargin}" />
+            <Setter Property="Text" Value="{x:Static r:TrnIconFont.Warning}" />
+            <Setter Property="VerticalOptions" Value="Start" />
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="FontSize" Value="40" />
+            <Setter Property="WidthRequest" Value="50"/>
+            <Setter Property="HeightRequest" Value="50" />
+            <Setter Property="FontFamily" Value="MaterialIcons" />
+        </Style>
+
+        <Style x:Key="ContentHostStyle" TargetType="StackLayout">
+            <Setter Property="VerticalOptions" Value="Start" />
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="Spacing" Value="0" />
+        </Style>
+
+        <Style x:Key="TitleStyle" TargetType="Label" BasedOn="{StaticResource FormLabelStyle}">
+            <Setter Property="VerticalOptions" Value="Start" />
+            <Setter Property="Margin" Value="{DynamicResource OnlyBottomMargin}" />
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="TextColor" Value="White"/>
+        </Style>
+
+        <Style x:Key="DescriptionStyle" TargetType="Label" BasedOn="{StaticResource TitleStyle}">
+            <Setter Property="VerticalOptions" Value="StartAndExpand" />
+            <Setter Property="FontAttributes" Value="None"/>
+        </Style>
+
+        <Style x:Key="TimeStyle" TargetType="Label" BasedOn="{StaticResource TitleStyle}">
+            <Setter Property="FontSize" Value="15"/>
+        </Style>
+
+        <Style x:Key="EndNowStyle" TargetType="{x:Type Button}">
+            <Setter Property="Margin" Value="{DynamicResource OnlyBottomMargin}" />
+            <Setter Property="TextColor" Value="White"/>
+            <Setter Property="BackgroundColor" Value="Transparent"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="VerticalOptions" Value="Start" />
+            <Setter Property="HorizontalOptions" Value="End" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="BorderWidth" Value="0"/>
+            <Style.Triggers>
+                <Trigger TargetType="Button"
+                         Property="IsPressed"
+                         Value="True">
+                    <Setter Property="BackgroundColor"
+                            Value="{DynamicResource FlatButtonPressedBackgroundColor}" />
+                </Trigger>
+                <Trigger TargetType="Button"
+                         Property="IsFocused"
+                         Value="True">
+                    <Setter Property="BackgroundColor"
+                             Value="{DynamicResource DarkColor}" />
+                </Trigger>                
+            </Style.Triggers>
+        </Style>
+    </Grid.Resources>
+
+    <Frame Padding="12, 10"
+           CornerRadius="8"
+           BackgroundColor="{DynamicResource PinkColor}"
+           BindingContext="{Binding PendingActivityInfo}"
+           IsVisible="{Binding IsActive}"
+           x:Name="frameContent">
+        <Grid Margin="0" Padding="0" ColumnSpacing="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Label Style="{StaticResource InfoIconStyle}" />
+
+            <StackLayout Grid.Column="1" Style="{StaticResource ContentHostStyle}">
+                <Label Text="{Binding Title}" Style="{StaticResource TitleStyle}" />
+
+                <Label Text="{x:Static ResClient:Resources.PendingActivityInProgressRemainingTime}" Style="{StaticResource DescriptionStyle}" />
+
+                <Label Text="{Binding RemainingTimeFormatted}" Style="{StaticResource TimeStyle}" />
+
+                <!--<Button x:Name="btnEndNow" 
+                        Command="{Binding EndingCommand}"
+                        Text="{Binding EndingCommandDescription}"
+                        Style="{StaticResource EndNowStyle}" />-->
+            </StackLayout>
+        </Grid>
+    </Frame>
+</Grid>

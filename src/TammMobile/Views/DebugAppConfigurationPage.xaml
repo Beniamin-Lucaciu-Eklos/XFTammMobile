@@ -1,0 +1,441 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<tmViews:TMContentPage 
+    xmlns:tmViews="clr-namespace:TammMobile.Views;assembly=TammMobile"
+    xmlns="http://xamarin.com/schemas/2014/forms"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:mvvm="http://terranovasoftware.eu"
+    xmlns:c="clr-namespace:Terranova.CrossPlatform.Mobile.Core.Views.Controls;assembly=Terranova.CrossPlatform.Mobile.Core"
+    xmlns:r="clr-namespace:Terranova.CrossPlatform.Mobile.Core;assembly=Terranova.CrossPlatform.Mobile.Core"
+    xmlns:ResClient="clr-namespace:TammMobile.Resources.Client;assembly=TammMobile.Resources"
+    xmlns:ios="clr-namespace:Xamarin.Forms.PlatformConfiguration.iOSSpecific;assembly=Xamarin.Forms.Core"
+    ios:Page.UseSafeArea="true"
+    NavigationPage.BackButtonTitle=""
+    x:Class="TammMobile.Views.DebugAppConfigurationPage"
+    Title="{x:Static ResClient:Resources.DebugAppConfigurationPageTitle}"
+    Style="{DynamicResource PageStyle}"
+    x:Name="_page">
+
+    <tmViews:TMContentPage.ToolbarItems>
+        <ToolbarItem Command="{Binding CopyAppPathToClipboardCommand}"
+                     Order="Secondary"
+                     Text="Copy App Path" />
+    </tmViews:TMContentPage.ToolbarItems>
+    <tmViews:TMContentPage.Resources>
+
+        <Style x:Key="TabItemStyle"
+               TargetType="c:TrnTabItem">
+            <Setter Property="BackgroundColor"
+                    Value="{DynamicResource SecondaryColor}" />
+            <Setter Property="HeaderStyle"
+                    Value="{StaticResource TabIconHeaderStyle}" />
+            <Setter Property="UnderlineSelectedBackgroundColor" Value="{DynamicResource PrimaryColor}"/>
+            <Setter Property="HeaderLabelTextColor" Value="White" />
+        </Style>
+
+        <ControlTemplate x:Key="TabItemControlTemplate">
+            <StackLayout Spacing="0"
+                         BackgroundColor="{TemplateBinding BackgroundColor}">
+                <Label Text="{TemplateBinding Header}"
+                       Style="{StaticResource TabIconHeaderStyle}"
+                       TextColor="{TemplateBinding HeaderTextSelectedColor}"
+                       HorizontalOptions="CenterAndExpand"
+                       Margin="0, 10" />
+
+                <BoxView BackgroundColor="{TemplateBinding UnderlineBackgroundColor}"
+                         HeightRequest="3"
+                         Opacity="0">
+                    <BoxView.Triggers>
+                        <DataTrigger TargetType="BoxView"
+                                     Binding="{TemplateBinding IsSelected}"
+                                     Value="True">
+                            <Setter Property="Opacity"
+                                    Value="1" />
+                        </DataTrigger>
+                    </BoxView.Triggers>
+                </BoxView>
+            </StackLayout>
+        </ControlTemplate>
+    </tmViews:TMContentPage.Resources>
+
+    <ScrollView>
+        <c:TrnCardStack>
+            <c:TrnCard VerticalOptions="FillAndExpand"
+                       HeaderCaption="{x:Static ResClient:Resources.Diagnostics}">
+                <StackLayout Spacing="{DynamicResource DefaultItemSpacing}">
+
+                    <c:TrnSwitch Header="{x:Static ResClient:Resources.TMLogTags_ApplicationStart}"
+                       IsToggled="{Binding IsApplicationStartToggled}"
+                       IsEnabled="{Binding IsApplicationStartEnabled}"/>
+
+                    <c:TrnSwitch Header="{x:Static ResClient:Resources.TMLogTags_Navigation}" 
+                       IsToggled="{Binding IsNavigationToggled}" 
+                       IsEnabled="{Binding IsNavigationEnabled}"/>
+
+                    <c:TrnSwitch Header="{x:Static ResClient:Resources.TMLogTags_Validation}" 
+                       IsToggled="{Binding IsValidationToggled}"
+                       IsEnabled="{Binding IsValidationEnabled}"/>
+
+                    <c:TrnSwitch Header="{x:Static ResClient:Resources.TMLogTags_Binding}" 
+                       IsToggled="{Binding IsBindingToggled}"
+                       IsEnabled="{Binding IsBindingEnabled}"/>
+
+                    <c:TrnSwitch Header="{x:Static ResClient:Resources.TMLogTags_TaskExecution}" 
+                       IsToggled="{Binding IsTaskExecutionToggled}" 
+                       IsEnabled="{Binding IsTaskExecutionEnabled}"/>
+
+                    <c:TrnSwitch Header="{x:Static ResClient:Resources.TMLogTags_DatabaseCheck}" 
+                       IsToggled="{Binding IsDatabaseCheckToggled}"
+                       IsEnabled="{Binding IsDatabaseCheckEnabled}"/>
+
+                    <c:TrnSwitch Header="{x:Static ResClient:Resources.TMLogTags_SynchronizationWithServer}" 
+                       IsToggled="{Binding IsSynchronizationWithServerToggled}"
+                       IsEnabled="{Binding IsSynchronizationWithServerEnabled}"/>
+
+                    <c:TrnSwitch Header="{x:Static ResClient:Resources.TMLogTags_DeviceSecurityKeys}"
+                       IsToggled="{Binding IsDeviceSecurityKeysToggled}"
+                       IsEnabled="{Binding IsDeviceSecurityKeysEnabled}"/>
+
+                    <c:TrnSwitch Header="{x:Static ResClient:Resources.TMLogTags_ConfigurationCheck}" 
+                       IsToggled="{Binding IsConfigurationCheckToggled}" 
+                       IsEnabled="{Binding IsConfigurationCheckEnabled}"/>
+
+                    <c:TrnSwitch Header="{x:Static ResClient:Resources.TMLogTags_Login}" 
+                       IsToggled="{Binding IsLoginToggled}"
+                       IsEnabled="{Binding IsLoginEnabled}"/>
+
+                    <c:TrnSwitch Header="{x:Static ResClient:Resources.TMLogTags_DeviceActivity}" 
+                       IsToggled="{Binding IsDeviceActivityToggled}"
+                       IsEnabled="{Binding IsDeviceActivityEnabled}"/>
+
+                    <c:TrnSwitch Header="{x:Static ResClient:Resources.TMLogTags_DeviceCommFlow}"
+                       IsToggled="{Binding IsDeviceCommFlowToggled}"
+                       IsEnabled="{Binding IsDeviceCommFlowEnabled}"/>
+
+                    <c:TrnSwitch Header="{x:Static ResClient:Resources.TMLogTags_DeviceIO}"
+                       IsToggled="{Binding IsDeviceIOToggled}"
+                       IsEnabled="{Binding IsDeviceIOEnabled}"/>
+
+                    <c:TrnSwitch Header="{x:Static ResClient:Resources.TMLogTags_ThirdParty}"
+                       IsToggled="{Binding IsThirdPartyToggled}" 
+                       IsEnabled="{Binding IsThirdPartyEnabled}"/>
+
+                    <c:TrnSwitch Header="{x:Static ResClient:Resources.TMLogTags_UploadActivities}"
+                       IsToggled="{Binding IsUploadActivitiesToggled}"
+                       IsEnabled="{Binding IsUploadActivitiesEnabled}"/>
+
+                    <c:TrnSwitch Header="{x:Static ResClient:Resources.TMLogTags_DownloadActivities}" 
+                       IsToggled="{Binding IsDownloadActivitiesToggled}"
+                       IsEnabled="{Binding IsDownloadActivitiesEnabled}"/>
+
+                    <c:TrnSwitch Header="{x:Static ResClient:Resources.TMLogTags_WalkBy}"
+                       IsToggled="{Binding IsWalkByToggled}"
+                       IsEnabled="{Binding IsWalkByEnabled}"/>
+
+                    <c:TrnSwitch Header="{x:Static ResClient:Resources.TMLogTags_DeviceCommunicationTestWithMdmServiceTask}"
+                       IsToggled="{Binding IsDeviceCommunicationTestWithMdmServiceToggled}"
+                       IsEnabled="{Binding IsDeviceCommunicationTestWithMdmServiceEnabled}"/>
+
+                </StackLayout>
+            </c:TrnCard>
+
+            <c:TrnCard VerticalOptions="FillAndExpand"
+                       HeaderCaption="Debug App Settings properties">
+                <StackLayout Spacing="{DynamicResource DefaultItemSpacing}">
+
+                    <!--DebugTargets-->
+                    <Label Text="DebugTargets" Style="{DynamicResource FormLabelStyle}"/>
+
+                    <Frame BorderColor="LightGray" Padding="2">
+                        <CollectionView SelectionMode="Multiple"
+                                    ItemsSource="{Binding DebugTargets}"
+                                    SelectedItems="{Binding SelectedDebugTargets}"
+                                    HeightRequest="150">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Frame BorderColor="LightGray" InputTransparent="True" BackgroundColor="Transparent">
+                                        <Label Text="{Binding}" 
+                                           TextColor="Black"
+                                           Padding="0, 2"/>
+                                    </Frame>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                            <CollectionView.Behaviors>
+                                <mvvm:EventToCommandBehavior EventName="SelectionChanged"
+                                                      Command="{Binding DebugTargetsSelectionChangedCommand}"
+                                                      EventArgsParameterPath="CurrentSelection"/>
+                            </CollectionView.Behaviors>
+                        </CollectionView>
+                    </Frame>
+
+                    <c:TrnSwitch Header="FakeLicense"
+                                 IsToggled="{Binding IsFakeLicense}"/>
+                    <c:TrnSwitch Header="IsOnlineLicenseToBeChecked"
+                                 IsToggled="{Binding IsOnlineLicenseToBeChecked}"/>
+
+                    <c:TrnEntry Header="UserName"
+                                Text="{Binding UserName}"/>
+
+                    <c:TrnEntry Header="UserPassword"
+                                Text="{Binding UserPassword}"/>
+
+                    <c:TrnEntry Header="UserCompanyInternalId"
+                                Text="{Binding UserCompanyInternalId}"/>
+
+                    <c:TrnSwitch Header="User has all SwFeatures"
+                                 IsToggled="{Binding HasUserAllSwFeaturesProfile}"/>
+
+                    <c:TrnSwitch Header="User has all DeviceModels"
+                                 IsToggled="{Binding HasUserAllTammMobileCodesEnabled}"/>
+
+                    <c:TrnSwitch Header="Auto Login"
+                                 IsToggled="{Binding IsAutoLogin}"/>
+                    <c:TrnSwitch Header="Online Login"
+                                 IsToggled="{Binding IsOnlineLogin}"/>
+
+                    <c:TrnValidatedPicker Header="PreselectedModelKind"
+                                          ItemsSource="{Binding PreselectedModelKinds}"
+                                          SelectedItem="{Binding SelectedPreselectedModelKind}"
+                                          ValidationPath="SelectedPreselectedModelKind"/>
+
+                    <c:TrnSwitch Header="IsEnableDeviceSecurityKeysDownloadForced"
+                                 IsToggled="{Binding IsEnableDeviceSecurityKeysDownloadForced}"/>
+
+                    <c:TrnSwitch Header="Demo Communication"
+                                 IsToggled="{Binding IsCommDemo}"/>
+
+                    <c:TrnSwitch Header="PreBind"
+                                 IsToggled="{Binding IsPreBind}"/>
+
+                    <c:TrnSwitch Header="PreBindFirmware"
+                                 IsToggled="{Binding IsPreBindFirmware}"/>
+
+                    <c:TrnSwitch Header="Break On Error"
+                                 IsToggled="{Binding IsBreakOnError}"/>
+
+                    <c:TrnSwitch Header="Break On Tag"
+                                 IsToggled="{Binding IsBreakOnTag}"/>
+                </StackLayout>
+            </c:TrnCard>
+
+            <c:TrnCard VerticalOptions="FillAndExpand"
+                       HeaderCaption="Debug page">
+                <StackLayout>
+                    <c:TrnValidatedNullableTimePicker Header="hh:mm:ss"
+                                                      TimeFormat="hh:mm:ss"
+                                                      Time="{Binding DummyTime}"
+                                                      ValidationPath="DummyTime"/>
+
+
+                    <c:TrnValidatedNullableTimePicker Header="hh:mm"
+                                                      TimeFormat="hh:mm"
+                                                      Time="{Binding DummyTime}"
+                                                      ValidationPath="DummyTime"/>
+                    
+                    <c:TrnValidatedNullableTimePicker Header="mm:ss"
+                                                      TimeFormat="mm:ss"
+                                                      Time="{Binding DummyTime}"
+                                                      ValidationPath="DummyTime"/>
+                    
+                    <c:TrnValidatedSearchBox Header="Dummy Sample With FontIcon AccessTime" 
+                                             ShowRightFontIcon="True"
+                                             RightFontIcon="{x:Static r:TrnIconFont.AccessTime}"
+                                             EntryCommand="{Binding SetEntryForAccessTimeFontIconCommand}"
+                                             Text="{Binding EntryFontIconAccessTime}"                                          
+                                             ValidationPath="SelectedDevice" />
+
+                    <c:TrnValidatedSearchBox Header="Dummy Sample With FontIcon Search" 
+                                             ShowRightFontIcon="True"
+                                             EntryCommand="{Binding SetEntryForSearchFontIconCommand}"
+                                             Text="{Binding EntryFontIconSearch}"                                         
+                                             ValidationPath="SelectedDevice" />
+
+                    <c:TrnValidatedSearchBox Header="Dummy Sample With FontIcon Wifi" 
+                                             ShowRightFontIcon="True"
+                                             RightFontIcon="{x:Static r:TrnIconFont.Wifi}"
+                                             EntryCommand="{Binding SetEntryForWifiFontIconCommand}"
+                                             Text="{Binding EntryFontIconWifi}"      
+                                             ValidationPath="SelectedDevice" />
+
+                    <Button Text="Insert DeviceReadings/DeviceQuarterHourLoadProfiles/DeviceEvents" Command="{Binding DoDbTestsCommand}"/>
+                    <Button Text="Test Height ProgressDialog" Command="{Binding HeightProgressDialogCommand}"/>
+                    <c:TrnValidatedEntryDate Date="{Binding DummyDate}" ValidationPath="DummyDate" DisplayAsDatePicker="True" />
+                    <Button Text="Export Device Data To Csv" Command="{Binding ExportDeviceDataToCsvCommand}"/>
+
+                    <Button Text="Toogle IsEnabledTrackTouch" Command="{Binding ToogleIsEnabledTrackTouchCommand}"/>
+                    <Button Text="selected communication port dialog" Command="{Binding SelectCommunicationPortDialogCommand}"/>
+
+                    <Button Text="show simulation dialog" Command="{Binding ShowSimulationDialogCommand}"/>
+
+                    <Button Text="show Exception Ok dialog" Command="{Binding ShowExceptionOkDialogCommand}"/>
+                    <Button Text="show YesNoCancel dialog" Command="{Binding ShowYesNoCancelDialogCommand}"/>
+                    <Button Text="show Exception Yes/No dialog" Command="{Binding ShowQuestionAsyncDialogCommand}"/>
+
+                    <c:TrnCard VerticalOptions="FillAndExpand">
+                        <c:TrnCard.Header>
+                            <c:TrnImage  Source="TAMMLogo"/>
+                        </c:TrnCard.Header>
+                        <StackLayout>
+                            <c:TrnTab Margin="0, 15, 0, 0">
+                                <c:TrnTabItem Header="FormTab selected">
+                                    <StackLayout Spacing="{StaticResource DefaultItemSpacing}"
+                                                 Padding="13,13,13,0"
+                                                 BindingContext="{Binding BindingContext, Source={x:Reference _page}}">
+
+                                        <Label Text="Sample General_FormTabHeader Content" />
+                                    </StackLayout>
+                                </c:TrnTabItem>
+
+                                <c:TrnTabItem Header="ActiveDirectoryTab diselected">
+                                    <StackLayout Spacing="{DynamicResource DefaultItemSpacing}"
+                                                 Padding="13, 0"
+                                                 BindingContext="{Binding BindingContext, Source={x:Reference _page}}">
+                                        <Label Text="Sample General_FormTabHeader Content" />
+                                    </StackLayout>
+                                </c:TrnTabItem>
+                            </c:TrnTab>
+
+                            <c:TrnTab Margin="0, 15, 0, 0">
+                                <c:TrnTabItem Header="FormTab selected">
+                                    <StackLayout Spacing="{StaticResource DefaultItemSpacing}"
+                                                 Padding="13,13,13,0"
+                                                 BindingContext="{Binding BindingContext, Source={x:Reference _page}}">
+                                        <Label Text="Sample General_FormTabHeader Content" />
+                                    </StackLayout>
+                                </c:TrnTabItem>
+
+                                <c:TrnTabItem Header="ActiveDirectoryTab disabled" IsEnabled="False">
+                                    <StackLayout Spacing="{DynamicResource DefaultItemSpacing}"
+                                                 Padding="13, 0"
+                                                 BindingContext="{Binding BindingContext, Source={x:Reference _page}}">
+                                        <Label Text="Sample General_FormTabHeader Content" />
+                                    </StackLayout>
+                                </c:TrnTabItem>
+                            </c:TrnTab>
+
+                            <c:TrnTab Margin="0, 15, 0, 0">
+                                <c:TrnTabItem Header="FormTab" 
+                               UnderlineSelectedBackgroundColor="Firebrick">
+                                    <StackLayout Spacing="{StaticResource DefaultItemSpacing}"
+                                                 Padding="13,13,13,0"
+                                                 BindingContext="{Binding BindingContext, Source={x:Reference _page}}">
+                                        <Label Text="Sample General_FormTabHeader selected Underline backgroundColor Firebrick" />
+                                    </StackLayout>
+                                </c:TrnTabItem>
+
+                                <c:TrnTabItem Header="ActiveDirectoryTab disabled blue" 
+                               IsEnabled="False" DisabledTextColor="Blue">
+                                    <StackLayout Spacing="{DynamicResource DefaultItemSpacing}"
+                                                 Padding="13, 0"
+                                                 BindingContext="{Binding BindingContext, Source={x:Reference _page}}">
+                                        <Label Text="Sample General_FormTabHeader Content Blue disabled TextColor" />
+                                    </StackLayout>
+                                </c:TrnTabItem>
+                            </c:TrnTab>
+
+                            <c:TrnTab VerticalOptions="FillAndExpand">
+                                <c:TrnTabItem Header="{x:Static r:TrnIconFont.PermDevice}"
+                                              Style="{StaticResource TabItemStyle}"
+                                              ControlTemplate="{StaticResource TabItemControlTemplate}">
+                                    <Label Text="Sample PermDevice Content" />
+                                </c:TrnTabItem>
+
+                                <c:TrnTabItem Header="{x:Static r:TrnIconFont.Build}"
+                                              Style="{StaticResource TabItemStyle}"
+                                              ControlTemplate="{StaticResource TabItemControlTemplate}">
+                                    <Label Text="Sample Build Content" />
+                                </c:TrnTabItem>
+
+                                <c:TrnTabItem Header="{x:Static r:TrnIconFont.Archive}"
+                                              Style="{StaticResource TabItemStyle}"
+                                              ControlTemplate="{StaticResource TabItemControlTemplate}"
+                                              IsEnabled="False">
+                                    <Label Text="Sample Archive Disabled Content" />
+                                </c:TrnTabItem>
+                            </c:TrnTab>
+                        </StackLayout>
+                    </c:TrnCard>
+                    <c:TrnValidatedEntryDate Header="Test mixed date entry" Text="{Binding TxtDate}" DisplayAsDatePicker="True"/>
+                    <c:TrnValidatedEntry Header="TextAsInt"
+                          TextAsInt="{Binding TxtInt}"
+                          ValidationPath="TxtInt"/>
+                    <c:TrnValidatedEntry Header="TextAsUInt"
+                          TextAsUInt="{Binding TxtUInt}"
+                          ValidationPath="TxtUInt"/>
+                    <c:TrnValidatedEntry Header="TextAsFloat"
+                          TextAsFloat="{Binding TxtFloat}"
+                          ValidationPath="TxtFloat"/>
+                    <c:TrnValidatedEntry Header="TextAsDouble"
+                          TextAsDouble="{Binding TxtDouble}"
+                          ValidationPath="TxtDouble"/>
+                    <c:TrnValidatedEntry Header="TextAsDecimal"
+                          TextAsDecimal="{Binding TxtDecimal}"
+                          ValidationPath="TxtDecimal"/>
+
+                    <StackLayout Orientation="Horizontal">
+                        <Button Style="{StaticResource CircleRedFilledButtonStyle}"/>
+
+                        <Button Style="{StaticResource CircleOrangeFilledButtonStyle}"/>
+
+                        <Button Style="{StaticResource CircleDoneOrangeFilledButtonStyle}"/>
+                    </StackLayout>
+                    <Image Source="TAMMLogo"
+                           VerticalOptions="Start"
+                           HorizontalOptions="CenterAndExpand" />
+
+                    <c:TrnDatePicker Date="{Binding DummyDateTimeNow}" IsEnabled="False"/>
+
+                    <c:TrnValidatedDatePicker Header="TrnValidatedDatePicker Disabled Foreground"
+                               Date="{Binding DummyDate}"
+                               IsEditable="False"/>
+
+                    <c:TrnValidatedEntryDate Header="TrnValidatedEntryDate DisplayAsDatePicker Disabled Foreground"
+                              DisplayAsDatePicker="True"
+                              Date="{Binding DummyDate}"
+                              IsEditable="False"/>
+
+                    <c:TrnValidatedEntryDate Header="TrnValidatedEntryDate Disabled Foreground"
+                              Text="DisplayAsDatePicker false"
+                              IsEditable="False"/>
+
+                    <c:TrnValidatedIntervalPicker Header="TrnValidatedIntervalPicker Disabled Foreground"
+                                   Time="{Binding DummyTime}"
+                                   IsEditable="False"/>
+
+                    <c:TrnNullableTimePicker Header="TrnNullableTimePicker Disabled Foreground"
+                              Time="{Binding DummyTime}"
+                              TimeFormat="HH:mm"
+                              HeightRequest="60"
+                              VerticalOptions="Start"
+                              IsEditable="False"/>
+
+                    <Label TextColor="Black" Text="TrnTimePicker Disabled foreground"/>
+                    <c:TrnTimePicker Time="{Binding DummyTime}"
+                      IsEnabled="False"/>
+
+                    <c:TrnValidatedNullableTimePicker Header="TrnValidatedTimePicker Disabled Foreground"
+                                                      Time="{Binding DummyTime}"
+                                                      IsEditable="False"/>
+
+                    <c:TrnValidatedPicker Header="TrnValidatedPicker Disabled Foreground"
+                                          ItemsSource="{Binding DummyCollection}"
+                                          SelectedItem="{Binding SelectedValueDummy}"
+                                          IsEditable="False"/>
+
+                    <c:TrnPicker Header="TrnPicker Disabled Foregorund" 
+                                 IsEnabled="False"
+                                 ItemsSource="{Binding DummyCollection}"
+                                 SelectedItem="{Binding SelectedValueDummy}"/>
+
+                    <Label TextColor="Black" Text="TrnPickerView disabled forgorund"/>
+                    <c:TrnPickerView IsEnabled="False"  />
+
+                    <StackLayout Orientation="Horizontal">
+                        <Button Text="Cancel AD Service" Command="{Binding CancelAdCommand}" HorizontalOptions="FillAndExpand"/>
+                        <Button Text="OK Ad Service" Command="{Binding OkAdCommand}"  HorizontalOptions="FillAndExpand"/>
+                    </StackLayout>
+                </StackLayout>
+            </c:TrnCard>
+        </c:TrnCardStack>
+    </ScrollView>
+</tmViews:TMContentPage>
+    

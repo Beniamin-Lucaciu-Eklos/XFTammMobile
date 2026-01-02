@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tm:SupplyPointRequest
+	tm:RequestId="9b1caeec-0a17-4568-ad2a-21fbb5001c50"
+	tm:RequestTimestamp="2023-01-01T12:00:00"
+	tm:Action="Update"
+	tm:CompanyCode="0001"
+	xmlns:tm="http://tamm.terranovasoftware.eu/masterfiles/supplypoints/requests/1.0"
+  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://tamm.terranovasoftware.eu/masterfiles/supplypoints/requests/1.0 SupplyPointRequest-1.0.xsd">
+  <tm:Update>
+    <tm:SupplyPointCode>IT005E00000002</tm:SupplyPointCode>
+    <tm:SupplyPointRole>CabinMeasure</tm:SupplyPointRole>
+    <tm:LineExternalId>2312321132</tm:LineExternalId>
+    <tm:SupplyPointGroup>000002</tm:SupplyPointGroup>
+    <tm:PositionAddress>Via Volturno, 10/12 Sesto Fiorentino</tm:PositionAddress>
+    <tm:PositionMunicipality>Firenze</tm:PositionMunicipality>
+  </tm:Update>
+</tm:SupplyPointRequest>
